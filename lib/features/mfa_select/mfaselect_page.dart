@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_viewmodel.dart';
 
 class MFASelectPage extends ConsumerWidget {
   const MFASelectPage({super.key});
@@ -13,10 +12,21 @@ class MFASelectPage extends ConsumerWidget {
     final viewModel = ref.read(mfaSelectViewModelProvider.notifier);
     
     return Scaffold(
-      backgroundColor: const Color(0xFF1A1A2E),
+      backgroundColor: const Color(0xFF08021E),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        leading: IconButton(
+          icon: SvgPicture.asset(
+            'assets/images/icons/arrow_back.svg',
+            height: 24,
+            width: 24,
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          ),
+          onPressed: () {
+            // 導航返回邏輯將在這裡添加
+          },
+        ),
         title: SvgPicture.asset(
           'assets/images/Logo.svg',
           height: 32,
@@ -35,7 +45,7 @@ class MFASelectPage extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF9D4EDD),
+                color: Color(0xFF9557F1),
               ),
             ),
             const SizedBox(height: 12),
@@ -71,14 +81,14 @@ class MFASelectPage extends ConsumerWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: state.selectedMethod.isEmpty ? null : () => viewModel.sendCode(),
+                onPressed: state.selectedMethod.isEmpty ? null : viewModel.sendCode,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF9D4EDD),
+                  backgroundColor: const Color(0xFF9557F1),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  disabledBackgroundColor: Colors.grey.shade700,
+                  disabledBackgroundColor: const Color(0xFF663CA6),
                 ),
                 child: const Text(
                   'Send Code',
@@ -111,11 +121,11 @@ class MFASelectPage extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFF2A2A40),
+          color: isSelected ? const Color(0xFF663CA6) : const Color(0xFF100430),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected ? const Color(0xFF9D4EDD) : Colors.transparent,
-            width: 2,
+            color: Colors.transparent,
+            width: 1,
           ),
         ),
         child: Row(
@@ -123,12 +133,12 @@ class MFASelectPage extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFF9D4EDD).withOpacity(0.2),
+                color: const Color(0xFF663CA6).withOpacity(0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
                 icon,
-                color: const Color(0xFF9D4EDD),
+                color: const Color(0xFF9557F1),
                 size: 24,
               ),
             ),
@@ -156,12 +166,7 @@ class MFASelectPage extends ConsumerWidget {
                 ],
               ),
             ),
-            if (isSelected)
-              const Icon(
-                Icons.check_circle,
-                color: Color(0xFF9D4EDD),
-                size: 24,
-              ),
+            // 移除了選中時的打勾圖標
           ],
         ),
       ),
