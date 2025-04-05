@@ -1,6 +1,5 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_state.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MFASelectViewModel extends StateNotifier<MFASelectState> {
   MFASelectViewModel() : super(const MFASelectState());
@@ -17,6 +16,8 @@ class MFASelectViewModel extends StateNotifier<MFASelectState> {
   }
 }
 
-final mfaSelectViewModelProvider = StateNotifierProvider<MFASelectViewModel, MFASelectState>((ref) {
+
+final mfaSelectViewModelProvider =
+    StateNotifierProvider<MFASelectViewModel, MFASelectState>((ref) {
   return MFASelectViewModel();
 });
