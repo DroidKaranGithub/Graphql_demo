@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/components/app_bar.dart';
+import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/features/login/login_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -9,8 +11,8 @@ class LoginPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // 监听 LoginViewModel 的状态
-    ref.watch(loginViewModelProvider);
+    // 監聽 LoginViewModel 的狀態
+    final loginState = ref.watch(loginViewModelProvider);
 
     return Container(
       decoration: const BoxDecoration(
@@ -25,25 +27,9 @@ class LoginPage extends ConsumerWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: SvgPicture.asset(
-              'assets/images/icons/arrow_back.svg',
-              width: 24,
-              height: 24,
-            ),
-            onPressed: () => context.go('/'),
-          ),
-          title: Center(
-            child: SvgPicture.asset(
-              'assets/images/logo.svg',
-              width: 30,
-              height: 30,
-            ),
-          ),
-          actions: [const SizedBox(width: 48)], // 为了保持标题居中
+        appBar: CommonAppBar(
+          showBackButton: true,
+          onBackPressed: () => context.go('/'),
         ),
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12.0),
@@ -62,6 +48,16 @@ class LoginPage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
+                
+                // 顯示帳戶鎖定錯誤
+                if (loginState.isAccountLocked)
+                  _buildErrorBox(
+                    'Login Failed',
+                    loginState.errorMessage,
+                    'Reset your Password',
+                    () => ref.read(loginViewModelProvider.notifier).forgotPassword(context),
+                  ),
+                
                 const Text(
                   'Username or Email',
                   style: TextStyle(
@@ -71,25 +67,49 @@ class LoginPage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                _buildTextField('Username or Email'),
+                _buildTextField(
+                  'Username or Email',
+                  onChanged: (value) => ref.read(loginViewModelProvider.notifier).updateUsername(value),
+                  key: const Key('username_field'),
+                ),
                 
                 const SizedBox(height: 16),
-                const Text(
-                  'Password',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.white,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Password',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white,
+                      ),
+                    ),
+                    if (loginState.hasPasswordError)
+                      Text(
+                        'Incorrect Password',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.red.shade400,
+                        ),
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 8),
-                _buildTextField('Password', isPassword: true),
+                _buildTextField(
+                  'Password', 
+                  isPassword: true,
+                  onChanged: (value) => ref.read(loginViewModelProvider.notifier).updatePassword(value),
+                  key: const Key('password_field'),
+                  errorIcon: loginState.hasPasswordError,
+                ),
                 
                 const SizedBox(height: 12),
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: () => ref.read(loginViewModelProvider.notifier).forgotPassword(context),
                     style: TextButton.styleFrom(
                       padding: EdgeInsets.zero,
                       minimumSize: Size.zero,
@@ -103,17 +123,13 @@ class LoginPage extends ConsumerWidget {
                 ),
                 
                 const SizedBox(height: 24),
-                ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF250F4D),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                  child: const Text('Log In', style: TextStyle(fontSize: 16)),
+                CommonButton(
+                  text: loginState.isLoading ? 'Logging in...' : 'Log In',
+                  onPressed: loginState.isLoading 
+                      ? () {} // 禁用狀態下的空操作
+                      : () => ref.read(loginViewModelProvider.notifier).login(context),
+                  backgroundColor: const Color(0xFF250F4D),
+                  buttonKey: const Key('login_button'),
                 ),
                 
                 const SizedBox(height: 24),
@@ -135,6 +151,7 @@ class LoginPage extends ConsumerWidget {
                   const Color(0xFF250F4D),
                   Colors.white,
                   svgIconPath: 'assets/images/icons/google_Icon.svg',
+                  onPressed: () { ref.read(loginViewModelProvider.notifier).signInWithGoogle(context); },
                 ),
 
                 const SizedBox(height: 16),
@@ -144,6 +161,7 @@ class LoginPage extends ConsumerWidget {
                   const Color(0xFF250F4D),
                   Colors.white,
                   svgIconPath: 'assets/images/icons/apple_lcon.svg',
+                  onPressed: () { ref.read(loginViewModelProvider.notifier).signInWithApple(context); },
                 ),
               ],
             ),
@@ -153,10 +171,57 @@ class LoginPage extends ConsumerWidget {
     );
   }
 
-  Widget _buildTextField(String hint, {bool isPassword = false}) {
+  Widget _buildErrorBox(String title, String message, String actionText, VoidCallback onAction) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E0A3C),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.purple.shade300),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.shield, color: Colors.purple.shade300),
+              const SizedBox(width: 8),
+              Text(
+                title,
+                style: TextStyle(color: Colors.purple.shade300, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            message,
+            style: const TextStyle(color: Colors.white),
+          ),
+          const SizedBox(height: 8),
+          GestureDetector(
+            onTap: onAction,
+            child: Text(
+              actionText,
+              style: TextStyle(color: Colors.purple.shade300, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTextField(String hint, {
+    bool isPassword = false, 
+    void Function(String)? onChanged,
+    Key? key,
+    bool errorIcon = false,
+  }) {
     return TextField(
+      key: key,
       obscureText: isPassword,
       style: const TextStyle(color: Colors.white),
+      onChanged: onChanged,
       decoration: InputDecoration(
         hintText: 'Enter your ${hint.toLowerCase()}',
         hintStyle: TextStyle(color: Colors.grey.shade400),
@@ -164,12 +229,17 @@ class LoginPage extends ConsumerWidget {
         fillColor: const Color(0xFF1E1433),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide.none,
+          borderSide: errorIcon ? BorderSide(color: Colors.red.shade400) : BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: Color(0xFF8B5CF6)),
+          borderSide: errorIcon 
+              ? BorderSide(color: Colors.red.shade400) 
+              : const BorderSide(color: Color(0xFF8B5CF6)),
         ),
+        suffixIcon: errorIcon 
+            ? Icon(Icons.error_outline, color: Colors.red.shade400) 
+            : null,
       ),
     );
   }
@@ -181,9 +251,10 @@ class LoginPage extends ConsumerWidget {
     Color textColor, {
     IconData? icon,
     String? svgIconPath,
+    required VoidCallback onPressed,
   }) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: backgroundColor,
         foregroundColor: textColor,
