@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
+import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/template/template_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +16,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/',
         builder: (context, state) => const OtpPage(),
+      ),
+      GoRoute(
+        path: '/login-page',
+        builder: (context, state) => const LoginPage(),
       ),
       GoRoute(
         path: '/template',
