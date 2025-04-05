@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
-import 'package:flutter_avatar_connex/features/login/login_page.dart';
-import 'package:flutter_avatar_connex/features/template/template_page.dart';
-import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
+import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,20 +12,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(
-        path: '/welcome',
-        builder: (context, state) => const WelcomePage(),
-      ),
-      GoRoute(
         path: '/',
-        builder: (context, state) => const OtpPage(),
-      ),
-      GoRoute(
-        path: '/login-page',
-        builder: (context, state) => const LoginPage(),
-      ),
-      GoRoute(
-        path: '/template',
-        builder: (context, state) => const TemplatePage(),
+        builder: (context, state) => const MFASelectPage(),
       ),
       GoRoute(
         path: '/login',
