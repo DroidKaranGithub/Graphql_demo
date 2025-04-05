@@ -1,0 +1,3 @@
+class OtpState {
+  const OtpState();
+}
