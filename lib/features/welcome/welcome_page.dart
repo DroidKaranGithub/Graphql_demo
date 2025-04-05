@@ -16,7 +16,11 @@ class WelcomePage extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: SvgPicture.asset(
+            'assets/images/icons/arrow_back.svg',
+            height: 24,
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          ),
           onPressed: () {
             // 返回按钮功能，如果需要的话
           },
