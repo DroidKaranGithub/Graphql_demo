@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_avatar_connex/components/app_bar.dart';
-import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -29,13 +27,39 @@ class OtpPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // 監聽 OTP 狀態
-    final otpState = ref.watch(otpViewModelProvider);
+    ref.watch(otpViewModelProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFF09021E), // 非常深的紫色背景
       extendBodyBehindAppBar: true,
-      appBar: const CommonAppBar(
-        key: Key('welcome_app_bar2'),
+      appBar: AppBar(
+        leading: IconButton(
+          key: const Key('otp_back_button'),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () {
+            // 返回上一頁
+            Navigator.pop(context);
+          },
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const Center(
+          child: Text(
+            '∞', // 無限符號作為替代圖標
+            style: TextStyle(
+              fontSize: 30,
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        actions: const [
+          // 增加一個透明的按鈕來平衡布局
+          IconButton(
+            icon: Icon(Icons.arrow_back, color: Colors.transparent),
+            onPressed: null,
+          ),
+        ],
       ),
       body: SafeArea(
         child: Padding(
@@ -54,12 +78,12 @@ class OtpPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              SizedBox(
+              const SizedBox(
                 width: double.infinity,
                 child: Text(
-                  'Please enter the six-digit code sent to ${otpState.email}',
-                  key: const Key('otp_page_subtitle'),
-                  style: const TextStyle(
+                  'Please enter the six-digit code sent to day***@email.com',
+                  key: Key('otp_page_subtitle'),
+                  style: TextStyle(
                     fontSize: 12,
                     color: Colors.white,
                     height: 1.2,
@@ -70,65 +94,24 @@ class OtpPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 28),
-              
-              // Code 標題和錯誤訊息並排
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Code',
-                    key: Key('otp_code_label'),
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                    ),
-                  ),
-                  
-                  // 顯示錯誤訊息
-                  if (otpState.hasError)
-                    Text(
-                      otpState.errorMessage,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.red.shade400,
-                      ),
-                    ),
-                ],
+              const Text(
+                'Code',
+                key: Key('otp_code_label'),
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 10),
               const OtpInputField(
                 key: Key('otp_input_field'),
               ),
               const SizedBox(height: 16),
-              CommonButton(
-                text: 'Verify Code',
-                buttonKey: const Key('verify_button'),
-                backgroundColor: otpState.isOtpComplete
-                    ? const Color(0xFF9457F1) // 驗證碼完整時使用亮紫色
-                    : const Color(0xFF250F4D), // 驗證碼不完整時使用深色
-                onPressed: () async {
-                  // 如果 OTP 不完整，不執行任何操作
-                  if (!otpState.isOtpComplete) {
-                    return;
-                  }
-                  
+              VerifyButton(
+                key: const Key('verify_button'),
+                onPressed: () {
                   // 驗證 OTP 邏輯
-                  final result = await ref.read(otpViewModelProvider.notifier).verifyOtp();
-                  final bool isValid = result['success'] as bool;
-                  final String message = result['message'] as String;
-                  
-                  // 更新錯誤狀態
-                  if (!isValid) {
-                    ref.read(otpViewModelProvider.notifier).setError(message);
-                  } else {
-                    // 清除錯誤狀態
-                    ref.read(otpViewModelProvider.notifier).clearError();
-                    
-                    // 如果驗證成功，直接導航到下一個頁面，不顯示訊息
-                    // TODO: 導航到下一個頁面
-                  }
                 },
               ),
               const SizedBox(height: 16),
@@ -147,60 +130,55 @@ class OtpPage extends ConsumerWidget {
 }
 
 // OTP 輸入框組件
-class OtpInputField extends ConsumerStatefulWidget {
+class OtpInputField extends StatefulWidget {
   const OtpInputField({super.key});
 
   @override
-  ConsumerState<OtpInputField> createState() => _OtpInputFieldState();
+  State<OtpInputField> createState() => _OtpInputFieldState();
 }
 
-class _OtpInputFieldState extends ConsumerState<OtpInputField> {
-  // 為每個輸入框創建 FocusNode
-  late List<FocusNode> focusNodes;
+class _OtpInputFieldState extends State<OtpInputField> {
+  // 6個輸入框的控制器
   late List<OtpTextEditingController> controllers;
-
-  // 處理刪除鍵的回調函數
-  void handleBackspace(int index) {
-    // 如果當前輸入框為空且不是第一個輸入框，則移動到上一個輸入框
-    if (index > 0) {
-      // 移動焦點到上一個輸入框
-      focusNodes[index - 1].requestFocus();
-    }
-  }
-
+  // 6個輸入框的焦點
+  late List<FocusNode> focusNodes;
+  
   @override
   void initState() {
     super.initState();
-    focusNodes = List.generate(6, (_) => FocusNode());
-    controllers = List.generate(6, (index) => OtpTextEditingController(
-      index: index,
-      onBackspace: handleBackspace,
-    ));
+    
+    // 初始化焦點節點
+    focusNodes = List.generate(6, (index) => FocusNode());
+    
+    // 初始化控制器，並設置刪除鍵處理函數
+    controllers = List.generate(
+      6,
+      (index) => OtpTextEditingController(
+        index: index,
+        onBackspace: (idx) {
+          // 當刪除鍵被按下且當前輸入框為空時，焦點移到前一個輸入框
+          if (idx > 0) {
+            focusNodes[idx - 1].requestFocus();
+          }
+        },
+      ),
+    );
   }
-
+  
   @override
   void dispose() {
-    for (var node in focusNodes) {
-      node.dispose();
-    }
+    // 釋放資源
     for (var controller in controllers) {
       controller.dispose();
+    }
+    for (var node in focusNodes) {
+      node.dispose();
     }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final otpState = ref.watch(otpViewModelProvider);
-    
-    // 更新控制器的值
-    for (int i = 0; i < 6; i++) {
-      if (controllers[i].text != otpState.otpCode[i]) {
-        controllers[i].text = otpState.otpCode[i];
-      }
-    }
-    
-    // 計算可用寬度和每個輸入框的大小
     return LayoutBuilder(
       builder: (context, constraints) {
         // 計算每個輸入框的寬度（考慮間距）
@@ -220,33 +198,36 @@ class _OtpInputFieldState extends ConsumerState<OtpInputField> {
                   border: Border.all(color: const Color(0xFF4A148C)),
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                 ),
-                child: TextField(
-                  focusNode: focusNodes[index],
-                  controller: controllers[index],
-                  textAlign: TextAlign.center,
-                  keyboardType: TextInputType.number,
-                  maxLength: 1,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  decoration: const InputDecoration(
-                    counterText: '',
-                    border: InputBorder.none,
-                  ),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                  ],
-                  onChanged: (value) {
-                    // 將輸入的數字保存到 state 中
-                    ref.read(otpViewModelProvider.notifier).updateOtpDigit(index, value);
-                    
-                    // 如果輸入了數字，自動跳到下一個輸入框
-                    if (value.isNotEmpty && index < 5) {
-                      focusNodes[index + 1].requestFocus();
-                    }
-                  },
+                child: Consumer(
+                  builder: (context, ref, child) {
+                    return TextField(
+                      controller: controllers[index],
+                      focusNode: focusNodes[index],
+                      textAlign: TextAlign.center,
+                      keyboardType: TextInputType.number,
+                      maxLength: 1,
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        counterText: '',
+                        border: InputBorder.none,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
+                      onChanged: (value) {
+                        // 更新 ViewModel 中的 OTP 值
+                        ref.read(otpViewModelProvider.notifier).updateOtpDigit(index, value);
+                        
+                        // 如果輸入了數字，自動跳到下一個輸入框
+                        if (value.isNotEmpty && index < 5) {
+                          focusNodes[index + 1].requestFocus();
+                        }
+                        else if (value.isEmpty && index > 0) {
+                          focusNodes[index - 1].requestFocus();
+                        }
+                      },
+                    );
+                  }
                 ),
               ),
             ),
@@ -303,31 +284,28 @@ class ResendRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            "Didn't receive anything?",
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Text(
+          "Didn't receive anything?",
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.white70,
+          ),
+        ),
+        TextButton(
+          onPressed: onResend,
+          child: const Text(
+            'Re-send Link',
             style: TextStyle(
               fontSize: 14,
-              color: Color(0xFF828089),
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF9C6AFF), // 亮紫色
             ),
           ),
-          TextButton(
-            onPressed: onResend,
-            child: const Text(
-              'Re-send Link',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF663CA6), // 更新的紫色
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
