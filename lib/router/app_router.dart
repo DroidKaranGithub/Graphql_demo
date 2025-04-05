@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/template/template_page.dart';
-import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
+import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
