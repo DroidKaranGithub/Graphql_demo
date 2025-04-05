@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
@@ -9,30 +9,11 @@ class WelcomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final welcomeState = ref.watch(welcomeViewModelProvider);
-    
+
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A1E), // 深紫色背景
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: SvgPicture.asset(
-            'assets/images/icons/arrow_back.svg',
-            height: 24,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-          ),
-          onPressed: () {
-            // 返回按钮功能，如果需要的话
-          },
-        ),
-        title: Center(
-          child: SvgPicture.asset(
-            'assets/images/Logo.svg',
-            height: 24,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-          ),
-        ),
-        actions: [IconButton(icon: const Icon(Icons.more_vert, color: Colors.transparent), onPressed: () {})],
+      appBar: const CommonAppBar(
+        key: Key('welcome_app_bar'),
       ),
       body: welcomeState.isLoading
           ? const Center(child: CircularProgressIndicator())

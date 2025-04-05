@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class OtpPage extends ConsumerWidget {
   const OtpPage({super.key});
@@ -15,34 +15,8 @@ class OtpPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF09021E), // 非常深的紫色背景
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        leading: IconButton(
-          key: const Key('otp_back_button'),
-          icon: SvgPicture.asset(
-            'assets/images/icons/arrow_back.svg',
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-          ),
-          onPressed: () {
-            // 返回上一頁
-            Navigator.pop(context);
-          },
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Center(
-          child: SvgPicture.asset(
-            'assets/images/Logo.svg',
-            height: 30,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-          ),
-        ),
-        actions: const [
-          // 增加一個透明的按鈕來平衡布局
-          IconButton(
-            icon: Icon(Icons.arrow_back, color: Colors.transparent),
-            onPressed: null,
-          ),
-        ],
+      appBar: const CommonAppBar(
+        key: Key('welcome_app_bar2'),
       ),
       body: SafeArea(
         child: Padding(
@@ -124,7 +98,7 @@ class OtpInputField extends StatelessWidget {
         // 計算每個輸入框的寬度（考慮間距）
         final availableWidth = constraints.maxWidth;
         final boxWidth = (availableWidth - (5 * 8)) / 6; // 5個間距，6個輸入框
-        
+
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(
