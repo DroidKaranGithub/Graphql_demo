@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/app_bar.dart';
+import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -65,32 +66,14 @@ class WelcomePage extends ConsumerWidget {
                       ),
                     ),
                     const Spacer(),
-                    // 继续按钮
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 40.0),
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 50,
-                        child: ElevatedButton(
-                          onPressed: () => ref
-                              .read(welcomeViewModelProvider.notifier)
-                              .continueToMainApp(context),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.purple,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                          child: const Text(
-                            'Continue',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
+
+                    CommonButton(
+                      text: 'Continue',
+                      buttonKey: const Key('continue_button'),
+                      padding: const EdgeInsets.only(bottom: 40),
+                      onPressed: () => ref
+                          .read(welcomeViewModelProvider.notifier)
+                          .continueToMainApp(context),
                     ),
                   ],
                 ),
