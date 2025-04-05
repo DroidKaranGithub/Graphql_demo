@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
-import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
+import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: '/welcome',
     redirect: (context, state) {
       return null;
     },
@@ -16,8 +16,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const MFASelectPage(),
       ),
       GoRoute(
-        path: '/login',
-        builder: (context, state) => const WelcomeScreen(),
+        path: '/welcome',
+        builder: (context, state) => const WelcomePage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
