@@ -18,14 +18,18 @@ class LoginPage extends ConsumerWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          icon: SvgPicture.asset(
+            'assets/images/icons/arrow_back.svg',
+            width: 24,
+            height: 24,
+          ),
           onPressed: () => context.go('/'),
         ),
         title: Center(
           child: SvgPicture.asset(
-            'assets/images/Logo.svg',
+            'assets/images/logo.svg',
+            width: 30,
             height: 30,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
         actions: [const SizedBox(width: 48)], // 为了保持标题居中
@@ -51,10 +55,6 @@ class LoginPage extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // SvgPicture.asset(
-                    //   'assets/images/Logo.svg',
-                    //   height: 40,
-                    // ),
                     const SizedBox(width: 10),
                     const Text(
                       'Log in to AvatarConnex',
