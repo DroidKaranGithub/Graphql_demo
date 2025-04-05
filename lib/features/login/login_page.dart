@@ -20,17 +20,16 @@ class LoginPage extends ConsumerWidget {
         leading: IconButton(
           icon: SvgPicture.asset(
             'assets/images/icons/arrow_back.svg',
-            height: 24,
             width: 24,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+            height: 24,
           ),
           onPressed: () => context.go('/'),
         ),
         title: Center(
           child: SvgPicture.asset(
-            'assets/images/Logo.svg',
+            'assets/images/logo.svg',
+            width: 30,
             height: 30,
-            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
         actions: [const SizedBox(width: 48)], // 为了保持标题居中
