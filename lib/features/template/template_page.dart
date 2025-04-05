@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/features/template/template_viewmodel.dart';
 import 'package:flutter_avatar_connex/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 class TemplatePage extends ConsumerWidget {
   const TemplatePage({super.key});
@@ -15,17 +13,13 @@ class TemplatePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.counterAppBarTitle, key: const Key('template_page_title')),
+        title: Text(l10n.counterAppBarTitle,
+            key: const Key('template_page_title')),
         actions: [
           IconButton(
             key: const Key('logout_button'),
             icon: const Icon(Icons.logout),
-            onPressed: () async {
-              await ref.read(authRepositoryProvider).logout();
-              if (context.mounted) {
-                context.go('/login');
-              }
-            },
+            onPressed: () async {},
             tooltip: '登出',
           ),
         ],
