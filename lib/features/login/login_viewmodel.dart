@@ -7,25 +7,27 @@ import 'package:go_router/go_router.dart';
 
 class LoginViewModel extends StateNotifier<LoginState> {
   LoginViewModel(this._authRepository) : super(const LoginState());
-  
+
   final AuthRepository _authRepository;
 
   void updateUsername(String username) {
-    state = state.copyWith(username: username, errorType: LoginErrorType.none, errorMessage: '');
+    state = state.copyWith(
+        username: username, errorType: LoginErrorType.none, errorMessage: '');
   }
 
   void updatePassword(String password) {
-    state = state.copyWith(password: password, errorType: LoginErrorType.none, errorMessage: '');
+    state = state.copyWith(
+        password: password, errorType: LoginErrorType.none, errorMessage: '');
   }
 
   Future<void> login(BuildContext context) async {
     state = state.copyWith(isLoading: true);
-    
+
     final result = await _authRepository.login(
       username: state.username,
       password: state.password,
     );
-    
+
     if (result['success'] == true) {
       state = state.copyWith(
         isLoading: false,
@@ -33,7 +35,7 @@ class LoginViewModel extends StateNotifier<LoginState> {
         errorMessage: '',
       );
       if (context.mounted) {
-        context.go('/otp');
+        context.go('/welcome');
       }
     } else {
       state = state.copyWith(
@@ -67,7 +69,8 @@ class LoginViewModel extends StateNotifier<LoginState> {
   }
 }
 
-final loginViewModelProvider = StateNotifierProvider<LoginViewModel, LoginState>((ref) {
+final loginViewModelProvider =
+    StateNotifierProvider<LoginViewModel, LoginState>((ref) {
   final authRepository = ref.watch(authRepositoryProvider);
   return LoginViewModel(authRepository);
 });
