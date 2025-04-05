@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
@@ -20,14 +21,11 @@ class WelcomePage extends ConsumerWidget {
             // 返回按钮功能，如果需要的话
           },
         ),
-        title: const Center(
-          child: Text(
-            'CC',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 24,
-            ),
+        title: Center(
+          child: SvgPicture.asset(
+            'assets/images/Logo.svg',
+            height: 24,
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
           ),
         ),
         actions: [IconButton(icon: const Icon(Icons.more_vert, color: Colors.transparent), onPressed: () {})],
