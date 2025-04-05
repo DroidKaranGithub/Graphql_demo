@@ -15,14 +15,13 @@ class TemplatePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.counterAppBarTitle),
+        title: Text(l10n.counterAppBarTitle, key: const Key('template_page_title')),
         actions: [
           IconButton(
+            key: const Key('logout_button'),
             icon: const Icon(Icons.logout),
             onPressed: () async {
-              // 使用 AuthRepository 登出
               await ref.read(authRepositoryProvider).logout();
-              // 使用 go_router 导航到登录页
               if (context.mounted) {
                 context.go('/login');
               }
@@ -32,6 +31,7 @@ class TemplatePage extends ConsumerWidget {
         ],
       ),
       body: Center(
+        key: const Key('template_page_body'),
         child: counterState.isLoading
             ? const CircularProgressIndicator()
             : CounterText(count: counterState.count),
