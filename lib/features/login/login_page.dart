@@ -12,79 +12,101 @@ class LoginPage extends ConsumerWidget {
     // 监听 LoginViewModel 的状态
     ref.watch(loginViewModelProvider);
 
-    return Scaffold(
-      backgroundColor: const Color(0xFF0A0118),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: SvgPicture.asset(
-            'assets/images/icons/arrow_back.svg',
-            width: 24,
-            height: 24,
-          ),
-          onPressed: () => context.go('/'),
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF0A0118),
+            Color(0xFF2A0E60),
+          ],
         ),
-        title: Center(
-          child: SvgPicture.asset(
-            'assets/images/logo.svg',
-            width: 30,
-            height: 30,
-          ),
-        ),
-        actions: [const SizedBox(width: 48)], // 为了保持标题居中
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              const Color(0xFF0A0118),
-              const Color(0xFF2A0E60),
-            ],
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: SvgPicture.asset(
+              'assets/images/icons/arrow_back.svg',
+              width: 24,
+              height: 24,
+            ),
+            onPressed: () => context.go('/'),
           ),
+          title: Center(
+            child: SvgPicture.asset(
+              'assets/images/logo.svg',
+              width: 30,
+              height: 30,
+            ),
+          ),
+          actions: [const SizedBox(width: 48)], // 为了保持标题居中
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+        
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const SizedBox(width: 10),
-                    const Text(
-                      'Log in to AvatarConnex',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF8B5CF6),
-                      ),
-                    ),
-                  ],
+                const Text(
+                  'Log in to AvatarConnex',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF8B5CF6),
+                  ),
                 ),
-                const SizedBox(height: 30),
+                const SizedBox(height: 28),
+                const Text(
+                  'Username or Email',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 8),
                 _buildTextField('Username or Email'),
+                
                 const SizedBox(height: 16),
+                const Text(
+                  'Password',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 8),
                 _buildTextField('Password', isPassword: true),
+                
+                const SizedBox(height: 12),
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () {},
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
                     child: const Text(
                       'Forgot Password?',
                       style: TextStyle(color: Color(0xFF8B5CF6)),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                
+                const SizedBox(height: 24),
                 ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF4C1D95),
+                    backgroundColor: const Color(0xFF250F4D),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
@@ -93,32 +115,35 @@ class LoginPage extends ConsumerWidget {
                   ),
                   child: const Text('Log In', style: TextStyle(fontSize: 16)),
                 ),
+                
                 const SizedBox(height: 24),
                 const Row(
                   children: [
-                    Expanded(child: Divider(color: Colors.grey)),
+                    Expanded(child: Divider(color: Color(0xFF663CA6))),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: Text('OR', style: TextStyle(color: Colors.grey)),
+                      child: Text('OR', style: TextStyle(color: Color(0xFF663CA6))),
                     ),
-                    Expanded(child: Divider(color: Colors.grey)),
+                    Expanded(child: Divider(color: Color(0xFF663CA6))),
                   ],
                 ),
+                
                 const SizedBox(height: 24),
                 _buildSocialLoginButton(
                   'Sign In with Google',
                   '',
+                  const Color(0xFF250F4D),
                   Colors.white,
-                  Colors.black87,
-                  icon: Icons.g_mobiledata,
+                  svgIconPath: 'assets/images/icons/google_Icon.svg',
                 ),
+
                 const SizedBox(height: 16),
                 _buildSocialLoginButton(
                   'Sign In with Apple',
                   '',
+                  const Color(0xFF250F4D),
                   Colors.white,
-                  Colors.black87,
-                  icon: Icons.apple,
+                  svgIconPath: 'assets/images/icons/apple_lcon.svg',
                 ),
               ],
             ),
@@ -135,8 +160,6 @@ class LoginPage extends ConsumerWidget {
       decoration: InputDecoration(
         hintText: 'Enter your ${hint.toLowerCase()}',
         hintStyle: TextStyle(color: Colors.grey.shade400),
-        labelText: hint,
-        labelStyle: const TextStyle(color: Color(0xFF8B5CF6)),
         filled: true,
         fillColor: const Color(0xFF1E1433),
         enabledBorder: OutlineInputBorder(
@@ -157,6 +180,7 @@ class LoginPage extends ConsumerWidget {
     Color backgroundColor,
     Color textColor, {
     IconData? icon,
+    String? svgIconPath,
   }) {
     return ElevatedButton(
       onPressed: () {},
@@ -171,7 +195,13 @@ class LoginPage extends ConsumerWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (icon != null)
+          if (svgIconPath != null)
+            SvgPicture.asset(
+              svgIconPath,
+              width: 24,
+              height: 24,
+            )
+          else if (icon != null)
             Icon(icon)
           else if (logo.isNotEmpty)
             Container(
