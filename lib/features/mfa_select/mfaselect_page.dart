@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_viewmodel.dart';
 
@@ -16,9 +17,10 @@ class MFASelectPage extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
-          'MFA Select',
-          style: TextStyle(color: Colors.white),
+        title: SvgPicture.asset(
+          'assets/images/Logo.svg',
+          height: 32,
+          colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
         ),
         centerTitle: true,
       ),
