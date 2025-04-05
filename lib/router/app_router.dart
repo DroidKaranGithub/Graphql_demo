@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/template/template_page.dart';
+import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    initialLocation: '/',
+    redirect: (context, state) {
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/',
+        builder: (context, state) => const TemplatePage(),
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const WelcomeScreen(),
+      ),
+    ],
+    errorBuilder: (context, state) => Scaffold(
+      body: Center(
+        child: Text('Unknow Path: ${state.uri.path}'),
+      ),
+    ),
+  );
+});

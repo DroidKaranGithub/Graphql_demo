@@ -1,6 +1,6 @@
 import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/template/template_page.dart';
+import 'package:go_router/go_router.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -42,11 +42,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       Descope.sessionManager.manageSession(session);
 
       if (!mounted) return;
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => const TemplatePage(),
-        ),
-      );
+      // 使用 go_router 导航到主页
+      context.go('/');
     } catch (e) {
       print('Error: $e');
       return;

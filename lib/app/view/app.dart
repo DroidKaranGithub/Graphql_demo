@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/template/template_page.dart';
 import 'package:flutter_avatar_connex/l10n/l10n.dart';
+import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class App extends StatelessWidget {
@@ -9,16 +9,22 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ProviderScope(
-      child: MaterialApp(
-        theme: ThemeData(
-          appBarTheme: AppBarTheme(
-            backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          ),
-          useMaterial3: true,
-        ),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: const TemplatePage(),
+      child: Consumer(
+        builder: (context, ref, _) {
+          final router = ref.watch(routerProvider);
+          
+          return MaterialApp.router(
+            theme: ThemeData(
+              appBarTheme: AppBarTheme(
+                backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+              ),
+              useMaterial3: true,
+            ),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+          );
+        },
       ),
     );
   }

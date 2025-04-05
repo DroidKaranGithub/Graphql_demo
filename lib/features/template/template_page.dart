@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/features/template/template_viewmodel.dart';
 import 'package:flutter_avatar_connex/l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class TemplatePage extends ConsumerWidget {
   const TemplatePage({super.key});
@@ -12,7 +14,23 @@ class TemplatePage extends ConsumerWidget {
     final counterState = ref.watch(templateViewModelProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.counterAppBarTitle)),
+      appBar: AppBar(
+        title: Text(l10n.counterAppBarTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              // 使用 AuthRepository 登出
+              await ref.read(authRepositoryProvider).logout();
+              // 使用 go_router 导航到登录页
+              if (context.mounted) {
+                context.go('/login');
+              }
+            },
+            tooltip: '登出',
+          ),
+        ],
+      ),
       body: Center(
         child: counterState.isLoading
             ? const CircularProgressIndicator()
