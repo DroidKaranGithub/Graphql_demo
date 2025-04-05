@@ -15,68 +15,77 @@ class MFASelectPage extends ConsumerWidget {
     final provider = mfa_viewmodel.mfaSelectViewModelProvider;
     final mfaSelectState = ref.watch(provider);
     
-    return Scaffold(
-      backgroundColor: const Color(0xFF08021E),
-      appBar: CommonAppBar(
-        key: const Key('mfa_select_app_bar'),
-        onBackPressed: () {},
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 24),
-            const Text(
-              'Authentication',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF9557F1),
-              ),
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              "Please choose which of these options you'd like us to use "
-              'to send a verification code.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white70,
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            _buildOptionCard(
-              context: context,
-              icon: Icons.email_outlined,
-              title: 'Email',
-              subtitle: 'Get a code sent to ${mfaSelectState.email}',
-              isSelected: mfaSelectState.selectedMethod == 'email',
-              onTap: () => ref.read(provider.notifier).selectMethod('email'),
-            ),
-            const SizedBox(height: 12),
-
-            _buildOptionCard(
-              context: context,
-              icon: Icons.smartphone_outlined,
-              title: 'SMS',
-              subtitle: 'Get a code sent to ${mfaSelectState.phone}',
-              isSelected: mfaSelectState.selectedMethod == 'sms',
-              onTap: () => ref.read(provider.notifier).selectMethod('sms'),
-            ),
-            const SizedBox(height: 32),
-
-            CommonButton(
-              text: 'Send Code',
-              buttonKey: const Key('send_code_button'),
-              backgroundColor: mfaSelectState.selectedMethod.isEmpty
-                  ? const Color(0xFF381F66)
-                  : const Color(0xFF9557F1),
-              onPressed: mfaSelectState.selectedMethod.isEmpty 
-                  ? () {}
-                  : () => ref.read(provider.notifier).sendCode(),
-            ),
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF0A0118),
+            Color(0xFF2A0E60),
           ],
+        ),
+      ),
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: CommonAppBar(
+          key: const Key('mfa_select_app_bar'),
+          onBackPressed: () {},
+        ),
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 24),
+              const Text(
+                'Authentication',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF9557F1),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                "Please choose which of these options you'd like us to use "
+                'to send a verification code.',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.white70,
+                ),
+              ),
+              const SizedBox(height: 24),
+              _buildOptionCard(
+                context: context,
+                icon: Icons.email_outlined,
+                title: 'Email',
+                subtitle: 'Get a code sent to ${mfaSelectState.email}',
+                isSelected: mfaSelectState.selectedMethod == 'email',
+                onTap: () => ref.read(provider.notifier).selectMethod('email'),
+              ),
+              const SizedBox(height: 12),
+              _buildOptionCard(
+                context: context,
+                icon: Icons.smartphone_outlined,
+                title: 'SMS',
+                subtitle: 'Get a code sent to ${mfaSelectState.phone}',
+                isSelected: mfaSelectState.selectedMethod == 'sms',
+                onTap: () => ref.read(provider.notifier).selectMethod('sms'),
+              ),
+              const SizedBox(height: 32),
+              CommonButton(
+                text: 'Send Code',
+                buttonKey: const Key('send_code_button'),
+                backgroundColor: mfaSelectState.selectedMethod.isEmpty
+                    ? const Color(0xFF381F66)
+                    : const Color(0xFF9557F1),
+                onPressed: mfaSelectState.selectedMethod.isEmpty 
+                    ? () {}
+                    : () => ref.read(provider.notifier).sendCode(),
+              ),
+            ],
+          ),
         ),
       ),
     );
