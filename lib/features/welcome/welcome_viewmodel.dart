@@ -24,8 +24,8 @@ class WelcomeViewModel extends StateNotifier<WelcomeState> {
   }
 
   void continueToMainApp(BuildContext context) {
-    // 导航到主应用页面
-    context.go('/');
+    // 導航到 OTP 頁面
+    context.go('/otp');
   }
 }
 
