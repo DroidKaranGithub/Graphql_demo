@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/login/login_state.dart';
+import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
+import 'package:flutter_avatar_connex/repositories/auth/auth_repository_impl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginViewModel extends StateNotifier<LoginState> {
-  LoginViewModel() : super(const LoginState());
+  LoginViewModel(this._authRepository) : super(const LoginState());
+  
+  final AuthRepository _authRepository;
 
   void updateUsername(String username) {
     state = state.copyWith(username: username, errorType: LoginErrorType.none, errorMessage: '');
@@ -17,22 +21,17 @@ class LoginViewModel extends StateNotifier<LoginState> {
   Future<void> login(BuildContext context) async {
     state = state.copyWith(isLoading: true);
     
-    await Future<void>.delayed(const Duration(seconds: 1));
+    final result = await _authRepository.login(
+      username: state.username,
+      password: state.password,
+    );
     
-    if (state.username == 'abc' && state.password == '12345678') {
+    if (result['success'] == true) {
       state = state.copyWith(
         isLoading: false,
-        errorType: LoginErrorType.passwordError,
-        errorMessage: 'Incorrect Password',
+        errorType: LoginErrorType.none,
+        errorMessage: '',
       );
-    } else if (state.username == 'cde' && state.password == '12345667') {
-      state = state.copyWith(
-        isLoading: false,
-        errorType: LoginErrorType.accountLocked,
-        errorMessage: 'Your account has been locked out for 15 minutes due to multiple failed login attempts.',
-      );
-    } else if (state.username.isNotEmpty && state.password.length >= 8) {
-      state = state.copyWith(isLoading: false, errorType: LoginErrorType.none, errorMessage: '');
       if (context.mounted) {
         context.go('/otp');
       }
@@ -40,7 +39,7 @@ class LoginViewModel extends StateNotifier<LoginState> {
       state = state.copyWith(
         isLoading: false,
         errorType: LoginErrorType.passwordError,
-        errorMessage: 'Please enter valid credentials',
+        errorMessage: result['message'] as String? ?? 'Login failed',
       );
     }
   }
@@ -69,5 +68,6 @@ class LoginViewModel extends StateNotifier<LoginState> {
 }
 
 final loginViewModelProvider = StateNotifierProvider<LoginViewModel, LoginState>((ref) {
-  return LoginViewModel();
+  final authRepository = ref.watch(authRepositoryProvider);
+  return LoginViewModel(authRepository);
 });
