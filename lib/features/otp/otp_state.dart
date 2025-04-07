@@ -20,12 +20,14 @@ class OtpState {
 
   OtpState copyWith({
     String? email,
+    String? phone,
     List<String>? otpCode,
     bool? hasError,
     String? errorMessage,
   }) {
     return OtpState(
       email: email ?? this.email,
+      phone: phone ?? this.phone,
       otpCode: otpCode ?? this.otpCode,
       hasError: hasError ?? this.hasError,
       errorMessage: errorMessage ?? this.errorMessage,

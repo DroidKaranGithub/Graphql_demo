@@ -3,13 +3,16 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/login/login_state.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository_impl.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_repository.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_repository_impl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginViewModel extends StateNotifier<LoginState> {
-  LoginViewModel(this._authRepository) : super(const LoginState());
+  LoginViewModel(this._authRepository, this._userRepository) : super(const LoginState());
 
   final AuthRepository _authRepository;
+  final UserRepository _userRepository;
 
   void updateUsername(String username) {
     state = state.copyWith(
@@ -29,7 +32,10 @@ class LoginViewModel extends StateNotifier<LoginState> {
       password: state.password,
     );
 
-    if (result['success'] == true) {
+    if (result['success'] == true && result['userData'] != null) {
+      // Save user profile data
+      _userRepository.setUserProfile(result['userData'] as Map<String, dynamic>);
+      
       state = state.copyWith(
         isLoading: false,
         errorType: LoginErrorType.none,
@@ -67,5 +73,6 @@ class LoginViewModel extends StateNotifier<LoginState> {
 final loginViewModelProvider =
     StateNotifierProvider<LoginViewModel, LoginState>((ref) {
   final authRepository = ref.watch(authRepositoryProvider);
-  return LoginViewModel(authRepository);
+  final userRepository = ref.watch(userRepositoryProvider);
+  return LoginViewModel(authRepository, userRepository);
 });

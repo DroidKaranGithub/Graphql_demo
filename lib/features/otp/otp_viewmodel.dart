@@ -2,13 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_state.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository_impl.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_repository.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_repository_impl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class OtpViewModel extends StateNotifier<OtpState> {
   final AuthRepository _authRepository;
+  final UserRepository _userRepository;
 
-  OtpViewModel(this._authRepository) : super(const OtpState());
+  OtpViewModel(this._authRepository, this._userRepository) : super(const OtpState()) {
+    _initializeState();
+  }
+  
+  void _initializeState() {
+    final userProfile = _userRepository.userProfile;
+    if (userProfile != null) {
+      state = state.copyWith(
+        email: userProfile.maskedLoginId,
+        phone: userProfile.maskedPhone,
+      );
+    }
+  }
 
   void setEmail(String email) {
     state = state.copyWith(email: email);
@@ -34,15 +49,22 @@ class OtpViewModel extends StateNotifier<OtpState> {
     final fullCode = state.fullOtpCode;
     final otpType = _authRepository.otpType;
     var response = false;
+    
+    final userProfile = _userRepository.userProfile;
+    if (userProfile == null) {
+      // Handle case where user profile is not available
+      setError('User profile not found. Please try again.');
+      return;
+    }
 
     if (otpType == 'email') {
       response = await _authRepository.verifyEmailOtp(
-        loginId: 'nat.chung1@gmail.com',
+        loginId: userProfile.loginId,
         code: fullCode,
       );
     } else {
       response = await _authRepository.verifySmsOtp(
-        loginId: 'nat.chung1@gmail.com',
+        loginId: userProfile.loginId,
         code: fullCode,
       );
     }
@@ -101,5 +123,6 @@ class OtpViewModel extends StateNotifier<OtpState> {
 final otpViewModelProvider =
     StateNotifierProvider<OtpViewModel, OtpState>((ref) {
   final authRepository = ref.watch(authRepositoryProvider);
-  return OtpViewModel(authRepository);
+  final userRepository = ref.watch(userRepositoryProvider);
+  return OtpViewModel(authRepository, userRepository);
 });

@@ -39,7 +39,12 @@ class AuthRepositoryImpl implements AuthRepository {
         final token = data['sessionJwt'] as String;
         // _dio.options.headers['Authorization'] = 'Bearer $token';
         _token = token;
-        return {'success': true};
+        
+        // Return success with the full user data for storage in UserRepository
+        return {
+          'success': true,
+          'userData': data,
+        };
       } else {
         return {'success': false, 'message': 'Invalid response format'};
       }
