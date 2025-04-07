@@ -24,6 +24,9 @@ class OtpViewModel extends StateNotifier<OtpState> {
       );
     }
   }
+  
+  /// Get the current OTP type (email or sms)
+  String get otpType => _authRepository.otpType ?? 'email';
 
   void setEmail(String email) {
     state = state.copyWith(email: email);

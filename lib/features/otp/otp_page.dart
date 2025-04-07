@@ -30,7 +30,8 @@ class OtpPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // 監聽 OTP 狀態
-    ref.watch(otpViewModelProvider);
+    final otpState = ref.watch(otpViewModelProvider);
+    final viewModel = ref.read(otpViewModelProvider.notifier);
 
     return Scaffold(
       backgroundColor: const Color(0xFF09021E), // 非常深的紫色背景
@@ -46,22 +47,22 @@ class OtpPage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 16),
-              const Text(
-                'Check Your Email',
-                key: Key('otp_page_title'),
-                style: TextStyle(
+              Text(
+                viewModel.otpType == 'email' ? 'Check Your Email' : 'Check Your Phone',
+                key: const Key('otp_page_title'),
+                style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF9C6AFF), // 亮紫色
                 ),
               ),
               const SizedBox(height: 12),
-              const SizedBox(
+              SizedBox(
                 width: double.infinity,
                 child: Text(
-                  'Please enter the six-digit code sent to day***@email.com',
-                  key: Key('otp_page_subtitle'),
-                  style: TextStyle(
+                  'Please enter the six-digit code sent to ${viewModel.otpType == 'email' ? otpState.email : otpState.phone}',
+                  key: const Key('otp_page_subtitle'),
+                  style: const TextStyle(
                     fontSize: 12,
                     color: Colors.white,
                     height: 1.2,
@@ -86,15 +87,10 @@ class OtpPage extends ConsumerWidget {
                 key: Key('otp_input_field'),
               ),
               const SizedBox(height: 16),
-              Consumer(
-                builder: (context, ref, _) {
-                  final viewModel = ref.read(otpViewModelProvider.notifier);
-                  return VerifyButton(
-                    key: const Key('verify_button'),
-                    onPressed: () {
-                      viewModel.verifyOtp(context);
-                    },
-                  );
+              VerifyButton(
+                key: const Key('verify_button'),
+                onPressed: () {
+                  viewModel.verifyOtp(context);
                 },
               ),
               const SizedBox(height: 16),
