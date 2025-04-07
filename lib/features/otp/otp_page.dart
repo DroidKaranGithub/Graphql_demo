@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,9 +8,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class OtpTextEditingController extends TextEditingController {
   final int index;
   final void Function(int) onBackspace;
-  
-  OtpTextEditingController({required this.index, required this.onBackspace, String? text}) : super(text: text);
-  
+
+  OtpTextEditingController(
+      {required this.index, required this.onBackspace, String? text})
+      : super(text: text);
+
   @override
   set value(TextEditingValue newValue) {
     // 檢測是否是刪除操作
@@ -32,34 +35,9 @@ class OtpPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF09021E), // 非常深的紫色背景
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        leading: IconButton(
-          key: const Key('otp_back_button'),
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () {
-            // 返回上一頁
-            Navigator.pop(context);
-          },
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: const Center(
-          child: Text(
-            '∞', // 無限符號作為替代圖標
-            style: TextStyle(
-              fontSize: 30,
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        actions: const [
-          // 增加一個透明的按鈕來平衡布局
-          IconButton(
-            icon: Icon(Icons.arrow_back, color: Colors.transparent),
-            onPressed: null,
-          ),
-        ],
+      appBar: CommonAppBar(
+        key: const Key('otp_app_bar'),
+        onBackPressed: () {},
       ),
       body: SafeArea(
         child: Padding(
@@ -108,10 +86,15 @@ class OtpPage extends ConsumerWidget {
                 key: Key('otp_input_field'),
               ),
               const SizedBox(height: 16),
-              VerifyButton(
-                key: const Key('verify_button'),
-                onPressed: () {
-                  // 驗證 OTP 邏輯
+              Consumer(
+                builder: (context, ref, _) {
+                  final viewModel = ref.read(otpViewModelProvider.notifier);
+                  return VerifyButton(
+                    key: const Key('verify_button'),
+                    onPressed: () {
+                      viewModel.verifyOtp(context);
+                    },
+                  );
                 },
               ),
               const SizedBox(height: 16),
@@ -142,14 +125,14 @@ class _OtpInputFieldState extends State<OtpInputField> {
   late List<OtpTextEditingController> controllers;
   // 6個輸入框的焦點
   late List<FocusNode> focusNodes;
-  
+
   @override
   void initState() {
     super.initState();
-    
+
     // 初始化焦點節點
     focusNodes = List.generate(6, (index) => FocusNode());
-    
+
     // 初始化控制器，並設置刪除鍵處理函數
     controllers = List.generate(
       6,
@@ -164,7 +147,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
       ),
     );
   }
-  
+
   @override
   void dispose() {
     // 釋放資源
@@ -198,37 +181,36 @@ class _OtpInputFieldState extends State<OtpInputField> {
                   border: Border.all(color: const Color(0xFF4A148C)),
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                 ),
-                child: Consumer(
-                  builder: (context, ref, child) {
-                    return TextField(
-                      controller: controllers[index],
-                      focusNode: focusNodes[index],
-                      textAlign: TextAlign.center,
-                      keyboardType: TextInputType.number,
-                      maxLength: 1,
-                      style: const TextStyle(color: Colors.white),
-                      decoration: const InputDecoration(
-                        counterText: '',
-                        border: InputBorder.none,
-                      ),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
-                      onChanged: (value) {
-                        // 更新 ViewModel 中的 OTP 值
-                        ref.read(otpViewModelProvider.notifier).updateOtpDigit(index, value);
-                        
-                        // 如果輸入了數字，自動跳到下一個輸入框
-                        if (value.isNotEmpty && index < 5) {
-                          focusNodes[index + 1].requestFocus();
-                        }
-                        else if (value.isEmpty && index > 0) {
-                          focusNodes[index - 1].requestFocus();
-                        }
-                      },
-                    );
-                  }
-                ),
+                child: Consumer(builder: (context, ref, child) {
+                  return TextField(
+                    controller: controllers[index],
+                    focusNode: focusNodes[index],
+                    textAlign: TextAlign.center,
+                    keyboardType: TextInputType.number,
+                    maxLength: 1,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: const InputDecoration(
+                      counterText: '',
+                      border: InputBorder.none,
+                    ),
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
+                    onChanged: (value) {
+                      // 更新 ViewModel 中的 OTP 值
+                      ref
+                          .read(otpViewModelProvider.notifier)
+                          .updateOtpDigit(index, value);
+
+                      // 如果輸入了數字，自動跳到下一個輸入框
+                      if (value.isNotEmpty && index < 5) {
+                        focusNodes[index + 1].requestFocus();
+                      } else if (value.isEmpty && index > 0) {
+                        focusNodes[index - 1].requestFocus();
+                      }
+                    },
+                  );
+                }),
               ),
             ),
           ),

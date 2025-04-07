@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.mfaSelect,
+    initialLocation: RoutePath.login,
     redirect: (context, state) {
       return null;
     },

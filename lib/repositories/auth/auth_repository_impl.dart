@@ -8,6 +8,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   final Dio _dio;
   String? _token;
+  String? _otpType;
 
   @override
   bool isLoggedIn() {
@@ -36,7 +37,7 @@ class AuthRepositoryImpl implements AuthRepository {
       final data = response.data;
       if (data != null && data.containsKey('sessionJwt')) {
         final token = data['sessionJwt'] as String;
-        _dio.options.headers['Authorization'] = 'Bearer $token';
+        // _dio.options.headers['Authorization'] = 'Bearer $token';
         _token = token;
         return {'success': true};
       } else {
@@ -73,7 +74,13 @@ class AuthRepositoryImpl implements AuthRepository {
     required String code,
   }) async {
     try {
-      await _dio.post('/v1/auth/otp/verify/sms', data: {'loginId': loginId});
+      await _dio.post(
+        '/v1/auth/otp/verify/sms',
+        data: {
+          'loginId': loginId,
+          'code': code,
+        },
+      );
       return true;
     } catch (e) {
       return false;
@@ -86,11 +93,25 @@ class AuthRepositoryImpl implements AuthRepository {
     required String code,
   }) async {
     try {
-      await _dio.post('/v1/auth/otp/verify/email', data: {'loginId': loginId});
+      await _dio.post(
+        '/v1/auth/otp/verify/email',
+        data: {
+          'loginId': loginId,
+          'code': code,
+        },
+      );
       return true;
     } catch (e) {
       return false;
     }
+  }
+
+  @override
+  String? get otpType => _otpType;
+
+  @override
+  void setOtpType(String otpType) {
+    _otpType = otpType;
   }
 }
 

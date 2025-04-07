@@ -16,7 +16,7 @@ class MFASelectViewModel extends StateNotifier<MFASelectState> {
 
   Future<void> sendCode(BuildContext context) async {
     var response = false;
-
+    _authRepository.setOtpType(state.selectedMethod);
     if (state.selectedMethod == 'email') {
       response =
           await _authRepository.sendEmailOtp(loginId: 'nat.chung1@gmail.com');
@@ -26,7 +26,7 @@ class MFASelectViewModel extends StateNotifier<MFASelectState> {
     }
 
     if (response == true) {
-      await context.push(RoutePath.otp);
+      context.replace(RoutePath.otp);
     }
   }
 }

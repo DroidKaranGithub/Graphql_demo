@@ -20,4 +20,10 @@ abstract class AuthRepository {
     required String loginId,
     required String code,
   });
+
+  // OTP type getter
+  String? get otpType;
+  
+  // Set OTP type
+  void setOtpType(String otpType);
 }
