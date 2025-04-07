@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/login/login_state.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository_impl.dart';
@@ -35,7 +36,7 @@ class LoginViewModel extends StateNotifier<LoginState> {
         errorMessage: '',
       );
       if (context.mounted) {
-        context.go('/welcome');
+        context.go(RoutePath.welcome);
       }
     } else {
       state = state.copyWith(
@@ -51,21 +52,15 @@ class LoginViewModel extends StateNotifier<LoginState> {
   }
 
   void forgotPassword(BuildContext context) {
-    if (context.mounted) {
-      // context.go('/reset-password');
-    }
+    if (context.mounted) {}
   }
 
   void signInWithGoogle(BuildContext context) {
-    if (context.mounted) {
-      // context.go('/otp');
-    }
+    if (context.mounted) {}
   }
 
   void signInWithApple(BuildContext context) {
-    if (context.mounted) {
-      // context.go('/otp');
-    }
+    if (context.mounted) {}
   }
 }
 

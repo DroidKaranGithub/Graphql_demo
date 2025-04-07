@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
@@ -8,29 +9,25 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/login',
+    initialLocation: RoutePath.login,
     redirect: (context, state) {
       return null;
     },
     routes: [
       GoRoute(
-        path: '/',
+        path: RoutePath.otp,
         builder: (context, state) => const OtpPage(),
       ),
       GoRoute(
-        path: '/welcome',
+        path: RoutePath.welcome,
         builder: (context, state) => const WelcomePage(),
       ),
       GoRoute(
-        path: '/login',
+        path: RoutePath.login,
         builder: (context, state) => const LoginPage(),
       ),
       GoRoute(
-        path: '/otp',
-        builder: (context, state) => const OtpPage(),
-      ),
-      GoRoute(
-        path: '/mfa-select',
+        path: RoutePath.mfaSelect,
         builder: (context, state) => const MFASelectPage(),
       ),
     ],
