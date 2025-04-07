@@ -14,7 +14,7 @@ class MFASelectPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = mfa_viewmodel.mfaSelectViewModelProvider;
     final mfaSelectState = ref.watch(provider);
-    
+
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -80,9 +80,9 @@ class MFASelectPage extends ConsumerWidget {
                 backgroundColor: mfaSelectState.selectedMethod.isEmpty
                     ? const Color(0xFF381F66)
                     : const Color(0xFF9557F1),
-                onPressed: mfaSelectState.selectedMethod.isEmpty 
+                onPressed: mfaSelectState.selectedMethod.isEmpty
                     ? () {}
-                    : () => ref.read(provider.notifier).sendCode(),
+                    : () => ref.read(provider.notifier).sendCode(context),
               ),
             ],
           ),
@@ -90,7 +90,6 @@ class MFASelectPage extends ConsumerWidget {
       ),
     );
   }
-  
 
   Widget _buildOptionCard({
     required BuildContext context,
@@ -117,7 +116,7 @@ class MFASelectPage extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-              color: const Color(0xFF663CA6).withOpacity(0.3),
+                color: const Color(0xFF663CA6).withOpacity(0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
@@ -150,7 +149,6 @@ class MFASelectPage extends ConsumerWidget {
                 ],
               ),
             ),
-
           ],
         ),
       ),

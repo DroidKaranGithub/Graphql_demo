@@ -7,4 +7,17 @@ abstract class AuthRepository {
     required String username,
     required String password,
   });
+
+  Future<bool> sendEmailOtp({required String loginId});
+  Future<bool> sendSmsOtp({required String loginId});
+
+  Future<bool> verifySmsOtp({
+    required String loginId,
+    required String code,
+  });
+
+  Future<bool> verifyEmailOtp({
+    required String loginId,
+    required String code,
+  });
 }

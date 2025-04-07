@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/features/template/template_page.dart';
 import 'package:flutter_avatar_connex/features/template/template_state.dart';
 import 'package:flutter_avatar_connex/features/template/template_viewmodel.dart';
+import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/repositories/template/template_repository.dart';
 import 'package:flutter_avatar_connex/repositories/template/template_repository_impl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
