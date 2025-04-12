@@ -24,7 +24,7 @@ class LoginViewModel extends StateNotifier<LoginState> {
         password: password, errorType: LoginErrorType.none, errorMessage: '');
   }
 
-  Future<void> login(BuildContext context) async {
+  Future<bool> login(BuildContext context) async {
     state = state.copyWith(isLoading: true);
 
     final result = await _authRepository.login(
@@ -44,12 +44,14 @@ class LoginViewModel extends StateNotifier<LoginState> {
       if (context.mounted) {
         context.go(RoutePath.welcome);
       }
+      return true;
     } else {
       state = state.copyWith(
         isLoading: false,
         errorType: LoginErrorType.passwordError,
         errorMessage: result['message'] as String? ?? 'Login failed',
       );
+      return false;
     }
   }
 

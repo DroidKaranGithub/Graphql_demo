@@ -77,27 +77,13 @@ class LoginPage extends ConsumerWidget {
                 ),
 
                 const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Password',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.white,
-                      ),
-                    ),
-                    if (loginState.hasPasswordError)
-                      Text(
-                        'Incorrect Password',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.red.shade400,
-                        ),
-                      ),
-                  ],
+                const Text(
+                  'Password',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.white,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 _buildTextField(
@@ -107,7 +93,6 @@ class LoginPage extends ConsumerWidget {
                       .read(loginViewModelProvider.notifier)
                       .updatePassword(value),
                   key: const Key('password_field'),
-                  errorIcon: loginState.hasPasswordError,
                 ),
 
                 const SizedBox(height: 12),
@@ -134,9 +119,16 @@ class LoginPage extends ConsumerWidget {
                   text: loginState.isLoading ? 'Logging in...' : 'Log In',
                   onPressed: loginState.isLoading
                       ? () {} // 禁用狀態下的空操作
-                      : () => ref
-                          .read(loginViewModelProvider.notifier)
-                          .login(context),
+                      : () async {
+                          final viewModel =
+                              ref.read(loginViewModelProvider.notifier);
+                          final result = await viewModel.login(context);
+
+                          // 登入失敗時顯示提示
+                          if (!result && context.mounted) {
+                            _showErrorDialog(context);
+                          }
+                        },
                   buttonKey: const Key('login_button'),
                 ), // Login Button
 
@@ -226,7 +218,6 @@ class LoginPage extends ConsumerWidget {
     bool isPassword = false,
     void Function(String)? onChanged,
     Key? key,
-    bool errorIcon = false,
   }) {
     return TextField(
       key: key,
@@ -240,19 +231,28 @@ class LoginPage extends ConsumerWidget {
         fillColor: const Color(0xFF1E1433),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: errorIcon
-              ? BorderSide(color: Colors.red.shade400)
-              : BorderSide.none,
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: errorIcon
-              ? BorderSide(color: Colors.red.shade400)
-              : const BorderSide(color: Color(0xFF8B5CF6)),
+          borderSide: const BorderSide(color: Color(0xFF8B5CF6)),
         ),
-        suffixIcon: errorIcon
-            ? Icon(Icons.error_outline, color: Colors.red.shade400)
-            : null,
+      ),
+    );
+  }
+
+  // 顯示登入失敗對話框
+  void _showErrorDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Signin failed'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('OK'),
+          ),
+        ],
       ),
     );
   }
@@ -276,7 +276,7 @@ class LoginPage extends ConsumerWidget {
         buttonKey: buttonKey,
       );
     }
-    
+
     // 如果是带图标的按钮，使用 ElevatedButton 并自定义布局
     return ElevatedButton(
       key: buttonKey,
