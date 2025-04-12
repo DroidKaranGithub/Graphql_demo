@@ -5,6 +5,8 @@ import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
+import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
+import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +25,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.signup,
         builder: (context, state) => const SignupPage(),
+      ),
+      GoRoute(
+        path: RoutePath.ageConfirmation,
+        builder: (context, state) => const ConfirmAgePage(),
+      ),
+      GoRoute(
+        path: RoutePath.termsOfUse,
+        builder: (context, state) => const TermsOfUsePage(),
       ),
       GoRoute(
         path: RoutePath.otp,

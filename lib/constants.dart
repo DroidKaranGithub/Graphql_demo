@@ -5,4 +5,6 @@ class RoutePath {
   static const String welcome = '/welcome';
   static const String otp = '/otp';
   static const String mfaSelect = '/mfa-select';
+  static const String ageConfirmation = '/age-confirmation';
+  static const String termsOfUse = '/terms-of-use';
 }
