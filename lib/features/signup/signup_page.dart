@@ -35,8 +35,6 @@ class SignupPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-
-                const SizedBox(height: -10),
                 // 進度條
                 Row(
                   children: [
