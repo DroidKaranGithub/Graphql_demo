@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_page.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
+import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
@@ -59,6 +61,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.verifyPhone,
         builder: (context, state) => const VerifyPhonePage(),
+      ),
+      GoRoute(
+        path: RoutePath.profileComplete,
+        builder: (context, state) => const ProfileCompletePage(),
+      ),
+      GoRoute(
+        path: RoutePath.creditsOffer,
+        builder: (context, state) => const CreditsOfferPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
