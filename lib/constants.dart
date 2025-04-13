@@ -8,4 +8,5 @@ class RoutePath {
   static const String ageConfirmation = '/age-confirmation';
   static const String termsOfUse = '/terms-of-use';
   static const String verifyPhone = '/verify-phone';
+  static const String profileComplete = '/profile-complete';
 }
