@@ -11,7 +11,6 @@ class LoginPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // 監聽 LoginViewModel 的狀態
     final loginState = ref.watch(loginViewModelProvider);
 
     return Container(
@@ -118,13 +117,12 @@ class LoginPage extends ConsumerWidget {
                 _buildButton(
                   text: loginState.isLoading ? 'Logging in...' : 'Log In',
                   onPressed: loginState.isLoading
-                      ? () {} // 禁用狀態下的空操作
+                      ? () {}
                       : () async {
                           final viewModel =
                               ref.read(loginViewModelProvider.notifier);
                           final result = await viewModel.login(context);
 
-                          // 登入失敗時顯示提示
                           if (!result && context.mounted) {
                             _showErrorDialog(context);
                           }

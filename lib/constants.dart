@@ -7,4 +7,5 @@ class RoutePath {
   static const String mfaSelect = '/mfa-select';
   static const String ageConfirmation = '/age-confirmation';
   static const String termsOfUse = '/terms-of-use';
+  static const String descope = '/descope';
 }

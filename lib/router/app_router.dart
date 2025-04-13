@@ -8,16 +8,21 @@ import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
+import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.onboarding,
+    initialLocation: RoutePath.descope,
     redirect: (context, state) {
       return null;
     },
     routes: [
+      GoRoute(
+        path: RoutePath.descope,
+        builder: (context, state) => const WelcomeScreen(),
+      ),
       GoRoute(
         path: RoutePath.onboarding,
         builder: (context, state) => const OnboardingPage(),
