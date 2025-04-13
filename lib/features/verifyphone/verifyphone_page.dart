@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
+import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_state.dart';
 import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,7 +69,15 @@ class VerifyPhonePage extends ConsumerWidget {
       case 4:
         return _buildVerifyPhoneStep2(context, state, viewModel);
       case 5:
-        return _buildSuccessStep(context, state, viewModel);
+        // 導航到成功頁面
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          Navigator.of(context).push<void>(
+            MaterialPageRoute<void>(
+              builder: (context) => const SuccessPage(),
+            ),
+          );
+        });
+        return Container();
       default:
         return Container();
     }
@@ -395,69 +404,6 @@ class VerifyPhonePage extends ConsumerWidget {
           text: 'Verify Code',
           onPressed: () => viewModel.verifyOtp(),
           buttonKey: const Key('verify_code_button_filled'),
-          backgroundColor: const Color(0xFF9557F1),
-          textColor: Colors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-          height: 48,
-          borderRadius: 8,
-          isFullWidth: true,
-        ),
-        const SizedBox(height: 24),
-      ],
-    );
-  }
-
-  // 步驟 5: 成功頁面
-  Widget _buildSuccessStep(BuildContext context, VerifyPhoneState state, VerifyPhoneViewModel viewModel) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        const SizedBox(height: 40),
-        const Text(
-          'Success',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF9557F1),
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 80),
-        Container(
-          width: 120,
-          height: 120,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: const Color(0xFF9557F1),
-              width: 2,
-            ),
-          ),
-          child: const Center(
-            child: Icon(
-              Icons.check,
-              size: 60,
-              color: Color(0xFF9557F1),
-            ),
-          ),
-        ),
-        const SizedBox(height: 80),
-        const Text(
-          'Thank you for setting up Multi-\nfactor Authentication on AvatarConnex.',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.normal,
-            color: Colors.white,
-            height: 1.5,
-          ),
-        ),
-        const Spacer(),
-        CommonButton(
-          text: 'Continue',
-          onPressed: () {},
-          buttonKey: const Key('continue_button'),
           backgroundColor: const Color(0xFF9557F1),
           textColor: Colors.white,
           fontSize: 16,
