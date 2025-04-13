@@ -7,6 +7,7 @@ import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
+import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_page.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,6 +55,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.mfaSelect,
         builder: (context, state) => const MFASelectPage(),
+      ),
+      GoRoute(
+        path: RoutePath.verifyPhone,
+        builder: (context, state) => const VerifyPhonePage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
