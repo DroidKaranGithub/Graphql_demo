@@ -9,4 +9,5 @@ class RoutePath {
   static const String termsOfUse = '/terms-of-use';
   static const String verifyPhone = '/verify-phone';
   static const String profileComplete = '/profile-complete';
+  static const String creditsOffer = '/credits-offer';
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_page.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
@@ -15,7 +16,7 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.profileComplete,
+    initialLocation: RoutePath.creditsOffer,
     redirect: (context, state) {
       return null;
     },
@@ -59,6 +60,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.profileComplete,
         builder: (context, state) => const ProfileCompletePage(),
+      ),
+      GoRoute(
+        path: RoutePath.creditsOffer,
+        builder: (context, state) => const CreditsOfferPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
