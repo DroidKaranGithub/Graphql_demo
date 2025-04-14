@@ -73,6 +73,15 @@ class MFASelectPage extends ConsumerWidget {
                 isSelected: mfaSelectState.selectedMethod == 'sms',
                 onTap: () => ref.read(provider.notifier).selectMethod('sms'),
               ),
+              const SizedBox(height: 12),
+              _buildOptionCard(
+                context: context,
+                icon: Icons.security_outlined,
+                title: 'TOTP',
+                subtitle: 'Get a code from your Authenticator app',
+                isSelected: mfaSelectState.selectedMethod == 'totp',
+                onTap: () => ref.read(provider.notifier).selectMethod('totp'),
+              ),
               const SizedBox(height: 32),
               CommonButton(
                 text: 'Send Code',

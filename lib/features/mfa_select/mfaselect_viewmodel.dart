@@ -13,10 +13,10 @@ class MFASelectViewModel extends StateNotifier<MFASelectState> {
       : super(const MFASelectState()) {
     _initializeState();
   }
-  
+
   final AuthRepository _authRepository;
   final UserRepository _userRepository;
-  
+
   void _initializeState() {
     final userProfile = _userRepository.userProfile;
     if (userProfile != null) {
@@ -34,19 +34,21 @@ class MFASelectViewModel extends StateNotifier<MFASelectState> {
   Future<void> sendCode(BuildContext context) async {
     var response = false;
     _authRepository.setOtpType(state.selectedMethod);
-    
+
     final userProfile = _userRepository.userProfile;
     if (userProfile == null) {
       // Handle case where user profile is not available
       return;
     }
-    
+
     if (state.selectedMethod == 'email') {
       response =
           await _authRepository.sendEmailOtp(loginId: userProfile.loginId);
     } else if (state.selectedMethod == 'sms') {
-      response =
-          await _authRepository.sendSmsOtp(loginId: userProfile.loginId);
+      response = await _authRepository.sendSmsOtp(loginId: userProfile.loginId);
+    } else if (state.selectedMethod == 'totp') {
+      // TOTP 不需要發送驗證碼，直接設置為成功並導向 OTP 頁面
+      response = true;
     }
 
     if (response == true) {
