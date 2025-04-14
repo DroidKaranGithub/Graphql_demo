@@ -9,7 +9,8 @@ class WelcomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final welcomeState = ref.watch(welcomeViewModelProvider);
+    final state = ref.watch(welcomeViewModelProvider);
+    final vm = ref.read(welcomeViewModelProvider.notifier);
 
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A1E), // 深紫色背景
@@ -17,7 +18,7 @@ class WelcomePage extends ConsumerWidget {
         key: Key('welcome_app_bar'),
         showBackButton: false,
       ),
-      body: welcomeState.isLoading
+      body: state.isLoading
           ? const Center(child: CircularProgressIndicator())
           : Center(
               child: Padding(
@@ -50,7 +51,7 @@ class WelcomePage extends ConsumerWidget {
                     const SizedBox(height: 16),
                     // 用户名称
                     Text(
-                      welcomeState.userName,
+                      state.userName,
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -60,7 +61,7 @@ class WelcomePage extends ConsumerWidget {
                     const SizedBox(height: 4),
                     // 用户 handle
                     Text(
-                      welcomeState.userHandle,
+                      state.userHandle,
                       style: const TextStyle(
                         fontSize: 16,
                         color: Colors.purple,
@@ -72,9 +73,14 @@ class WelcomePage extends ConsumerWidget {
                       text: 'Continue',
                       buttonKey: const Key('continue_button'),
                       padding: const EdgeInsets.only(bottom: 40),
-                      onPressed: () => ref
-                          .read(welcomeViewModelProvider.notifier)
-                          .continueToMainApp(context),
+                      onPressed: () => vm.continueToMainApp(context),
+                    ),
+
+                    CommonButton(
+                      text: 'Logout',
+                      buttonKey: const Key('logout_button'),
+                      padding: const EdgeInsets.only(bottom: 40),
+                      onPressed: () => vm.logout(context),
                     ),
                   ],
                 ),

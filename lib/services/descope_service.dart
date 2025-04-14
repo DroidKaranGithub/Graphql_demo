@@ -5,6 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class DescopeService {
+  bool get isLoggedIn =>
+      Descope.sessionManager.session?.refreshToken.jwt != null;
+
+  DescopeUser? get currentUser => Descope.sessionManager.session?.user;
+
   Future<void> startFlow(BuildContext context) async {
     try {
       final options = DescopeFlowOptions(
@@ -23,6 +28,24 @@ class DescopeService {
       }
     } catch (e) {
       print('Error during Descope flow: $e');
+    }
+  }
+
+  Future<void> logout(BuildContext context) async {
+    final refreshJwt = Descope.sessionManager.session?.refreshToken.jwt;
+
+    if (refreshJwt != null) {
+      Descope.sessionManager.clearSession();
+      try {
+        await Descope.auth
+            .revokeSessions(RevokeType.currentSession, refreshJwt);
+      } catch (e) {
+        print('Failed to revoke session: $e');
+      }
+    }
+
+    if (context.mounted) {
+      context.go(RoutePath.onboarding);
     }
   }
 }

@@ -12,6 +12,7 @@ import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
 import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_page.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
+import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,6 +20,11 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: RoutePath.onboarding,
     redirect: (context, state) {
+      final descopeService = ref.read(descopeServiceProvider);
+      final isLoggedIn = descopeService.isLoggedIn;
+      if (isLoggedIn) {
+        return RoutePath.welcome;
+      }
       return null;
     },
     routes: [
