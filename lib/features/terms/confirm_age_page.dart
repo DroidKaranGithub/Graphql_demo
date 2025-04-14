@@ -9,8 +9,8 @@ class ConfirmAgePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final confirmAgeState = ref.watch(confirmAgeViewModelProvider);
-    
+    final state = ref.watch(confirmAgeViewModelProvider);
+
     return Scaffold(
       backgroundColor: const Color(0xFF08021E),
       appBar: AppBar(
@@ -28,13 +28,14 @@ class ConfirmAgePage extends ConsumerWidget {
             ],
           ),
         ),
-        child: _buildAgeConfirmationContent(context, ref, confirmAgeState),
+        child: _buildAgeConfirmationContent(context, ref, state),
       ),
     );
   }
 
   Widget _buildAgeConfirmationContent(
       BuildContext context, WidgetRef ref, confirmAgeState) {
+    final vm = ref.read(confirmAgeViewModelProvider.notifier);
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -100,7 +101,9 @@ class ConfirmAgePage extends ConsumerWidget {
               Expanded(
                 child: CommonButton(
                   text: 'Back',
-                  onPressed: () => ref.read(confirmAgeViewModelProvider.notifier).goBack(context),
+                  onPressed: () => ref
+                      .read(confirmAgeViewModelProvider.notifier)
+                      .goBack(context),
                   backgroundColor: const Color(0xFF2A0E60),
                   isFullWidth: true,
                 ),
@@ -109,7 +112,7 @@ class ConfirmAgePage extends ConsumerWidget {
               Expanded(
                 child: CommonButton(
                   text: 'Accept',
-                  onPressed: () => ref.read(confirmAgeViewModelProvider.notifier).acceptTerms(context),
+                  onPressed: () => vm.startDescopeFlow(context),
                   backgroundColor: const Color(0xFF9557F1),
                   isFullWidth: true,
                 ),

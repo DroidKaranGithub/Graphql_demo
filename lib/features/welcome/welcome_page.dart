@@ -15,6 +15,7 @@ class WelcomePage extends ConsumerWidget {
       backgroundColor: const Color(0xFF0A0A1E), // 深紫色背景
       appBar: const CommonAppBar(
         key: Key('welcome_app_bar'),
+        showBackButton: false,
       ),
       body: welcomeState.isLoading
           ? const Center(child: CircularProgressIndicator())

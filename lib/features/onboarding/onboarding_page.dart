@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/onboarding/onboarding_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -12,11 +13,15 @@ class OnboardingPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.read(onboardingViewModelProvider.notifier);
+    final state = ref.watch(onboardingViewModelProvider);
+
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/pictures/onboarding_background_img.jpg'),
+            image: AssetImage(
+                'assets/images/pictures/onboarding_background_img.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -33,15 +38,15 @@ class OnboardingPage extends ConsumerWidget {
                     child: SvgPicture.asset(
                       'assets/images/Logo.svg',
                       height: 40,
-                      colorFilter: const ColorFilter.mode(
-                          Colors.white, BlendMode.srcIn),
+                      colorFilter:
+                          const ColorFilter.mode(Colors.white, BlendMode.srcIn),
                     ),
                   ),
                 ),
-                
+
                 // Spacer to push content to the bottom part of the screen
                 const Spacer(),
-                
+
                 // Main text
                 const Center(
                   child: Text(
@@ -55,17 +60,17 @@ class OnboardingPage extends ConsumerWidget {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 40),
-                
+
                 // Sign Up button
                 CommonButton(
                   text: 'Sign Up',
-                  onPressed: () => context.go(RoutePath.signup),
+                  onPressed: () => context.push(RoutePath.ageConfirmation),
                   backgroundColor: const Color(0xFF8B5CF6),
                   buttonKey: const Key('signup_button'),
                 ),
-                
+
                 const SizedBox(height: 8),
                 // Log In button
                 ClipRRect(
@@ -74,20 +79,20 @@ class OnboardingPage extends ConsumerWidget {
                     filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
                     child: CommonButton(
                       text: 'Log In',
-                      onPressed: () => context.go(RoutePath.login),
-                      backgroundColor: const Color(0x1AFFFFFF), // #FFFFFF1A - 10% white
+                      onPressed: () => vm.startDescopeFlow(context),
+                      backgroundColor:
+                          const Color(0x1AFFFFFF), // #FFFFFF1A - 10% white
                       buttonKey: const Key('login_button'),
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 125),
               ],
             ),
           ),
         ),
       ),
-      // 下半區塊容器，帶有深色背景，作為獨立元素放在 Scaffold 底部
       bottomSheet: Container(
         width: MediaQuery.of(context).size.width,
         padding: const EdgeInsets.symmetric(vertical: 24.0),
