@@ -13,10 +13,10 @@ class WelcomePage extends ConsumerWidget {
     final vm = ref.read(welcomeViewModelProvider.notifier);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0A1E), // 深紫色背景
-      appBar: const CommonAppBar(
-        key: Key('welcome_app_bar'),
-        showBackButton: false,
+      backgroundColor: const Color(0xFF08021E),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
       ),
       body: state.isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -37,8 +37,8 @@ class WelcomePage extends ConsumerWidget {
                     const SizedBox(height: 40),
                     // 圆形头像
                     Container(
-                      width: 150,
-                      height: 150,
+                      width: 200,
+                      height: 200,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.purple, width: 2),
@@ -69,12 +69,12 @@ class WelcomePage extends ConsumerWidget {
                     ),
                     const Spacer(),
 
-                    CommonButton(
-                      text: 'Continue',
-                      buttonKey: const Key('continue_button'),
-                      padding: const EdgeInsets.only(bottom: 40),
-                      onPressed: () => vm.continueToMainApp(context),
-                    ),
+                    // CommonButton(
+                    //   text: 'Continue',
+                    //   buttonKey: const Key('continue_button'),
+                    //   padding: const EdgeInsets.only(bottom: 40),
+                    //   onPressed: () => vm.continueToMainApp(context),
+                    // ),
 
                     CommonButton(
                       text: 'Logout',
