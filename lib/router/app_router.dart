@@ -6,7 +6,9 @@ import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
 import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_page.dart';
+import 'package:flutter_avatar_connex/features/select_interests/select_interests_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
+import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
 import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_page.dart';
@@ -18,7 +20,7 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.onboarding,
+    initialLocation: RoutePath.selectInterests,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
@@ -75,6 +77,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.creditsOffer,
         builder: (context, state) => const CreditsOfferPage(),
+      ),
+      GoRoute(
+        path: RoutePath.selectInterests,
+        builder: (context, state) => const SelectInterestsPage(),
+      ),
+      GoRoute(
+        path: RoutePath.success,
+        builder: (context, state) => const SuccessPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

@@ -121,7 +121,6 @@
 				9EC509AA7CFC75B50BB1E055 /* Pods-RunnerTests.profile-staging.xcconfig */,
 				96240D0CCAB61BF99709D85F /* Pods-RunnerTests.profile-development.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -498,6 +497,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = B78X3F29Z7;
 				ENABLE_BITCODE = NO;
 				FLAVOR_APP_NAME = "Flutter Avatar Connex";
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -592,6 +592,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = B78X3F29Z7;
 				ENABLE_BITCODE = NO;
 				FLAVOR_APP_NAME = "Flutter Avatar Connex";
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -681,6 +682,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = B78X3F29Z7;
 				ENABLE_BITCODE = NO;
 				FLAVOR_APP_NAME = "Flutter Avatar Connex";
 				INFOPLIST_FILE = Runner/Info.plist;
