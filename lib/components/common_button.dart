@@ -7,7 +7,7 @@ class CommonButton extends StatelessWidget {
     super.key,
     this.backgroundColor = Colors.purple,
     this.textColor = Colors.white,
-    this.height = 50,
+    this.height = 48,
     this.fontSize = 18,
     this.fontWeight = FontWeight.bold,
     this.borderRadius = 8,

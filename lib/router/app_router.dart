@@ -8,6 +8,7 @@ import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
 import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_page.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
+import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
 import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
@@ -20,7 +21,7 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.selectInterests,
+    initialLocation: RoutePath.signupSuccess,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
@@ -32,6 +33,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      GoRoute(
+        path: RoutePath.signupSuccess,
+        builder: (context, state) => const SignupSuccessPage(),
+      ),
       GoRoute(
         path: RoutePath.descope,
         builder: (context, state) => const WelcomeScreen(),

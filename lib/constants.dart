@@ -13,4 +13,5 @@ class RoutePath {
   static const String success = '/success';
   static const String profileComplete = '/profile-complete';
   static const String creditsOffer = '/credits-offer';
+  static const String signupSuccess = '/signup-success';
 }
