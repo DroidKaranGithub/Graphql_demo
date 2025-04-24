@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/constants.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
+import 'package:flutter_avatar_connex/components/progress_bar.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_viewmodel.dart';
+import 'package:flutter_avatar_connex/theme/spacing.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class SelectInterestsPage extends ConsumerWidget {
   const SelectInterestsPage({super.key});
 
-  // 定義所有興趣選項
   static const List<Map<String, String>> interests = [
     {'name': 'ART & CULTURE', 'icon': 'assets/images/icons/art&culture.svg'},
     {'name': 'BOOKS', 'icon': 'assets/images/icons/book_5.svg'},
@@ -26,7 +26,6 @@ class SelectInterestsPage extends ConsumerWidget {
     {'name': 'SPORTS', 'icon': 'assets/images/icons/sports.svg'},
   ];
 
-  // 興趣選項按鈕佈局
   Widget _buildInterestButtons() {
     return Consumer(builder: (context, ref, _) {
       final state = ref.watch(selectInterestsViewModelProvider);
@@ -47,16 +46,15 @@ class SelectInterestsPage extends ConsumerWidget {
               },
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? const Color(0xFF9457F1).withOpacity(0.2)
-                      : Colors.white.withOpacity(0.1),
+                      ? const Color(0x33341674)
+                      : const Color(0x1AFFFFFF),
                   border: Border.all(
                     color: isSelected
                         ? const Color(0xFF9457F1)
-                        : Colors.white.withOpacity(0.3),
-                    width: 1,
+                        : const Color(0x4DFFFFFF),
                   ),
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -65,16 +63,16 @@ class SelectInterestsPage extends ConsumerWidget {
                   children: [
                     SvgPicture.asset(
                       interest['icon']!,
-                      width: 15,
-                      height: 15,
+                      width: 20,
+                      height: 20,
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 16),
                     Text(
                       interest['name']!,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ],
@@ -103,47 +101,42 @@ class SelectInterestsPage extends ConsumerWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          padding: AppSpacing.pagePadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 60),
-              // 進度條
               const ProgressBar(
                 currentStep: 5,
                 totalSteps: 5,
-                activeColor: Colors.white,
-                height: 4.0,
-                spacing: 4.0,
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 30),
               // 頁面標題
               const Center(
                 child: Text(
                   'Select Your Interests',
                   style: TextStyle(
-                    fontSize: 28,
+                    fontSize: 30,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF9457F1),
                   ),
                   key: Key('select_interests_title'),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 22),
               // 副標題
               const Center(
                 child: Text(
-                  'Personalize your experience\nwith featured creators that\nyou\'ll enjoy.',
+                  "Personalize your experience\nwith featured creators that\nyou'll enjoy.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 20,
                     color: Colors.white,
-                    height: 1.5,
+                    height: 1.7,
                   ),
                 ),
               ),
               const SizedBox(height: 30),
-              // 興趣選項按鈕
               Expanded(
                 child: SingleChildScrollView(
                   child: Padding(
@@ -153,22 +146,17 @@ class SelectInterestsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 30),
-              // 底部按鈕
               Row(
                 children: [
-                  // Back 按鈕
                   Expanded(
                     child: CommonButton(
                       text: 'Back',
                       backgroundColor: const Color(0xFF1A1035),
-                      onPressed: () {
-                        // 返回上一頁
-                      },
+                      onPressed: () {},
                       buttonKey: const Key('back_button'),
                     ),
                   ),
                   const SizedBox(width: 16),
-                  // Continue 按鈕
                   Expanded(
                     child: Consumer(builder: (context, ref, _) {
                       final state = ref.watch(selectInterestsViewModelProvider);
@@ -190,7 +178,7 @@ class SelectInterestsPage extends ConsumerWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 40),
             ],
           ),
         ),
