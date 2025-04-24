@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_viewmodel.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 class SelectInterestsPage extends ConsumerWidget {
   const SelectInterestsPage({super.key});
@@ -171,7 +173,7 @@ class SelectInterestsPage extends ConsumerWidget {
                     child: Consumer(builder: (context, ref, _) {
                       final state = ref.watch(selectInterestsViewModelProvider);
                       final canContinue = state.selectedInterests.isNotEmpty;
-                      
+
                       return CommonButton(
                         text: 'Continue',
                         backgroundColor: canContinue
@@ -179,7 +181,7 @@ class SelectInterestsPage extends ConsumerWidget {
                             : const Color(0xFF1A1035),
                         onPressed: () {
                           if (canContinue) {
-                            // 繼續下一步
+                            context.push(RoutePath.success);
                           }
                         },
                         buttonKey: const Key('continue_button'),

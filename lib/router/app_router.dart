@@ -24,7 +24,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
-      if (isLoggedIn) {
+      final currentPath = state.uri.toString();
+
+      if (isLoggedIn && currentPath == RoutePath.onboarding) {
         return RoutePath.welcome;
       }
       return null;

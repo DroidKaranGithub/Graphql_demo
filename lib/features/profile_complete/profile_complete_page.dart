@@ -2,10 +2,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_state.dart';
 import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileCompletePage extends ConsumerWidget {
   const ProfileCompletePage({super.key});
@@ -45,9 +47,9 @@ class ProfileCompletePage extends ConsumerWidget {
                 activeColor: Colors.white,
                 inactiveColor: Colors.white.withOpacity(0.3),
               ),
-              
+
               const SizedBox(height: 30),
-              
+
               // 標題
               const Text(
                 'Complete Your Profile',
@@ -58,9 +60,9 @@ class ProfileCompletePage extends ConsumerWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-              
+
               const SizedBox(height: 16),
-              
+
               // 說明文字
               const Text(
                 'Finish setting up your profile for use on AvatarConnex.',
@@ -71,14 +73,15 @@ class ProfileCompletePage extends ConsumerWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-              
+
               const SizedBox(height: 40),
-              
+
               // 根據當前步驟顯示不同的內容
               Expanded(
-                child: _buildStepContent(context, profileCompleteState, viewModel),
+                child:
+                    _buildStepContent(context, profileCompleteState, viewModel),
               ),
-              
+
               // 底部按鈕
               _buildBottomButtons(context, profileCompleteState, viewModel),
               const SizedBox(height: 24),
@@ -89,7 +92,8 @@ class ProfileCompletePage extends ConsumerWidget {
     );
   }
 
-  Widget _buildStepContent(BuildContext context, ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
+  Widget _buildStepContent(BuildContext context, ProfileCompleteState state,
+      ProfileCompleteViewModel viewModel) {
     switch (state.currentStep) {
       case 1:
         return _buildSelectProfileImageStep(context, state, viewModel);
@@ -100,7 +104,8 @@ class ProfileCompletePage extends ConsumerWidget {
     }
   }
 
-  Widget _buildSelectProfileImageStep(BuildContext context, ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
+  Widget _buildSelectProfileImageStep(BuildContext context,
+      ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -152,22 +157,24 @@ class ProfileCompletePage extends ConsumerWidget {
     );
   }
 
-  Widget _buildCropAdjustImageStep(BuildContext context, ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
-  return Column(
-    children: [
-      const SizedBox(height: 20),
-      Image.asset(
-        'assets/images/icons/profile_img.png',
-        width: 244,
-        height: 244,
-        fit: BoxFit.contain,
-      ),
-      const Spacer(),
-    ],
-  );
-}
+  Widget _buildCropAdjustImageStep(BuildContext context,
+      ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
+    return Column(
+      children: [
+        const SizedBox(height: 20),
+        Image.asset(
+          'assets/images/icons/profile_img.png',
+          width: 244,
+          height: 244,
+          fit: BoxFit.contain,
+        ),
+        const Spacer(),
+      ],
+    );
+  }
 
-  Widget _buildBottomButtons(BuildContext context, ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
+  Widget _buildBottomButtons(BuildContext context, ProfileCompleteState state,
+      ProfileCompleteViewModel viewModel) {
     return Row(
       children: [
         Expanded(
@@ -192,12 +199,7 @@ class ProfileCompletePage extends ConsumerWidget {
           child: CommonButton(
             text: 'Continue',
             onPressed: () {
-              if (state.currentStep < 2) {
-                viewModel.goToNextStep();
-              } else {
-                // 完成設置，導航到下一個頁面
-                Navigator.of(context).pop();
-              }
+              context.push(RoutePath.selectInterests);
             },
             backgroundColor: const Color(0xFF9557F1),
             textColor: Colors.white,

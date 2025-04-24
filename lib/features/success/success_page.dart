@@ -3,14 +3,14 @@ import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SuccessPage extends StatelessWidget {
-  final String message;
-  final VoidCallback? onContinue;
-
   const SuccessPage({
-    this.message = 'Thank you for setting up Multi-\nfactor Authentication on AvatarConnex.',
+    this.message =
+        'Thank you for setting up Multi-\nfactor Authentication on AvatarConnex.',
     this.onContinue,
     super.key,
   });
+  final String message;
+  final VoidCallback? onContinue;
 
   @override
   Widget build(BuildContext context) {
@@ -66,9 +66,10 @@ class SuccessPage extends StatelessWidget {
               const Spacer(),
               CommonButton(
                 text: 'Continue',
-                onPressed: onContinue ?? () {
-                  Navigator.of(context).pop();
-                },
+                onPressed: onContinue ??
+                    () {
+                      Navigator.of(context).pop();
+                    },
                 buttonKey: const Key('continue_button'),
                 backgroundColor: const Color(0xFF9557F1),
                 borderRadius: 8,

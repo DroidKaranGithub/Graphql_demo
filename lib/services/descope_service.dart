@@ -24,7 +24,7 @@ class DescopeService {
       Descope.sessionManager.manageSession(session);
 
       if (context.mounted) {
-        context.go(RoutePath.welcome);
+        context.go(RoutePath.profileComplete);
       }
     } catch (e) {
       print('Error during Descope flow: $e');
