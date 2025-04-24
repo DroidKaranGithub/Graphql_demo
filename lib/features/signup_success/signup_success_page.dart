@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -25,7 +26,7 @@ class SignupSuccessPage extends ConsumerWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+          padding: AppSpacing.pagePadding,
           child: Column(
             children: [
               const SizedBox(height: 60),
@@ -57,7 +58,7 @@ class SignupSuccessPage extends ConsumerWidget {
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  'Welcome to AvatarConnex, the world\'s largest community of influencer talent ready to chat any time, anywhere.',
+                  "Welcome to AvatarConnex, the world's largest community of influencer talent ready to chat any time, anywhere.",
                   key: Key('signup_success_text'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
