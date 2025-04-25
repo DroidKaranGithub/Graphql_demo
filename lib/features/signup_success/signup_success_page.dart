@@ -91,7 +91,7 @@ class SignupSuccessPage extends ConsumerWidget {
                       text: 'Continue',
                       backgroundColor: const Color(0xFF9457F1),
                       onPressed: () {
-                        context.push(RoutePath.success);
+                        context.push(RoutePath.onboarding);
                       },
                       buttonKey: const Key('continue_button'),
                     ),

@@ -151,7 +151,7 @@ class SelectInterestsPage extends ConsumerWidget {
                   Expanded(
                     child: CommonButton(
                       text: 'Back',
-                      backgroundColor: const Color(0xFF1A1035),
+                      backgroundColor: Colors.transparent,
                       onPressed: () {},
                       buttonKey: const Key('back_button'),
                     ),
@@ -169,7 +169,7 @@ class SelectInterestsPage extends ConsumerWidget {
                             : const Color(0xFF1A1035),
                         onPressed: () {
                           if (canContinue) {
-                            context.push(RoutePath.success);
+                            context.push(RoutePath.signupSuccess);
                           }
                         },
                         buttonKey: const Key('continue_button'),

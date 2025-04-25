@@ -15,7 +15,8 @@ class TermsPage extends ConsumerWidget {
       backgroundColor: const Color(0xFF08021E),
       appBar: CommonAppBar(
         key: const Key('terms_app_bar'),
-        onBackPressed: () => ref.read(termsViewModelProvider.notifier).goBack(context),
+        onBackPressed: () =>
+            ref.read(termsViewModelProvider.notifier).goBack(context),
       ),
       body: Row(
         children: [
@@ -91,7 +92,9 @@ class TermsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           GestureDetector(
-            onTap: () => ref.read(termsViewModelProvider.notifier).toggleAgeConfirmation(),
+            onTap: () => ref
+                .read(termsViewModelProvider.notifier)
+                .toggleAgeConfirmation(),
             child: RichText(
               text: TextSpan(
                 children: [
@@ -142,14 +145,17 @@ class TermsPage extends ConsumerWidget {
             children: [
               CommonButton(
                 text: 'Back',
-                onPressed: () => ref.read(termsViewModelProvider.notifier).goBack(context),
-                backgroundColor: const Color(0xFF100430),
+                onPressed: () =>
+                    ref.read(termsViewModelProvider.notifier).goBack(context),
+                backgroundColor: Colors.transparent,
                 isFullWidth: false,
                 padding: const EdgeInsets.symmetric(horizontal: 24),
               ),
               CommonButton(
                 text: 'Accept',
-                onPressed: () => ref.read(termsViewModelProvider.notifier).acceptTerms(context),
+                onPressed: () => ref
+                    .read(termsViewModelProvider.notifier)
+                    .acceptTerms(context),
                 backgroundColor: const Color(0xFF9557F1),
                 isFullWidth: false,
                 padding: const EdgeInsets.symmetric(horizontal: 24),
