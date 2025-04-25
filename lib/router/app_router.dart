@@ -21,7 +21,7 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.signupSuccess,
+    initialLocation: RoutePath.creditsOffer,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
