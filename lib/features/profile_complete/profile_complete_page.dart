@@ -1,10 +1,10 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_state.dart';
 import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_viewmodel.dart';
+import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -30,62 +30,44 @@ class ProfileCompletePage extends ConsumerWidget {
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-        ),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // 進度條
-              ProgressBar(
-                currentStep: 4,
-                totalSteps: 5,
-                activeColor: Colors.white,
-                inactiveColor: Colors.white.withOpacity(0.3),
-              ),
-
-              const SizedBox(height: 30),
-
-              // 標題
-              const Text(
-                'Complete Your Profile',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF9557F1),
+        body: SafeArea(
+          child: Padding(
+            padding: AppSpacing.pagePadding,
+            child: Column(
+              children: [
+                const ProgressBar(
+                  currentStep: 4,
+                  totalSteps: 5,
                 ),
-                textAlign: TextAlign.center,
-              ),
-
-              const SizedBox(height: 16),
-
-              // 說明文字
-              const Text(
-                'Finish setting up your profile for use on AvatarConnex.',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.normal,
-                  color: Colors.white,
+                const SizedBox(height: 30),
+                const Text(
+                  'Complete Your Profile',
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF9557F1),
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-              ),
-
-              const SizedBox(height: 40),
-
-              // 根據當前步驟顯示不同的內容
-              Expanded(
-                child:
-                    _buildStepContent(context, profileCompleteState, viewModel),
-              ),
-
-              // 底部按鈕
-              _buildBottomButtons(context, profileCompleteState, viewModel),
-              const SizedBox(height: 24),
-            ],
+                const SizedBox(height: 16),
+                const Text(
+                  'Finish setting up your profile for use on AvatarConnex.',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.normal,
+                    color: Colors.white,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 60),
+                Expanded(
+                  child: _buildStepContent(
+                      context, profileCompleteState, viewModel),
+                ),
+                _buildBottomButtons(context, profileCompleteState, viewModel),
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
@@ -104,49 +86,58 @@ class ProfileCompletePage extends ConsumerWidget {
     }
   }
 
-  Widget _buildSelectProfileImageStep(BuildContext context,
-      ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
+  Widget _buildSelectProfileImageStep(
+    BuildContext context,
+    ProfileCompleteState state,
+    ProfileCompleteViewModel viewModel,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
           'Profile Image',
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         Container(
           height: 320,
           margin: const EdgeInsets.only(bottom: 40),
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.transparent,
             borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: const Color(0x4DFFFFFF), // 白色透明虛線
+            ),
           ),
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // 確保圖片顯示
-                SvgPicture.asset(
-                  'assets/images/icons/account_box.svg',
-                  width: 43,
-                  height: 43,
-                  color: const Color(0xFF9557F1),
-                ),
-                const SizedBox(height: 24),
+                SvgPicture.asset('assets/images/icons/account_box.svg'),
+                const SizedBox(height: 30),
                 SizedBox(
                   width: 150,
-                  child: CommonButton(
-                    text: 'SELECT FILE',
+                  height: 44,
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: Color(0x40FFFFFF)), // 半透明白
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
                     onPressed: () => viewModel.goToNextStep(),
-                    backgroundColor: Colors.transparent,
-                    textColor: Colors.white,
-                    borderRadius: 8,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
+                    child: const Text(
+                      'SELECT FILE',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -188,8 +179,6 @@ class ProfileCompletePage extends ConsumerWidget {
               }
             },
             backgroundColor: Colors.transparent,
-            textColor: Colors.white,
-            borderRadius: 8,
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
@@ -202,8 +191,6 @@ class ProfileCompletePage extends ConsumerWidget {
               context.push(RoutePath.selectInterests);
             },
             backgroundColor: const Color(0xFF9557F1),
-            textColor: Colors.white,
-            borderRadius: 8,
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
