@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_viewmodel.dart';
+import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class WelcomePage extends ConsumerWidget {
@@ -12,80 +13,66 @@ class WelcomePage extends ConsumerWidget {
     final state = ref.watch(welcomeViewModelProvider);
     final vm = ref.read(welcomeViewModelProvider.notifier);
 
-    return Scaffold(
-      backgroundColor: const Color(0xFF08021E),
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF0A0118),
+            Color(0xFF2A0E60),
+          ],
+        ),
       ),
-      body: state.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      'Welcome Back',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.purple,
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    // 圆形头像
-                    Container(
-                      width: 200,
-                      height: 200,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.purple, width: 2),
-                        image: const DecorationImage(
-                          image: AssetImage('assets/images/welcome_icon.jpeg'),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    // 用户名称
-                    Text(
-                      state.userName,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    // 用户 handle
-                    Text(
-                      state.userHandle,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.purple,
-                      ),
-                    ),
-                    const Spacer(),
-
-                    // CommonButton(
-                    //   text: 'Continue',
-                    //   buttonKey: const Key('continue_button'),
-                    //   padding: const EdgeInsets.only(bottom: 40),
-                    //   onPressed: () => vm.continueToMainApp(context),
-                    // ),
-
-                    CommonButton(
-                      text: 'Logout',
-                      buttonKey: const Key('logout_button'),
-                      padding: const EdgeInsets.only(bottom: 40),
-                      onPressed: () => vm.logout(context),
-                    ),
-                  ],
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: CommonAppBar(
+          onBackPressed: () {},
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: AppSpacing.pagePadding,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(height: 20),
+                const Text(
+                  'Welcome Back',
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF9557F1),
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-              ),
+                const SizedBox(height: 80),
+                Container(
+                  width: 240,
+                  height: 240,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: const Color.fromARGB(255, 228, 162, 239),
+                    ),
+                    image: const DecorationImage(
+                      image: AssetImage('assets/images/icons/profile_img.png'),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                CommonButton(
+                  text: 'Logout',
+                  onPressed: () => vm.logout(context),
+                  buttonKey: const Key('welcome_logout_button'),
+                  backgroundColor: Colors.transparent,
+                ),
+                const SizedBox(height: 24),
+              ],
             ),
+          ),
+        ),
+      ),
     );
   }
 }
