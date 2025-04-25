@@ -24,7 +24,11 @@ class DescopeService {
       Descope.sessionManager.manageSession(session);
 
       if (context.mounted) {
-        context.go(RoutePath.profileComplete);
+        if (authResponse.isFirstAuthentication) {
+          context.go(RoutePath.profileComplete);
+        } else {
+          context.go(RoutePath.welcome);
+        }
       }
     } catch (e) {
       print('Error during Descope flow: $e');
