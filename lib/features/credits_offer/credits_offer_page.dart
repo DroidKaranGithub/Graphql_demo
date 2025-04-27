@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_viewmodel.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 class CreditsOfferPage extends ConsumerWidget {
   const CreditsOfferPage({super.key});
@@ -138,7 +140,7 @@ class CreditsOfferPage extends ConsumerWidget {
                   onPressed: () {
                     if (!creditsOfferState.isLoading) {
                       viewModel.acceptCredits();
-                      Navigator.of(context).pop();
+                      context.push(RoutePath.onboarding);
                     }
                   },
                   backgroundColor: const Color(0xFF9557F1),
