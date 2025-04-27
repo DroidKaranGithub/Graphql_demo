@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/components/common_button.dart';
+import 'package:flutter_avatar_connex/components/navigation_buttons.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_viewmodel.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,24 +80,10 @@ class ConfirmAgePage extends ConsumerWidget {
                   ),
                 ),
                 const Spacer(),
-                Row(
-                  children: [
-                    Expanded(
-                      child: CommonButton(
-                        text: 'Back',
-                        onPressed: () => vm.goBack(context),
-                        backgroundColor: Colors.transparent,
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: CommonButton(
-                        text: 'Accept',
-                        onPressed: () => vm.startDescopeFlow(context),
-                        backgroundColor: const Color(0xFF9557F1),
-                      ),
-                    ),
-                  ],
+                NavigationButtons(
+                  nextText: 'Accept',
+                  onBack: () => vm.goBack(context),
+                  onNext: () => vm.startDescopeFlow(context),
                 ),
                 const SizedBox(height: 24),
               ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/components/common_button.dart';
+import 'package:flutter_avatar_connex/components/navigation_buttons.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_state.dart';
@@ -64,7 +64,18 @@ class UploadProfileImagePage extends ConsumerWidget {
                   child:
                       _buildSelectProfileImageStep(context, state, viewModel),
                 ),
-                _buildBottomButtons(context, state, viewModel),
+                NavigationButtons(
+                  onBack: () {
+                    if (state.currentStep > 1) {
+                      viewModel.goToPreviousStep();
+                    } else {
+                      Navigator.of(context).pop();
+                    }
+                  },
+                  onNext: () {
+                    context.push(RoutePath.selectInterests);
+                  },
+                ),
                 const SizedBox(height: 24),
               ],
             ),
@@ -130,41 +141,6 @@ class UploadProfileImagePage extends ConsumerWidget {
                 ),
               ],
             ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBottomButtons(BuildContext context,
-      UploadProfileImageState state, UploadProfileImageViewModel viewModel) {
-    return Row(
-      children: [
-        Expanded(
-          child: CommonButton(
-            text: 'Back',
-            onPressed: () {
-              if (state.currentStep > 1) {
-                viewModel.goToPreviousStep();
-              } else {
-                Navigator.of(context).pop();
-              }
-            },
-            backgroundColor: Colors.transparent,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: CommonButton(
-            text: 'Continue',
-            onPressed: () {
-              context.push(RoutePath.selectInterests);
-            },
-            backgroundColor: const Color(0xFF9557F1),
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
           ),
         ),
       ],
