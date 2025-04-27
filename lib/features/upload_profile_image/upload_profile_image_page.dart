@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/navigation_buttons.dart';
+import 'package:flutter_avatar_connex/components/profile_image_circle.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/upload_profile_image/select_profile_image_card.dart';
+import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_helper.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_state.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_viewmodel.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
@@ -60,10 +63,18 @@ class UploadProfileImagePage extends ConsumerWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 60),
-                Expanded(
-                  child:
-                      _buildSelectProfileImageStep(context, state, viewModel),
-                ),
+                if (state.selectedImagePath != null)
+                  ProfileImageCircle(imagePath: state.selectedImagePath)
+                else
+                  SelectProfileImageCard(
+                    onSelectFilePressed: () async {
+                      final source = await showPickImageSheet(context);
+                      if (source != null && context.mounted) {
+                        await viewModel.pickImage(source, context);
+                      }
+                    },
+                  ),
+                const Spacer(),
                 NavigationButtons(
                   onBack: () {
                     if (state.currentStep > 1) {
@@ -82,68 +93,6 @@ class UploadProfileImagePage extends ConsumerWidget {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildSelectProfileImageStep(
-    BuildContext context,
-    UploadProfileImageState state,
-    UploadProfileImageViewModel viewModel,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Profile Image',
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: Colors.white,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Container(
-          height: 320,
-          margin: const EdgeInsets.only(bottom: 40),
-          decoration: BoxDecoration(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: const Color(0x4DFFFFFF), // 白色透明虛線
-            ),
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset('assets/images/icons/account_box.svg'),
-                const SizedBox(height: 30),
-                SizedBox(
-                  width: 150,
-                  height: 44,
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0x40FFFFFF)), // 半透明白
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    onPressed: () => viewModel.goToNextStep(),
-                    child: const Text(
-                      'SELECT FILE',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
+import 'package:flutter_avatar_connex/components/profile_image_circle.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_viewmodel.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,19 +47,8 @@ class WelcomePage extends ConsumerWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 80),
-                Container(
-                  width: 240,
-                  height: 240,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: const Color.fromARGB(255, 228, 162, 239),
-                    ),
-                    image: const DecorationImage(
-                      image: AssetImage('assets/images/icons/profile_img.png'),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                const ProfileImageCircle(
+                  imagePath: 'assets/images/icons/profile_img.png',
                 ),
                 const Spacer(),
                 CommonButton(
