@@ -31,9 +31,8 @@ class OnboardingPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Logo at the top
                 Padding(
-                  padding: const EdgeInsets.only(top: 20.0),
+                  padding: const EdgeInsets.only(top: 20),
                   child: Center(
                     child: SvgPicture.asset(
                       'assets/images/Logo.svg',
