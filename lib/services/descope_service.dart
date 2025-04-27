@@ -25,7 +25,7 @@ class DescopeService {
 
       if (context.mounted) {
         if (authResponse.isFirstAuthentication) {
-          context.go(RoutePath.profileComplete);
+          context.go(RoutePath.uploadProfileImage);
         } else {
           context.go(RoutePath.welcome);
         }

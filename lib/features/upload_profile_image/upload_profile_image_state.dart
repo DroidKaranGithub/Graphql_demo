@@ -1,17 +1,17 @@
-class ProfileCompleteState {
-  final int currentStep;
-  final String? selectedImagePath;
-
-  const ProfileCompleteState({
+class UploadProfileImageState {
+  const UploadProfileImageState({
     this.currentStep = 1,
     this.selectedImagePath,
   });
 
-  ProfileCompleteState copyWith({
+  final int currentStep;
+  final String? selectedImagePath;
+
+  UploadProfileImageState copyWith({
     int? currentStep,
     String? selectedImagePath,
   }) {
-    return ProfileCompleteState(
+    return UploadProfileImageState(
       currentStep: currentStep ?? this.currentStep,
       selectedImagePath: selectedImagePath ?? this.selectedImagePath,
     );

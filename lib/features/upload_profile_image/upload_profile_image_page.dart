@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
-import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_state.dart';
-import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_state.dart';
+import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_viewmodel.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-class ProfileCompletePage extends ConsumerWidget {
-  const ProfileCompletePage({super.key});
+class UploadProfileImagePage extends ConsumerWidget {
+  const UploadProfileImagePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profileCompleteState = ref.watch(profileCompleteViewModelProvider);
-    final viewModel = ref.read(profileCompleteViewModelProvider.notifier);
+    final state = ref.watch(uploadProfileImageViewModelProvider);
+    final viewModel = ref.read(uploadProfileImageViewModelProvider.notifier);
 
     return Container(
       decoration: const BoxDecoration(
@@ -61,10 +61,10 @@ class ProfileCompletePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 60),
                 Expanded(
-                  child: _buildStepContent(
-                      context, profileCompleteState, viewModel),
+                  child:
+                      _buildSelectProfileImageStep(context, state, viewModel),
                 ),
-                _buildBottomButtons(context, profileCompleteState, viewModel),
+                _buildBottomButtons(context, state, viewModel),
                 const SizedBox(height: 24),
               ],
             ),
@@ -74,22 +74,10 @@ class ProfileCompletePage extends ConsumerWidget {
     );
   }
 
-  Widget _buildStepContent(BuildContext context, ProfileCompleteState state,
-      ProfileCompleteViewModel viewModel) {
-    switch (state.currentStep) {
-      case 1:
-        return _buildSelectProfileImageStep(context, state, viewModel);
-      case 2:
-        return _buildCropAdjustImageStep(context, state, viewModel);
-      default:
-        return Container();
-    }
-  }
-
   Widget _buildSelectProfileImageStep(
     BuildContext context,
-    ProfileCompleteState state,
-    ProfileCompleteViewModel viewModel,
+    UploadProfileImageState state,
+    UploadProfileImageViewModel viewModel,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,24 +136,8 @@ class ProfileCompletePage extends ConsumerWidget {
     );
   }
 
-  Widget _buildCropAdjustImageStep(BuildContext context,
-      ProfileCompleteState state, ProfileCompleteViewModel viewModel) {
-    return Column(
-      children: [
-        const SizedBox(height: 20),
-        Image.asset(
-          'assets/images/icons/profile_img.png',
-          width: 244,
-          height: 244,
-          fit: BoxFit.contain,
-        ),
-        const Spacer(),
-      ],
-    );
-  }
-
-  Widget _buildBottomButtons(BuildContext context, ProfileCompleteState state,
-      ProfileCompleteViewModel viewModel) {
+  Widget _buildBottomButtons(BuildContext context,
+      UploadProfileImageState state, UploadProfileImageViewModel viewModel) {
     return Row(
       children: [
         Expanded(

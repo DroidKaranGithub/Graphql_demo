@@ -5,13 +5,13 @@ import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
-import 'package:flutter_avatar_connex/features/profile_complete/profile_complete_page.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
 import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
+import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_page.dart';
 import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_page.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
@@ -21,7 +21,7 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.onboarding,
+    initialLocation: RoutePath.uploadProfileImage,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
@@ -78,8 +78,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const VerifyPhonePage(),
       ),
       GoRoute(
-        path: RoutePath.profileComplete,
-        builder: (context, state) => const ProfileCompletePage(),
+        path: RoutePath.uploadProfileImage,
+        builder: (context, state) => const UploadProfileImagePage(),
       ),
       GoRoute(
         path: RoutePath.creditsOffer,

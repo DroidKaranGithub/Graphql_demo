@@ -11,7 +11,7 @@ class RoutePath {
   static const String verifyPhone = '/verify-phone';
   static const String selectInterests = '/select-interests';
   static const String success = '/success';
-  static const String profileComplete = '/profile-complete';
+  static const String uploadProfileImage = '/upload-profile-image';
   static const String creditsOffer = '/credits-offer';
   static const String signupSuccess = '/signup-success';
 }
