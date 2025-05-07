@@ -6,12 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // 自定義的 TextEditingController，用於處理刪除鍵
 class OtpTextEditingController extends TextEditingController {
-  final int index;
-  final void Function(int) onBackspace;
 
   OtpTextEditingController(
-      {required this.index, required this.onBackspace, String? text})
-      : super(text: text);
+      {required this.index, required this.onBackspace, super.text,});
+  final int index;
+  final void Function(int) onBackspace;
 
   @override
   set value(TextEditingValue newValue) {
@@ -147,10 +146,10 @@ class _OtpInputFieldState extends State<OtpInputField> {
   @override
   void dispose() {
     // 釋放資源
-    for (var controller in controllers) {
+    for (final controller in controllers) {
       controller.dispose();
     }
-    for (var node in focusNodes) {
+    for (final node in focusNodes) {
       node.dispose();
     }
     super.dispose();
@@ -168,7 +167,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: List.generate(
             6,
-            (index) => Container(
+            (index) => SizedBox(
               width: boxWidth,
               height: boxWidth,
               child: Container(
@@ -206,7 +205,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
                       }
                     },
                   );
-                }),
+                },),
               ),
             ),
           ),

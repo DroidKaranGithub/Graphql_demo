@@ -56,7 +56,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<bool> sendEmailOtp({required String loginId}) async {
     try {
-      await _dio.post('/v1/auth/otp/signin/email', data: {'loginId': loginId});
+      await _dio.post<void>('/v1/auth/otp/signin/email', data: {'loginId': loginId});
       return true;
     } catch (e) {
       return false;
@@ -66,7 +66,7 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<bool> sendSmsOtp({required String loginId}) async {
     try {
-      await _dio.post('/v1/auth/otp/signin/sms', data: {'loginId': loginId});
+      await _dio.post<void>('/v1/auth/otp/signin/sms', data: {'loginId': loginId});
       return true;
     } catch (e) {
       return false;
@@ -79,7 +79,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String code,
   }) async {
     try {
-      await _dio.post(
+      await _dio.post<void>(
         '/v1/auth/otp/verify/sms',
         data: {
           'loginId': loginId,
@@ -98,7 +98,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String code,
   }) async {
     try {
-      await _dio.post(
+      await _dio.post<void>(
         '/v1/auth/otp/verify/email',
         data: {
           'loginId': loginId,

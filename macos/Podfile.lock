@@ -1,20 +1,26 @@
 PODS:
   - descope (0.0.1):
     - FlutterMacOS
+  - file_selector_macos (0.0.1):
+    - FlutterMacOS
   - FlutterMacOS (1.0.0)
 
 DEPENDENCIES:
   - descope (from `Flutter/ephemeral/.symlinks/plugins/descope/macos`)
+  - file_selector_macos (from `Flutter/ephemeral/.symlinks/plugins/file_selector_macos/macos`)
   - FlutterMacOS (from `Flutter/ephemeral`)
 
 EXTERNAL SOURCES:
   descope:
     :path: Flutter/ephemeral/.symlinks/plugins/descope/macos
+  file_selector_macos:
+    :path: Flutter/ephemeral/.symlinks/plugins/file_selector_macos/macos
   FlutterMacOS:
     :path: Flutter/ephemeral
 
 SPEC CHECKSUMS:
-  descope: f09b0cd2ebd2dd62ae4f77838bb07e80645b6842
+  descope: 12edc13702f21b2deab469c6814104551d84703a
+  file_selector_macos: cc3858c981fe6889f364731200d6232dac1d812d
   FlutterMacOS: 8f6f14fa908a6fb3fba0cd85dbd81ec4b251fb24
 
 PODFILE CHECKSUM: 7eb978b976557c8c1cd717d8185ec483fd090a82

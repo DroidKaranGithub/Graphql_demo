@@ -76,8 +76,8 @@ void main() {
     });
 
     test('should correctly inject repository dependency', () {
-      final viewModel = container.read(templateViewModelProvider.notifier);
-      viewModel.increment();
+      final viewModel = container.read(templateViewModelProvider.notifier)
+      ..increment();
       verify(() => mockRepository.incrementCount()).called(1);
     });
 
@@ -104,7 +104,7 @@ void main() {
 
     test('should handle repository dependency override', () async {
       final overriddenRepository = MockTemplateRepository();
-      when(() => overriddenRepository.getCount()).thenAnswer((_) async => 999);
+      when(overriddenRepository.getCount).thenAnswer((_) async => 999);
 
       final overriddenContainer = ProviderContainer(
         overrides: [

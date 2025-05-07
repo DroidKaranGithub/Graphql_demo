@@ -1,7 +1,7 @@
 class SuccessState {
-  final String message;
 
   const SuccessState({this.message = ''});
+  final String message;
 
   SuccessState copyWith({String? message}) {
     return SuccessState(

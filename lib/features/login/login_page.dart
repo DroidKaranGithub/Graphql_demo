@@ -27,11 +27,10 @@ class LoginPage extends ConsumerWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: CommonAppBar(
-          showBackButton: true,
           onBackPressed: () => context.go('/'),
         ),
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -137,7 +136,7 @@ class LoginPage extends ConsumerWidget {
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16),
                       child: Text('OR',
-                          style: TextStyle(color: Color(0xFF663CA6))),
+                          style: TextStyle(color: Color(0xFF663CA6)),),
                     ),
                     Expanded(child: Divider(color: Color(0xFF663CA6))),
                   ],
@@ -169,7 +168,7 @@ class LoginPage extends ConsumerWidget {
   }
 
   Widget _buildErrorBox(
-      String title, String message, String actionText, VoidCallback onAction) {
+      String title, String message, String actionText, VoidCallback onAction,) {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.all(16),
@@ -188,7 +187,7 @@ class LoginPage extends ConsumerWidget {
               Text(
                 title,
                 style: TextStyle(
-                    color: Colors.purple.shade300, fontWeight: FontWeight.bold),
+                    color: Colors.purple.shade300, fontWeight: FontWeight.bold,),
               ),
             ],
           ),
@@ -203,7 +202,7 @@ class LoginPage extends ConsumerWidget {
             child: Text(
               actionText,
               style: TextStyle(
-                  color: Colors.purple.shade300, fontWeight: FontWeight.bold),
+                  color: Colors.purple.shade300, fontWeight: FontWeight.bold,),
             ),
           ),
         ],

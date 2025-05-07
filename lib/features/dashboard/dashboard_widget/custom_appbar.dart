@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+
+class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const CustomAppBar({super.key});
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: ColorConst.appBgColor, // Dark background
+      elevation: 0,
+      titleSpacing: 0,
+      leading: const Padding(
+        padding: EdgeInsets.all(8),
+        child: GradientBorderAvatar(), // Custom avatar widget
+      ),
+      centerTitle: true,
+      title: SvgPicture.asset(
+        ImageConst.appBarLogo,
+      ),
+      actions: [
+        Row(
+          children: [
+            GestureDetector(
+              onTap: () {
+                context.push(RoutePath.addCredits);
+              },
+              behavior: HitTestBehavior.translucent,
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    ImageConst.stars,
+                    height: 20,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    '500',
+                    style: size14W700(),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            IconButton(
+              icon: SvgPicture.asset(
+                ImageConst.notificationsUnread,
+                height: 24,
+              ),
+              onPressed: () {
+                context.push(RoutePath.notification);
+              },
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

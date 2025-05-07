@@ -2,13 +2,13 @@ import 'package:flutter/foundation.dart';
 
 @immutable
 class TermsState {
-  final bool isAgeConfirmed;
-  final bool isTermsAccepted;
 
   const TermsState({
     this.isAgeConfirmed = false,
     this.isTermsAccepted = false,
   });
+  final bool isAgeConfirmed;
+  final bool isTermsAccepted;
 
   TermsState copyWith({
     bool? isAgeConfirmed,

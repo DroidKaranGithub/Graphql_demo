@@ -48,7 +48,7 @@ class CreditsOfferPage extends ConsumerWidget {
 
                 // 副標題
                 const Text(
-                  "Enjoy 500 free trial credits to\nget started on AvatarConnex!",
+                  'Enjoy 500 free trial credits to\nget started on AvatarConnex!',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.normal,
@@ -81,7 +81,7 @@ class CreditsOfferPage extends ConsumerWidget {
                             end: Alignment.bottomCenter,
                             colors: [
                               Color.fromARGB(255, 37, 17, 75),
-                              Color.fromARGB(255, 71, 51, 127)
+                              Color.fromARGB(255, 71, 51, 127),
                             ],
                           ),
                         ),

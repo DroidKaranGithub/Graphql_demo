@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/features/template/template_page.dart';
 import 'package:flutter_avatar_connex/features/template/template_state.dart';
 import 'package:flutter_avatar_connex/features/template/template_viewmodel.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
+import 'package:flutter_avatar_connex/repositories/auth/auth_repository_impl.dart';
 import 'package:flutter_avatar_connex/repositories/template/template_repository.dart';
 import 'package:flutter_avatar_connex/repositories/template/template_repository_impl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,7 +32,7 @@ void main() {
     when(() => mockRepository.decrementCount()).thenAnswer((_) async => 41);
 
     final mockAuthRepo = MockAuthRepository();
-    when(() => mockAuthRepo.logout()).thenAnswer((_) async {});
+    when(mockAuthRepo.logout).thenAnswer((_) async {});
 
     final mockGoRouter = MockGoRouter();
     when(() => mockGoRouter.go(any())).thenReturn(null);
@@ -50,7 +51,7 @@ void main() {
 
   group('TemplatePage UI Tests', () {
     testWidgets('renders page title correctly', (tester) async {
-      final loadedState = TemplateState(isLoading: false, count: 42);
+      const loadedState = TemplateState(count: 42);
 
       await tester.pumpApp(
         ProviderScope(
@@ -70,7 +71,7 @@ void main() {
     });
 
     testWidgets('renders logout button', (tester) async {
-      final loadedState = TemplateState(isLoading: false, count: 42);
+      const loadedState = TemplateState(count: 42);
 
       await tester.pumpApp(
         ProviderScope(
@@ -92,7 +93,7 @@ void main() {
     testWidgets('shows loading indicator when isLoading is true',
         (tester) async {
       // 創建一個始終處於加載狀態的 ViewModel
-      final loadingState = TemplateState(isLoading: true, count: 0);
+      const loadingState = TemplateState(isLoading: true, count: 0);
 
       await tester.pumpApp(
         ProviderScope(
@@ -110,7 +111,7 @@ void main() {
     });
 
     testWidgets('shows counter text when loaded', (tester) async {
-      final loadedState = TemplateState(isLoading: false, count: 42);
+      const loadedState = TemplateState(count: 42);
 
       await tester.pumpApp(
         ProviderScope(
@@ -132,7 +133,7 @@ void main() {
     testWidgets('tapping increment button calls increment', (tester) async {
       // 創建一個可以跟踪方法調用的 ViewModel
       final viewModel = TrackingTemplateViewModel(
-        TemplateState(isLoading: false, count: 42),
+        const TemplateState(count: 42),
       );
 
       await tester.pumpApp(
@@ -156,7 +157,7 @@ void main() {
     testWidgets('tapping decrement button calls decrement', (tester) async {
       // 創建一個可以跟踪方法調用的 ViewModel
       final viewModel = TrackingTemplateViewModel(
-        TemplateState(isLoading: false, count: 42),
+        const TemplateState(count: 42),
       );
 
       await tester.pumpApp(

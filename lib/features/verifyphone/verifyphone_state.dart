@@ -1,9 +1,4 @@
 class VerifyPhoneState {
-  final int currentStep;
-  final String phoneNumber;
-  final String otpCode;
-  final bool isLoading;
-  final bool isSuccess;
 
   VerifyPhoneState({
     this.currentStep = 1,
@@ -12,6 +7,11 @@ class VerifyPhoneState {
     this.isLoading = false,
     this.isSuccess = false,
   });
+  final int currentStep;
+  final String phoneNumber;
+  final String otpCode;
+  final bool isLoading;
+  final bool isSuccess;
 
   VerifyPhoneState copyWith({
     int? currentStep,

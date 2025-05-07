@@ -26,7 +26,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       if (!mounted) return;
       context.go('/');
     } catch (e) {
-      print('Error: $e');
+      debugPrint('Error: $e');
       return;
     }
   }

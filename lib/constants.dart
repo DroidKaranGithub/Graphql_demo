@@ -14,4 +14,9 @@ class RoutePath {
   static const String uploadProfileImage = '/upload-profile-image';
   static const String creditsOffer = '/credits-offer';
   static const String signupSuccess = '/signup-success';
+
+  static const String dashBoard = '/dashBoard';
+  static const String notification = '/notification';
+  static const String addCredits = '/add-credits';
+  static const String paymentSuccess = '/payment-success';
 }

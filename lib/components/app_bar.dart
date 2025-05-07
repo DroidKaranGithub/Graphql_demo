@@ -45,7 +45,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
           [
             IconButton(
                 icon: const Icon(Icons.more_vert, color: Colors.transparent),
-                onPressed: () {})
+                onPressed: () {},),
           ],
     );
   }

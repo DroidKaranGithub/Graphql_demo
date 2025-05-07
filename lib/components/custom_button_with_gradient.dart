@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class CustomButtonWithGradient extends StatelessWidget {
+  const CustomButtonWithGradient({
+    required this.text,
+    required this.useGradient,
+    required this.onPressed,
+    super.key,
+  });
+  final String text;
+  final bool useGradient;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final gradientColors = [const Color(0xFF9557F1), const Color(0xFF792CEC)];
+
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        width: double.infinity,
+        height: 55,
+        margin: const EdgeInsets.symmetric(horizontal: 20),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: useGradient ? null : ColorConst.btnBgColor,
+          gradient: useGradient
+              ? LinearGradient(
+                  colors: gradientColors,
+                )
+              : null,
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          text,
+          style: GoogleFonts.urbanist(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+            fontSize: 18,
+          ),
+        ),
+      ),
+    );
+  }
+}

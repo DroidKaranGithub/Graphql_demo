@@ -27,7 +27,7 @@ class FakeTemplateViewModel extends TemplateViewModel {
 void main() {
   group('App', () {
     testWidgets('renders CounterPage', (tester) async {
-      final loadedState = TemplateState(isLoading: false, count: 42);
+      const loadedState = TemplateState(count: 42);
       
       await tester.pumpWidget(
         ProviderScope(

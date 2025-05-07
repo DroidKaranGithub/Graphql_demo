@@ -31,7 +31,7 @@ class SignupPage extends ConsumerWidget {
           automaticallyImplyLeading: false,
         ),
         body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -40,7 +40,6 @@ class SignupPage extends ConsumerWidget {
                 const ProgressBar(
                   currentStep: 1,
                   totalSteps: 5,
-                  activeColor: Colors.white,
                 ),
                 
                 const SizedBox(height: 30),
@@ -114,7 +113,6 @@ class SignupPage extends ConsumerWidget {
                   text: 'Cancel',
                   onPressed: () => context.go('/login'),
                   backgroundColor: Colors.transparent,
-                  textColor: Colors.white,
                   buttonKey: const Key('cancel_button'),
                 ),
 
@@ -125,7 +123,7 @@ class SignupPage extends ConsumerWidget {
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16),
                       child: Text('OR',
-                          style: TextStyle(color: Color(0xFF663CA6))),
+                          style: TextStyle(color: Color(0xFF663CA6)),),
                     ),
                     Expanded(child: Divider(color: Color(0xFF663CA6))),
                   ],

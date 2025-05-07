@@ -11,8 +11,6 @@ class ConfirmAgePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(confirmAgeViewModelProvider.notifier);
-    final state = ref.watch(confirmAgeViewModelProvider);
-
     return Scaffold(
       backgroundColor: const Color(0xFF08021E),
       body: Container(
@@ -47,7 +45,7 @@ class ConfirmAgePage extends ConsumerWidget {
                   height: 150,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: Color(0xFF9557F1)),
+                    border: Border.all(color: const Color(0xFF9557F1)),
                   ),
                   child: Center(
                     child: SvgPicture.asset(
@@ -72,7 +70,8 @@ class ConfirmAgePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 24),
                 const Text(
-                  'By continuing, you agree to our Terms of Use and acknowledge that you understand the Privacy Policy.',
+                  '''
+By continuing, you agree to our Terms of Use and acknowledge that you understand the Privacy Policy.''',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,

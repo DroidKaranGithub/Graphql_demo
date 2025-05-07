@@ -5,7 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 class SuccessPage extends StatelessWidget {
   const SuccessPage({
     this.message =
-        'Thank you for setting up Multi-\nfactor Authentication on AvatarConnex.',
+        '''Thank you for setting up Multi-\nfactor Authentication on AvatarConnex.''',
     this.onContinue,
     super.key,
   });
@@ -30,7 +30,6 @@ class SuccessPage extends StatelessWidget {
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 40),
               const Text(
@@ -72,8 +71,6 @@ class SuccessPage extends StatelessWidget {
                     },
                 buttonKey: const Key('continue_button'),
                 backgroundColor: const Color(0xFF9557F1),
-                borderRadius: 8,
-                isFullWidth: true,
               ),
               const SizedBox(height: 24),
             ],

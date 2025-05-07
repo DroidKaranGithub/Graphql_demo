@@ -31,7 +31,7 @@ class DescopeService {
         }
       }
     } catch (e) {
-      print('Error during Descope flow: $e');
+      debugPrint('Error during Descope flow: $e');
     }
   }
 
@@ -44,7 +44,7 @@ class DescopeService {
         await Descope.auth
             .revokeSessions(RevokeType.currentSession, refreshJwt);
       } catch (e) {
-        print('Failed to revoke session: $e');
+        debugPrint('Failed to revoke session: $e');
       }
     }
 

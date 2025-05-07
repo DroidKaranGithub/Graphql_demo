@@ -16,12 +16,12 @@ class LoginViewModel extends StateNotifier<LoginState> {
 
   void updateUsername(String username) {
     state = state.copyWith(
-        username: username, errorType: LoginErrorType.none, errorMessage: '');
+        username: username, errorType: LoginErrorType.none, errorMessage: '',);
   }
 
   void updatePassword(String password) {
     state = state.copyWith(
-        password: password, errorType: LoginErrorType.none, errorMessage: '');
+        password: password, errorType: LoginErrorType.none, errorMessage: '',);
   }
 
   Future<bool> login(BuildContext context) async {

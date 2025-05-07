@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/add_credits/add_credits_page.dart';
+import 'package:flutter_avatar_connex/features/add_credits/success_animation_page.dart';
 import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_page.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_page.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
+import 'package:flutter_avatar_connex/features/notification_page/notification_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_page.dart';
@@ -21,7 +25,8 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.onboarding,
+    // initialLocation: RoutePath.onboarding,
+    initialLocation: RoutePath.dashBoard,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
@@ -92,6 +97,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.success,
         builder: (context, state) => const SuccessPage(),
+      ),
+      GoRoute(
+        path: RoutePath.dashBoard,
+        builder: (context, state) => const DashBoardPage(),
+      ),
+      GoRoute(
+        path: RoutePath.notification,
+        builder: (context, state) => const NotificationPage(),
+      ),
+      GoRoute(
+        path: RoutePath.addCredits,
+        builder: (context, state) => const AddCreditsPage(),
+      ),
+      GoRoute(
+        path: RoutePath.paymentSuccess,
+        builder: (context, state) => const SuccessAnimationPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

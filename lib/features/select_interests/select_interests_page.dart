@@ -82,7 +82,7 @@ class SelectInterestsPage extends ConsumerWidget {
           );
         }).toList(),
       );
-    });
+    },);
   }
 
   @override
@@ -127,7 +127,7 @@ class SelectInterestsPage extends ConsumerWidget {
               // 副標題
               const Center(
                 child: Text(
-                  "Personalize your experience\nwith featured creators that\nyou'll enjoy.",
+                  '''Personalize your experience\nwith featured creators that\nyou'll enjoy.''',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 20,
@@ -174,7 +174,7 @@ class SelectInterestsPage extends ConsumerWidget {
                         },
                         buttonKey: const Key('continue_button'),
                       );
-                    }),
+                    },),
                   ),
                 ],
               ),

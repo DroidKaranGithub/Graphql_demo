@@ -5,11 +5,9 @@ import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/select_profile_image_card.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_helper.dart';
-import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_state.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_viewmodel.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 class UploadProfileImagePage extends ConsumerWidget {

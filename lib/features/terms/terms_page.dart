@@ -21,11 +21,9 @@ class TermsPage extends ConsumerWidget {
       body: Row(
         children: [
           Expanded(
-            flex: 1,
             child: _buildAgeConfirmationSection(context, ref, termsState),
           ),
           Expanded(
-            flex: 1,
             child: _buildTermsSection(context, ref, termsState),
           ),
         ],
@@ -34,7 +32,7 @@ class TermsPage extends ConsumerWidget {
   }
 
   Widget _buildAgeConfirmationSection(
-      BuildContext context, WidgetRef ref, termsState) {
+      BuildContext context, WidgetRef ref, termsState,) {
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -186,7 +184,8 @@ class TermsPage extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Welcome to AvatarConnex! We provide an online marketplace for users to discover and commission digital avatars from talented 3D artists. Please read these Talent Terms of Use. If you have "any questions" about any of this, you can contact us at support@AvatarConnexapp.me, and we\'ll do our best to help. The AvatarConnex website is owned and provided by a company with a much longer corporate name. Instead, we\'ll refer to the company as "AvatarConnex". And when we say "we," "us," "our," that\'s also referring to the company. We encourage you to read these Talent Terms, our Privacy Policy, Acceptable Use Policy and our Community Guidelines, carefully because they - along with our other posted policies - govern your interaction with our website (www.AvatarConnex.com) (the "Site"), the other features and software and technologies we provide, including any web-based, computer or mobile application (collectively, the "App") we provide, and our Services. These Terms are easier to read. We use the word "Services" here to collectively describe and encompass our Site, the App, the other features and software and technologies we provide, and our communications with you. These Talent Terms apply solely to Talent users. If you do not understand and accept these Talent Terms and you accept and agree to be bound and abide by these Talent Terms. If you do not agree with any part of the Talent Terms, you must not use the Services.',
+                    '''
+Welcome to AvatarConnex! We provide an online marketplace for users to discover and commission digital avatars from talented 3D artists. Please read these Talent Terms of Use. If you have "any questions" about any of this, you can contact us at support@AvatarConnexapp.me, and we'll do our best to help. The AvatarConnex website is owned and provided by a company with a much longer corporate name. Instead, we'll refer to the company as "AvatarConnex". And when we say "we," "us," "our," that's also referring to the company. We encourage you to read these Talent Terms, our Privacy Policy, Acceptable Use Policy and our Community Guidelines, carefully because they - along with our other posted policies - govern your interaction with our website (www.AvatarConnex.com) (the "Site"), the other features and software and technologies we provide, including any web-based, computer or mobile application (collectively, the "App") we provide, and our Services. These Terms are easier to read. We use the word "Services" here to collectively describe and encompass our Site, the App, the other features and software and technologies we provide, and our communications with you. These Talent Terms apply solely to Talent users. If you do not understand and accept these Talent Terms and you accept and agree to be bound and abide by these Talent Terms. If you do not agree with any part of the Talent Terms, you must not use the Services.''',
                     style: TextStyle(
                       fontSize: 14,
                       color: Colors.white70,
@@ -203,7 +202,8 @@ class TermsPage extends ConsumerWidget {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'PLEASE READ THESE TALENT TERMS OF USE CAREFULLY, AS THEY CONTAIN AN AGREEMENT TO ARBITRATE AND OTHER IMPORTANT INFORMATION REGARDING YOUR LEGAL RIGHTS, REMEDIES, AND OBLIGATIONS.',
+                    '''
+PLEASE READ THESE TALENT TERMS OF USE CAREFULLY, AS THEY CONTAIN AN AGREEMENT TO ARBITRATE AND OTHER IMPORTANT INFORMATION REGARDING YOUR LEGAL RIGHTS, REMEDIES, AND OBLIGATIONS.''',
                     style: TextStyle(
                       fontSize: 14,
                       color: Colors.white70,

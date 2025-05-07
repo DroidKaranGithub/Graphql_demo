@@ -6,22 +6,23 @@ class SelectInterestsViewModel extends StateNotifier<SelectInterestsState> {
 
   void toggleInterest(String interest) {
     final currentInterests = List<String>.from(state.selectedInterests);
-    
+
     if (currentInterests.contains(interest)) {
       currentInterests.remove(interest);
     } else {
       currentInterests.add(interest);
     }
-    
+
     state = state.copyWith(selectedInterests: currentInterests);
   }
-  
+
   bool canContinue() {
     return state.selectedInterests.isNotEmpty;
   }
 }
 
 final selectInterestsViewModelProvider =
-    StateNotifierProvider<SelectInterestsViewModel, SelectInterestsState>((ref) {
+    StateNotifierProvider<SelectInterestsViewModel, SelectInterestsState>(
+        (ref) {
   return SelectInterestsViewModel();
 });

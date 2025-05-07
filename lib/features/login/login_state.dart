@@ -8,11 +8,6 @@ enum LoginErrorType {
 
 @immutable
 class LoginState {
-  final String username;
-  final String password;
-  final bool isLoading;
-  final LoginErrorType errorType;
-  final String errorMessage;
   
   const LoginState({
     this.username = '',
@@ -21,6 +16,11 @@ class LoginState {
     this.errorType = LoginErrorType.none,
     this.errorMessage = '',
   });
+  final String username;
+  final String password;
+  final bool isLoading;
+  final LoginErrorType errorType;
+  final String errorMessage;
   
   bool get hasPasswordError => errorType == LoginErrorType.passwordError;
   bool get isAccountLocked => errorType == LoginErrorType.accountLocked;

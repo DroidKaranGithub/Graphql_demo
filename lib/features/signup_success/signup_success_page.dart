@@ -58,7 +58,8 @@ class SignupSuccessPage extends ConsumerWidget {
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  "Welcome to AvatarConnex, the world's largest community of influencer talent ready to chat any time, anywhere.",
+                  """
+Welcome to AvatarConnex, the world's largest community of influencer talent ready to chat any time, anywhere.""",
                   key: Key('signup_success_text'),
                   textAlign: TextAlign.center,
                   style: TextStyle(

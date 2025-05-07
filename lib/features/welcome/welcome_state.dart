@@ -1,13 +1,13 @@
 class WelcomeState {
-  final String userName;
-  final String userHandle;
-  final bool isLoading;
 
   const WelcomeState({
     this.userName = '',
     this.userHandle = '',
     this.isLoading = false,
   });
+  final String userName;
+  final String userHandle;
+  final bool isLoading;
 
   WelcomeState copyWith({
     String? userName,

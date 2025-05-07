@@ -14,20 +14,20 @@ class OnboardingPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(onboardingViewModelProvider.notifier);
-    final state = ref.watch(onboardingViewModelProvider);
 
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage(
-                'assets/images/pictures/onboarding_background_img.jpg'),
+              'assets/images/pictures/onboarding_background_img.jpg',
+            ),
             fit: BoxFit.cover,
           ),
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -94,7 +94,7 @@ class OnboardingPage extends ConsumerWidget {
       ),
       bottomSheet: Container(
         width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.symmetric(vertical: 24.0),
+        padding: const EdgeInsets.symmetric(vertical: 24),
         decoration: const BoxDecoration(
           color: Color(0xFF100430),
         ),
@@ -104,11 +104,12 @@ class OnboardingPage extends ConsumerWidget {
             // Cookie notice
             const Center(
               child: Text(
-                'We use third-party cookies to personalize\nyour site experience.',
+                '''
+We use third-party cookies to personalize\nyour\nsite experience.''',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
-                  color: const Color(0xFF9557F1), // #9557F1
+                  color: Color(0xFF9557F1), // #9557F1
                   height: 1.5,
                 ),
               ),

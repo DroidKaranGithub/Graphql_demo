@@ -14,7 +14,7 @@ class TemplatePage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.counterAppBarTitle,
-            key: const Key('template_page_title')),
+            key: const Key('template_page_title'),),
         actions: [
           IconButton(
             key: const Key('logout_button'),
@@ -52,9 +52,9 @@ class TemplatePage extends ConsumerWidget {
 }
 
 class CounterText extends StatelessWidget {
-  final int count;
 
-  const CounterText({super.key, required this.count});
+  const CounterText({required this.count, super.key});
+  final int count;
 
   @override
   Widget build(BuildContext context) {

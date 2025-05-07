@@ -18,9 +18,9 @@ class VerifyPhoneViewModel extends StateNotifier<VerifyPhoneState> {
   }
 
   void updateOtpDigit(int index, String digit) {
-    final currentOtp = state.otpCode.padRight(6, ' ').split('');
+    final currentOtp = state.otpCode.padRight(6).split('');
     currentOtp[index] = digit;
-    final newOtp = currentOtp.join('').trim();
+    final newOtp = currentOtp.join().trim();
     state = state.copyWith(otpCode: newOtp);
   }
 

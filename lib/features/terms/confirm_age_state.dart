@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart';
 
 @immutable
 class ConfirmAgeState {
-  final bool isAgeConfirmed;
 
   const ConfirmAgeState({
     this.isAgeConfirmed = false,
   });
+  final bool isAgeConfirmed;
 
   ConfirmAgeState copyWith({
     bool? isAgeConfirmed,

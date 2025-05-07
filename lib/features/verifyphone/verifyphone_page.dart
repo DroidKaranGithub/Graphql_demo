@@ -42,11 +42,10 @@ class VerifyPhonePage extends ConsumerWidget {
               ProgressBar(
                 currentStep: verifyPhoneState.currentStep,
                 totalSteps: 5,
-                activeColor: Colors.white,
               ),
-              
+
               const SizedBox(height: 30),
-              
+
               // 根據當前步驟顯示不同的內容
               Expanded(
                 child: _buildStepContent(context, verifyPhoneState, viewModel),
@@ -58,7 +57,8 @@ class VerifyPhonePage extends ConsumerWidget {
     );
   }
 
-  Widget _buildStepContent(BuildContext context, VerifyPhoneState state, VerifyPhoneViewModel viewModel) {
+  Widget _buildStepContent(BuildContext context, VerifyPhoneState state,
+      VerifyPhoneViewModel viewModel,) {
     switch (state.currentStep) {
       case 1:
         return _buildAddPhoneStep1(context, state, viewModel);
@@ -83,15 +83,16 @@ class VerifyPhonePage extends ConsumerWidget {
     }
   }
 
-  Widget _buildAddPhoneStep1(BuildContext context, VerifyPhoneState state, VerifyPhoneViewModel viewModel) {
+  Widget _buildAddPhoneStep1(BuildContext context, VerifyPhoneState state,
+      VerifyPhoneViewModel viewModel,) {
     return Column(
       children: [
         // 頂部進度條已經在父組件中
-        
+
         // 標題區域
-        Padding(
-          padding: const EdgeInsets.only(top: 60), // 將 padding 往上移動
-          child: const Text(
+        const Padding(
+          padding: EdgeInsets.only(top: 60), // 將 padding 往上移動
+          child: Text(
             'Add a Phone Number',
             style: TextStyle(
               fontSize: 28,
@@ -101,13 +102,13 @@ class VerifyPhonePage extends ConsumerWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        
+
         // 說明文字區域（使用 maxLines 來限制文本行數，並設置文字自動換行）
-        Padding(
-          padding: const EdgeInsets.only(top: 24),
+        const Padding(
+          padding: EdgeInsets.only(top: 24),
           child: SizedBox(
             width: 250,
-            child: const Text(
+            child: Text(
               'Optionally add a phone\nnumber for account security\nand recovery.',
               style: TextStyle(
                 fontSize: 16,
@@ -115,11 +116,11 @@ class VerifyPhonePage extends ConsumerWidget {
                 color: Colors.white,
                 height: 1.5,
               ),
-              textAlign: TextAlign.center
+              textAlign: TextAlign.center,
             ),
           ),
         ),
-        
+
         // 輸入框區域
         Padding(
           padding: const EdgeInsets.only(top: 40, left: 16, right: 16),
@@ -160,10 +161,10 @@ class VerifyPhonePage extends ConsumerWidget {
             ],
           ),
         ),
-        
+
         // 填充空間
         const Spacer(),
-        
+
         // 底部按鈕區域
         Padding(
           padding: const EdgeInsets.only(bottom: 62),
@@ -190,11 +191,8 @@ class VerifyPhonePage extends ConsumerWidget {
                   onPressed: () => viewModel.nextStep(),
                   buttonKey: const Key('send_code_button'),
                   backgroundColor: const Color(0xFF9557F1),
-                  textColor: Colors.white,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  height: 48,
-                  borderRadius: 8,
                 ),
               ),
             ],
@@ -205,9 +203,9 @@ class VerifyPhonePage extends ConsumerWidget {
   }
 
   // 步驟 2: 添加電話號碼（已填寫號碼）
-  Widget _buildAddPhoneStep2(BuildContext context, VerifyPhoneState state, VerifyPhoneViewModel viewModel) {
+  Widget _buildAddPhoneStep2(BuildContext context, VerifyPhoneState state,
+      VerifyPhoneViewModel viewModel,) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const Text(
           'Confirm Phone Number',
@@ -262,12 +260,8 @@ class VerifyPhonePage extends ConsumerWidget {
           onPressed: () => viewModel.sendPhoneVerification(),
           buttonKey: const Key('confirm_button'),
           backgroundColor: const Color(0xFF9557F1),
-          textColor: Colors.white,
           fontSize: 16,
           fontWeight: FontWeight.w600,
-          height: 48,
-          borderRadius: 8,
-          isFullWidth: true,
         ),
         const SizedBox(height: 24),
       ],
@@ -275,9 +269,9 @@ class VerifyPhonePage extends ConsumerWidget {
   }
 
   // 步驟 3: 驗證電話（空白輸入框）
-  Widget _buildVerifyPhoneStep1(BuildContext context, VerifyPhoneState state, VerifyPhoneViewModel viewModel) {
+  Widget _buildVerifyPhoneStep1(BuildContext context, VerifyPhoneState state,
+      VerifyPhoneViewModel viewModel,) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const Text(
           'Check your Phone',
@@ -334,12 +328,8 @@ class VerifyPhonePage extends ConsumerWidget {
           onPressed: () => viewModel.nextStep(),
           buttonKey: const Key('verify_code_button'),
           backgroundColor: const Color(0xFF9557F1),
-          textColor: Colors.white,
           fontSize: 16,
           fontWeight: FontWeight.w600,
-          height: 48,
-          borderRadius: 8,
-          isFullWidth: true,
         ),
         const SizedBox(height: 24),
       ],
@@ -347,9 +337,12 @@ class VerifyPhonePage extends ConsumerWidget {
   }
 
   // 步驟 4: 驗證電話（已填寫部分代碼）
-  Widget _buildVerifyPhoneStep2(BuildContext context, VerifyPhoneState state, VerifyPhoneViewModel viewModel) {
+  Widget _buildVerifyPhoneStep2(
+    BuildContext context,
+    VerifyPhoneState state,
+    VerifyPhoneViewModel viewModel,
+  ) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         const Text(
           'Check your Phone',
@@ -380,8 +373,8 @@ class VerifyPhonePage extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 8),
-        FilledOtpInputField(
-          key: const Key('filled_otp_input_field'),
+        const FilledOtpInputField(
+          key: Key('filled_otp_input_field'),
         ),
         const Spacer(),
         Row(
@@ -405,29 +398,22 @@ class VerifyPhonePage extends ConsumerWidget {
           onPressed: () => viewModel.verifyOtp(),
           buttonKey: const Key('verify_code_button_filled'),
           backgroundColor: const Color(0xFF9557F1),
-          textColor: Colors.white,
           fontSize: 16,
           fontWeight: FontWeight.w600,
-          height: 48,
-          borderRadius: 8,
-          isFullWidth: true,
         ),
         const SizedBox(height: 24),
       ],
     );
   }
-
-
 }
 
 // OTP 輸入框組件
 class OtpInputField extends StatefulWidget {
-  final void Function(String)? onChanged;
-
   const OtpInputField({
     this.onChanged,
     super.key,
   });
+  final void Function(String)? onChanged;
 
   @override
   State<OtpInputField> createState() => _OtpInputFieldState();
@@ -438,7 +424,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
     6,
     (index) => TextEditingController(),
   );
-  
+
   final List<FocusNode> focusNodes = List.generate(
     6,
     (index) => FocusNode(),
@@ -446,10 +432,10 @@ class _OtpInputFieldState extends State<OtpInputField> {
 
   @override
   void dispose() {
-    for (var controller in controllers) {
+    for (final controller in controllers) {
       controller.dispose();
     }
-    for (var node in focusNodes) {
+    for (final node in focusNodes) {
       node.dispose();
     }
     super.dispose();

@@ -1,12 +1,4 @@
 class UserProfile {
-  final String loginId;
-  final String phone;
-  final String name;
-  final String email;
-  final String userId;
-  final bool verifiedEmail;
-  final bool verifiedPhone;
-  final String picture;
 
   UserProfile({
     required this.loginId,
@@ -34,6 +26,14 @@ class UserProfile {
       picture: user['picture'] as String? ?? '',
     );
   }
+  final String loginId;
+  final String phone;
+  final String name;
+  final String email;
+  final String userId;
+  final bool verifiedEmail;
+  final bool verifiedPhone;
+  final String picture;
 
   // Create a method to mask sensitive information for display
   String get maskedLoginId {
@@ -48,7 +48,8 @@ class UserProfile {
     } else {
       // Phone masking (assuming it's a phone if not an email)
       if (loginId.length <= 4) return loginId;
-      return '${loginId.substring(0, 3)}***${loginId.substring(loginId.length - 4)}';
+      return '''
+${loginId.substring(0, 3)}***${loginId.substring(loginId.length - 4)}''';
     }
   }
 

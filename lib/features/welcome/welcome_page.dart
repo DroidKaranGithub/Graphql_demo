@@ -11,7 +11,7 @@ class WelcomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(welcomeViewModelProvider);
+    ref.watch(welcomeViewModelProvider);
     final vm = ref.read(welcomeViewModelProvider.notifier);
 
     return Container(
