@@ -29,29 +29,31 @@ class AddCreditsPage extends ConsumerWidget {
         title: SvgPicture.asset(ImageConst.addCreditsLogo),
         centerTitle: true,
       ),
-      body: Column(
-        children: [
-          if (vm.isPaymentMethodPage == false)
-            const CreditsList()
-          else
-            const PaymentMethodsList(),
-          if (vm.isPaymentMethodPage == false)
-            CustomButtonWithGradient(
-              text: vm.selectedIndex == -1 ? 'Buy Credits' : 'Payment Method',
-              onPressed: () {
-                ref
-                    .read(addCreditsViewModelProvider.notifier)
-                    .changePage(isChanged: true);
-              },
-              useGradient: vm.selectedIndex != -1,
-            )
-          else
-            SlideConfirmButton(
-              confirmedText: 'Continue',
-              initialText: r'$19.99',
-              onConfirm: () {},
-            ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (vm.isPaymentMethodPage == false)
+              const CreditsList()
+            else
+              const PaymentMethodsList(),
+            if (vm.isPaymentMethodPage == false)
+              CustomButtonWithGradient(
+                text: vm.selectedIndex == -1 ? 'Buy Credits' : 'Payment Method',
+                onPressed: () {
+                  ref
+                      .read(addCreditsViewModelProvider.notifier)
+                      .changePage(isChanged: true);
+                },
+                useGradient: vm.selectedIndex != -1,
+              )
+            else
+              SlideConfirmButton(
+                confirmedText: 'Continue',
+                initialText: r'$19.99',
+                onConfirm: () {},
+              ),
+          ],
+        ),
       ),
     );
   }

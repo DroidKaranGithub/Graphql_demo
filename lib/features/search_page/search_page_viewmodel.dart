@@ -29,9 +29,19 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
     );
   }
 
-  void submitSearch() {
-    state = state.copyWith(isSubmitted: true);
-    searchFocusNode.unfocus();
+  void changePageIndex(int index) {
+    state = state.copyWith(
+      searchPageIndex: index,
+    );
+  }
+
+  void submitSearch({required bool isSubmitted}) {
+    state = state.copyWith(isSubmitted: isSubmitted);
+    if (state.isSubmitted) {
+      searchFocusNode.unfocus();
+    } else {
+      searchFocusNode.hasFocus;
+    }
   }
 
   void clearSearchFocus() {

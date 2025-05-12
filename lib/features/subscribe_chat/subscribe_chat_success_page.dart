@@ -59,47 +59,49 @@ class _SubScribeChatSuccessAnimationPageState
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildCheckmark(),
-              const SizedBox(height: 32),
-              Text(
-                'Thanks for subscribing to\n@rubycollins.',
-                textAlign: TextAlign.center,
-                style: size20W500(
-                  textColor: Colors.white,
-                  lineHeight: 1.6,
+      body: SafeArea(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildCheckmark(),
+                const SizedBox(height: 32),
+                Text(
+                  'Thanks for subscribing to\n@rubycollins.',
+                  textAlign: TextAlign.center,
+                  style: size20W500(
+                    textColor: Colors.white,
+                    lineHeight: 1.6,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'View your transactions and billing\nhistory in My Account.',
-                textAlign: TextAlign.center,
-                style: size14W400(
-                  textColor: ColorConst.fontAppColor,
-                  lineHeight: 1.6,
-                  letterSpacing: 0.2,
+                const SizedBox(height: 12),
+                Text(
+                  'View your transactions and billing\nhistory in My Account.',
+                  textAlign: TextAlign.center,
+                  style: size14W400(
+                    textColor: ColorConst.fontAppColor,
+                    lineHeight: 1.6,
+                    letterSpacing: 0.2,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          Positioned(
-            bottom: 20,
-            left: 0,
-            right: 0,
-            child: CustomButtonWithGradient(
-              text: 'Chat Now',
-              onPressed: () {
-                context.go(RoutePath.dashBoard);
-              },
-              useGradient: true,
+              ],
             ),
-          ),
-        ],
+            Positioned(
+              bottom: 20,
+              left: 0,
+              right: 0,
+              child: CustomButtonWithGradient(
+                text: 'Chat Now',
+                onPressed: () {
+                  context.go(RoutePath.dashBoard);
+                },
+                useGradient: true,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

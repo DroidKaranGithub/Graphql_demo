@@ -32,7 +32,7 @@ class PaymentMethodsList extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            itemCount: 2,
+            itemCount: 3,
             itemBuilder: (context, index) {
               return Container(
                 margin: const EdgeInsets.symmetric(
@@ -71,64 +71,90 @@ class PaymentMethodsList extends ConsumerWidget {
                           : ColorConst.btnBgColor,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          height: 20,
-                          width: 28,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 2,
-                            horizontal: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: SvgPicture.asset(
-                            ImageConst.masterCardLogo,
-                            height: 22,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                    child: index == 2
+                        ? Row(
                             children: [
-                              const SizedBox(height: 2),
-                              Text(
-                                'Mastercard',
-                                style: size14W700(
-                                  textColor: Colors.white,
-                                  lineHeight: 1.28,
-                                ),
+                              Icon(
+                                Icons.add,
+                                color: Colors.white.withValues(alpha: 0.5),
                               ),
-                              const SizedBox(height: 5),
-                              Text(
-                                '**** **** **** 1234',
-                                style: size14W400(
-                                  textColor: Colors.white70,
-                                  lineHeight: 1.28,
-                                  letterSpacing: 0.2,
+                              const SizedBox(width: 15),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Add a new Payment Method',
+                                      style: size14W700(
+                                        textColor: Colors.white,
+                                        lineHeight: 1.28,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Row(
-                          children: [
-                            Text(
-                              'Default',
-                              style: size14W700(
-                                textColor: Colors.white.withValues(alpha: 0.5),
-                                lineHeight: 1.28,
+                          )
+                        : Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                height: 20,
+                                width: 28,
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 2,
+                                  horizontal: 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: SvgPicture.asset(
+                                  ImageConst.masterCardLogo,
+                                  height: 22,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      'Mastercard',
+                                      style: size14W700(
+                                        textColor: Colors.white,
+                                        lineHeight: 1.28,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 5),
+                                    Text(
+                                      '**** **** **** 1234',
+                                      style: size14W400(
+                                        textColor: Colors.white70,
+                                        lineHeight: 1.28,
+                                        letterSpacing: 0.2,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              if (index == 0)
+                                Row(
+                                  children: [
+                                    Text(
+                                      'Default',
+                                      style: size14W700(
+                                        textColor:
+                                            Colors.white.withValues(alpha: 0.5),
+                                        lineHeight: 1.28,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                            ],
+                          ),
                   ),
                 ),
               );

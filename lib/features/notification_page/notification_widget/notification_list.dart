@@ -6,6 +6,7 @@ import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class NotificationListWidget extends ConsumerWidget {
   const NotificationListWidget({super.key});
@@ -14,13 +15,27 @@ class NotificationListWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
+      appBar: AppBar(
+        backgroundColor: ColorConst.appBgColor,
+        leading: IconButton(
+          onPressed: () {
+            context.pop();
+          },
+          icon: SvgPicture.asset(
+            ImageConst.arrowBack,
+            height: 22,
+            width: 22,
+          ),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
             SvgPicture.asset(ImageConst.notificationsLogo),
+            const SizedBox(height: 20),
             Expanded(
               child: ListView.builder(
                 itemCount: 3,

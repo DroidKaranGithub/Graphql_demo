@@ -15,143 +15,154 @@ class SubscribeChatPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(subscribeChatViewModelProvider);
-    return Scaffold(
-      backgroundColor: ColorConst.appBgColor,
-      appBar: const SubscribeChatAppBar(),
-      body: vm.isSubscribePage
-          ? const SubScribeChatInfo()
-          : SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      height: MediaQuery.sizeOf(context).height / 1.8,
-                      width: double.infinity,
-                      color: ColorConst.cardBgColor,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          ImageConst.demoImage1Logo,
-                          fit: BoxFit.cover,
-                          width: double.infinity,
+    return PopScope(
+      onPopInvoked: (didPop) {
+        if (didPop) {
+          ref
+              .read(subscribeChatViewModelProvider.notifier)
+              .changePage(isChanged: false);
+        }
+      },
+      child: Scaffold(
+        backgroundColor: ColorConst.appBgColor,
+        appBar: const SubscribeChatAppBar(),
+        body: vm.isSubscribePage
+            ? const SafeArea(child: SubScribeChatInfo())
+            : SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        height: MediaQuery.sizeOf(context).height / 1.8,
+                        width: double.infinity,
+                        color: ColorConst.cardBgColor,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.asset(
+                            ImageConst.demoImage1Logo,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Ruby Collins',
-                          style: size32W700(
-                            textColor: Colors.white,
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () {},
-                          icon: const Icon(
-                            Icons.favorite,
-                            color: ColorConst.gradientColor1,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      '@rubycollins',
-                      style: size32W700(
-                        textColor: ColorConst.gradientColor1,
+                      const SizedBox(
+                        height: 10,
                       ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Text(
-                      '''
-Just a SoCal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
-                      style: size14W400(
-                        textColor: Colors.white,
-                        lineHeight: 1.28,
-                        letterSpacing: 0.2,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Ruby Collins',
+                            style: size32W700(
+                              textColor: Colors.white,
+                            ),
+                          ),
+                          IconButton(
+                            onPressed: () {
+                            
+                            },
+                            icon: const Icon(
+                              Icons.favorite,
+                              color: ColorConst.gradientColor1,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      children: [
-                        SvgPicture.asset(ImageConst.linkIcon),
-                        const SizedBox(
-                          width: 5,
+                      Text(
+                        '@rubycollins',
+                        style: size32W700(
+                          textColor: ColorConst.gradientColor1,
                         ),
-                        Text(
-                          'rubycollins.com',
-                          style: size14W400(
-                            textColor: ColorConst.gradientColor1,
-                            lineHeight: 1.28,
-                            letterSpacing: 0.2,
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Text(
+                        '''
+      Just a SoCal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
+                        style: size14W400(
+                          textColor: Colors.white,
+                          lineHeight: 1.28,
+                          letterSpacing: 0.2,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          SvgPicture.asset(ImageConst.linkIcon),
+                          const SizedBox(
+                            width: 5,
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Row(
-                      children: [
-                        SvgPicture.asset(ImageConst.socialIcon),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        Text(
-                          '@ruby.collins',
-                          style: size14W400(
-                            textColor: ColorConst.gradientColor1,
-                            lineHeight: 1.28,
-                            letterSpacing: 0.2,
+                          Text(
+                            'rubycollins.com',
+                            style: size14W400(
+                              textColor: ColorConst.gradientColor1,
+                              lineHeight: 1.28,
+                              letterSpacing: 0.2,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 8,
-                    ),
-                    Row(
-                      children: [
-                        SvgPicture.asset(ImageConst.xIcon),
-                        const SizedBox(
-                          width: 5,
-                        ),
-                        Text(
-                          '@rubycollins.xo',
-                          style: size14W400(
-                            textColor: ColorConst.gradientColor1,
-                            lineHeight: 1.28,
-                            letterSpacing: 0.2,
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 5,
+                      ),
+                      Row(
+                        children: [
+                          SvgPicture.asset(ImageConst.socialIcon),
+                          const SizedBox(
+                            width: 8,
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                    CustomButtonWithGradient(
-                      onPressed: () {
-                        ref
-                            .read(subscribeChatViewModelProvider.notifier)
-                            .changePage(isChanged: true);
-                      },
-                      text: 'Chat Now',
-                      useGradient: true,
-                      margin: 0,
-                    ),
-                  ],
+                          Text(
+                            '@ruby.collins',
+                            style: size14W400(
+                              textColor: ColorConst.gradientColor1,
+                              lineHeight: 1.28,
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      Row(
+                        children: [
+                          SvgPicture.asset(ImageConst.xIcon),
+                          const SizedBox(
+                            width: 5,
+                          ),
+                          Text(
+                            '@rubycollins.xo',
+                            style: size14W400(
+                              textColor: ColorConst.gradientColor1,
+                              lineHeight: 1.28,
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 30,
+                      ),
+                      CustomButtonWithGradient(
+                        onPressed: () {
+                          ref
+                              .read(subscribeChatViewModelProvider.notifier)
+                              .changePage(isChanged: true);
+                        },
+                        text: 'Chat Now',
+                        useGradient: true,
+                        margin: 0,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+      ),
     );
   }
 }

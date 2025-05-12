@@ -2,6 +2,7 @@ class ImageConst {
   ImageConst._();
 
   static const arrowBack = 'assets/images/icons/arrow_back.svg';
+  static const noResultFound = 'assets/images/icons/no_result_found.svg';
 
   //Bottom Navigation Bar Icons
   static const homeBottomSelectedIcon = 'assets/images/icons/home_selected.svg';
@@ -73,5 +74,6 @@ class ImageConst {
   static const chloe = 'assets/images/demo/chloe.png';
   static const emma = 'assets/images/demo/emma.png';
   static const abigail = 'assets/images/demo/abigail.png';
-  static const noResultFound = 'assets/images/icons/no_result_found.svg';
+  static const olivia2 = 'assets/images/demo/olivia2.png';
+  
 }

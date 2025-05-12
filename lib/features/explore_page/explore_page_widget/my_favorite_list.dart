@@ -123,11 +123,8 @@ class MyFavoriteList extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () {},
-                    icon: SvgPicture.asset(
-                      ImageConst.moreHorizIcon,
-                    ),
+                  SvgPicture.asset(
+                    ImageConst.moreHorizIcon,
                   ),
                 ],
               ),

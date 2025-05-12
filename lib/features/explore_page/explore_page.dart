@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/categories_list.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/fitness_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/fitness_list2.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/home_item.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/lifestyle_item.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/music_list.dart';
@@ -45,6 +46,30 @@ class ExplorePage extends ConsumerWidget {
                       height: 30,
                     ),
                     const MyFavoriteList(),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                  ],
+                )
+              else if (vm.selectedCategoryIndex == 2)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const SizedBox(
+                      height: 45,
+                      child: CategoriesList(),
+                    ),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    SvgPicture.asset(ImageConst.fitnessLogo),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const FitnessList2(),
                     const SizedBox(
                       height: 30,
                     ),

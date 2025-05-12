@@ -5,6 +5,7 @@ class MockDataList {
     this.image,
     this.name,
     this.name1,
+    this.isFavorite = false,
   });
   factory MockDataList.fromJson(String source) =>
       MockDataList.fromMap(json.decode(source) as Map<String, dynamic>);
@@ -19,16 +20,19 @@ class MockDataList {
   String? image;
   String? name;
   String? name1;
+  bool isFavorite;
 
   MockDataList copyWith({
     String? image,
     String? name,
     String? name1,
+    bool? isFavorite,
   }) {
     return MockDataList(
       image: image ?? this.image,
       name: name ?? this.name,
       name1: name1 ?? this.name1,
+      isFavorite: isFavorite ?? this.isFavorite,
     );
   }
 
@@ -40,6 +44,9 @@ class MockDataList {
     }
     if (name != null) {
       result.addAll({'name': name});
+    }
+    if (name1 != null) {
+      result.addAll({'name1': name1});
     }
     if (name1 != null) {
       result.addAll({'name1': name1});

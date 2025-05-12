@@ -9,7 +9,6 @@ import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
-import 'package:flutter_avatar_connex/features/search_page/search_page2.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
@@ -124,10 +123,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.subscribeChatSuccess,
         builder: (context, state) => const SubScribeChatSuccessAnimationPage(),
-      ),
-      GoRoute(
-        path: RoutePath.searchPage2,
-        builder: (context, state) => const SearchPage2(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

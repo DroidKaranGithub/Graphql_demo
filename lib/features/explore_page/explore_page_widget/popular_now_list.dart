@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -13,28 +14,7 @@ class PopularNowList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final popularData = <MockDataList>[
-      MockDataList(
-        image: ImageConst.demoImage1Logo,
-        name: 'Jess Williams',
-        name1: '@jesswilliams',
-      ),
-      MockDataList(
-        image: ImageConst.monica,
-        name: 'Monica Green',
-        name1: '@monicareen',
-      ),
-      MockDataList(
-        image: ImageConst.kylie,
-        name: 'Kylie Ross',
-        name1: '@kylieross',
-      ),
-      MockDataList(
-        image: ImageConst.brianne,
-        name: 'Brianne Thomas',
-        name1: '@briannethomas',
-      ),
-    ];
+    final state = ref.watch(explorePageViewModelProvider);
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -44,7 +24,7 @@ class PopularNowList extends ConsumerWidget {
         mainAxisSpacing: 12,
         childAspectRatio: 0.65,
       ),
-      itemCount: popularData.length,
+      itemCount: state.popularList.length,
       itemBuilder: (context, index) {
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
@@ -63,7 +43,7 @@ class PopularNowList extends ConsumerWidget {
                     child: Row(
                       children: [
                         GradientBorderAvatar(
-                          imageUrl: popularData[index].image ?? '',
+                          imageUrl: state.popularList[index].image ?? '',
                         ), // Custom avatar widget
                         const SizedBox(
                           width: 5,
@@ -72,7 +52,7 @@ class PopularNowList extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              popularData[index].name ?? '',
+                              state.popularList[index].name ?? '',
                               style: size14W700(
                                 textColor: Colors.white,
                                 lineHeight: 1.28,
@@ -82,7 +62,7 @@ class PopularNowList extends ConsumerWidget {
                               height: 4,
                             ),
                             Text(
-                              popularData[index].name1 ?? '',
+                              state.popularList[index].name1 ?? '',
                               style: size14W500(
                                 lineHeight: 1.28,
                               ),
@@ -92,19 +72,26 @@ class PopularNowList extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  SvgPicture.asset(
+                    ImageConst.moreHorizIcon,
+                  ),
                 ],
               ),
               const SizedBox(
                 height: 8,
               ),
               Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(
-                    popularData[index].image ?? '',
-                     fit: BoxFit.fill,
-                    width: double.infinity,
-                  ),
+                child: Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        state.popularList[index].image ?? '',
+                        fit: BoxFit.fill,
+                        width: double.infinity,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
