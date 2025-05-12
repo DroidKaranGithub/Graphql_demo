@@ -19,4 +19,7 @@ class RoutePath {
   static const String notification = '/notification';
   static const String addCredits = '/add-credits';
   static const String paymentSuccess = '/payment-success';
+  static const String subscribeChat = '/subscribe-chat';
+  static const String subscribeChatSuccess = '/subscribe-chat-success';
+  static const String searchPage2 = '/search-page2';
 }

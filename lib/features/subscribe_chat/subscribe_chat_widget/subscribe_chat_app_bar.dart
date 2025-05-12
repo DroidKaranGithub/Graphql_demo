@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class SubscribeChatAppBar extends ConsumerWidget
+    implements PreferredSizeWidget {
+  const SubscribeChatAppBar({super.key});
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return AppBar(
+      backgroundColor: ColorConst.lineBgColor,
+      title: Row(
+        children: [
+          const GradientBorderAvatar(),
+          const SizedBox(
+            width: 10,
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    'Ruby Collins',
+                    style: size14W700(
+                      textColor: Colors.white,
+                      lineHeight: 1.28,
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 3,
+                  ),
+                  Icon(
+                    Icons.arrow_forward_ios_sharp,
+                    color: Colors.white.withValues(alpha: 0.5),
+                    size: 12,
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 4,
+              ),
+              Text(
+                '@jesswilliams',
+                style: size14W500(
+                  textColor: Colors.white.withValues(alpha: 0.5),
+                  lineHeight: 1.28,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+      centerTitle: false,
+      leading: IconButton(
+        icon: const Icon(Icons.arrow_back, color: Colors.white),
+        onPressed: () {
+          Navigator.pop(context);
+        },
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Text(
+            'Subscribe',
+            style: size14W700(
+              letterSpacing: 0.2,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

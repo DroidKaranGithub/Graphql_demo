@@ -1,11 +1,121 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/categories_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/fitness_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/home_item.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/lifestyle_item.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/music_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/my_favorite_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/popular_now_list.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ExplorePage extends ConsumerWidget {
   const ExplorePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Container();
+    final vm = ref.watch(explorePageViewModelProvider);
+    return Scaffold(
+      backgroundColor: ColorConst.appBgColor,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (vm.selectedCategoryIndex == 1)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const SizedBox(
+                      height: 45,
+                      child: CategoriesList(),
+                    ),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    SvgPicture.asset(ImageConst.myFavoritesLogo),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const MyFavoriteList(),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                  ],
+                )
+              else
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const SizedBox(
+                      height: 45,
+                      child: CategoriesList(),
+                    ),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    SvgPicture.asset(ImageConst.popularNowLogo),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const PopularNowList(),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    SvgPicture.asset(ImageConst.lifestyleLogo),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const LifeStyleItem(),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    SvgPicture.asset(ImageConst.fitnessLogo),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const SizedBox(
+                      height: 350,
+                      child: FitnessList(),
+                    ),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    SvgPicture.asset(ImageConst.homeLogo),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const HomeItemWidget(),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                    SvgPicture.asset(ImageConst.musicLogo),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    const SizedBox(
+                      height: 350,
+                      child: MusicList(),
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

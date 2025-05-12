@@ -1,15 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
 
 class GradientBorderAvatar extends StatelessWidget {
-  const GradientBorderAvatar({super.key});
+  const GradientBorderAvatar({
+    this.height = 40,
+    this.width = 40,
+    this.imageUrl = ImageConst.demoImage1Logo,
+    super.key,
+  });
+
+  final double? height;
+  final double? width;
+  final String? imageUrl;
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        width: 80,
-        height: 80,
+        width: width,
+        height: height,
         decoration: const BoxDecoration(
           border: Border(
             top: BorderSide(width: 0.2, color: Colors.transparent),
@@ -34,12 +44,12 @@ class GradientBorderAvatar extends StatelessWidget {
               shape: BoxShape.circle,
               color: ColorConst.cardBgColor,
             ),
-            // child: ClipOval(
-            //   child: SvgPicture.asset(
-            //     ImageConst.demoAvatar,
-            //     fit: BoxFit.cover,
-            //   ),
-            // ),
+            child: ClipOval(
+              child: Image.asset(
+                imageUrl!,
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
         ),
       ),

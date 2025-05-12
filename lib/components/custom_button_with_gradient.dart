@@ -7,11 +7,13 @@ class CustomButtonWithGradient extends StatelessWidget {
     required this.text,
     required this.useGradient,
     required this.onPressed,
+    this.margin = 20,
     super.key,
   });
   final String text;
   final bool useGradient;
   final VoidCallback onPressed;
+  final double? margin;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +24,7 @@ class CustomButtonWithGradient extends StatelessWidget {
       child: Container(
         width: double.infinity,
         height: 55,
-        margin: const EdgeInsets.symmetric(horizontal: 20),
+        margin: EdgeInsets.symmetric(horizontal: margin!),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: useGradient ? null : ColorConst.btnBgColor,

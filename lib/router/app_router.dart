@@ -9,9 +9,12 @@ import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
+import 'package:flutter_avatar_connex/features/search_page/search_page2.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_page.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_success_page.dart';
 import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
@@ -113,6 +116,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.paymentSuccess,
         builder: (context, state) => const SuccessAnimationPage(),
+      ),
+      GoRoute(
+        path: RoutePath.subscribeChat,
+        builder: (context, state) => const SubscribeChatPage(),
+      ),
+      GoRoute(
+        path: RoutePath.subscribeChatSuccess,
+        builder: (context, state) => const SubScribeChatSuccessAnimationPage(),
+      ),
+      GoRoute(
+        path: RoutePath.searchPage2,
+        builder: (context, state) => const SearchPage2(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

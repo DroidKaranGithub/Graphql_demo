@@ -20,6 +20,20 @@ TextStyle size14W700({
       height: lineHeight ?? 0,
     );
 
+TextStyle size14W500({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
 TextStyle size14W400({
   Color? textColor,
   double? letterSpacing,
@@ -61,8 +75,6 @@ TextStyle size32W600({
       letterSpacing: letterSpacing ?? 0,
       height: lineHeight ?? 0,
     );
-
-    
 
 TextStyle size20W500({
   Color? textColor,
