@@ -6,6 +6,20 @@ import 'package:google_fonts/google_fonts.dart';
 
 TextStyle appTextsyle = const TextStyle();
 
+TextStyle size10W400({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 10,
+      fontWeight: FontWeight.w400,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
 TextStyle size14W700({
   Color? textColor,
   double? letterSpacing,
@@ -48,6 +62,46 @@ TextStyle size14W400({
       height: lineHeight ?? 0,
     );
 
+TextStyle size18W700({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 18,
+      fontWeight: FontWeight.w700,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+TextStyle size24W700({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 24,
+      fontWeight: FontWeight.w700,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+TextStyle size24W500({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 24,
+      fontWeight: FontWeight.w500,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
 TextStyle size32W700({
   Color? textColor,
   double? letterSpacing,
@@ -76,6 +130,34 @@ TextStyle size32W600({
       height: lineHeight ?? 0,
     );
 
+TextStyle size32W500({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 32,
+      fontWeight: FontWeight.w500,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
+TextStyle size48W500({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 48,
+      fontWeight: FontWeight.w500,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
 TextStyle size20W500({
   Color? textColor,
   double? letterSpacing,
@@ -86,6 +168,20 @@ TextStyle size20W500({
       color: textColor ?? ColorConst.fontAppColor,
       fontSize: 20,
       fontWeight: FontWeight.w500,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
+TextStyle size20W700({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 20,
+      fontWeight: FontWeight.w700,
       letterSpacing: letterSpacing ?? 0,
       height: lineHeight ?? 0,
     );

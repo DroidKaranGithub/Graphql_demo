@@ -1,0 +1,64 @@
+import 'dart:io';
+
+import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:video_player/video_player.dart';
+
+class CreatorsOnboardingState {
+  const CreatorsOnboardingState({
+    this.photoId,
+    this.selfieWithId,
+    this.progress = 0.0,
+    this.mainStepIndex = 0,
+    this.subStepIndex = 0,
+    this.isRecording = false,
+    this.isRecordingStop = false,
+    this.videoFile,
+    this.videoPlayerController,
+    this.chatMessages = const [],
+    this.completedSteps = const [],
+  });
+
+  final File? photoId;
+  final File? selfieWithId;
+  final double progress;
+  final int mainStepIndex;
+  final int subStepIndex;
+  final bool isRecording;
+  final bool isRecordingStop;
+  final File? videoFile;
+  final VideoPlayerController? videoPlayerController;
+  final List<ChatMessage> chatMessages;
+  final List<int> completedSteps;
+
+  CreatorsOnboardingState copyWith({
+    File? photoId,
+    File? selfieWithId,
+    bool clearPhotoId = false,
+    bool clearSelfieWithId = false,
+    double? progress,
+    int? mainStepIndex,
+    int? subStepIndex,
+    bool? isRecording,
+    bool? isRecordingStop,
+    File? videoFile,
+    VideoPlayerController? videoPlayerController,
+    List<ChatMessage>? chatMessages,
+    List<int>? completedSteps,
+  }) {
+    return CreatorsOnboardingState(
+      photoId: clearPhotoId ? null : (photoId ?? this.photoId),
+      selfieWithId:
+          clearSelfieWithId ? null : (selfieWithId ?? this.selfieWithId),
+      progress: progress ?? this.progress,
+      mainStepIndex: mainStepIndex ?? this.mainStepIndex,
+      subStepIndex: subStepIndex ?? this.subStepIndex,
+      isRecording: isRecording ?? this.isRecording,
+      isRecordingStop: isRecordingStop ?? this.isRecordingStop,
+      videoFile: videoFile ?? this.videoFile,
+      videoPlayerController:
+          videoPlayerController ?? this.videoPlayerController,
+      chatMessages: chatMessages ?? this.chatMessages,
+      completedSteps: completedSteps ?? this.completedSteps,
+    );
+  }
+}

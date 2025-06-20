@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 
@@ -6,9 +7,18 @@ import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class PaymentMethodsList extends ConsumerWidget {
-  const PaymentMethodsList({super.key});
+  const PaymentMethodsList({
+    this.hSize = 20,
+    this.onTap = false,
+    this.color,
+    super.key,
+  });
+  final double? hSize;
+  final bool? onTap;
+  final Color? color;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -19,17 +29,17 @@ class PaymentMethodsList extends ConsumerWidget {
         children: [
           const SizedBox(height: 10),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: hSize!),
             child: Text(
               'Payment Methods',
               style: size14W700(
-                textColor: Colors.white,
+                textColor: color ?? Colors.white,
               ),
             ),
           ),
           const SizedBox(height: 10),
           ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: hSize!),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: 3,
@@ -61,6 +71,10 @@ class PaymentMethodsList extends ConsumerWidget {
                     ref
                         .read(addCreditsViewModelProvider.notifier)
                         .changePaymentCardIndex(index);
+                    debugPrint('ON TAP -> $onTap');
+                    if (onTap! && index == 2) {
+                      context.push(RoutePath.addCardPage);
+                    }
                   },
                   child: Container(
                     margin: const EdgeInsets.all(0.5),

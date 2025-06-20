@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
-import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

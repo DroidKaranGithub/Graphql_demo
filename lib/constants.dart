@@ -21,5 +21,35 @@ class RoutePath {
   static const String paymentSuccess = '/payment-success';
   static const String subscribeChat = '/subscribe-chat';
   static const String subscribeChatSuccess = '/subscribe-chat-success';
-  static const String searchPage2 = '/search-page2';
+  static const String settings = '/settings';
+  static const String accountEditPage = '/account-edit-page';
+  static const String passwordUpdatePage = '/password_update-page';
+  static const String myActivityPage = '/my-activity-page';
+  static const String deletedChatsPage = '/deleted-chats-page';
+  static const String chatExperiencePage = '/chat-experience-page';
+  static const String topicsPage = '/topics-page';
+  static const String paymentInfoPage = '/payment-info-page';
+  static const String addCardPage = '/add-card-page';
+  static const String subscriptionPage = '/subscription-page';
+  static const String subscriptionUserDetailsPage =
+      '/subscription-user-details-page';
+
+  static const String creatorsOnBoardingWelcomePage =
+      '/creators_onboarding_welcome-page';
+  static const String creatorsOnDashboardPage = '/creators_dashboard-page';
+  static const String myAvatarsPage = '/my-avatars-page';
+  static const String transactionsListPage = '/transactions-list-page';
+  static const String engagementPage = '/engagement-page';
+  static const String chatLogsPage = '/chat-logs-page';
+  static const String introductoryInterviewchatPage =
+      '/introductory-interview-chat-page';
+  static const String chatPage = '/chat-page';
+  static const String videoCallPage = '/video-call-page';
+  static const String usersLooksProfilePage = '/users-looks-profile-page';
+  static const String myAccountPage = '/my-account-page';
+  static const String passwordSettingsPage = '/password-settings-page';
+  static const String billingPayoutsPage = '/billings-payouts-page';
+  static const String accountMenuPage = '/account-menu-page';
+  static const String createMyAvatarPages = '/create-my-avatar-pages';
+  static const String chatLogsChatPage = '/chat-logs-chat-page';
 }

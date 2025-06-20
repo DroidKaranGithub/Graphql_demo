@@ -9,10 +9,11 @@ class ExplorePageState {
   final int selectedCategoryIndex;
 
   ExplorePageState copyWith({
-    int? selectedCategoryIndex, required List<MockDataList> popularList,
+    required List<MockDataList> popularList,
+    int? selectedCategoryIndex,
   }) {
     return ExplorePageState(
-      popularList: popularList ?? this.popularList,
+      popularList: popularList,
       selectedCategoryIndex:
           selectedCategoryIndex ?? this.selectedCategoryIndex,
     );

@@ -109,7 +109,8 @@ class VerifyPhonePage extends ConsumerWidget {
           child: SizedBox(
             width: 250,
             child: Text(
-              'Optionally add a phone\nnumber for account security\nand recovery.',
+              '''
+Optionally add a phone\nnumber for account security\nand recovery.''',
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.normal,

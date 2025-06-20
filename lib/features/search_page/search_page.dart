@@ -82,6 +82,7 @@ class SearchPage extends ConsumerWidget {
     }).toList();
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: ColorConst.appBgColor,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -204,7 +205,7 @@ class SearchPage extends ConsumerWidget {
               Column(
                 children: [
                   SizedBox(
-                    height: 300,
+                    height: 320,
                     child: ListView.builder(
                       itemCount:
                           filteredList.length < 3 ? filteredList.length : 3,

@@ -1,0 +1,237 @@
+import 'dart:io';
+
+import 'package:camera/camera.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_state.dart';
+import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:video_player/video_player.dart';
+
+class CreatorsOnboardingViewmodel
+    extends StateNotifier<CreatorsOnboardingState> {
+  CreatorsOnboardingViewmodel() : super(const CreatorsOnboardingState());
+  final ImagePicker picker = ImagePicker();
+  // 🧠 Controllers & FocusNodes for each TextField
+  final controller1 = TextEditingController();
+  final controller2 = TextEditingController();
+  final controller3 = TextEditingController();
+  final controller4 = TextEditingController();
+  final controller5 = TextEditingController();
+  final chatController = TextEditingController();
+
+  final focusNode1 = FocusNode();
+  final focusNode2 = FocusNode();
+  final focusNode3 = FocusNode();
+  final focusNode4 = FocusNode();
+  final focusNode5 = FocusNode();
+
+  // No need for additional methods, directly check if text is empty in the UI
+
+  final scrollController = ScrollController();
+
+  CameraController? controller;
+  bool isCameraInitialized = false;
+  late VideoPlayerController videoPlayerController;
+
+  void disposeFields() {
+    controller1.dispose();
+    controller2.dispose();
+    controller3.dispose();
+    controller4.dispose();
+    controller5.dispose();
+    chatController.dispose();
+
+    focusNode1.dispose();
+    focusNode2.dispose();
+    focusNode3.dispose();
+    focusNode4.dispose();
+    focusNode5.dispose();
+  }
+
+  Future<void> pickPhotoId() async {
+    final photoIdfile = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
+    if (photoIdfile != null) {
+      state = state.copyWith(
+        photoId: File(photoIdfile.path),
+        progress: 0.5,
+      );
+    }
+  }
+
+  Future<void> pickSelfieWithId() async {
+    final selfieWithIdfile = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
+    if (selfieWithIdfile != null) {
+      // 如果兩張照片都已上傳，則標記步驟1為完成
+      var updatedCompletedSteps = List<int>.from(state.completedSteps);
+      if (state.photoId != null && !updatedCompletedSteps.contains(1)) {
+        updatedCompletedSteps.add(1);
+      }
+
+      state = state.copyWith(
+        selfieWithId: File(selfieWithIdfile.path),
+        progress: state.photoId != null ? 1.0 : 0.5,
+        completedSteps: updatedCompletedSteps,
+      );
+    }
+  }
+
+  // Delete Photo ID file (from state)
+  void deletePhotoId() {
+    state = state.copyWith(
+      clearPhotoId: true,
+      progress: state.selfieWithId != null ? 0.5 : 0.0,
+    );
+  }
+
+  // Delete Selfie file (from state)
+  void deleteSelfieWithId() {
+    state = state.copyWith(
+      clearSelfieWithId: true,
+      progress: state.photoId != null ? 0.5 : 0.0,
+    );
+  }
+
+  void goToMainStep(int index) {
+    state = state.copyWith(mainStepIndex: index);
+  }
+
+  void nextSubStep(int nextIndex) {
+    state = state.copyWith(subStepIndex: nextIndex);
+  }
+
+  void previousSubStep(int prevIndex) {
+    state = state.copyWith(subStepIndex: prevIndex);
+  }
+
+  void markStepAsCompleted(int stepIndex) {
+    var updatedCompletedSteps = List<int>.from(state.completedSteps);
+    if (!updatedCompletedSteps.contains(stepIndex)) {
+      updatedCompletedSteps.add(stepIndex);
+      state = state.copyWith(completedSteps: updatedCompletedSteps);
+    }
+  }
+
+  void toggleRecording({required bool recording}) {
+    if (!recording) {
+      // 如果停止錄製，標記步驟1為完成
+      var updatedCompletedSteps = List<int>.from(state.completedSteps);
+      if (!updatedCompletedSteps.contains(1)) {
+        updatedCompletedSteps.add(1);
+      }
+
+      state = state.copyWith(
+        isRecording: recording,
+        completedSteps: updatedCompletedSteps,
+      );
+    } else {
+      state = state.copyWith(
+        isRecording: recording,
+      );
+    }
+  }
+
+  Future<void> initCamera() async {
+    if (controller != null && controller!.value.isInitialized) return;
+
+    final cameras = await availableCameras();
+    final frontCamera = cameras.firstWhere(
+      (cam) => cam.lensDirection == CameraLensDirection.front,
+      orElse: () => cameras.first,
+    );
+
+    controller = CameraController(frontCamera, ResolutionPreset.medium);
+    await controller!.initialize();
+    state = state.copyWith(); // trigger rebuild
+  }
+
+  Future<void> startRecording() async {
+    if (controller != null &&
+        (!controller!.value.isInitialized ||
+            controller!.value.isRecordingVideo)) {
+      return;
+    }
+    try {
+      // final tempDir = await getTemporaryDirectory();
+      // final String filePath =
+      //     '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.mp4';
+      await controller!.startVideoRecording();
+      state = state.copyWith(isRecording: true);
+    } catch (e) {
+      debugPrint('Start recording error: $e');
+    }
+  }
+
+  Future<void> stopRecording() async {
+    if (controller != null && !controller!.value.isRecordingVideo) return;
+    try {
+      final file = await controller!.stopVideoRecording();
+      videoPlayerController = VideoPlayerController.file(File(file.path));
+      await videoPlayerController.initialize();
+      await videoPlayerController.setLooping(true);
+      await videoPlayerController.play();
+
+      state = state.copyWith(
+        isRecording: false,
+        isRecordingStop: true,
+        videoFile: File(file.path),
+        videoPlayerController: videoPlayerController,
+      );
+      debugPrint('Video saved at: ${file.path}');
+    } catch (e) {
+      debugPrint('Stop recording error: $e');
+    }
+  }
+
+  Future<void> stopPalying() async {
+    try {
+      if (videoPlayerController.value.isInitialized &&
+          videoPlayerController.value.isPlaying) {
+        await videoPlayerController.pause();
+      }
+
+      if (videoPlayerController.value.isInitialized) {
+        await videoPlayerController.dispose();
+      }
+    } catch (e) {
+      debugPrint('Error in stopPalying: $e');
+    }
+  }
+
+  Future<void> cancelAndRetry() async {
+    try {
+      if (videoPlayerController.value.isInitialized) {
+        await videoPlayerController.pause();
+        await videoPlayerController.dispose();
+      }
+    } catch (e) {
+      debugPrint('Error in cancelAndRetry: $e');
+    }
+    state = state.copyWith(
+      isRecording: false,
+      isRecordingStop: false,
+      subStepIndex: 1,
+    );
+  }
+
+  void addMessage(String message, {required bool isSender}) {
+    chatController.clear();
+    final updatedList = [
+      ...state.chatMessages,
+      ChatMessage(message: message, isSender: isSender),
+    ];
+    state = state.copyWith(chatMessages: updatedList);
+  }
+}
+
+final creatorsOnboardingViewmodelProvider =
+    StateNotifierProvider<CreatorsOnboardingViewmodel, CreatorsOnboardingState>(
+        (ref) {
+  final vm = CreatorsOnboardingViewmodel();
+  ref.onDispose(vm.disposeFields);
+  return vm;
+});

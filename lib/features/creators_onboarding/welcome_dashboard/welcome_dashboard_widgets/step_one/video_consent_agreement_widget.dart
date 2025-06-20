@@ -1,0 +1,294 @@
+import 'package:camera/camera.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:video_player/video_player.dart';
+
+class VideoConsentAgreementWidget extends ConsumerWidget {
+  const VideoConsentAgreementWidget({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
+    final state = ref.watch(creatorsOnboardingViewmodelProvider);
+
+    // Trigger camera init if needed
+    if (vm.controller == null || !vm.controller!.value.isInitialized) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        vm.initCamera();
+      });
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () {
+              vm
+                ..goToMainStep(0)
+                ..previousSubStep(0);
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.arrow_back_rounded,
+                      color: ColorConst.labelColor,
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      'Back to Setup',
+                      style: size14W400(
+                        textColor: ColorConst.labelColor,
+                        lineHeight: 1.29,
+                        letterSpacing: 0.28,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 2,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: 5,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(12),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Expanded(
+                  child: Container(
+                    height: 5,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(
+                        alpha: 0.5,
+                      ),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(12),
+                      ),
+                    ),
+                    child: FractionallySizedBox(
+                      alignment: Alignment.centerLeft,
+                      widthFactor: state.progress.clamp(0.0, 1.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          Text(
+            'Video Consent Agreement',
+            style: size14W700(
+              textColor: Colors.white,
+              lineHeight: 1.29,
+            ),
+          ),
+          const SizedBox(
+            height: 15,
+          ),
+          Text(
+            '''
+AvatarConnex requires video consent and ID validation for a comprehensive verification process to ensure the authenticity and safety for influencers, and helps prevent misuse of the platform. Your information will be securely uploaded and is only used for verification purposes.''',
+            style: size14W400(
+              textColor: Colors.white,
+              lineHeight: 1.29,
+              letterSpacing: 0.28,
+            ),
+          ),
+          const SizedBox(
+            height: 15,
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 16,
+            ),
+            decoration: BoxDecoration(
+              color: ColorConst.cardBgColor,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Provide Consent',
+                  style: size18W700(
+                    textColor: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Text(
+                  '''
+Please press record and read the following consent agreement statement:''',
+                  style: size14W400(
+                    textColor: Colors.white,
+                    lineHeight: 1.29,
+                    letterSpacing: 0.28,
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Text(
+                  '''
+“I, [state name], hereby consent and allow AvatarConnex and HeyGen to use video footage of me, along with other information about me, to build an avatar for use on the AvatarConnex platform.”''',
+                  style: size14W400(
+                    textColor: Colors.white,
+                    lineHeight: 1.29,
+                    letterSpacing: 0.28,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                // Container(
+                //   width: double.infinity,
+                //   decoration: BoxDecoration(
+                //     borderRadius: BorderRadius.circular(12),
+                //   ),
+                //   child: ClipRRect(
+                //     child: Image.asset(ImageConst.demoVideo),
+                //   ),
+                // ),
+                Container(
+                  width: double.infinity,
+                  height: MediaQuery.sizeOf(context).width * 0.99,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.black,
+                  ),
+                  child: state.isRecordingStop &&
+                          state.videoPlayerController != null
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: AspectRatio(
+                            aspectRatio:
+                                state.videoPlayerController!.value.aspectRatio,
+                            child: VideoPlayer(state.videoPlayerController!),
+                          ),
+                        )
+                      : vm.controller != null &&
+                              vm.controller!.value.isInitialized
+                          ? ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: CameraPreview(vm.controller!),
+                            )
+                          : const Center(child: CircularProgressIndicator()),
+                ),
+
+                const SizedBox(
+                  height: 20,
+                ),
+                if (!state.isRecording && state.isRecordingStop)
+                  GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: vm.cancelAndRetry,
+                    child: Container(
+                      width: double.infinity,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: ColorConst.btnBgColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Cancel & Retry',
+                          style: size18W700(
+                            textColor: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                const SizedBox(
+                  height: 20,
+                ),
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () async {
+                    if (!state.isRecording && !state.isRecordingStop) {
+                      await vm.startRecording();
+                    } else if (!state.isRecording && state.isRecordingStop) {
+                      await vm.stopPalying();
+                      vm.nextSubStep(2);
+                    } else {
+                      await vm.stopRecording();
+                    }
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: ColorConst.btnBgColor,
+                      borderRadius: BorderRadius.circular(8),
+                      gradient: const LinearGradient(
+                        colors: [
+                          ColorConst.gradientColor1,
+                          ColorConst.gradientColor2,
+                        ],
+                      ),
+                    ),
+                    child: Center(
+                      child: Text(
+                        state.isRecording
+                            ? 'Finish Recording'
+                            : state.isRecordingStop
+                                ? 'Save & Continue'
+                                : 'Start Recording',
+                        style: size18W700(
+                          textColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

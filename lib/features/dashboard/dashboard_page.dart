@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/chat_page/chat_page.dart';
+import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_page.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/custom_appbar.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page.dart';
@@ -17,12 +17,14 @@ class DashBoardPage extends ConsumerWidget {
     final dashBoardState = ref.watch(dashboardViewModelProvider);
     const screens = [
       ExplorePage(),
-      ChatPage(),
+      ChatListPage(),
       SearchPage(),
     ];
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
-      appBar: const CustomAppBar(),
+      appBar: const CustomAppBar(
+        canNavigate: true,
+      ),
       body: IndexedStack(
         index: dashBoardState.currentIndex,
         children: screens,
@@ -40,13 +42,13 @@ class DashBoardPage extends ConsumerWidget {
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
               ImageConst.homeBottomUnselectedIcon,
-              height: 24,
+              height: 26,
               colorFilter:
                   const ColorFilter.mode(Colors.white, BlendMode.srcIn),
             ),
             activeIcon: SvgPicture.asset(
               ImageConst.homeBottomSelectedIcon,
-              height: 24,
+              height: 26,
               colorFilter:
                   const ColorFilter.mode(Colors.white, BlendMode.srcIn),
             ),
@@ -60,7 +62,7 @@ class DashBoardPage extends ConsumerWidget {
                   const ColorFilter.mode(Colors.white, BlendMode.srcIn),
             ),
             activeIcon: SvgPicture.asset(
-              ImageConst.chatBottomSelectedIcon,
+              ImageConst.chatBottomSelected1Icon,
               height: 24,
               colorFilter:
                   const ColorFilter.mode(Colors.white, BlendMode.srcIn),

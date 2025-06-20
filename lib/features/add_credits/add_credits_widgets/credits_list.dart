@@ -26,6 +26,9 @@ class CreditsList extends ConsumerWidget {
             behavior: HitTestBehavior.translucent,
             onTap: () {
               ref.read(addCreditsViewModelProvider.notifier).changeIndex(index);
+              ref
+                  .read(addCreditsViewModelProvider.notifier)
+                  .changePage(isChanged: true);
             },
             child: Container(
               decoration: BoxDecoration(

@@ -1,0 +1,181 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/create_my_avatar_pages/create_my_avatar_viewmodel.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:video_player/video_player.dart';
+
+class TrainYourAvatar extends ConsumerStatefulWidget {
+  const TrainYourAvatar({super.key});
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() =>
+      _TrainYourAvatarState();
+}
+
+class _TrainYourAvatarState extends ConsumerState<TrainYourAvatar> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      ref.read(createMyAvatarViewmodelProvider.notifier).initVideoPlayer();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = ref.watch(createMyAvatarViewmodelProvider.notifier);
+    final state = ref.watch(createMyAvatarViewmodelProvider);
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 8,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Train your Avatar',
+            style: size14W700(
+              lineHeight: 1.29,
+              textColor: Colors.white,
+            ),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Text(
+            '''
+Set up your new unique AI Avatar by uploading selfie videos that show how you look, speak, and interact.''',
+            style: size14W400(
+              lineHeight: 1.29,
+              textColor: Colors.white,
+              letterSpacing: 0.42,
+            ),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 16,
+            ),
+            decoration: BoxDecoration(
+              color: ColorConst.cardBgColor,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Example Video',
+                  style: size18W700(
+                    textColor: Colors.white,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                if (state.isVideoInitialized)
+                  Stack(
+                    children: [
+                      SizedBox(
+                        width: viewModel.controller.value.size.width,
+                        height: MediaQuery.sizeOf(context).height * 0.58,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: VideoPlayer(
+                            viewModel.controller,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        top: 0,
+                        child: IconButton(
+                          iconSize: 60,
+                          onPressed: viewModel.startVideo,
+                          icon: Icon(
+                            state.isPlaying
+                                ? Icons.pause_circle
+                                : Icons.play_circle_fill_outlined,
+                            color: Colors.white.withValues(
+                              alpha: 0.5,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  const CircularProgressIndicator(),
+                const SizedBox(
+                  height: 30,
+                ),
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () {
+                    viewModel
+                      ..stopVideo()
+                      ..createAvatarSteps(state.createAvatarStep + 1);
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: ColorConst.btnBgColor,
+                      borderRadius: BorderRadius.circular(8),
+                      gradient: const LinearGradient(
+                        colors: [
+                          ColorConst.gradientColor1,
+                          ColorConst.gradientColor2,
+                        ],
+                      ),
+                    ),
+                    child: Center(
+                      child: Text(
+                        'Continue',
+                        style: size18W700(
+                          textColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () {},
+                  child: Container(
+                    width: double.infinity,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: ColorConst.btnBgColor,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Center(
+                      child: Text(
+                        'Cancel',
+                        style: size18W700(
+                          textColor: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/welcome_dashboard_widgets/getting_start_card_widget.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class WelcomeWidget extends ConsumerWidget {
+  const WelcomeWidget({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
+    final state = ref.watch(creatorsOnboardingViewmodelProvider);
+
+    return Column(
+      children: [
+        const SizedBox(
+          height: 20,
+        ),
+        Text(
+          'Welcome back, Ruby!',
+          style: size32W500(
+            textColor: Colors.white,
+            lineHeight: 1.75,
+            letterSpacing: 0.64,
+          ),
+        ),
+        const SizedBox(
+          height: 20,
+        ),
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(
+            horizontal: 8,
+          ),
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF9557F1),
+                Color(0xFF792CEC),
+              ],
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Getting Started',
+                style: size14W700(
+                  textColor: Colors.white,
+                  lineHeight: 1.29,
+                ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Text(
+                '''
+There are a just a few more additional steps to create your first avatar. ''',
+                style: size14W400(
+                  textColor: Colors.white,
+                  lineHeight: 1.29,
+                  letterSpacing: 0.2,
+                ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              GettingStartCardWidget(
+                title: state.completedSteps.contains(1) ? 'COMPLETE' : 'STEP 1',
+                subtitle: 'Verify your Identity',
+                time: '1-2 Minutes',
+                isCompleted: state.completedSteps.contains(1),
+                stepIndex: 1,
+                onTap: () {
+                  vm
+                    ..goToMainStep(1)
+                    ..nextSubStep(1);
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              GettingStartCardWidget(
+                title: state.completedSteps.contains(2) ? 'COMPLETE' : 'STEP 2',
+                subtitle: '''Upload a short video of yourself speaking''',
+                time: '1-2 Minutes',
+                isCompleted: state.completedSteps.contains(2),
+                stepIndex: 2,
+                onTap: () {
+                  vm
+                    ..goToMainStep(2)
+                    ..nextSubStep(1);
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              GettingStartCardWidget(
+                title: state.completedSteps.contains(3) ? 'COMPLETE' : 'STEP 3',
+                subtitle: '''Answer a few questions about yourself''',
+                time: '5-10 Minutes',
+                isCompleted: state.completedSteps.contains(3),
+                stepIndex: 3,
+                onTap: () {
+                  vm
+                    ..goToMainStep(3)
+                    ..nextSubStep(1);
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              GettingStartCardWidget(
+                title: state.completedSteps.contains(4) ? 'COMPLETE' : 'STEP 4',
+                subtitle: '''Complete an introductory interview''',
+                time: '8-10 Minutes',
+                isCompleted: state.completedSteps.contains(4),
+                stepIndex: 4,
+                onTap: () {
+                  vm
+                    ..goToMainStep(4)
+                    ..nextSubStep(1);
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Container(
+                width: double.infinity,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(
+                    alpha: 0.5,
+                  ),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Center(
+                  child: Text(
+                    'Create My Avatar',
+                    style: size18W700(
+                      textColor: ColorConst.labelColor,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

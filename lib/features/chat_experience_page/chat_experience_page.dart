@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page_widget/gradient_border_card.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+
+class ChatExperiencePage extends ConsumerWidget {
+  const ChatExperiencePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.watch(chatExperienceViewModelProvider.notifier);
+    return Scaffold(
+      backgroundColor: ColorConst.appBgColor,
+      appBar: AppBar(
+        backgroundColor: ColorConst.appBgColor,
+        leading: IconButton(
+          onPressed: () {
+            context.pop();
+          },
+          icon: SvgPicture.asset(
+            ImageConst.arrowBack,
+            height: 22,
+            width: 22,
+          ),
+        ),
+        centerTitle: true,
+        title: SvgPicture.asset(
+          ImageConst.appBarLogo,
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(
+              'Done',
+              style: size14W700(
+                textColor: ColorConst.lineBgColor,
+                letterSpacing: 0.2,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: 10,
+          horizontal: 16,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(
+              height: 10,
+            ),
+            SvgPicture.asset(ImageConst.chatExperienceIcon),
+            const SizedBox(
+              height: 30,
+            ),
+            Text(
+              '''
+You can customize your chat experience to receive your favorite kind of replies from avatars when messaging.''',
+              style: size14W400(
+                textColor: Colors.white,
+                lineHeight: 1.29,
+                letterSpacing: 0.2,
+              ),
+            ),
+            const SizedBox(
+              height: 30,
+            ),
+            Text(
+              'Choose an Experience',
+              style: size14W700(
+                textColor: ColorConst.gradientColor1,
+                lineHeight: 1.29,
+              ),
+            ),
+            const SizedBox(
+              height: 8,
+            ),
+            GradientBorderCard(
+              icon: ImageConst.chatBottomUnselectedIcon,
+              title: 'Default',
+              subTitle: '''
+Avatars will reply with a mix of text, audio, and video messages and allow you to choose which to accept.''',
+              onTap: () => vm.changeIndex(1),
+            ),
+            GradientBorderCard(
+              icon: ImageConst.graphicEqIcon,
+              title: 'Audio Replies',
+              subTitle: '''
+Avatars will prioritize audio message replies when chatting with you.''',
+              index: 2,
+              onTap: () => vm.changeIndex(2),
+            ),
+            GradientBorderCard(
+              icon: ImageConst.playCircleIcon,
+              title: 'Video Replies',
+              subTitle: '''
+Avatars will prioritize video message replies when chatting with you.''',
+              index: 3,
+              onTap: () => vm.changeIndex(3),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

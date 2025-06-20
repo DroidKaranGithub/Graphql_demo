@@ -8,8 +8,11 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const CustomAppBar({super.key});
-
+  const CustomAppBar({
+    this.canNavigate,
+    super.key,
+  });
+  final bool? canNavigate;
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
@@ -19,9 +22,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: ColorConst.appBgColor, // Dark background
       elevation: 0,
       titleSpacing: 0,
-      leading: const Padding(
-        padding: EdgeInsets.all(8),
-        child: GradientBorderAvatar(), // Custom avatar widget
+      leading: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () {
+          if (canNavigate != null) {
+            context.push(RoutePath.accountMenuPage);
+          }
+        },
+        child: const Padding(
+          padding: EdgeInsets.all(8),
+          child: GradientBorderAvatar(), // Custom avatar widget
+        ),
       ),
       centerTitle: true,
       title: SvgPicture.asset(

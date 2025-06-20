@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/credits_list.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/payment_methods_list.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/slider_confirm_button.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -19,41 +19,171 @@ class AddCreditsPage extends ConsumerWidget {
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
-        leading: IconButton(
-          icon: SvgPicture.asset(ImageConst.arrowBack),
-          onPressed: () {
-            ref.read(addCreditsViewModelProvider.notifier).changeIndex(-1);
-            Navigator.of(context).pop();
-          },
+        automaticallyImplyLeading: false,
+        // leading: IconButton(
+        //   icon: SvgPicture.asset(ImageConst.arrowBack),
+        //   onPressed: () {
+
+        //   },
+        // ),
+        // title: SvgPicture.asset(ImageConst.addCreditsLogo),
+        title: Text(
+          'Add Credits',
+          style: size18W700(
+            textColor: Colors.white,
+          ),
         ),
-        title: SvgPicture.asset(ImageConst.addCreditsLogo),
+        actions: [
+          IconButton(
+            onPressed: () {
+              ref.read(addCreditsViewModelProvider.notifier).changeIndex(-1);
+              Navigator.of(context).pop();
+            },
+            icon: const Icon(
+              Icons.close_rounded,
+              color: Colors.white,
+            ),
+          ),
+        ],
         centerTitle: true,
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (vm.isPaymentMethodPage == false)
-              const CreditsList()
-            else
-              const PaymentMethodsList(),
-            if (vm.isPaymentMethodPage == false)
-              CustomButtonWithGradient(
-                text: vm.selectedIndex == -1 ? 'Buy Credits' : 'Payment Method',
-                onPressed: () {
-                  ref
-                      .read(addCreditsViewModelProvider.notifier)
-                      .changePage(isChanged: true);
-                },
-                useGradient: vm.selectedIndex != -1,
-              )
-            else
-              SlideConfirmButton(
-                confirmedText: 'Continue',
-                initialText: r'$19.99',
-                onConfirm: () {},
+      body: Column(
+        children: [
+          Divider(
+            color: Colors.white.withValues(
+              alpha: 0.15,
+            ),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Text(
+            'What you can do with credits',
+            style: size20W700(),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SvgPicture.asset(
+                    ImageConst.starsColorIcon,
+                  ),
+                  const SizedBox(
+                    width: 4,
+                  ),
+                  Text(
+                    '40',
+                    style: size14W700(
+                      lineHeight: 1.29,
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 5,
+                  ),
+                  Text(
+                    'Avatar Video Reply',
+                    style: size14W400(
+                      textColor: Colors.white.withValues(alpha: 0.70),
+                      lineHeight: 2.29,
+                      letterSpacing: 0.28,
+                    ),
+                  ),
+                ],
               ),
-          ],
-        ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SvgPicture.asset(
+                    ImageConst.starsColorIcon,
+                  ),
+                  const SizedBox(
+                    width: 4,
+                  ),
+                  Text(
+                    '20',
+                    style: size14W700(
+                      lineHeight: 1.29,
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 5,
+                  ),
+                  Text(
+                    'Avatar Audio Reply',
+                    style: size14W400(
+                      textColor: Colors.white.withValues(alpha: 0.70),
+                      lineHeight: 2.29,
+                      letterSpacing: 0.28,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SvgPicture.asset(
+                    ImageConst.starsColorIcon,
+                  ),
+                  const SizedBox(
+                    width: 4,
+                  ),
+                  Text(
+                    '0  ',
+                    style: size14W700(
+                      lineHeight: 1.29,
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 5,
+                  ),
+                  Text(
+                    'Avatar Text Reply',
+                    style: size14W400(
+                      textColor: Colors.white.withValues(alpha: 0.70),
+                      lineHeight: 2.29,
+                      letterSpacing: 0.28,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Divider(
+            color: Colors.white.withValues(
+              alpha: 0.15,
+            ),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          if (vm.isPaymentMethodPage == false)
+            const CreditsList()
+          else
+            const PaymentMethodsList(),
+          // if (vm.isPaymentMethodPage == false)
+          //   CustomButtonWithGradient(
+          //     text: vm.selectedIndex == -1 ? 'Buy Credits' : 
+          //'Payment Method',
+          //     onPressed: () {
+          //       ref
+          //           .read(addCreditsViewModelProvider.notifier)
+          //           .changePage(isChanged: true);
+          //     },
+          //     useGradient: vm.selectedIndex != -1,
+          //   )
+          // else
+          if (vm.isPaymentMethodPage == true)
+            SlideConfirmButton(
+              confirmedText: 'Continue',
+              initialText: r'$19.99',
+              onConfirm: () {},
+            ),
+        ],
       ),
     );
   }
