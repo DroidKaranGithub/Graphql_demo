@@ -6,6 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a Flutter application called Avatar Connex - a social/content creation platform with avatar-based interactions. The app supports iOS, Android, Web, and Windows platforms.
 
+## Additional Documentation
+
+For more detailed information, please refer to:
+- **[Architecture Documentation](./ai-context/ARCHITECTURE.md)**: Comprehensive architecture overview, patterns, and design decisions
+- **[Coding Guidelines](./ai-context/CODING-GUIDELINES.md)**: Detailed coding standards, conventions, and best practices
+
 ## Key Development Commands
 
 ### Running the Application
@@ -51,25 +57,11 @@ flutter analyze
 flutter gen-l10n --arb-dir="lib/l10n/arb"
 ```
 
-## Architecture
+## Architecture Summary
 
-The codebase follows **clean architecture** with **MVVM pattern** using Riverpod/StateNotifier:
+The codebase follows **clean architecture** with **MVVM pattern** using Riverpod/StateNotifier. Each feature is self-contained with View (Page), ViewModel (StateNotifier), State (Immutable), and Widgets.
 
-```
-/lib/
-├── features/           # Feature modules (main business logic)
-│   └── [feature_name]/
-│       ├── [feature]_page.dart         # View
-│       ├── [feature]_viewmodel.dart    # ViewModel (extends StateNotifier)
-│       ├── [feature]_state.dart        # State class
-│       └── widgets/                    # Feature-specific widgets
-├── repositories/       # Repository pattern for data operations
-├── models/            # Data models
-├── components/        # Reusable UI components
-├── router/           # Navigation (go_router)
-├── services/         # External services (Descope auth)
-└── utils/            # Constants and utilities
-```
+For detailed architecture information, see [Architecture Documentation](./ai-context/ARCHITECTURE.md).
 
 ## Key Technologies
 
@@ -82,28 +74,13 @@ The codebase follows **clean architecture** with **MVVM pattern** using Riverpod
 
 ## Important Patterns
 
-### 1. State Management Pattern
-ViewModels extend `StateNotifier` and emit state objects:
-```dart
-class FeatureViewModel extends StateNotifier<FeatureState> {
-  FeatureViewModel() : super(const FeatureState());
-}
-```
+Key patterns used in the codebase:
+1. **State Management**: ViewModels extend `StateNotifier` with immutable state
+2. **Repository Pattern**: Abstract interfaces with concrete implementations
+3. **Feature Structure**: Self-contained modules with clear separation of concerns
+4. **Dependency Injection**: Riverpod providers for all dependencies
 
-### 2. Repository Pattern
-Abstract repositories define contracts, implementations handle data:
-```dart
-abstract class AuthRepository {
-  // Contract methods
-}
-
-class AuthRepositoryImpl implements AuthRepository {
-  // Implementation
-}
-```
-
-### 3. Feature Structure
-Each feature is self-contained with clear separation of concerns.
+For detailed patterns and examples, see [Coding Guidelines](./ai-context/CODING-GUIDELINES.md).
 
 ## Key Features
 
@@ -114,7 +91,7 @@ Each feature is self-contained with clear separation of concerns.
 - **Subscription System**: Credits and payment processing
 - **Internationalization**: Multi-language support (EN/ES)
 
-## Development Guidelines
+## Quick Development Guidelines
 
 1. **Follow existing patterns**: Check neighboring files for conventions
 2. **State management**: Use Riverpod providers and StateNotifier
@@ -122,6 +99,8 @@ Each feature is self-contained with clear separation of concerns.
 4. **Code style**: Follow Very Good Analysis rules (80 char line limit)
 5. **Testing**: Write tests for new features in appropriate test directories
 6. **Localization**: Add new strings to app_en.arb and app_es.arb
+
+For comprehensive guidelines, see [Coding Guidelines](./ai-context/CODING-GUIDELINES.md).
 
 ## Common Tasks
 
@@ -140,10 +119,26 @@ Each feature is self-contained with clear separation of concerns.
 - VSCode launch configurations are pre-configured for all flavors
 - Use the appropriate flavor when debugging
 
-## Notes
+## Important Notes
 
 - The app uses Very Good CLI conventions
 - Maintain the 80-character line limit
 - Always use trailing commas for better formatting
-- Avoid using BuildContext across async gaps
+- Avoid using BuildContext across async gaps (use `context.mounted` check)
 - Never expose or log sensitive information
+- Current linting issues are mostly formatting-related (line length, trailing commas)
+
+## Testing Infrastructure
+
+- Unit tests use Mocktail for mocking
+- Test files mirror source structure
+- Run tests with coverage: `flutter test --coverage --test-randomize-ordering-seed random`
+- Test helpers available in `/test/helpers/`
+
+## Known Issues
+
+- 43 analysis warnings (mostly style/formatting)
+- Some deprecated API usage warnings
+- BuildContext usage across async gaps in some files
+
+For complete architecture and coding standards, refer to the documentation in the `ai-context/` directory.
