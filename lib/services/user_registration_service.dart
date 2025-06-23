@@ -16,7 +16,7 @@ class UserRegistrationService {
     required String sessionJwt,
   }) async {
     const mutation = r'''
-      mutation RegisterUser($input: RegisterUserDto!) {
+      mutation RegisterUser($input: RegisterUserInput!) {
         registerUser(input: $input) {
           success
           message
@@ -54,7 +54,8 @@ class UserRegistrationService {
 
       final data = response.data;
       if (data != null && data['data'] != null) {
-        final registerUserResponse = data['data']['registerUser'] as Map<String, dynamic>;
+        final registerUserResponse =
+            data['data']['registerUser'] as Map<String, dynamic>;
         return registerUserResponse;
       }
 
@@ -82,7 +83,8 @@ class UserRegistrationService {
   }
 }
 
-final userRegistrationServiceProvider = Provider<UserRegistrationService>((ref) {
+final userRegistrationServiceProvider =
+    Provider<UserRegistrationService>((ref) {
   final dio = ref.watch(graphqlDioProvider);
   return UserRegistrationService(dio);
 });

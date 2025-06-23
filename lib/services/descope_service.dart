@@ -36,22 +36,27 @@ class DescopeService {
       debugPrint('Success during Descope flow session: ${session.sessionJwt}');
       Descope.sessionManager.manageSession(session);
 
-      if (authResponse.isFirstAuthentication && authResponse.user.email != null) {
-        debugPrint('New user detected, registering: ${authResponse.user.email}');
-        
-        final registrationResult = await _userRegistrationRepository.registerDescopeUser(
+      if (authResponse.isFirstAuthentication &&
+          authResponse.user.email != null) {
+        debugPrint(
+            'New user detected, registering: ${authResponse.user.email}');
+
+        final registrationResult =
+            await _userRegistrationRepository.registerDescopeUser(
           descopeUser: authResponse.user,
           isFirstAuthentication: authResponse.isFirstAuthentication,
           sessionJwt: session.sessionJwt,
         );
-        
+
         if (registrationResult['success'] == true) {
-          debugPrint('User registered successfully: ${registrationResult['user']}');
+          debugPrint(
+              'User registered successfully: ${registrationResult['user']}');
         } else {
           debugPrint('Registration failed: ${registrationResult['message']}');
         }
       }
 
+      // TODO: need to hande regiser api failed
       if (context.mounted) {
         if (authResponse.isFirstAuthentication) {
           context.go(RoutePath.dashBoard);
@@ -84,6 +89,7 @@ class DescopeService {
 }
 
 final descopeServiceProvider = Provider<DescopeService>((ref) {
-  final userRegistrationRepository = ref.watch(userRegistrationRepositoryProvider);
+  final userRegistrationRepository =
+      ref.watch(userRegistrationRepositoryProvider);
   return DescopeService(userRegistrationRepository);
 });
