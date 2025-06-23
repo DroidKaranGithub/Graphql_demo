@@ -476,3 +476,8 @@ Before submitting PR, ensure:
 - [ ] Code is formatted (80 char limit)
 - [ ] Trailing commas are used
 - [ ] No sensitive data is exposed
+
+## Related Documentation
+
+- **[Architecture Documentation](./ARCHITECTURE.md)**: System design and patterns
+- **[CLAUDE.md](../CLAUDE.md)**: Quick reference guide

@@ -8,7 +8,7 @@ This is a Flutter application called Avatar Connex - a social/content creation p
 
 ## Additional Documentation
 
-For more detailed information, please refer to:
+For detailed information, see the `ai-context/` directory:
 - **[Architecture Documentation](./ai-context/ARCHITECTURE.md)**: Comprehensive architecture overview, patterns, and design decisions
 - **[Coding Guidelines](./ai-context/CODING-GUIDELINES.md)**: Detailed coding standards, conventions, and best practices
 

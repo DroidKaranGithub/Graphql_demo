@@ -249,3 +249,8 @@ Dependency injection through Riverpod
 3. **Error Reporting**: Integrate crash reporting service
 4. **Performance Monitoring**: Add performance tracking
 5. **Modularization**: Consider breaking into packages for large features
+
+## Related Documentation
+
+- **[Coding Guidelines](./CODING-GUIDELINES.md)**: Detailed coding standards and best practices
+- **[CLAUDE.md](../CLAUDE.md)**: Quick reference guide for development

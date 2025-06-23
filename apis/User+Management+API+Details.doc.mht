@@ -1,0 +1,933 @@
+Message-ID: <72061222.231.1750588161670@4a491b801ff2>
+Subject: Exported From Confluence
+MIME-Version: 1.0
+Content-Type: multipart/related; 
+	boundary="----=_Part_230_2138599674.1750588161669"
+
+------=_Part_230_2138599674.1750588161669
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///C:/exported.html
+
+<html xmlns:o=3D'urn:schemas-microsoft-com:office:office'
+      xmlns:w=3D'urn:schemas-microsoft-com:office:word'
+      xmlns:v=3D'urn:schemas-microsoft-com:vml'
+      xmlns=3D'urn:w3-org-ns:HTML'>
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+    <title>User Management API Details</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:TargetScreenSize>1024x640</o:TargetScreenSize>
+            <o:PixelsPerInch>72</o:PixelsPerInch>
+            <o:AllowPNG/>
+        </o:OfficeDocumentSettings>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+                <!--
+        @page Section1 {
+            size: 8.5in 11.0in;
+            margin: 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+        }
+
+        table {
+            border: solid 1px;
+            border-collapse: collapse;
+        }
+
+        table td, table th {
+            border: solid 1px;
+            padding: 5px;
+        }
+
+        td {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-after: avoid;
+        }
+
+        div.Section1 {
+            page: Section1;
+        }
+
+        /* Confluence print stylesheet. Common to all themes for print medi=
+a */
+/* Full of !important until we improve batching for print CSS */
+
+@media print {
+    #main {
+        padding-bottom: 1em !important; /* The default padding of 6em is to=
+o much for printouts */
+    }
+
+    body {
+        font: var(--ds-font-body-small, Arial, Helvetica, FreeSans, sans-se=
+rif);
+    }
+
+    body, #full-height-container, #main, #page, #content, .has-personal-sid=
+ebar #content {
+        background: var(--ds-surface, #fff) !important;
+        color: var(--ds-text, #000) !important;
+        border: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    a, a:link, a:visited, a:focus, a:hover, a:active {
+        color: var(--ds-text, #000);
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content h5,
+    #content h6 {
+        page-break-after: avoid;
+    }
+
+    pre {
+        font: var(--ds-font-code, Monaco, "Courier New", monospace);
+    }
+
+    #header,
+    .aui-header-inner,
+    #navigation,
+    #sidebar,
+    .sidebar,
+    #personal-info-sidebar,
+    .ia-fixed-sidebar,
+    .page-actions,
+    .navmenu,
+    .ajs-menu-bar,
+    .noprint,
+    .inline-control-link,
+    .inline-control-link a,
+    a.show-labels-editor,
+    .global-comment-actions,
+    .comment-actions,
+    .quick-comment-container,
+    #addcomment {
+        display: none !important;
+    }
+
+    /* CONF-28544 cannot print multiple pages in IE */
+    #splitter-content {
+        position: relative !important;
+    }
+
+    .comment .date::before {
+        content: none !important; /* remove middot for print view */
+    }
+
+    h1.pagetitle img {
+        height: auto;
+        width: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    #footer {
+        position: relative !important; /* CONF-17506 Place the footer at en=
+d of the content */
+        margin: 0;
+        padding: 0;
+        background: none;
+        clear: both;
+    }
+
+    #poweredby {
+        border-top: none;
+        background: none;
+    }
+
+    #poweredby li.print-only {
+        display: list-item;
+        font-style: italic;
+    }
+
+    #poweredby li.noprint {
+        display: none;
+    }
+
+    /* no width controls in print */
+    .wiki-content .table-wrap,
+    .wiki-content p,
+    .panel .codeContent,
+    .panel .codeContent pre,
+    .image-wrap {
+        overflow: visible !important;
+    }
+
+    /* TODO - should this work? */
+    #children-section,
+    #comments-section .comment,
+    #comments-section .comment .comment-body,
+    #comments-section .comment .comment-content,
+    #comments-section .comment p {
+        page-break-inside: avoid;
+    }
+
+    #page-children a {
+        text-decoration: none;
+    }
+
+    /**
+     hide twixies
+
+     the specificity here is a hack because print styles
+     are getting loaded before the base styles. */
+    #comments-section.pageSection .section-header,
+    #comments-section.pageSection .section-title,
+    #children-section.pageSection .section-header,
+    #children-section.pageSection .section-title,
+    .children-show-hide {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .children-show-hide.icon {
+        display: none;
+    }
+
+    /* personal sidebar */
+    .has-personal-sidebar #content {
+        margin-right: 0px;
+    }
+
+    .has-personal-sidebar #content .pageSection {
+        margin-right: 0px;
+    }
+
+    .no-print, .no-print * {
+        display: none !important;
+    }
+}
+-->
+    </style>
+</head>
+<body>
+    <h1>User Management API Details</h1>
+    <div class=3D"Section1">
+        <style type=3D"text/css">/*<![CDATA[*/
+div.rbtoc1750588161592 {padding: 0px;}
+div.rbtoc1750588161592 ul {list-style: none;margin-left: 0px;}
+div.rbtoc1750588161592 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style>
+<div class=3D"toc-macro rbtoc1750588161592">
+<ul class=3D"toc-indentation">
+<li><a href=3D"#UserManagementAPIDetails-=F0=9F=93=8CUserManagementAPI(Grap=
+hQL)">=F0=9F=93=8C User Management API (GraphQL)</a>
+<ul class=3D"toc-indentation">
+<li><a href=3D"#UserManagementAPIDetails-=F0=9F=A7=A0Queries">=F0=9F=A7=A0 =
+Queries</a>
+<ul class=3D"toc-indentation">
+<li><a href=3D"#UserManagementAPIDetails-GetFan">Get Fan</a></li>
+<li><a href=3D"#UserManagementAPIDetails-GetFans">Get Fans</a></li>
+<li><a href=3D"#UserManagementAPIDetails-GetInfluencer">Get Influencer</a><=
+/li>
+<li><a href=3D"#UserManagementAPIDetails-GetInfluencers">Get Influencers</a=
+></li>
+<li><a href=3D"#UserManagementAPIDetails-GetAgency">Get Agency</a></li>
+<li><a href=3D"#UserManagementAPIDetails-GetOnboardingProgress">Get Onboard=
+ing Progress</a></li>
+<li><a href=3D"#UserManagementAPIDetails-GetUserInterests">Get User Interes=
+ts</a></li>
+<li><a href=3D"#UserManagementAPIDetails-GetActiveUserDevices">Get Active U=
+ser Devices</a></li>
+<li><a href=3D"#UserManagementAPIDetails-GetPopularInfluencers">Get Popular=
+ Influencers</a></li>
+<li><a href=3D"#UserManagementAPIDetails-SearchUser">Search User</a></li>
+</ul></li>
+<li><a href=3D"#UserManagementAPIDetails-=F0=9F=A7=A9Mutations">=F0=9F=A7=
+=A9 Mutations</a>
+<ul class=3D"toc-indentation">
+<li><a href=3D"#UserManagementAPIDetails-RegisterUser">Register User</a></l=
+i>
+<li><a href=3D"#UserManagementAPIDetails-RegisterFan">Register Fan</a></li>
+<li><a href=3D"#UserManagementAPIDetails-RegisterInfluencer">Register Influ=
+encer</a></li>
+<li><a href=3D"#UserManagementAPIDetails-RegisterAgency">Register Agency</a=
+></li>
+<li><a href=3D"#UserManagementAPIDetails-RegisterAdmin">Register Admin</a><=
+/li>
+<li><a href=3D"#UserManagementAPIDetails-UpdateFan">Update Fan</a></li>
+<li><a href=3D"#UserManagementAPIDetails-DeleteFan">Delete Fan</a></li>
+<li><a href=3D"#UserManagementAPIDetails-UpdateInfluencer">Update Influence=
+r</a></li>
+<li><a href=3D"#UserManagementAPIDetails-DeleteInfluencer">Delete Influence=
+r</a></li>
+<li><a href=3D"#UserManagementAPIDetails-UpdateAgency">Update Agency</a></l=
+i>
+<li><a href=3D"#UserManagementAPIDetails-DeleteAgency">Delete Agency</a></l=
+i>
+<li><a href=3D"#UserManagementAPIDetails-SubmitStep3">Submit Step 3</a></li=
+>
+<li><a href=3D"#UserManagementAPIDetails-SubmitStep4">Submit Step 4</a></li=
+>
+<li><a href=3D"#UserManagementAPIDetails-UpdateUserInterests">Update User I=
+nterests</a></li>
+<li><a href=3D"#UserManagementAPIDetails-RegisterUserDevice">Register User =
+Device</a></li>
+<li><a href=3D"#UserManagementAPIDetails-LikeanInfluencer">Like an Influenc=
+er</a></li>
+<li><a href=3D"#UserManagementAPIDetails-UnlikeanInfluencer">Unlike an Infl=
+uencer</a></li>
+<li><a href=3D"#UserManagementAPIDetails-QueryLikedInfluencers">Query Liked=
+ Influencers</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+<h2 id=3D"UserManagementAPIDetails-=F0=9F=93=8CUserManagementAPI(GraphQL)">=
+=F0=9F=93=8C User Management API (GraphQL)</h2>
+<h3 id=3D"UserManagementAPIDetails-=F0=9F=A7=A0Queries">=F0=9F=A7=A0 Querie=
+s</h3>
+<h4 id=3D"UserManagementAPIDetails-GetFan">Get Fan</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etFan {
+  getFan(id: "df8dc9a7-d94b-49e5-9854-3ba05adcd27c") {
+    id
+    name
+    username
+    user {
+      firstName
+      email
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetFans">Get Fans</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etFans {
+  getFans(pagination: { page: 1, limit: 10 }) {
+    id
+    name
+    username
+    status
+    user {
+      id
+      firstName
+      lastName
+      email
+    }
+    createdAt
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetInfluencer">Get Influencer</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etInfluencer {
+  getInfluencer(id: "influencer-id-here") {
+    id
+    firstName
+    lastName
+    username
+    displayName
+    isVerified
+    user {
+      email
+    }
+    categories {
+      id
+      name
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetInfluencers">Get Influencers</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etInfluencers {
+  getInfluencers(pagination: { page: 1, limit: 10 }) {
+    id
+    firstName
+    lastName
+    username
+    displayName
+    isVerified
+    status
+    user {
+      id
+      firstName
+      lastName
+      email
+    }
+    agencyId
+    agency {
+      id
+      name
+    }
+    createdAt
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetAgency">Get Agency</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etAgency {
+  getAgency(id: "agency-id-here") {
+    id
+    name
+    description
+    user {
+      email
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetOnboardingProgress">Get Onboarding Pr=
+ogress</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etOnboardingProgress {
+  getOnboardingProgress(userId: "user-uuid-here") {
+    success
+    message
+    progress {
+      influencerId
+      currentStep
+      status
+      completedSteps
+      totalSteps
+      completionPercentage
+      lastCompletedAt
+      questionnaireAnswers {
+        id
+        questionId
+        answer
+        createdAt
+      }
+      interviewSessions {
+        id
+        interviewChatId
+      }
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetUserInterests">Get User Interests</h4=
+>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etUserInterests {
+  getUserInterests {
+    id
+    name
+    description
+    cms_category_id
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetActiveUserDevices">Get Active User De=
+vices</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query G=
+etActiveUserDevices {
+  getUserDevices(active: true) {
+    success
+    message
+    devices {
+      id
+      userId
+      deviceId
+      deviceType
+      status
+      createdAt
+      updatedAt
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-GetPopularInfluencers">Get Popular Influ=
+encers</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query {
+  popularInfluencers(limit: 10) {
+    id
+    firstName
+    lastName
+    username
+    displayName
+    profilePicture
+    isVerified
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-SearchUser">Search User</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">{
+  searchUser(
+    criteria: {
+      operator: "OR"
+      subCriteria: [
+        { operator: "CONTAINS", field: "firstName", value: "jo" }
+      ]
+    }
+  ) {
+    id
+    email
+    createdAt
+    status
+    phoneNumber
+    fullName
+    lastName
+    firstName
+    userType
+  }
+}
+</pre>
+</div>
+</div>
+<hr>
+<h3 id=3D"UserManagementAPIDetails-=F0=9F=A7=A9Mutations">=F0=9F=A7=A9 Muta=
+tions</h3>
+<h4 id=3D"UserManagementAPIDetails-RegisterUser">Register User</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n {
+  registerUser(
+    input: {
+      firstName: "John"
+      lastName: "Doe"
+      email: "john.doe@example12.com"
+      userType: FAN
+      phoneNumber: "+1234567890"
+    }
+  ) {
+    success
+    message
+    user {
+      id
+      fullName
+      email
+      profileImageTimestamp
+      profileImagePath
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-RegisterFan">Register Fan</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n RegisterFan {
+  registerUser(input: {
+    firstName: "John"
+    lastName: "Doe"
+    email: "fan@example.com"
+    userType: FAN
+    fanProfile: {
+      name: "John Doe"
+      username: "johndoe"
+    }
+  }) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-RegisterInfluencer">Register Influencer<=
+/h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n RegisterInfluencer {
+  registerUser(input: {
+    firstName: "Jane"
+    lastName: "Smith"
+    email: "influencer@example.com"
+    userType: INFLUENCER
+    influencerProfile: {
+      firstName: "Jane"
+      lastName: "Smith"
+      username: "janesmith"
+      displayName: "Jane Smith"
+      profilePicture: "https://example.com/profile.jpg"
+      bio: "I'm an influencer"
+    }
+  }) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-RegisterAgency">Register Agency</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n RegisterAgency {
+  registerUser(input: {
+    firstName: "Agency"
+    lastName: "Account"
+    email: "agency@example.com"
+    userType: AGENCY
+    agencyProfile: {
+      name: "Talent Agency"
+      description: "We represent top influencers"
+      logo: "https://example.com/logo.jpg"
+      contactInfo: {}
+    }
+  }) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-RegisterAdmin">Register Admin</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n RegisterAdmin {
+  registerAdmin(input: {
+    firstName: "Admin"
+    lastName: "User"
+    email: "admin@example.com"
+    userType: ADMIN
+    adminProfile: {
+      role: ADMIN
+      permissions: ["MANAGE_USERS", "VIEW_REPORTS"]
+    }
+  }) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-UpdateFan">Update Fan</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n UpdateFan {
+  updateFan(id: "fan-id-here", input: {
+    name: "John Updated"
+    username: "john_updated"
+  }) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-DeleteFan">Delete Fan</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n SoftDeleteFan {
+  deleteFan(id: "fan-id-here", softDelete: true) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-UpdateInfluencer">Update Influencer</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n UpdateInfluencer {
+  updateInfluencer(id: "influencer-id-here", input: {
+    displayName: "Jane Updated"
+    bio: "Updated bio"
+    categoryIds: ["category-id-uuid"]
+  }) {
+    success
+    message
+    influencer {
+      id
+      displayName
+      bio
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-DeleteInfluencer">Delete Influencer</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n SoftDeleteInfluencer {
+  deleteInfluencer(id: "influencer-id-here", softDelete: true) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-UpdateAgency">Update Agency</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n UpdateAgency {
+  updateAgency(id: "agency-id-here", input: {
+    name: "Updated Agency Name"
+    description: "Updated description"
+  }) {
+    success
+    message
+    agency {
+      id
+      name
+      description
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-DeleteAgency">Delete Agency</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n SoftDeleteAgency {
+  deleteAgency(id: "agency-id-here", softDelete: true) {
+    success
+    message
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-SubmitStep3">Submit Step 3</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n SubmitStepThree {
+  submitStepThree(input: {
+    userId: "user-uuid"
+    answers: [
+      "Answer to question 1",
+      "Answer to question 2",
+      "Answer to question 3",
+      "Answer to question 4",
+      "Answer to question 5"
+    ]
+  }) {
+    success
+    message
+    statusCode
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-SubmitStep4">Submit Step 4</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n SubmitStepFour {
+  submitStepFour(input: {
+    userId: "user-uuid-here"
+    chatId: "chat_session_abc123_interview_xyz789"
+  }) {
+    success
+    message
+    statusCode
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-UpdateUserInterests">Update User Interes=
+ts</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n UpdateUserInterests {
+  updateUserInterests(input: {
+    interests: [
+      { cms_category_id: "cms_id_here" },
+      { cms_category_id: "cms_id_here" },
+      { cms_category_id: "cms_id_here" }
+    ]
+  }) {
+    success
+    message
+    user {
+      id
+      firstName
+      lastName
+      interests {
+        id
+        name
+        description
+        cms_category_id
+      }
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-RegisterUserDevice">Register User Device=
+</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n RegisterUserDevice {
+  registerUserDevice(
+    deviceId: "deviceId-here"
+    deviceType: Device-Type
+  ) {
+    success
+    message
+    device {
+      id
+      userId
+      deviceId
+      deviceType
+      status
+    }
+  }
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-LikeanInfluencer">Like an Influencer</h4=
+>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n {
+  fanFavouriteInfluencer(userId: "user1", influencerId: "inf1")
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-UnlikeanInfluencer">Unlike an Influencer=
+</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">mutatio=
+n {
+  fanUnFavouriteInfluencer(userId: "user1", influencerId: "inf1")
+}
+</pre>
+</div>
+</div>
+<h4 id=3D"UserManagementAPIDetails-QueryLikedInfluencers">Query Liked Influ=
+encers</h4>
+<div class=3D"code panel pdl" style=3D"border-width: 1px;">
+<div class=3D"codeContent panelContent pdl">
+<pre class=3D"syntaxhighlighter-pre" data-syntaxhighlighter-params=3D"brush=
+: java; gutter: false; theme: Confluence" data-theme=3D"Confluence">query f=
+anFavouriteInfluencers {
+  fanFavouriteInfluencers(userId: "userId") {
+    id
+    userId
+    firstName
+    lastName
+    username
+    displayName
+    phoneNumber
+    profilePicture
+    bio
+    isVerified
+    createdAt
+    updatedAt
+    status
+    revenueSettings
+    agencyId
+  }
+}
+</pre>
+</div>
+</div>
+    </div>
+</body>
+</html>
+------=_Part_230_2138599674.1750588161669--
