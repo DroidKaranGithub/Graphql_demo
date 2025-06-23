@@ -21,6 +21,13 @@ class DescopeService {
 
       final authResponse = await Descope.flow.start(options);
       final session = DescopeSession.fromAuthenticationResponse(authResponse);
+      debugPrint(
+        'Success during Descope: ${authResponse.user.name}',
+      );
+      debugPrint(
+        'Success during Descope: ${authResponse.isFirstAuthentication}',
+      );
+      debugPrint('Success during Descope flow session: ${session.sessionJwt}');
       Descope.sessionManager.manageSession(session);
 
       if (context.mounted) {
