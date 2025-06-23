@@ -32,9 +32,9 @@ class DescopeService {
 
       if (context.mounted) {
         if (authResponse.isFirstAuthentication) {
-          context.go(RoutePath.uploadProfileImage);
+          context.go(RoutePath.dashBoard);
         } else {
-          context.go(RoutePath.welcome);
+          context.go(RoutePath.dashBoard);
         }
       }
     } catch (e) {

@@ -66,7 +66,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final currentPath = state.uri.toString();
 
       if (isLoggedIn && currentPath == RoutePath.onboarding) {
-        return RoutePath.welcome;
+        return RoutePath.dashBoard;
       }
       return null;
     },
