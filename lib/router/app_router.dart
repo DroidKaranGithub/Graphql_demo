@@ -23,6 +23,7 @@ import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_page.
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_page.dart';
 import 'package:flutter_avatar_connex/features/deleted_chat_page/deleted_chats_page.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
+import 'package:flutter_avatar_connex/features/favorites_page/favorites_page.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/my_activity_page/my_activity_page.dart';
@@ -38,8 +39,8 @@ import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_page.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_success_page.dart';
-import 'package:flutter_avatar_connex/features/subscription_page/subscription_page.dart';
-import 'package:flutter_avatar_connex/features/subscription_page/subscription_page_widget/subscription_user_details_page.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_page.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
 import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
@@ -56,8 +57,8 @@ import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.onboarding,
-    // initialLocation: RoutePath.dashBoard,
+    // initialLocation: RoutePath.onboarding,
+    initialLocation: RoutePath.dashBoard,
     // initialLocation: RoutePath.creatorsOnBoardingWelcomePage,
     // initialLocation: RoutePath.creatorsOnDashboardPage,
     redirect: (context, state) {
@@ -193,11 +194,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: RoutePath.subscriptionPage,
-        builder: (context, state) => const SubscriptionPage(),
+        builder: (context, state) => const ManageSubscriptionPage(),
       ),
       GoRoute(
         path: RoutePath.subscriptionUserDetailsPage,
-        builder: (context, state) => SubscriptionUserDetailsPage(
+        builder: (context, state) => ManageSubscriptionUserDetailsPage(
           userData: state.extra! as MockDataList,
         ),
       ),
@@ -276,6 +277,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => ChatLogsChatPage(
           chatDataList: state.extra! as ChatDataList,
         ),
+      ),
+      GoRoute(
+        path: RoutePath.favoritesPage,
+        builder: (context, state) => const FavoritesPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

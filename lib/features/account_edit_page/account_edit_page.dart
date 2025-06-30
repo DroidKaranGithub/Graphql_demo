@@ -27,268 +27,291 @@ class AccountEditPage extends ConsumerWidget {
           ),
         ),
         centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
+        title: Text(
+          'Account Info',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
+          ),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        // Padding(
+        //   padding: const EdgeInsets.all(8),
+        //   child: Text(
+        //     'Done',
+        //     style: size14W700(
+        //       textColor: ColorConst.lineBgColor,
+        //       letterSpacing: 0.2,
+        //     ),
+        //   ),
+        // ),
+        // ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: 20,
+          horizontal: 16,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // SvgPicture.asset(ImageConst.accountIcon),
+            const SizedBox(
+              height: 20,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Stack(
+                  children: [
+                    const AccountEditAvatarBorder(
+                      height: 80,
+                      width: 80,
+                    ),
+                    Positioned(
+                      top: 24,
+                      bottom: 24,
+                      left: 24,
+                      right: 24,
+                      child: SvgPicture.asset(
+                        ImageConst.addAPhotoIcon,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Text(
+              'Username',
               style: size14W700(
-                textColor: ColorConst.lineBgColor,
+                textColor: Colors.white,
+                lineHeight: 1.29,
+              ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            TextField(
+              readOnly: true,
+              controller: TextEditingController(
+                text: '@DaveyJ',
+              ),
+              style: size14W400(
+                textColor: ColorConst.labelColor,
+                lineHeight: 1.28,
+                letterSpacing: 0.2,
+              ),
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 12,
+                ),
+                filled: true,
+                fillColor: Colors.transparent,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.gradientColor1,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.gradientColor1,
+                  ),
+                ),
+                suffixIcon: const Icon(
+                  Icons.check_circle_outline,
+                  color: ColorConst.gradientColor1,
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 3,
+            ),
+            Text(
+              'Your username cannot be changed.',
+              style: size14W400(
+                textColor: Colors.white.withValues(
+                  alpha: 0.5,
+                ),
+                lineHeight: 1.29,
                 letterSpacing: 0.2,
               ),
             ),
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: 10,
-            horizontal: 16,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 10,
+            const SizedBox(
+              height: 30,
+            ),
+            Text(
+              'Display Name',
+              style: size14W700(
+                textColor: Colors.white,
+                lineHeight: 1.29,
               ),
-              SvgPicture.asset(ImageConst.accountIcon),
-              const SizedBox(
-                height: 20,
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            TextField(
+              controller: TextEditingController(
+                text: 'Dave Jones',
               ),
-              Stack(
-                children: [
-                  const AccountEditAvatarBorder(
-                    height: 80,
-                    width: 80,
-                  ),
-                  Positioned(
-                    top: 24,
-                    bottom: 24,
-                    left: 24,
-                    right: 24,
-                    child: SvgPicture.asset(
-                      ImageConst.addAPhotoIcon,
-                    ),
-                  ),
-                ],
+              style: size14W400(
+                textColor: Colors.white,
+                lineHeight: 1.28,
+                letterSpacing: 0.2,
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              Text(
-                'Username',
-                style: size14W700(
-                  textColor: Colors.white,
-                  lineHeight: 1.29,
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 12,
                 ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              TextField(
-                readOnly: true,
-                controller: TextEditingController(
-                  text: '@DaveyJ',
+                filled: true,
+                fillColor: Colors.transparent,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.lineBgColor,
+                  ),
                 ),
-                style: size14W400(
-                  textColor: ColorConst.labelColor,
-                  lineHeight: 1.28,
-                  letterSpacing: 0.2,
-                ),
-                decoration: InputDecoration(
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 16,
-                    horizontal: 12,
-                  ),
-                  filled: true,
-                  fillColor: Colors.transparent,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.gradientColor1,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.gradientColor1,
-                    ),
-                  ),
-                  suffixIcon: const Icon(
-                    Icons.check_circle_outline,
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
                     color: ColorConst.gradientColor1,
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 3,
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Text(
+              'Email',
+              style: size14W700(
+                textColor: Colors.white,
+                lineHeight: 1.29,
               ),
-              Text(
-                'Your username cannot be changed.',
-                style: size14W400(
-                  textColor: Colors.white.withValues(
-                    alpha: 0.5,
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            TextField(
+              controller: TextEditingController(
+                text: 'david@email.com',
+              ),
+              style: size14W400(
+                textColor: Colors.white,
+                lineHeight: 1.28,
+                letterSpacing: 0.2,
+              ),
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 12,
+                ),
+                filled: true,
+                fillColor: Colors.transparent,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.lineBgColor,
                   ),
-                  lineHeight: 1.29,
-                  letterSpacing: 0.2,
                 ),
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              Text(
-                'Display Name',
-                style: size14W700(
-                  textColor: Colors.white,
-                  lineHeight: 1.29,
-                ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              TextField(
-                controller: TextEditingController(
-                  text: 'Dave Jones',
-                ),
-                style: size14W400(
-                  textColor: Colors.white,
-                  lineHeight: 1.28,
-                  letterSpacing: 0.2,
-                ),
-                decoration: InputDecoration(
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 16,
-                    horizontal: 12,
-                  ),
-                  filled: true,
-                  fillColor: Colors.transparent,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.lineBgColor,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.gradientColor1,
-                    ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.gradientColor1,
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 20,
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Text(
+              'Phone Number',
+              style: size14W700(
+                textColor: Colors.white,
+                lineHeight: 1.29,
               ),
-              Text(
-                'Email',
-                style: size14W700(
-                  textColor: Colors.white,
-                  lineHeight: 1.29,
-                ),
+            ),
+            const SizedBox(
+              height: 10,
+            ),
+            TextField(
+              controller: TextEditingController(
+                text: '(123)-555-6789',
               ),
-              const SizedBox(
-                height: 10,
+              style: size14W400(
+                textColor: Colors.white,
+                lineHeight: 1.28,
+                letterSpacing: 0.2,
               ),
-              TextField(
-                controller: TextEditingController(
-                  text: 'david@email.com',
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 12,
                 ),
-                style: size14W400(
-                  textColor: Colors.white,
-                  lineHeight: 1.28,
-                  letterSpacing: 0.2,
-                ),
-                decoration: InputDecoration(
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 16,
-                    horizontal: 12,
-                  ),
-                  filled: true,
-                  fillColor: Colors.transparent,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.lineBgColor,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.gradientColor1,
-                    ),
+                filled: true,
+                fillColor: Colors.transparent,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.lineBgColor,
                   ),
                 ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              Text(
-                'Phone Number',
-                style: size14W700(
-                  textColor: Colors.white,
-                  lineHeight: 1.29,
-                ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              TextField(
-                controller: TextEditingController(
-                  text: '(123)-555-6789',
-                ),
-                style: size14W400(
-                  textColor: Colors.white,
-                  lineHeight: 1.28,
-                  letterSpacing: 0.2,
-                ),
-                decoration: InputDecoration(
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 16,
-                    horizontal: 12,
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.gradientColor1,
                   ),
-                  filled: true,
-                  fillColor: Colors.transparent,
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.lineBgColor,
-                    ),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: ColorConst.gradientColor1,
+                ),
+              ),
+            ),
+            const Spacer(),
+            Container(
+              height: 50,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: ColorConst.btnBgColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Center(
+                child: Text(
+                  'Confirm',
+                  style: size18W700(
+                    textColor: Colors.white.withValues(
+                      alpha: 0.30,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 40,
-              ),
-              Row(
-                children: [
-                  const Icon(
-                    Icons.logout_outlined,
-                    color: ColorConst.logoutIconTextColor,
-                  ),
-                  const SizedBox(
-                    width: 10,
-                  ),
-                  Text(
-                    'Log Out',
-                    style: size14W700(
-                      textColor: ColorConst.logoutIconTextColor,
-                      lineHeight: 1.29,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+            )
+            // Row(
+            //   children: [
+            //     const Icon(
+            //       Icons.logout_outlined,
+            //       color: ColorConst.logoutIconTextColor,
+            //     ),
+            //     const SizedBox(
+            //       width: 10,
+            //     ),
+            //     Text(
+            //       'Log Out',
+            //       style: size14W700(
+            //         textColor: ColorConst.logoutIconTextColor,
+            //         lineHeight: 1.29,
+            //       ),
+            //     ),
+            //   ],
+            // ),
+          ],
         ),
       ),
     );

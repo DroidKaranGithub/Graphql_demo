@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
-import 'package:flutter_avatar_connex/features/subscription_page/subscription_page_widget/transactions_list.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/transactions_list.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -9,8 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class SubscriptionUserDetailsPage extends ConsumerWidget {
-  const SubscriptionUserDetailsPage({
+class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
+  const ManageSubscriptionUserDetailsPage({
     required this.userData,
     super.key,
   });
@@ -33,17 +33,17 @@ class SubscriptionUserDetailsPage extends ConsumerWidget {
           ),
         ),
         centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
         actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
+          TextButton(
+            onPressed: () {},
             child: Text(
-              'Done',
+              'Unsubscribe',
               style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
+                textColor: ColorConst.gradientColor1,
+                letterSpacing: 0.28,
               ),
             ),
           ),
@@ -128,25 +128,25 @@ class SubscriptionUserDetailsPage extends ConsumerWidget {
                     lineHeight: 1.29,
                   ),
                 ),
-                Row(
-                  children: [
-                    Text(
-                      'Date (Newest)',
-                      style: size14W700(
-                        textColor: Colors.white.withValues(alpha: 0.5),
-                        lineHeight: 1.29,
-                      ),
-                    ),
-                    Icon(
-                      Icons.swap_vert,
-                      color: Colors.white.withValues(alpha: 0.5),
-                    ),
-                  ],
-                ),
+                // Row(
+                //   children: [
+                //     Text(
+                //       'Date (Newest)',
+                //       style: size14W700(
+                //         textColor: Colors.white.withValues(alpha: 0.5),
+                //         lineHeight: 1.29,
+                //       ),
+                //     ),
+                //     Icon(
+                //       Icons.swap_vert,
+                //       color: Colors.white.withValues(alpha: 0.5),
+                //     ),
+                //   ],
+                // ),
               ],
             ),
             const SizedBox(
-              height: 20,
+              height: 10,
             ),
             const TransactionsList(),
           ],

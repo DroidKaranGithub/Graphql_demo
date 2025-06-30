@@ -52,4 +52,5 @@ class RoutePath {
   static const String accountMenuPage = '/account-menu-page';
   static const String createMyAvatarPages = '/create-my-avatar-pages';
   static const String chatLogsChatPage = '/chat-logs-chat-page';
+  static const String favoritesPage = '/favorites-page';
 }

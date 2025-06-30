@@ -30,38 +30,45 @@ class TopicsPage extends ConsumerWidget {
           ),
         ),
         centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
-              style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
-              ),
-            ),
+        title: Text(
+          'Topics',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
           ),
-        ],
+        ),
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.all(8),
+        //     child: Text(
+        //       'Done',
+        //       style: size14W700(
+        //         textColor: ColorConst.lineBgColor,
+        //         letterSpacing: 0.2,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            vertical: 10,
+            vertical: 20,
             horizontal: 16,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 10,
-              ),
-              SvgPicture.asset(ImageConst.topicLogo),
-              const SizedBox(
-                height: 20,
-              ),
+              // const SizedBox(
+              //   height: 10,
+              // ),
+              // SvgPicture.asset(ImageConst.topicLogo),
+              // const SizedBox(
+              //   height: 20,
+              // ),
               Text(
                 '''
 Personalize your experience with featured creator categories that you’ll enjoy.''',
@@ -72,7 +79,7 @@ Personalize your experience with featured creator categories that you’ll enjoy
                 ),
               ),
               const SizedBox(
-                height: 30,
+                height: 20,
               ),
               Text(
                 'Following',
@@ -82,7 +89,7 @@ Personalize your experience with featured creator categories that you’ll enjoy
                 ),
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               // Following List
               if (state.followingTopics.isEmpty)
@@ -107,7 +114,7 @@ Personalize your experience with featured creator categories that you’ll enjoy
                   },
                 ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
               Text(
                 'Explore',
                 style: size14W700(

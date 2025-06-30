@@ -69,7 +69,7 @@ class TransactionsList extends ConsumerWidget {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          '**** **** **** 0123',
+                          '* * * *   * * * *  * * * *  0123',
                           style: size14W400(
                             textColor: Colors.white70,
                             lineHeight: 1.28,
@@ -85,7 +85,7 @@ class TransactionsList extends ConsumerWidget {
                       Text(
                         r'-$2.99',
                         style: size14W700(
-                          textColor: ColorConst.labelColor,
+                          textColor: ColorConst.greenColor,
                           lineHeight: 1.28,
                         ),
                       ),

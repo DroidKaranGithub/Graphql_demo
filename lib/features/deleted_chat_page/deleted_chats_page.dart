@@ -26,22 +26,29 @@ class DeletedChatsPage extends ConsumerWidget {
             width: 22,
           ),
         ),
-        centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
-              style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
-              ),
-            ),
+        title: Text(
+          'Deleted Chats',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
           ),
-        ],
+        ),
+        centerTitle: true,
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.all(8),
+        //     child: Text(
+        //       'Done',
+        //       style: size14W700(
+        //         textColor: ColorConst.lineBgColor,
+        //         letterSpacing: 0.2,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(
@@ -51,12 +58,12 @@ class DeletedChatsPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // const SizedBox(
+            //   height: 10,
+            // ),
+            // SvgPicture.asset(ImageConst.deletedChatsIcon),
             const SizedBox(
               height: 10,
-            ),
-            SvgPicture.asset(ImageConst.deletedChatsIcon),
-            const SizedBox(
-              height: 40,
             ),
             Container(
               height: 100,

@@ -28,38 +28,45 @@ class ChatExperiencePage extends ConsumerWidget {
             width: 22,
           ),
         ),
-        centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
-              style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
-              ),
-            ),
+        title: Text(
+          'Chat Experience',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
           ),
-        ],
+        ),
+        centerTitle: true,
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.all(8),
+        //     child: Text(
+        //       'Done',
+        //       style: size14W700(
+        //         textColor: ColorConst.lineBgColor,
+        //         letterSpacing: 0.2,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(
-          vertical: 10,
+          vertical: 20,
           horizontal: 16,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 10,
-            ),
-            SvgPicture.asset(ImageConst.chatExperienceIcon),
-            const SizedBox(
-              height: 30,
-            ),
+            // const SizedBox(
+            //   height: 10,
+            // ),
+            // SvgPicture.asset(ImageConst.chatExperienceIcon),
+            // const SizedBox(
+            //   height: 30,
+            // ),
             Text(
               '''
 You can customize your chat experience to receive your favorite kind of replies from avatars when messaging.''',
@@ -84,9 +91,9 @@ You can customize your chat experience to receive your favorite kind of replies 
             ),
             GradientBorderCard(
               icon: ImageConst.chatBottomUnselectedIcon,
-              title: 'Default',
+              title: 'Text Replies',
               subTitle: '''
-Avatars will reply with a mix of text, audio, and video messages and allow you to choose which to accept.''',
+Avatars will prioritize text message replies when chatting with you.''',
               onTap: () => vm.changeIndex(1),
             ),
             GradientBorderCard(
@@ -104,6 +111,14 @@ Avatars will prioritize audio message replies when chatting with you.''',
 Avatars will prioritize video message replies when chatting with you.''',
               index: 3,
               onTap: () => vm.changeIndex(3),
+            ),
+            GradientBorderCard(
+              icon: ImageConst.mixRepliesIcon,
+              title: 'Mix Replies',
+              subTitle: '''
+Avatars will reply with a mix of text, audio, and video messages and allow you to choose which to accept.''',
+              index: 4,
+              onTap: () => vm.changeIndex(4),
             ),
           ],
         ),

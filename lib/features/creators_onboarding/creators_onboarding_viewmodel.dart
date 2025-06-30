@@ -67,7 +67,7 @@ class CreatorsOnboardingViewmodel
     );
     if (selfieWithIdfile != null) {
       // 如果兩張照片都已上傳，則標記步驟1為完成
-      var updatedCompletedSteps = List<int>.from(state.completedSteps);
+      final updatedCompletedSteps = List<int>.from(state.completedSteps);
       if (state.photoId != null && !updatedCompletedSteps.contains(1)) {
         updatedCompletedSteps.add(1);
       }
@@ -109,7 +109,7 @@ class CreatorsOnboardingViewmodel
   }
 
   void markStepAsCompleted(int stepIndex) {
-    var updatedCompletedSteps = List<int>.from(state.completedSteps);
+    final updatedCompletedSteps = List<int>.from(state.completedSteps);
     if (!updatedCompletedSteps.contains(stepIndex)) {
       updatedCompletedSteps.add(stepIndex);
       state = state.copyWith(completedSteps: updatedCompletedSteps);
@@ -119,7 +119,7 @@ class CreatorsOnboardingViewmodel
   void toggleRecording({required bool recording}) {
     if (!recording) {
       // 如果停止錄製，標記步驟1為完成
-      var updatedCompletedSteps = List<int>.from(state.completedSteps);
+      final updatedCompletedSteps = List<int>.from(state.completedSteps);
       if (!updatedCompletedSteps.contains(1)) {
         updatedCompletedSteps.add(1);
       }
@@ -218,11 +218,21 @@ class CreatorsOnboardingViewmodel
     );
   }
 
-  void addMessage(String message, {required bool isSender}) {
+  void addMessage(
+    String message, {
+    required String messageType,
+    required bool isSender,
+    required bool isFlagged,
+  }) {
     chatController.clear();
     final updatedList = [
       ...state.chatMessages,
-      ChatMessage(message: message, isSender: isSender),
+      ChatMessage(
+        message: message,
+        messageType: messageType,
+        isSender: isSender,
+        isFlagged: isFlagged,
+      ),
     ];
     state = state.copyWith(chatMessages: updatedList);
   }

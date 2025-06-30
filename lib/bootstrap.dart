@@ -4,6 +4,8 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:descope/descope.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_windowmanager_plus/flutter_windowmanager_plus.dart';
+import 'package:screen_protector/screen_protector.dart';
 
 class AppBlocObserver extends BlocObserver {
   const AppBlocObserver();
@@ -23,12 +25,16 @@ class AppBlocObserver extends BlocObserver {
 
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Prevent screenshots/recordings globally
+  await ScreenProtector.preventScreenshotOn();
+  await FlutterWindowManagerPlus.addFlags(FlutterWindowManagerPlus.FLAG_SECURE);
 
   FlutterError.onError = (details) {
     log(details.exceptionAsString(), stackTrace: details.stack);
   };
 
   Bloc.observer = const AppBlocObserver();
+
 
   // Add cross-flavor configuration here
   Descope.setup('P2uwMzPpOM1sK2VTPyaTPeWg3vom');

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/widgets/account_menu_item_card.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
@@ -17,7 +18,6 @@ class AccountMenuPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
-        
         backgroundColor: ColorConst.appBgColor,
         automaticallyImplyLeading: false,
         titleSpacing: 0,
@@ -79,15 +79,16 @@ class AccountMenuPage extends ConsumerWidget {
             imageIcon: ImageConst.starsWhiteIcon,
             showArrowIcon: true,
           ),
-          const AccountMenuItemCard(
-            title: 'Settings',
-            imageIcon: ImageConst.settingsWhiteIcon,
-            showArrowIcon: true,
-          ),
-          const AccountMenuItemCard(
-            title: 'Become a Creator',
-            imageIcon: ImageConst.videoCameraWhiteIcon,
-            showArrowIcon: true,
+          GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () {
+              context.push(RoutePath.settings);
+            },
+            child: const AccountMenuItemCard(
+              title: 'Settings',
+              imageIcon: ImageConst.settingsWhiteIcon,
+              showArrowIcon: true,
+            ),
           ),
           const AccountMenuItemCard(
             title: 'Become a Creator',

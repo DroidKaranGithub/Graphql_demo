@@ -149,7 +149,7 @@ class IntroductoryInterviewChatPage extends ConsumerWidget {
                         ),
                       ),
                       child: Text(
-                        msg.message,
+                        msg.message ?? '',
                         style: size14W400(
                           textColor: Colors.white,
                           lineHeight: 2.29,
@@ -188,7 +188,12 @@ class IntroductoryInterviewChatPage extends ConsumerWidget {
                         textInputAction: TextInputAction.send,
                         onSubmitted: (value) {
                           if (value.isNotEmpty) {
-                            vm.addMessage(value, isSender: true);
+                            vm.addMessage(
+                              value,
+                              messageType: 'text',
+                              isSender: true,
+                              isFlagged: false,
+                            );
                           }
                         },
                         decoration: InputDecoration(

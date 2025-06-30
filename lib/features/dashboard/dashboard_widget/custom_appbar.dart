@@ -27,6 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         onTap: () {
           if (canNavigate != null) {
             context.push(RoutePath.accountMenuPage);
+            
           }
         },
         child: const Padding(

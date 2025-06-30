@@ -120,6 +120,13 @@ class SettingsPage extends ConsumerWidget {
                 onTap: () => context.push(RoutePath.chatExperiencePage),
               ),
               SettinsOptionCard(
+                icon: ImageConst.favoriteWhiteIcon,
+                title: 'Favorites',
+                subTitle: '''
+See AvatarConnex creators that you’ve saved as your favorites.''',
+                onTap: () => context.push(RoutePath.favoritesPage),
+              ),
+              SettinsOptionCard(
                 icon: ImageConst.sellIcon,
                 title: 'Topics',
                 subTitle:

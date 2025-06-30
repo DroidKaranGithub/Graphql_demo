@@ -101,6 +101,7 @@ class ImageConst {
       'assets/images/icons/radio_button_unchecked.svg';
   static const graphicEqIcon = 'assets/images/icons/graphic_eq.svg';
   static const playCircleIcon = 'assets/images/icons/play_circle.svg';
+  static const mixRepliesIcon = 'assets/images/icons/mix_replies_icon.svg';
 
   //Payment Info
   static const paymentInfoLogo = 'assets/images/icons/payment_Info.svg';

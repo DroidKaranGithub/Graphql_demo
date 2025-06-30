@@ -26,47 +26,90 @@ class PasswordUpdatePage extends ConsumerWidget {
           ),
         ),
         centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
-              style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
-              ),
-            ),
+        title: Text(
+          'Change Password',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
           ),
-        ],
+        ),
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.all(8),
+        //     child: Text(
+        //       'Done',
+        //       style: size14W700(
+        //         textColor: ColorConst.lineBgColor,
+        //         letterSpacing: 0.2,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(
-          vertical: 10,
+          vertical: 20,
           horizontal: 16,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // SvgPicture.asset(ImageConst.passwordIcon),
             const SizedBox(
-              height: 10,
+              height: 15,
             ),
-            SvgPicture.asset(ImageConst.passwordIcon),
-            const SizedBox(
-              height: 20,
-            ),
+            // Text(
+            //   'Forgot password?',
+            //   style: size14W400(
+            //     textColor: ColorConst.gradientColor1,
+            //     lineHeight: 1.29,
+            //     letterSpacing: 0.2,
+            //   ),
+            // ),
+
             Text(
-              'Forgot password?',
-              style: size14W400(
-                textColor: ColorConst.gradientColor1,
+              'Current Password',
+              style: size14W700(
+                textColor: Colors.white,
                 lineHeight: 1.29,
-                letterSpacing: 0.2,
               ),
             ),
             const SizedBox(
-              height: 40,
+              height: 10,
+            ),
+            TextField(
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 12,
+                ),
+                hintText: 'Enter curren password',
+                hintStyle: size14W400(
+                  textColor: ColorConst.labelColor,
+                  lineHeight: 1.28,
+                  letterSpacing: 0.2,
+                ),
+                filled: true,
+                fillColor: Colors.transparent,
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.lineBgColor,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(
+                    color: ColorConst.gradientColor1,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 30,
             ),
             Text(
               'New Password',
@@ -103,7 +146,6 @@ class PasswordUpdatePage extends ConsumerWidget {
                   borderSide: const BorderSide(
                     color: ColorConst.gradientColor1,
                   ),
-                  
                 ),
               ),
             ),
@@ -148,8 +190,24 @@ class PasswordUpdatePage extends ConsumerWidget {
                 ),
               ),
             ),
-            const SizedBox(
-              height: 20,
+            const Spacer(),
+            Container(
+              height: 50,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: ColorConst.btnBgColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Center(
+                child: Text(
+                  'Confirm',
+                  style: size18W700(
+                    textColor: Colors.white.withValues(
+                      alpha: 0.30,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

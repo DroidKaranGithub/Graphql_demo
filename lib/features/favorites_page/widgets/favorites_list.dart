@@ -6,14 +6,15 @@ import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class SubscribedUserList extends ConsumerWidget {
-  const SubscribedUserList({super.key});
+class FavoritesList extends ConsumerWidget {
+  const FavoritesList({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final subscribedList = <MockDataList>[
+    final favoritesList = <MockDataList>[
       MockDataList(
         image: ImageConst.ruby,
         name: 'Ruby Collins',
@@ -35,14 +36,17 @@ class SubscribedUserList extends ConsumerWidget {
     ];
     return Expanded(
       child: ListView.builder(
-        itemCount: subscribedList.length,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+        ),
+        itemCount: favoritesList.length,
         itemBuilder: (context, index) {
           return GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
               context.push(
                 RoutePath.subscriptionUserDetailsPage,
-                extra: subscribedList[index],
+                extra: favoritesList[index],
               );
             },
             child: Container(
@@ -65,7 +69,7 @@ class SubscribedUserList extends ConsumerWidget {
                       GradientBorderAvatar(
                         height: 60,
                         width: 60,
-                        imageUrl: subscribedList[index].image ?? '',
+                        imageUrl: favoritesList[index].image ?? '',
                       ),
                       const SizedBox(
                         width: 10,
@@ -74,7 +78,7 @@ class SubscribedUserList extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            subscribedList[index].name ?? '',
+                            favoritesList[index].name ?? '',
                             style: size14W700(
                               textColor: Colors.white,
                               lineHeight: 1.28,
@@ -84,7 +88,7 @@ class SubscribedUserList extends ConsumerWidget {
                             height: 5,
                           ),
                           Text(
-                            subscribedList[index].name1 ?? '',
+                            favoritesList[index].name1 ?? '',
                             style: size14W500(
                               textColor: ColorConst.fontAppColor,
                               lineHeight: 1.28,
@@ -96,12 +100,11 @@ class SubscribedUserList extends ConsumerWidget {
                   ),
                   Row(
                     children: [
-                      Text(
-                        subscribedList[index].price ?? '',
-                        style: size14W700(
-                          textColor: ColorConst.fontAppColor,
-                          letterSpacing: 0.2,
-                        ),
+                      SvgPicture.asset(
+                        ImageConst.favoriteLogo,
+                      ),
+                      const SizedBox(
+                        width: 20,
                       ),
                       const Icon(
                         Icons.arrow_forward_ios_outlined,

@@ -59,7 +59,7 @@ class GettingStartCardWidget extends ConsumerWidget {
                 ),
                 if (isCompleted) Theme(
                     data: ThemeData(
-                      iconTheme: IconThemeData(
+                      iconTheme: const IconThemeData(
                         color: Colors.transparent,
                       ),
                     ),

@@ -3,6 +3,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/chat_list_widget.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/slideToCancelShimmer.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
@@ -26,8 +28,9 @@ class ChatLogsChatPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(chatPageViewModelProvider.notifier);
     final state = ref.watch(chatPageViewModelProvider);
-    final messages =
-        ref.watch(chatPageViewModelProvider).chatMessages.reversed.toList();
+    final isRecording = ref.watch(chatPageViewModelProvider).isRecording;
+    final time =
+        ref.watch(chatPageViewModelProvider.notifier).formattedRecordingTime;
 
     return Stack(
       children: [
@@ -106,99 +109,7 @@ class ChatLogsChatPage extends ConsumerWidget {
                   color: ColorConst.lineBgColor,
                   height: 2,
                 ),
-                Expanded(
-                  child: ListView.builder(
-                    clipBehavior: Clip.none,
-                    controller: vm.scrollController,
-                    reverse: true,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 10),
-                    shrinkWrap: true,
-                    itemCount: messages.length,
-                    itemBuilder: (context, index) {
-                      final msg = messages[index];
-                      return Stack(
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              ref.read(selectedMessageProvider.notifier).state =
-                                  msg;
-                            },
-                            child: Column(
-                              children: [
-                                // Chat bubble
-                                Align(
-                                  alignment: msg.isSender
-                                      ? Alignment.centerRight
-                                      : Alignment.centerLeft,
-                                  child: Container(
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 5),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 8,
-                                    ),
-                                    constraints:
-                                        const BoxConstraints(maxWidth: 320),
-                                    decoration: BoxDecoration(
-                                      color: msg.isSender
-                                          ? ColorConst.fontAppColor
-                                          : ColorConst.receiverBubbleColor,
-                                      borderRadius: BorderRadius.only(
-                                        topLeft: const Radius.circular(16),
-                                        topRight: const Radius.circular(16),
-                                        bottomRight: !msg.isSender
-                                            ? const Radius.circular(16)
-                                            : Radius.zero,
-                                        // ignore: lines_longer_than_80_chars
-                                        bottomLeft: msg.isSender
-                                            ? const Radius.circular(16)
-                                            : Radius.zero,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      msg.message,
-                                      style: size14W400(
-                                        textColor: Colors.white,
-                                        lineHeight: 2.29,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                if (ref.watch(selectedMessageProvider) == msg)
-                                  Align(
-                                    alignment: Alignment.centerRight,
-                                    child: TextButton.icon(
-                                      onPressed: () {},
-                                      icon: SvgPicture.asset(
-                                        ImageConst.frameIcon,
-                                      ),
-                                      label: GestureDetector(
-                                        behavior: HitTestBehavior.translucent,
-                                        onTap: () {
-                                          vm.isSuggestionClicked(
-                                            isClicked: !state.isSuggestionClick,
-                                          );
-                                        },
-                                        child: Text(
-                                          'How I’d Say It',
-                                          style: size14W400(
-                                            textColor: Colors.white,
-                                            lineHeight: 2.28,
-                                            letterSpacing: 0.28,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
+                const ChatListWidget(),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Row(
@@ -234,11 +145,16 @@ class ChatLogsChatPage extends ConsumerWidget {
                               },
                               onSubmitted: (value) {
                                 if (value.isNotEmpty) {
-                                  vm.addMessage(value, isSender: true);
+                                  vm.addMessage(
+                                    value,
+                                    isSender: true,
+                                    messageType: 'text',
+                                    isFlagged: false,
+                                  );
                                 }
                               },
                               decoration: InputDecoration(
-                                hintText: 'Message...',
+                                hintText: isRecording ? null : 'Message...',
                                 hintStyle: size14W400(
                                   lineHeight: 2.28,
                                   letterSpacing: 0.28,
@@ -246,24 +162,59 @@ class ChatLogsChatPage extends ConsumerWidget {
                                     alpha: 0.5,
                                   ),
                                 ),
-                                suffixIcon: vm.chatFocusnode.hasFocus
-                                    ? GestureDetector(
-                                        behavior: HitTestBehavior.translucent,
-                                        onTap: () {
-                                          if (vm
-                                              .chatController.text.isNotEmpty) {
-                                            vm.addMessage(
-                                              vm.chatController.text.trim(),
-                                              isSender: true,
-                                            );
-                                          }
-                                        },
-                                        child: SvgPicture.asset(
-                                          ImageConst.sendMessageIcons,
-                                          fit: BoxFit.scaleDown,
+                                prefixIcon: isRecording
+                                    ? Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(
+                                              Icons.mic,
+                                              color: Colors.red,
+                                              size: 20,
+                                            ),
+                                            const SizedBox(width: 5),
+                                            Text(
+                                              time,
+                                              style: size14W700(
+                                                textColor: Colors.white,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       )
                                     : null,
+                                suffixIcon: isRecording
+                                    ? const Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 5,
+                                          vertical: 10,
+                                        ),
+                                        child: SlideToCancelShimmer(),
+                                      )
+                                    : vm.chatFocusnode.hasFocus
+                                        ? GestureDetector(
+                                            behavior:
+                                                HitTestBehavior.translucent,
+                                            onTap: () {
+                                              if (vm.chatController.text
+                                                  .isNotEmpty) {
+                                                vm.addMessage(
+                                                  vm.chatController.text.trim(),
+                                                  messageType: 'text',
+                                                  isSender: true,
+                                                  isFlagged: false,
+                                                );
+                                              }
+                                            },
+                                            child: SvgPicture.asset(
+                                              ImageConst.sendMessageIcons,
+                                              fit: BoxFit.scaleDown,
+                                            ),
+                                          )
+                                        : null,
                                 contentPadding: const EdgeInsets.symmetric(
                                   vertical: 5,
                                   horizontal: 12,
@@ -278,10 +229,24 @@ class ChatLogsChatPage extends ConsumerWidget {
                       const SizedBox(
                         width: 10,
                       ),
-                      SvgPicture.asset(
-                        ImageConst.micIcon,
-                        width: 50,
-                        height: 50,
+                      GestureDetector(
+                        behavior: HitTestBehavior.translucent,
+                        onLongPressStart: (details) {
+                          debugPrint('Long press started');
+                          vm.startRecording();
+                        },
+                        onLongPressEnd: (details) => vm.stopRecording(),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: state.isRecording ? Colors.white : null,
+                          ),
+                          child: SvgPicture.asset(
+                            ImageConst.micIcon,
+                            width: 50,
+                            height: 50,
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -354,7 +319,7 @@ class ChatLogsChatPage extends ConsumerWidget {
                     ),
                   ),
                   child: Text(
-                    message.message,
+                    message.message ?? '',
                     style: size14W400(
                       textColor: Colors.white,
                       lineHeight: 2.29,

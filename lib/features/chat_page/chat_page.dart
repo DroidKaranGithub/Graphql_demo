@@ -148,14 +148,13 @@ class ChatPage extends ConsumerWidget {
                         bottomRight: !msg.isSender
                             ? const Radius.circular(16)
                             : Radius.zero,
-                        // ignore: lines_longer_than_80_chars
                         bottomLeft: msg.isSender
                             ? const Radius.circular(16)
                             : Radius.zero,
                       ),
                     ),
                     child: Text(
-                      msg.message,
+                      msg.message ?? '',
                       style: size14W400(
                         textColor: Colors.white,
                         lineHeight: 2.29,
@@ -200,7 +199,12 @@ class ChatPage extends ConsumerWidget {
                         },
                         onSubmitted: (value) {
                           if (value.isNotEmpty) {
-                            vm.addMessage(value, isSender: true);
+                            vm.addMessage(
+                              value,
+                              messageType: 'text',
+                              isSender: true,
+                              isFlagged: false,
+                            );
                           }
                         },
                         decoration: InputDecoration(
@@ -219,7 +223,9 @@ class ChatPage extends ConsumerWidget {
                                     if (vm.chatController.text.isNotEmpty) {
                                       vm.addMessage(
                                         vm.chatController.text.trim(),
+                                        messageType: 'text',
                                         isSender: true,
+                                        isFlagged: false,
                                       );
                                     }
                                   },

@@ -27,37 +27,44 @@ class MyActivityPage extends ConsumerWidget {
             width: 22,
           ),
         ),
-        centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
-              style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
-              ),
-            ),
+         title: Text(
+          'My Activity',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
           ),
-        ],
+        ),
+        centerTitle: true,
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.all(8),
+        //     child: Text(
+        //       'Done',
+        //       style: size14W700(
+        //         textColor: ColorConst.lineBgColor,
+        //         letterSpacing: 0.2,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(
-          vertical: 10,
+          vertical: 20,
           horizontal: 16,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // const SizedBox(
+            //   height: 10,
+            // ),
+            // SvgPicture.asset(ImageConst.myActivityIcon),
             const SizedBox(
               height: 10,
-            ),
-            SvgPicture.asset(ImageConst.myActivityIcon),
-            const SizedBox(
-              height: 40,
             ),
             Text(
               'Chat',

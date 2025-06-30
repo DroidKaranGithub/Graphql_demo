@@ -26,36 +26,43 @@ class PaymentInfoPage extends ConsumerWidget {
             width: 22,
           ),
         ),
-        centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
-              style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
-              ),
-            ),
+         title: Text(
+          'Payment Info',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
           ),
-        ],
+        ),
+        centerTitle: true,
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.all(8),
+        //     child: Text(
+        //       'Done',
+        //       style: size14W700(
+        //         textColor: ColorConst.lineBgColor,
+        //         letterSpacing: 0.2,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+      body: const Padding(
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 10,
-            ),
-            SvgPicture.asset(ImageConst.paymentInfoLogo),
-            const SizedBox(
-              height: 20,
-            ),
-            const PaymentMethodsList(
+            // const SizedBox(
+            //   height: 10,
+            // ),
+            // SvgPicture.asset(ImageConst.paymentInfoLogo),
+            // const SizedBox(
+            //   height: 20,
+            // ),
+            PaymentMethodsList(
               hSize: 0,
               color: ColorConst.gradientColor1,
               onTap: true,

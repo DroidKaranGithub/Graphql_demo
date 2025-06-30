@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -26,35 +25,42 @@ class AddCardPage extends ConsumerWidget {
             width: 22,
           ),
         ),
-        centerTitle: true,
-        title: SvgPicture.asset(
-          ImageConst.appBarLogo,
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              'Done',
-              style: size14W700(
-                textColor: ColorConst.lineBgColor,
-                letterSpacing: 0.2,
-              ),
-            ),
+        title: Text(
+          'Add Card',
+          style: size18W700(
+            textColor: Colors.white,
+            letterSpacing: 0.2,
           ),
-        ],
+        ),
+        centerTitle: true,
+        // title: SvgPicture.asset(
+        //   ImageConst.appBarLogo,
+        // ),
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.all(8),
+        //     child: Text(
+        //       'Done',
+        //       style: size14W700(
+        //         textColor: ColorConst.lineBgColor,
+        //         letterSpacing: 0.2,
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 10,
-            ),
-            SvgPicture.asset(ImageConst.addCardLogo),
-            const SizedBox(
-              height: 30,
-            ),
+            // const SizedBox(
+            //   height: 10,
+            // ),
+            // SvgPicture.asset(ImageConst.addCardLogo),
+            // const SizedBox(
+            //   height: 10,
+            // ),
             buildFieldTitle('Card Number'),
             const SizedBox(
               height: 5,
@@ -134,14 +140,29 @@ class AddCardPage extends ConsumerWidget {
               hint: '12345',
             ),
             const Spacer(),
-            CustomButtonWithGradient(
-              text: 'Save Card',
-              onPressed: () {},
-              useGradient: false,
-              margin: 0,
-            ),
-            const SizedBox(
-              height: 30,
+            // CustomButtonWithGradient(
+            //   text: 'Save Card',
+            //   onPressed: () {},
+            //   useGradient: false,
+            //   margin: 0,
+            // ),
+            Container(
+              height: 50,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: ColorConst.btnBgColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Center(
+                child: Text(
+                  'Save Card',
+                  style: size18W700(
+                    textColor: Colors.white.withValues(
+                      alpha: 0.30,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

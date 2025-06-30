@@ -76,8 +76,9 @@ void main() {
     });
 
     test('should correctly inject repository dependency', () {
-      final viewModel = container.read(templateViewModelProvider.notifier)
-      ..increment();
+      final viewModel = container.read(
+        templateViewModelProvider.notifier,
+      )..increment();
       verify(() => mockRepository.incrementCount()).called(1);
     });
 
