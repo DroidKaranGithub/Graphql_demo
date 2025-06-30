@@ -92,7 +92,7 @@ void main() {
 
     testWidgets('shows loading indicator when isLoading is true',
         (tester) async {
-      // 創建一個始終處於加載狀態的 ViewModel
+      // Create a ViewModel that always stays in loading state
       const loadingState = TemplateState(isLoading: true, count: 0);
 
       await tester.pumpApp(
@@ -131,7 +131,7 @@ void main() {
     });
 
     testWidgets('tapping increment button calls increment', (tester) async {
-      // 創建一個可以跟踪方法調用的 ViewModel
+      // Create a ViewModel that can track method calls
       final viewModel = TrackingTemplateViewModel(
         const TemplateState(count: 42),
       );
@@ -155,7 +155,7 @@ void main() {
     });
 
     testWidgets('tapping decrement button calls decrement', (tester) async {
-      // 創建一個可以跟踪方法調用的 ViewModel
+      // Create a ViewModel that can track method calls
       final viewModel = TrackingTemplateViewModel(
         const TemplateState(count: 42),
       );
@@ -195,15 +195,16 @@ class FakeTemplateViewModel extends TemplateViewModel {
   TemplateState get state => _state;
 }
 
-// 用於跟踪方法調用的 ViewModel
+// ViewModel for tracking method calls
 class TrackingTemplateViewModel extends TemplateViewModel {
   TrackingTemplateViewModel(this._state) : super(MockTemplateRepository()) {
-    // 重要：覆蓋 _loadCount 方法，避免在測試中觸發延遲計時器
+    // Important: Override _loadCount method to avoid triggering
+    // delay timer in tests
     _loadCount = () async {
-      // 直接返回狀態，不進行延遲
+      // Return state directly without delay
       return;
     };
-    // 立即調用以確保初始化完成
+    // Call immediately to ensure initialization is complete
     _loadCount();
   }
 

@@ -36,7 +36,7 @@ class SignupPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // 進度條
+                // Progress bar
                 const ProgressBar(
                   currentStep: 1,
                   totalSteps: 5,
@@ -196,7 +196,8 @@ class SignupPage extends ConsumerWidget {
     IconData? icon,
     Key? buttonKey,
   }) {
-    // 如果是普通按钮（没有图标），使用 ElevatedButton 而不是 CommonButton
+    // For regular buttons (without icons), use ElevatedButton
+    // instead of CommonButton
     if (svgIconPath == null && icon == null) {
       return ElevatedButton(
         key: buttonKey,
@@ -204,7 +205,7 @@ class SignupPage extends ConsumerWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           foregroundColor: textColor,
-          elevation: 0, // 移除陰影
+          elevation: 0, // Remove shadow
           shadowColor: Colors.transparent,
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: RoundedRectangleBorder(
@@ -222,7 +223,7 @@ class SignupPage extends ConsumerWidget {
       );
     }
     
-    // 如果是带图标的按钮，使用 ElevatedButton 并自定义布局
+    // For buttons with icons, use ElevatedButton with custom layout
     return ElevatedButton(
       key: buttonKey,
       onPressed: onPressed,

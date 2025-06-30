@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/account_menu_page/account_menu_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/widgets/account_menu_item_card.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
@@ -90,14 +91,17 @@ class AccountMenuPage extends ConsumerWidget {
               showArrowIcon: true,
             ),
           ),
-          const AccountMenuItemCard(
-            title: 'Become a Creator',
-            imageIcon: ImageConst.videoCameraWhiteIcon,
-            showArrowIcon: true,
-          ),
-          const AccountMenuItemCard(
-            title: 'Log Out',
-            showArrowIcon: false,
+          GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () async {
+              await ref
+                  .read(accountMenuViewModelProvider.notifier)
+                  .logout(context);
+            },
+            child: const AccountMenuItemCard(
+              title: 'Log Out',
+              showArrowIcon: false,
+            ),
           ),
         ],
       ),

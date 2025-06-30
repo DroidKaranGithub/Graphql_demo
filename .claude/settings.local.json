@@ -5,7 +5,8 @@
       "Bash(flutter:*)",
       "Bash(grep:*)",
       "Bash(mkdir:*)",
-      "Bash(rm:*)"
+      "Bash(rm:*)",
+      "Bash(ls:*)"
     ],
     "deny": []
   }

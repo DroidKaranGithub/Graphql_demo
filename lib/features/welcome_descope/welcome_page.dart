@@ -1,34 +1,18 @@
-import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_avatar_connex/services/descope_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class WelcomeScreen extends StatefulWidget {
+class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
   @override
-  State<WelcomeScreen> createState() => _WelcomeScreenState();
+  ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
 }
 
-class _WelcomeScreenState extends State<WelcomeScreen> {
+class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Future<void> _startFlow() async {
-    try {
-      final options = DescopeFlowOptions(
-        mobile: DescopeMobileFlowOptions(
-          flowUrl:
-              'https://auth.descope.io/login/P2uwMzPpOM1sK2VTPyaTPeWg3vom?flow=sign-up-or-in-passwords-or-social',
-        ),
-      );
-
-      final authResponse = await Descope.flow.start(options);
-      final session = DescopeSession.fromAuthenticationResponse(authResponse);
-      Descope.sessionManager.manageSession(session);
-
-      if (!mounted) return;
-      context.go('/');
-    } catch (e) {
-      debugPrint('Error: $e');
-      return;
-    }
+    final descopeService = ref.read(descopeServiceProvider);
+    await descopeService.startFlow(context);
   }
 
   @override
@@ -39,13 +23,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              '欢迎使用 Flutter Avatar Connex',
+              'Welcome to Flutter Avatar Connex',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: _startFlow,
-              child: const Text('登录/注册'),
+              child: const Text('Login/Register'),
             ),
           ],
         ),

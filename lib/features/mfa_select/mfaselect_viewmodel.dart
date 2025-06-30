@@ -47,7 +47,8 @@ class MFASelectViewModel extends StateNotifier<MFASelectState> {
     } else if (state.selectedMethod == 'sms') {
       response = await _authRepository.sendSmsOtp(loginId: userProfile.loginId);
     } else if (state.selectedMethod == 'totp') {
-      // TOTP 不需要發送驗證碼，直接設置為成功並導向 OTP 頁面
+      // TOTP doesn't need to send verification code, directly set as success
+      // and navigate to OTP page
       response = true;
     }
 

@@ -46,7 +46,7 @@ class CreditsOfferPage extends ConsumerWidget {
 
                 const SizedBox(height: 22),
 
-                // 副標題
+                // Subtitle
                 const Text(
                   'Enjoy 500 free trial credits to\nget started on AvatarConnex!',
                   style: TextStyle(
@@ -59,10 +59,10 @@ class CreditsOfferPage extends ConsumerWidget {
 
                 const SizedBox(height: 90),
 
-                // 中間的正方形容器
+                // Center square container
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final containerWidth = constraints.maxWidth - 120; // 考慮內邊距
+                    final containerWidth = constraints.maxWidth - 120; // Consider padding
                     final containerHeight = constraints.maxWidth - 40;
                     return Container(
                       width: containerWidth,
@@ -88,7 +88,7 @@ class CreditsOfferPage extends ConsumerWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            // 三個星星圖標
+                            // Three star icons
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -117,7 +117,7 @@ class CreditsOfferPage extends ConsumerWidget {
 
                             const SizedBox(height: 30),
 
-                            // 額度文字
+                            // Credits text
                             Text(
                               '${creditsOfferState.credits} Credits',
                               style: const TextStyle(

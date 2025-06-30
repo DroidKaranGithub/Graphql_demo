@@ -1,10 +1,16 @@
 import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class DescopeService {
+  DescopeService(this._userRegistrationRepository);
+
+  final UserRegistrationRepository _userRegistrationRepository;
+
   bool get isLoggedIn =>
       Descope.sessionManager.session?.refreshToken.jwt != null;
 
@@ -30,11 +36,32 @@ class DescopeService {
       debugPrint('Success during Descope flow session: ${session.sessionJwt}');
       Descope.sessionManager.manageSession(session);
 
+      if (authResponse.isFirstAuthentication &&
+          authResponse.user.email != null) {
+        debugPrint(
+            'New user detected, registering: ${authResponse.user.email}');
+
+        final registrationResult =
+            await _userRegistrationRepository.registerDescopeUser(
+          descopeUser: authResponse.user,
+          isFirstAuthentication: authResponse.isFirstAuthentication,
+          sessionJwt: session.sessionJwt,
+        );
+
+        if (registrationResult['success'] == true) {
+          debugPrint(
+              'User registered successfully: ${registrationResult['user']}');
+        } else {
+          debugPrint('Registration failed: ${registrationResult['message']}');
+        }
+      }
+
+      // TODO: need to hande regiser api failed
       if (context.mounted) {
         if (authResponse.isFirstAuthentication) {
-          context.go(RoutePath.uploadProfileImage);
+          context.go(RoutePath.dashBoard);
         } else {
-          context.go(RoutePath.welcome);
+          context.go(RoutePath.dashBoard);
         }
       }
     } catch (e) {
@@ -62,5 +89,7 @@ class DescopeService {
 }
 
 final descopeServiceProvider = Provider<DescopeService>((ref) {
-  return DescopeService();
+  final userRegistrationRepository =
+      ref.watch(userRegistrationRepositoryProvider);
+  return DescopeService(userRegistrationRepository);
 });

@@ -46,7 +46,7 @@ class LoginPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 28),
 
-                // 顯示帳戶鎖定錯誤
+                // Display account locked error
                 if (loginState.isAccountLocked)
                   _buildErrorBox(
                     'Login Failed',
@@ -238,7 +238,7 @@ class LoginPage extends ConsumerWidget {
     );
   }
 
-  // 顯示登入失敗對話框
+  // Display login failure dialog
   void _showErrorDialog(BuildContext context) {
     showDialog<void>(
       context: context,
@@ -263,7 +263,7 @@ class LoginPage extends ConsumerWidget {
     IconData? icon,
     Key? buttonKey,
   }) {
-    // 如果是普通按钮（没有图标），使用 CommonButton
+    // If it's a regular button (no icon), use CommonButton
     if (svgIconPath == null && icon == null) {
       return CommonButton(
         text: text,
@@ -274,7 +274,7 @@ class LoginPage extends ConsumerWidget {
       );
     }
 
-    // 如果是带图标的按钮，使用 ElevatedButton 并自定义布局
+    // If it's a button with icon, use ElevatedButton with custom layout
     return ElevatedButton(
       key: buttonKey,
       onPressed: onPressed,
