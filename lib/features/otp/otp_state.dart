@@ -1,5 +1,5 @@
 class OtpState {
-  // 錯誤訊息
+  // Error message
 
   const OtpState({
     this.email = 'nat*******@gma**.com',

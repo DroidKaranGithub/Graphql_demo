@@ -21,22 +21,22 @@ void main() {
   });
 
   group('TemplateViewModel', () {
-    test('初始化时应该调用 getCount', () async {
+    test('should call getCount on initialization', () async {
       verify(() => mockRepository.getCount()).called(1);
     });
 
-    test('初始状态应该是 isLoading=true', () {
+    test('initial state should have isLoading=true', () {
       final newViewModel = TemplateViewModel(mockRepository);
       expect(newViewModel.state.isLoading, true);
     });
 
-    test('加载完成后状态应该更新为正确的计数和 isLoading=false', () async {
+    test('state should update with correct count and isLoading=false after loading', () async {
       await Future<void>.delayed(const Duration(milliseconds: 150));
       expect(viewModel.state.count, 5);
       expect(viewModel.state.isLoading, false);
     });
 
-    test('increment 应该调用 repository 并更新状态', () async {
+    test('increment should call repository and update state', () async {
       when(() => mockRepository.incrementCount()).thenAnswer((_) async => 6);
       await viewModel.increment();
       verify(() => mockRepository.incrementCount()).called(1);
@@ -44,7 +44,7 @@ void main() {
       expect(viewModel.state.isLoading, false);
     });
 
-    test('decrement 应该调用 repository 并更新状态', () async {
+    test('decrement should call repository and update state', () async {
       when(() => mockRepository.decrementCount()).thenAnswer((_) async => 4);
       await viewModel.decrement();
       verify(() => mockRepository.decrementCount()).called(1);
@@ -52,8 +52,8 @@ void main() {
       expect(viewModel.state.isLoading, false);
     });
 
-    test('当 repository 抛出异常时应该处理错误并设置 isLoading=false', () async {
-      when(() => mockRepository.incrementCount()).thenThrow(Exception('测试异常'));
+    test('should handle errors and set isLoading=false when repository throws exception', () async {
+      when(() => mockRepository.incrementCount()).thenThrow(Exception('Test exception'));
       await viewModel.increment();
       expect(viewModel.state.isLoading, false);
       expect(viewModel.state.count, 5);

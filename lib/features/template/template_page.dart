@@ -20,7 +20,7 @@ class TemplatePage extends ConsumerWidget {
             key: const Key('logout_button'),
             icon: const Icon(Icons.logout),
             onPressed: () async {},
-            tooltip: '登出',
+            tooltip: 'Logout',
           ),
         ],
       ),

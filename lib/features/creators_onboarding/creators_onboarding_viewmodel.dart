@@ -66,7 +66,7 @@ class CreatorsOnboardingViewmodel
       source: ImageSource.gallery,
     );
     if (selfieWithIdfile != null) {
-      // 如果兩張照片都已上傳，則標記步驟1為完成
+      // If both photos are uploaded, mark step 1 as complete
       var updatedCompletedSteps = List<int>.from(state.completedSteps);
       if (state.photoId != null && !updatedCompletedSteps.contains(1)) {
         updatedCompletedSteps.add(1);
@@ -118,7 +118,7 @@ class CreatorsOnboardingViewmodel
 
   void toggleRecording({required bool recording}) {
     if (!recording) {
-      // 如果停止錄製，標記步驟1為完成
+      // If recording stops, mark step 1 as complete
       var updatedCompletedSteps = List<int>.from(state.completedSteps);
       if (!updatedCompletedSteps.contains(1)) {
         updatedCompletedSteps.add(1);

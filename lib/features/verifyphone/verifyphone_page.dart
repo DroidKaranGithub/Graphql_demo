@@ -38,7 +38,7 @@ class VerifyPhonePage extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 進度條
+              // Progress bar
               ProgressBar(
                 currentStep: verifyPhoneState.currentStep,
                 totalSteps: 5,
@@ -46,7 +46,7 @@ class VerifyPhonePage extends ConsumerWidget {
 
               const SizedBox(height: 30),
 
-              // 根據當前步驟顯示不同的內容
+              // Display different content based on current step
               Expanded(
                 child: _buildStepContent(context, verifyPhoneState, viewModel),
               ),
@@ -69,7 +69,7 @@ class VerifyPhonePage extends ConsumerWidget {
       case 4:
         return _buildVerifyPhoneStep2(context, state, viewModel);
       case 5:
-        // 導航到成功頁面
+        // Navigate to success page
         WidgetsBinding.instance.addPostFrameCallback((_) {
           Navigator.of(context).push<void>(
             MaterialPageRoute<void>(
@@ -87,11 +87,11 @@ class VerifyPhonePage extends ConsumerWidget {
       VerifyPhoneViewModel viewModel,) {
     return Column(
       children: [
-        // 頂部進度條已經在父組件中
+        // Top progress bar is already in parent component
 
-        // 標題區域
+        // Title area
         const Padding(
-          padding: EdgeInsets.only(top: 60), // 將 padding 往上移動
+          padding: EdgeInsets.only(top: 60), // Move padding upward
           child: Text(
             'Add a Phone Number',
             style: TextStyle(
@@ -103,7 +103,8 @@ class VerifyPhonePage extends ConsumerWidget {
           ),
         ),
 
-        // 說明文字區域（使用 maxLines 來限制文本行數，並設置文字自動換行）
+        // Description text area
+        // (use maxLines to limit text lines and enable word wrap)
         const Padding(
           padding: EdgeInsets.only(top: 24),
           child: SizedBox(
@@ -122,7 +123,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           ),
         ),
 
-        // 輸入框區域
+        // Input field area
         Padding(
           padding: const EdgeInsets.only(top: 40, left: 16, right: 16),
           child: Column(
@@ -163,10 +164,10 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           ),
         ),
 
-        // 填充空間
+        // Fill space
         const Spacer(),
 
-        // 底部按鈕區域
+        // Bottom button area
         Padding(
           padding: const EdgeInsets.only(bottom: 62),
           child: Column(
@@ -203,7 +204,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
     );
   }
 
-  // 步驟 2: 添加電話號碼（已填寫號碼）
+  // Step 2: Add phone number (number already filled)
   Widget _buildAddPhoneStep2(BuildContext context, VerifyPhoneState state,
       VerifyPhoneViewModel viewModel,) {
     return Column(
@@ -269,7 +270,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
     );
   }
 
-  // 步驟 3: 驗證電話（空白輸入框）
+  // Step 3: Verify phone (empty input fields)
   Widget _buildVerifyPhoneStep1(BuildContext context, VerifyPhoneState state,
       VerifyPhoneViewModel viewModel,) {
     return Column(
@@ -337,7 +338,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
     );
   }
 
-  // 步驟 4: 驗證電話（已填寫部分代碼）
+  // Step 4: Verify phone (partially filled code)
   Widget _buildVerifyPhoneStep2(
     BuildContext context,
     VerifyPhoneState state,
@@ -408,7 +409,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
   }
 }
 
-// OTP 輸入框組件
+// OTP input field component
 class OtpInputField extends StatefulWidget {
   const OtpInputField({
     this.onChanged,
@@ -447,7 +448,8 @@ class _OtpInputFieldState extends State<OtpInputField> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.maxWidth;
-        final boxWidth = (availableWidth - (5 * 8)) / 6; // 5個間距，6個輸入框
+        // 5 gaps, 6 input boxes
+        final boxWidth = (availableWidth - (5 * 8)) / 6;
 
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -497,7 +499,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
   }
 }
 
-// 已填寫部分代碼的 OTP 輸入框
+// OTP input field with partially filled code
 class FilledOtpInputField extends StatelessWidget {
   const FilledOtpInputField({super.key});
 
@@ -506,7 +508,8 @@ class FilledOtpInputField extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.maxWidth;
-        final boxWidth = (availableWidth - (5 * 8)) / 6; // 5個間距，6個輸入框
+        // 5 gaps, 6 input boxes
+        final boxWidth = (availableWidth - (5 * 8)) / 6;
 
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -23,13 +23,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              '欢迎使用 Flutter Avatar Connex',
+              'Welcome to Flutter Avatar Connex',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: _startFlow,
-              child: const Text('登录/注册'),
+              child: const Text('Login/Register'),
             ),
           ],
         ),

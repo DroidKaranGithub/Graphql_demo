@@ -37,34 +37,34 @@ class VerifyPhoneViewModel extends StateNotifier<VerifyPhoneState> {
   }
 
   void sendPhoneVerification() {
-    // 模擬發送驗證碼
+    // Simulate sending verification code
     state = state.copyWith(isLoading: true);
     
-    // 這裡會有實際的 API 調用，現在只是模擬
+    // Actual API call would go here, currently just simulating
     Future.delayed(const Duration(seconds: 1), () {
       state = state.copyWith(
         isLoading: false,
-        currentStep: 3, // 進入驗證碼輸入頁面
+        currentStep: 3, // Enter verification code input page
       );
     });
   }
 
   void verifyOtp() {
-    // 模擬驗證 OTP
+    // Simulate OTP verification
     state = state.copyWith(isLoading: true);
     
-    // 這裡會有實際的 API 調用，現在只是模擬
+    // Actual API call would go here, currently just simulating
     Future.delayed(const Duration(seconds: 1), () {
       state = state.copyWith(
         isLoading: false,
-        currentStep: 5, // 進入成功頁面
+        currentStep: 5, // Enter success page
         isSuccess: true,
       );
     });
   }
 
   void skipPhoneVerification() {
-    // 跳過電話驗證
-    // 實際應用中可能需要更新用戶設置或其他邏輯
+    // Skip phone verification
+    // In actual application, may need to update user settings or other logic
   }
 }

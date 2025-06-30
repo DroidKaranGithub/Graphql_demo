@@ -4,7 +4,7 @@ import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_viewmodel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-// 自定義的 TextEditingController，用於處理刪除鍵
+// Custom TextEditingController to handle backspace key
 class OtpTextEditingController extends TextEditingController {
 
   OtpTextEditingController(
@@ -14,9 +14,9 @@ class OtpTextEditingController extends TextEditingController {
 
   @override
   set value(TextEditingValue newValue) {
-    // 檢測是否是刪除操作
+    // Detect if it's a delete operation
     if (text.isNotEmpty && newValue.text.isEmpty) {
-      // 當文本從非空變為空時，表示刪除操作
+      // When text changes from non-empty to empty, it indicates a delete operation
       onBackspace(index);
     }
     super.value = newValue;
@@ -28,12 +28,12 @@ class OtpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // 監聽 OTP 狀態
+    // Listen to OTP state
     final otpState = ref.watch(otpViewModelProvider);
     final viewModel = ref.read(otpViewModelProvider.notifier);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF09021E), // 非常深的紫色背景
+      backgroundColor: const Color(0xFF09021E), // Very dark purple background
       extendBodyBehindAppBar: true,
       appBar: CommonAppBar(
         key: const Key('otp_app_bar'),
@@ -52,7 +52,7 @@ class OtpPage extends ConsumerWidget {
                 style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF9C6AFF), // 亮紫色
+                  color: Color(0xFF9C6AFF), // Bright purple
                 ),
               ),
               const SizedBox(height: 12),
@@ -96,7 +96,7 @@ class OtpPage extends ConsumerWidget {
               ResendRow(
                 key: const Key('resend_row'),
                 onResend: () {
-                  // 重新發送 OTP 邏輯
+                  // Resend OTP logic
                 },
               ),
             ],
@@ -107,7 +107,7 @@ class OtpPage extends ConsumerWidget {
   }
 }
 
-// OTP 輸入框組件
+// OTP input field component
 class OtpInputField extends StatefulWidget {
   const OtpInputField({super.key});
 
@@ -116,25 +116,25 @@ class OtpInputField extends StatefulWidget {
 }
 
 class _OtpInputFieldState extends State<OtpInputField> {
-  // 6個輸入框的控制器
+  // Controllers for 6 input fields
   late List<OtpTextEditingController> controllers;
-  // 6個輸入框的焦點
+  // Focus nodes for 6 input fields
   late List<FocusNode> focusNodes;
 
   @override
   void initState() {
     super.initState();
 
-    // 初始化焦點節點
+    // Initialize focus nodes
     focusNodes = List.generate(6, (index) => FocusNode());
 
-    // 初始化控制器，並設置刪除鍵處理函數
+    // Initialize controllers and set backspace handler
     controllers = List.generate(
       6,
       (index) => OtpTextEditingController(
         index: index,
         onBackspace: (idx) {
-          // 當刪除鍵被按下且當前輸入框為空時，焦點移到前一個輸入框
+          // When backspace is pressed and current field is empty, move focus to previous field
           if (idx > 0) {
             focusNodes[idx - 1].requestFocus();
           }
@@ -145,7 +145,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
 
   @override
   void dispose() {
-    // 釋放資源
+    // Release resources
     for (final controller in controllers) {
       controller.dispose();
     }
@@ -159,9 +159,9 @@ class _OtpInputFieldState extends State<OtpInputField> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        // 計算每個輸入框的寬度（考慮間距）
+        // Calculate width of each input field (considering spacing)
         final availableWidth = constraints.maxWidth;
-        final boxWidth = (availableWidth - (5 * 8)) / 6; // 5個間距，6個輸入框
+        final boxWidth = (availableWidth - (5 * 8)) / 6; // 5 spaces, 6 input fields
 
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -192,12 +192,12 @@ class _OtpInputFieldState extends State<OtpInputField> {
                       FilteringTextInputFormatter.digitsOnly,
                     ],
                     onChanged: (value) {
-                      // 更新 ViewModel 中的 OTP 值
+                      // Update OTP value in ViewModel
                       ref
                           .read(otpViewModelProvider.notifier)
                           .updateOtpDigit(index, value);
 
-                      // 如果輸入了數字，自動跳到下一個輸入框
+                      // If a digit is entered, automatically move to next field
                       if (value.isNotEmpty && index < 5) {
                         focusNodes[index + 1].requestFocus();
                       } else if (value.isEmpty && index > 0) {
@@ -215,7 +215,7 @@ class _OtpInputFieldState extends State<OtpInputField> {
   }
 }
 
-// 驗證按鈕組件
+// Verify button component
 class VerifyButton extends StatelessWidget {
   const VerifyButton({
     required this.onPressed,
@@ -231,7 +231,7 @@ class VerifyButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF371F66), // 按設計稿指定的紫色
+          backgroundColor: const Color(0xFF371F66), // Purple color as per design
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(8)),
@@ -250,7 +250,7 @@ class VerifyButton extends StatelessWidget {
   }
 }
 
-// 重新發送組件
+// Resend component
 class ResendRow extends StatelessWidget {
   const ResendRow({
     required this.onResend,

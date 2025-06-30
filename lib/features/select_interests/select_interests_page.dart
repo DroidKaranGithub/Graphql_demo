@@ -111,7 +111,7 @@ class SelectInterestsPage extends ConsumerWidget {
                 totalSteps: 5,
               ),
               const SizedBox(height: 30),
-              // 頁面標題
+              // Page title
               const Center(
                 child: Text(
                   'Select Your Interests',
@@ -124,7 +124,7 @@ class SelectInterestsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 22),
-              // 副標題
+              // Subtitle
               const Center(
                 child: Text(
                   '''Personalize your experience\nwith featured creators that\nyou'll enjoy.''',

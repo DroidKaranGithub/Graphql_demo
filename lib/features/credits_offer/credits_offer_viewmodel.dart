@@ -12,7 +12,7 @@ class CreditsOfferViewModel extends StateNotifier<CreditsOfferState> {
   void acceptCredits() {
     state = state.copyWith(isLoading: true);
     
-    // 模擬接受積分的處理
+    // Simulate accepting credits
     Future.delayed(const Duration(milliseconds: 500), () {
       state = state.copyWith(
         isLoading: false,
