@@ -29,7 +29,7 @@ class _SlideToCancelShimmerState extends State<SlideToCancelShimmer>
     ).animate(CurvedAnimation(
       parent: _controller,
       curve: Curves.easeOut,
-    ));
+    ),);
 
     _controller.forward();
   }

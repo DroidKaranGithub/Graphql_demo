@@ -37,7 +37,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       centerTitle: true,
       title: SvgPicture.asset(
-        ImageConst.appBarLogo,
+        ImageConst.newIvatarIcons,
       ),
       actions: [
         Row(

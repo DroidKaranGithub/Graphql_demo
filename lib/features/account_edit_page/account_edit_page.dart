@@ -292,7 +292,7 @@ class AccountEditPage extends ConsumerWidget {
                   ),
                 ),
               ),
-            )
+            ),
             // Row(
             //   children: [
             //     const Icon(

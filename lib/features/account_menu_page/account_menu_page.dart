@@ -9,6 +9,7 @@ import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class AccountMenuPage extends ConsumerWidget {
@@ -32,12 +33,24 @@ class AccountMenuPage extends ConsumerWidget {
             color: Colors.white,
           ),
         ),
+        title: SvgPicture.asset(
+          ImageConst.newAppBarIconLogo,
+          height: 30,
+          width: 30,
+          colorFilter: const ColorFilter.mode(
+            Colors.white,
+            BlendMode.srcIn,
+          ),
+        ),
       ),
       body: Column(
         children: [
+          const SizedBox(
+            height: 30,
+          ),
           const GradientBorderAvatar(
-            height: 80,
-            width: 80,
+            height: 75,
+            width: 75,
           ),
           const SizedBox(
             height: 10,

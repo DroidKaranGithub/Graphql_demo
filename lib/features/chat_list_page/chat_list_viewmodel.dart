@@ -1,12 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_page_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 class ChatListViewModel extends StateNotifier<ChatListState> {
   ChatListViewModel() : super(const ChatListState());
 
   final FocusNode searchFocusNode = FocusNode();
   final TextEditingController searchChatController = TextEditingController();
+  DateTimeRange? selectedDateRange;
+
+  Future<void> pickDateRange(BuildContext context) async {
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(2000),
+      lastDate: DateTime.now(),
+      initialDateRange: selectedDateRange,
+    );
+
+    if (picked != null && picked != selectedDateRange) {
+      selectedDateRange = picked;
+      final startDate =
+          DateFormat('dd-MM-yyyy').format(selectedDateRange!.start);
+      final endDate = DateFormat('dd-MM-yyyy').format(selectedDateRange!.end);
+      searchChatController.text = '$startDate to $endDate';
+      state = state.copyWith(
+        searchText: searchChatController.text,
+        isSubmitted: false,
+        isDateSearch: true,
+      );
+    }
+  }
 
   void onSearchTextChanged() {
     state = state.copyWith(
@@ -27,7 +51,7 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
   void clearSearchFocus() {
     searchChatController.clear();
     searchFocusNode.unfocus();
-    state = state.copyWith(searchText: '');
+    state = state.copyWith(searchText: '', isDateSearch: false);
   }
 
   @override

@@ -39,7 +39,7 @@ class DescopeService {
       if (authResponse.isFirstAuthentication &&
           authResponse.user.email != null) {
         debugPrint(
-            'New user detected, registering: ${authResponse.user.email}');
+            'New user detected, registering: ${authResponse.user.email}',);
 
         final registrationResult =
             await _userRegistrationRepository.registerDescopeUser(
@@ -50,7 +50,7 @@ class DescopeService {
 
         if (registrationResult['success'] == true) {
           debugPrint(
-              'User registered successfully: ${registrationResult['user']}');
+              'User registered successfully: ${registrationResult['user']}',);
         } else {
           debugPrint('Registration failed: ${registrationResult['message']}');
         }

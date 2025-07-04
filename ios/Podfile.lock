@@ -68,8 +68,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/video_player_avfoundation/darwin"
 
 SPEC CHECKSUMS:
-  camera_avfoundation: be3be85408cd4126f250386828e9b1dfa40ab436
-  descope: 5850e7c5e219b11a016cc1a36bc36ee2eabc15b7
+  camera_avfoundation: adb0207d868b2d873e895371d88448399ab78d87
+  descope: 1813a9de42554bd7c3243ef771d36fcc6420d9a6
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
   flutter_sound: 82aba29055d6feba684d08906e0623217b87bcd3
   flutter_sound_core: 427465f72d07ab8c3edbe8ffdde709ddacd3763c
@@ -80,7 +80,7 @@ SPEC CHECKSUMS:
   screen_protector: 6f92086bd2f2f4b54f54913289b9d1310610140b
   ScreenProtectorKit: 83a6281b02c7a5902ee6eac4f5045f674e902ae4
   TOCropViewController: 80b8985ad794298fb69d3341de183f33d1853654
-  video_player_avfoundation: 2cef49524dd1f16c5300b9cd6efd9611ce03639b
+  video_player_avfoundation: 7c6c11d8470e1675df7397027218274b6d2360b3
 
 PODFILE CHECKSUM: 251cb053df7158f337c0712f2ab29f4e0fa474ce
 

@@ -21,9 +21,10 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
   final controller1 = TextEditingController();
   final focusNode1 = FocusNode();
 
-  // 🔑  flutter_sound recorder
   final FlutterSoundRecorder _recorder = FlutterSoundRecorder();
   bool _recorderReady = false;
+
+  
 
   void addMessage(
     String message, {

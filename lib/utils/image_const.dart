@@ -10,6 +10,7 @@ class ImageConst {
   static const scienceLogo = 'assets/images/icons/science.svg';
   static const sportsLogo = 'assets/images/icons/sports.svg';
   static const lifestyleIcons = 'assets/images/icons/lifestyle.svg';
+  static const newIvatarIcons = 'assets/images/icons/new_ivatar_icon.svg';
 
   //Bottom Navigation Bar Icons
   static const homeBottomSelectedIcon = 'assets/images/icons/home_selected.svg';
@@ -33,6 +34,7 @@ class ImageConst {
 
   //Notification page
   static const notificationsLogo = 'assets/images/icons/notifications_logo.svg';
+  static const newAppBarIconLogo = 'assets/images/icons/new_app_bar_icon.svg';
 
   //Add Credits page
   static const addCreditsLogo = 'assets/images/icons/add_credits_logo.svg';

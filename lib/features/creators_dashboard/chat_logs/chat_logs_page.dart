@@ -189,9 +189,41 @@ Tell me what was your last vacation like? Where did you go? Please answer with a
                     Icons.search_sharp,
                     color: ColorConst.lineBgColor,
                   ),
+                  suffixIcon: GestureDetector(
+                    onTap: () {
+                      viewModel.pickDateRange(context);
+                    },
+                    behavior: HitTestBehavior.translucent,
+                    child: const Icon(
+                      Icons.calendar_month_outlined,
+                      color: ColorConst.lineBgColor,
+                    ),
+                  ),
                 ),
               ),
             ),
+            if (state.isDateSearch)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  GestureDetector(
+                    onTap: viewModel.clearSearchFocus,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      child: Text(
+                        'Clear Search',
+                        style: size14W400(
+                          textColor: ColorConst.labelColor,
+                          letterSpacing: 0.28,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             const SizedBox(
               height: 10,
             ),

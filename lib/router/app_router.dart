@@ -25,6 +25,8 @@ import 'package:flutter_avatar_connex/features/deleted_chat_page/deleted_chats_p
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/favorites_page.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_page.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/my_activity_page/my_activity_page.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_page.dart';
@@ -39,8 +41,6 @@ import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_page.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_success_page.dart';
-import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_page.dart';
-import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
 import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_page.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_of_use_page.dart';
@@ -58,9 +58,9 @@ import 'package:go_router/go_router.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     // initialLocation: RoutePath.onboarding,
-    initialLocation: RoutePath.dashBoard,
+    // initialLocation: RoutePath.dashBoard,
     // initialLocation: RoutePath.creatorsOnBoardingWelcomePage,
-    // initialLocation: RoutePath.creatorsOnDashboardPage,
+    initialLocation: RoutePath.creatorsOnDashboardPage,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;

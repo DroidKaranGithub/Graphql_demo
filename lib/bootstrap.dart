@@ -35,7 +35,6 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
 
   Bloc.observer = const AppBlocObserver();
 
-
   // Add cross-flavor configuration here
   Descope.setup('P2uwMzPpOM1sK2VTPyaTPeWg3vom');
   await Descope.sessionManager.loadSession();

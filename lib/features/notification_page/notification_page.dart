@@ -7,8 +7,6 @@ class NotificationPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return const Scaffold(
-      body: NotificationListWidget(),
-    );
+    return const NotificationListWidget();
   }
 }
