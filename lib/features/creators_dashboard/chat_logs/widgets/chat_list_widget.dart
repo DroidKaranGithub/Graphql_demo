@@ -1,3 +1,4 @@
+import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/chat_logs_chat_page.dart';
@@ -14,7 +15,7 @@ class ChatListWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(chatPageViewModelProvider.notifier);
-    final state = ref.read(chatPageViewModelProvider);
+    final state = ref.watch(chatPageViewModelProvider);
     // final messages =
     //     ref.watch(chatPageViewModelProvider).chatMessages.reversed.toList();
     final messages = ref
@@ -39,6 +40,9 @@ class ChatListWidget extends ConsumerWidget {
         itemCount: messages.length,
         itemBuilder: (context, index) {
           final msg = messages[index];
+          final playerController = PlayerController()
+            ..preparePlayer(path: msg.audioFile ?? '');
+
           return Stack(
             children: [
               GestureDetector(
@@ -53,7 +57,6 @@ class ChatListWidget extends ConsumerWidget {
                 },
                 child: Column(
                   children: [
-                    // Chat bubble
                     Align(
                       alignment: msg.isSender
                           ? Alignment.centerRight
@@ -115,7 +118,7 @@ class ChatListWidget extends ConsumerWidget {
                                 horizontal: 12,
                                 vertical: 8,
                               ),
-                              constraints: const BoxConstraints(maxWidth: 320),
+                              // constraints: const BoxConstraints(maxWidth: 300),
                               decoration: BoxDecoration(
                                 color: msg.isSender
                                     ? ColorConst.fontAppColor
@@ -126,11 +129,60 @@ class ChatListWidget extends ConsumerWidget {
                                   bottomRight: !msg.isSender
                                       ? const Radius.circular(16)
                                       : Radius.zero,
-                                  // ignore: lines_longer_than_80_chars
                                   bottomLeft: msg.isSender
                                       ? const Radius.circular(16)
                                       : Radius.zero,
                                 ),
+                              ),
+                              child: Row(
+                                children: [
+                                  GestureDetector(
+                                    behavior: HitTestBehavior.translucent,
+                                    onTap: vm.toggleAudioMessagePlaying,
+                                    child: Container(
+                                      width: 51,
+                                      height: 51,
+                                      decoration: BoxDecoration(
+                                        color: ColorConst.gradientColor2,
+                                        borderRadius: BorderRadius.circular(30),
+                                      ),
+                                      child: Container(
+                                        width: 50,
+                                        height: 50,
+                                        decoration: BoxDecoration(
+                                          color: ColorConst.btnBgColor
+                                              .withValues(alpha: 0.50),
+                                          borderRadius:
+                                              BorderRadius.circular(30),
+                                        ),
+                                        child: GestureDetector(
+                                          behavior: HitTestBehavior.translucent,
+                                          onTap: vm.toggleAudioMessagePlaying,
+                                          child: Icon(
+                                            state.isAudioMessagePlaying
+                                                ? Icons.pause
+                                                : Icons.play_arrow_sharp,
+                                            color: Colors.white,
+                                            size: 35,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                                  AudioFileWaveforms(
+                                    size: const Size(200, 40),
+                                    playerController: playerController,
+                                    // waveformType: WaveformType.fitWidth,
+                                    playerWaveStyle: const PlayerWaveStyle(
+                                      fixedWaveColor: Colors.white,
+                                      liveWaveColor: Colors.blueAccent,
+                                      spacing: 6,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           if (ref.watch(selectedMessageProvider) == msg &&
@@ -182,7 +234,6 @@ class ChatListWidget extends ConsumerWidget {
                           ],
                         ),
                       ),
-
                     if (ref.watch(selectedMessageProvider) == msg &&
                         msg.isSender)
                       Align(

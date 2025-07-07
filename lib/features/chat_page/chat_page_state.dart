@@ -8,6 +8,7 @@ class ChatPageState {
     this.isSuggestionClick = false,
     this.isLongPressStart = false,
     this.isRecording = false,
+    this.isAudioMessagePlaying = false,
     this.recordingSeconds = 0,
   });
 
@@ -17,6 +18,7 @@ class ChatPageState {
   final bool isSuggestionClick;
   final bool isLongPressStart;
   final bool isRecording;
+  final bool isAudioMessagePlaying;
   final int recordingSeconds;
 
   ChatPageState copyWith({
@@ -26,6 +28,7 @@ class ChatPageState {
     bool? isSuggestionClick,
     bool? isLongPressStart,
     bool? isRecording,
+    bool? isAudioMessagePlaying,
     int? recordingSeconds,
   }) {
     return ChatPageState(
@@ -35,6 +38,8 @@ class ChatPageState {
       isSuggestionClick: isSuggestionClick ?? this.isSuggestionClick,
       isLongPressStart: isLongPressStart ?? this.isLongPressStart,
       isRecording: isRecording ?? this.isRecording,
+      isAudioMessagePlaying:
+          isAudioMessagePlaying ?? this.isAudioMessagePlaying,
       recordingSeconds: recordingSeconds ?? this.recordingSeconds,
     );
   }

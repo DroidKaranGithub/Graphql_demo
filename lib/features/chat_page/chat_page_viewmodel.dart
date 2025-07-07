@@ -24,8 +24,6 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
   final FlutterSoundRecorder _recorder = FlutterSoundRecorder();
   bool _recorderReady = false;
 
-  
-
   void addMessage(
     String message, {
     required String messageType,
@@ -140,6 +138,7 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
       ...state.chatMessages,
       ChatMessage(
         message: '',
+        audioFile: path,
         messageType: 'audio',
         isSender: isSender,
         isFlagged: false,
@@ -148,6 +147,12 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
     state = state.copyWith(chatMessages: updatedList);
   }
 
+  void toggleAudioMessagePlaying() {
+    debugPrint(
+      'Toggling audio message playing state: ${state.isAudioMessagePlaying}',
+    );
+    state = state.copyWith(isAudioMessagePlaying: !state.isAudioMessagePlaying);
+  }
   void disposeRecorder() {}
 }
 

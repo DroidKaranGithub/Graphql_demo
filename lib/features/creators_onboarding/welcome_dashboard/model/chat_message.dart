@@ -6,6 +6,7 @@ class ChatMessage {
     required this.isFlagged,
     this.message,
     this.messageType,
+    this.audioFile,
   });
 
   /// Factory to create from a map
@@ -15,6 +16,7 @@ class ChatMessage {
       isSender: map['isSender'] as bool,
       messageType: map['messageType'] as String? ?? 'text',
       isFlagged: map['isFlagged'] as bool? ?? false,
+      audioFile: map['audioFile'] as String,
     );
   }
 
@@ -26,6 +28,7 @@ class ChatMessage {
   final bool isSender;
   final String? messageType;
   final bool isFlagged;
+  final String? audioFile;
 
   /// Copy method
   ChatMessage copyWith({
@@ -33,12 +36,14 @@ class ChatMessage {
     bool? isSender,
     String? messageType,
     bool? isFlagged,
+    String? audioFile,
   }) {
     return ChatMessage(
       message: message ?? this.message,
       isSender: isSender ?? this.isSender,
       messageType: messageType ?? this.messageType,
       isFlagged: isFlagged ?? this.isFlagged,
+      audioFile: audioFile ?? this.audioFile,
     );
   }
 
@@ -49,6 +54,7 @@ class ChatMessage {
       'isSender': isSender,
       'messageType': messageType,
       'isFlagged': isFlagged,
+      'audioFile': audioFile,
     };
   }
 
@@ -57,7 +63,8 @@ class ChatMessage {
 
   @override
   String toString() =>
-      'ChatMessage(message: $message, isSender: $isSender, messageType: $messageType, isFlagged: $isFlagged,)';
+      '''
+ChatMessage(message: $message, isSender: $isSender, messageType: $messageType, isFlagged: $isFlagged, audioFile: $audioFile,)''';
 
   @override
   bool operator ==(Object other) {
@@ -67,7 +74,8 @@ class ChatMessage {
         other.message == message &&
         other.isSender == isSender &&
         other.messageType == messageType &&
-        other.isFlagged == isFlagged;
+        other.isFlagged == isFlagged &&
+        other.audioFile == audioFile;
   }
 
   @override
@@ -75,5 +83,6 @@ class ChatMessage {
       message.hashCode ^
       isSender.hashCode ^
       messageType.hashCode ^
-      isFlagged.hashCode;
+      isFlagged.hashCode ^
+      audioFile.hashCode;
 }
