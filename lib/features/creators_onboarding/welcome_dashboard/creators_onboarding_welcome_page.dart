@@ -135,7 +135,8 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
 //                       height: 15,
 //                     ),
 //                     Text(
-//                       '© 2024 AI Avatar Enterprise, Inc. All Rights Reserved.',
+//                       '© 2024 AI Avatar Enterprise, Inc. All Rights 
+// Reserved.',
 //                       textAlign: TextAlign.center,
 //                       style: size14W400(
 //                         textColor: ColorConst.labelColor,

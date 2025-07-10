@@ -134,7 +134,8 @@ class ChatPage extends ConsumerWidget {
               //   child: ListView.builder(
               //     controller: vm.scrollController,
               //     reverse: true,
-              //     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              //     padding: const EdgeInsets.symmetric(horizontal: 10,
+              //vertical: 10),
               //     shrinkWrap: true,
               //     itemCount: messages.length,
               //     itemBuilder: (context, index) {

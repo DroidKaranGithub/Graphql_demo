@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/l10n/l10n.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class App extends StatelessWidget {
@@ -12,7 +13,7 @@ class App extends StatelessWidget {
       child: Consumer(
         builder: (context, ref, _) {
           final router = ref.watch(routerProvider);
-          
+
           return MaterialApp.router(
             theme: ThemeData(
               appBarTheme: AppBarTheme(
@@ -20,7 +21,12 @@ class App extends StatelessWidget {
               ),
               useMaterial3: true,
             ),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
             supportedLocales: AppLocalizations.supportedLocales,
             routerConfig: router,
           );

@@ -17,6 +17,5 @@ class ColorConst {
   static const greenColor = Color(0xFF89DE5F);
   static const receiverBubbleColor = Color(0xFF26174D);
   static const appBarBgColor = Color(0xFF191428);
-  static const barrierColor = Color(0xff8021e33);
   static const textFieldDenseColr = Color(0xFF150C2C);
 }

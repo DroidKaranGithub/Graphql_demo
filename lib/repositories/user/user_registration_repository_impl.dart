@@ -23,10 +23,10 @@ class UserRegistrationRepositoryImpl implements UserRegistrationRepository {
 
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     final email = descopeUser.email ?? '';
-    final username = descopeUser.loginIds.isNotEmpty 
-        ? descopeUser.loginIds.first 
+    final username = descopeUser.loginIds.isNotEmpty
+        ? descopeUser.loginIds.first
         : email.split('@').first;
-    
+
     final randomEmail = 'testuser_$timestamp@example.com';
     final uniqueUsername = '${username}_$timestamp';
 
@@ -40,7 +40,8 @@ class UserRegistrationRepositoryImpl implements UserRegistrationRepository {
   }
 }
 
-final userRegistrationRepositoryProvider = Provider<UserRegistrationRepository>((ref) {
+final userRegistrationRepositoryProvider =
+    Provider<UserRegistrationRepository>((ref) {
   final registrationService = ref.watch(userRegistrationServiceProvider);
   return UserRegistrationRepositoryImpl(registrationService);
 });

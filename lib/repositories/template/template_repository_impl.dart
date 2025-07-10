@@ -19,15 +19,13 @@ class TemplateRepositoryImpl implements TemplateRepository {
   @override
   Future<int> incrementCount() async {
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    _count++;
-    return _count;
+    return _count++;
   }
 
   @override
   Future<int> decrementCount() async {
     await Future<void>.delayed(const Duration(milliseconds: 100));
-    _count--;
-    return _count;
+    return _count--;
   }
 }
 

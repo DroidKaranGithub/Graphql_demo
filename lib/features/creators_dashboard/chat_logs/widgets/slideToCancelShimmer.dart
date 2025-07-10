@@ -6,10 +6,10 @@ class SlideToCancelShimmer extends StatefulWidget {
   const SlideToCancelShimmer({super.key});
 
   @override
-  State<SlideToCancelShimmer> createState() => _SlideToCancelShimmerState();
+  State<SlideToCancelShimmer> createState() => SlideToCancelShimmerState();
 }
 
-class _SlideToCancelShimmerState extends State<SlideToCancelShimmer>
+class SlideToCancelShimmerState extends State<SlideToCancelShimmer>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _slideAnimation;
@@ -26,10 +26,12 @@ class _SlideToCancelShimmerState extends State<SlideToCancelShimmer>
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0.4, 0), // Start slightly to the right
       end: Offset.zero, // Slide to original position
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOut,
-    ),);
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOut,
+      ),
+    );
 
     _controller.forward();
   }
@@ -46,7 +48,9 @@ class _SlideToCancelShimmerState extends State<SlideToCancelShimmer>
       position: _slideAnimation,
       child: Shimmer.fromColors(
         direction: ShimmerDirection.rtl,
-        baseColor: Colors.white.withOpacity(0.4),
+        baseColor: Colors.white.withValues(
+          alpha: 0.4,
+        ),
         highlightColor: Colors.white,
         child: Padding(
           padding: const EdgeInsets.only(right: 12),

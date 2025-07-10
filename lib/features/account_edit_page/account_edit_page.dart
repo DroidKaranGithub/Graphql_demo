@@ -22,6 +22,7 @@ class AccountEditPage extends ConsumerWidget {
           },
           icon: SvgPicture.asset(
             ImageConst.arrowBack,
+            semanticsLabel: 'Back arrow',
             height: 22,
             width: 22,
           ),

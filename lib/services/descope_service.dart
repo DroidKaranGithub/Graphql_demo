@@ -56,7 +56,7 @@ class DescopeService {
         }
       }
 
-      // TODO: need to hande regiser api failed
+      // TODO: need to handel regiser api failed
       if (context.mounted) {
         if (authResponse.isFirstAuthentication) {
           context.go(RoutePath.dashBoard);

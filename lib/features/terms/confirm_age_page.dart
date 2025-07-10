@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/navigation_buttons.dart';
 import 'package:flutter_avatar_connex/features/terms/confirm_age_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -30,9 +31,9 @@ class ConfirmAgePage extends ConsumerWidget {
             child: Column(
               children: [
                 const SizedBox(height: 35),
-                const Text(
-                  'Welcome to\nAvatarConnex',
-                  style: TextStyle(
+                 Text(
+                  LocalizationService.translate('welcome_to_ivatar'),
+                  style: const TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF9557F1),

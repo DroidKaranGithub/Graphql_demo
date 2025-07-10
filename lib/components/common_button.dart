@@ -14,8 +14,10 @@ class CommonButton extends StatelessWidget {
     this.padding = EdgeInsets.zero,
     this.isFullWidth = true,
     this.buttonKey,
+    this.semanticsLabel = '',
   });
   final String text;
+  final String semanticsLabel;
   final VoidCallback onPressed;
   final Color backgroundColor;
   final Color textColor;
@@ -34,21 +36,25 @@ class CommonButton extends StatelessWidget {
       child: SizedBox(
         width: isFullWidth ? double.infinity : null,
         height: height,
-        child: ElevatedButton(
-          key: buttonKey,
-          onPressed: onPressed,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: backgroundColor,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(borderRadius),
+        child: Semantics(
+          label: semanticsLabel,
+          child: ElevatedButton(
+            key: buttonKey,
+            onPressed: onPressed,
+            
+            style: ElevatedButton.styleFrom(
+              backgroundColor: backgroundColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(borderRadius),
+              ),
             ),
-          ),
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: fontSize,
-              fontWeight: fontWeight,
-              color: textColor,
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: fontSize,
+                fontWeight: fontWeight,
+                color: textColor,
+              ),
             ),
           ),
         ),

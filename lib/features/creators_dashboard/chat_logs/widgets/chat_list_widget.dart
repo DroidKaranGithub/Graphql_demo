@@ -118,7 +118,8 @@ class ChatListWidget extends ConsumerWidget {
                                 horizontal: 12,
                                 vertical: 8,
                               ),
-                              // constraints: const BoxConstraints(maxWidth: 300),
+                              // constraints: const BoxConstraints(maxWidth: 
+                              // 300),
                               decoration: BoxDecoration(
                                 color: msg.isSender
                                     ? ColorConst.fontAppColor

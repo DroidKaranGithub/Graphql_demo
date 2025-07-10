@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -16,78 +17,89 @@ class OnboardingPage extends ConsumerWidget {
     final vm = ref.read(onboardingViewModelProvider.notifier);
 
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(
-              'assets/images/pictures/onboarding_background_img.jpg',
+      body: Semantics(
+        label:
+            LocalizationService.translate('Onboarding_screen_background_image'),
+        child: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(
+                'assets/images/pictures/onboarding_background_img.jpg',
+              ),
+              fit: BoxFit.cover,
             ),
-            fit: BoxFit.cover,
           ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 20),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      'assets/images/Logo.svg',
-                      height: 40,
-                      colorFilter:
-                          const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 20),
+                    child: Center(
+                      child: SvgPicture.asset(
+                        'assets/images/Logo.svg',
+                        height: 40,
+                        semanticsLabel:
+                            LocalizationService.translate('avatar_connex_logo'),
+                        colorFilter: const ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-
-                // Spacer to push content to the bottom part of the screen
-                const Spacer(),
-
-                // Main text
-                const Center(
-                  child: Text(
-                    'Connect with your\nfavorite creators.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      height: 1.2,
+                  // Spacer to push content to the bottom part of the screen
+                  const Spacer(),
+                  // Main text
+                  Center(
+                    child: Text(
+                      LocalizationService.translate(
+                        'connect_with_your_favorite_creators',
+                      ),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        height: 1.2,
+                      ),
                     ),
                   ),
-                ),
 
-                const SizedBox(height: 40),
+                  const SizedBox(height: 40),
 
-                // Sign Up button
-                CommonButton(
-                  text: 'Sign Up',
-                  onPressed: () => context.push(RoutePath.ageConfirmation),
-                  backgroundColor: const Color(0xFF8B5CF6),
-                  buttonKey: const Key('signup_button'),
-                ),
-
-                const SizedBox(height: 8),
-                // Log In button
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
-                    child: CommonButton(
-                      text: 'Log In',
-                      onPressed: () => vm.startDescopeFlow(context),
-                      backgroundColor:
-                          const Color(0x1AFFFFFF), // #FFFFFF1A - 10% white
-                      buttonKey: const Key('login_button'),
+                  // Sign Up button
+                  CommonButton(
+                    text: LocalizationService.translate('sign_up'),
+                    onPressed: () => context.push(RoutePath.ageConfirmation),
+                    backgroundColor: const Color(0xFF8B5CF6),
+                    buttonKey: const Key('signup_button'),
+                    semanticsLabel:
+                        LocalizationService.translate('sign_up_btn'),
+                  ),
+                  const SizedBox(height: 8),
+                  // Log In button
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 50, sigmaY: 50),
+                      child: CommonButton(
+                        text: LocalizationService.translate('log_in'),
+                        onPressed: () => vm.startDescopeFlow(context),
+                        backgroundColor:
+                            const Color(0x1AFFFFFF), // #FFFFFF1A - 10% white
+                        buttonKey: const Key('login_button'),
+                        semanticsLabel:
+                            LocalizationService.translate('log_in_btn'),
+                      ),
                     ),
                   ),
-                ),
 
-                const SizedBox(height: 125),
-              ],
+                  const SizedBox(height: 125),
+                ],
+              ),
             ),
           ),
         ),
@@ -102,12 +114,11 @@ class OnboardingPage extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Cookie notice
-            const Center(
+            Center(
               child: Text(
-                '''
-We use third-party cookies to personalize\nyour\nsite experience.''',
+                LocalizationService.translate('use_third_party_cookies'),
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 12,
                   color: Color(0xFF9557F1), // #9557F1
                   height: 1.5,
@@ -116,14 +127,17 @@ We use third-party cookies to personalize\nyour\nsite experience.''',
             ),
 
             // Accept & Continue button
-            TextButton(
-              onPressed: () {},
-              child: const Text(
-                'Accept & Continue',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+            Semantics(
+              label: LocalizationService.translate('accept_continue_btn'),
+              child: TextButton(
+                onPressed: () {},
+                child: Text(
+                  LocalizationService.translate('accept_continue'),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
                 ),
               ),
             ),

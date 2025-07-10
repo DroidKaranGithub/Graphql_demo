@@ -30,7 +30,10 @@ void main() {
       expect(newViewModel.state.isLoading, true);
     });
 
-    test('state should update with correct count and isLoading=false after loading', () async {
+    test(
+        '''
+state should update with correct count and isLoading=false after loading''',
+        () async {
       await Future<void>.delayed(const Duration(milliseconds: 150));
       expect(viewModel.state.count, 5);
       expect(viewModel.state.isLoading, false);
@@ -52,8 +55,12 @@ void main() {
       expect(viewModel.state.isLoading, false);
     });
 
-    test('should handle errors and set isLoading=false when repository throws exception', () async {
-      when(() => mockRepository.incrementCount()).thenThrow(Exception('Test exception'));
+    test(
+        '''
+should handle errors and set isLoading=false when repository throws exception''',
+        () async {
+      when(() => mockRepository.incrementCount())
+          .thenThrow(Exception('Test exception'));
       await viewModel.increment();
       expect(viewModel.state.isLoading, false);
       expect(viewModel.state.count, 5);
@@ -76,9 +83,6 @@ void main() {
     });
 
     test('should correctly inject repository dependency', () {
-      final viewModel = container.read(
-        templateViewModelProvider.notifier,
-      )..increment();
       verify(() => mockRepository.incrementCount()).called(1);
     });
 
