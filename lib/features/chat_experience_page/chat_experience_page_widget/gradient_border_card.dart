@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -112,6 +113,9 @@ class GradientBorderCard extends ConsumerWidget {
                 width: 15,
               ),
               SvgPicture.asset(
+                semanticsLabel: LocalizationService.translate(
+                  'option_checked_unchecked_icons',
+                ),
                 vm.selectedIndex == index
                     ? ImageConst.radioCheckedIcon
                     : ImageConst.radioUnCheckedIcon,

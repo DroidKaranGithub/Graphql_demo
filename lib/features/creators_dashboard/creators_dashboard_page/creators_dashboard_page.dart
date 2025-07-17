@@ -6,6 +6,7 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashb
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/dashboard_page_widgets/subscribers_interactions_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/dashboard_page_widgets/transactions_widget.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -33,11 +34,18 @@ class CreatorsDashboardPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
+                      semanticsLabel: LocalizationService.translate(
+                          'avatar_connex_logo',
+                        ),
                     ImageConst.avatarConnexLogo,
                   ),
                   Row(
                     children: [
+
                       SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                          'notification_icon',
+                        ),
                         ImageConst.notificationsReadIcon,
                       ),
                       const SizedBox(
@@ -68,6 +76,9 @@ class CreatorsDashboardPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
+                      semanticsLabel: LocalizationService.translate(
+                          'dashboard_text_logo',
+                        ),
                     ImageConst.dashboardLogo,
                   ),
                   GestureDetector(

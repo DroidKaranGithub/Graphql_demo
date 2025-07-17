@@ -82,6 +82,9 @@ class MusicList extends ConsumerWidget {
                     ],
                   ),
                   IconButton(
+                    tooltip: LocalizationService.translate(
+                      'more_option_icon',
+                    ),
                     onPressed: () {},
                     icon: SvgPicture.asset(
                       ImageConst.moreHorizIcon,

@@ -129,6 +129,8 @@ class PaymentMethodsList extends ConsumerWidget {
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: SvgPicture.asset(
+                                  semanticsLabel: LocalizationService.translate(
+                                      'payment_card_logo',),
                                   ImageConst.masterCardLogo,
                                   height: 22,
                                 ),

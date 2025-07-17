@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -73,6 +74,9 @@ class GettingStartCardWidget extends ConsumerWidget {
                           activeColor: Colors.transparent,
                         ),
                         SvgPicture.asset(
+                             semanticsLabel: LocalizationService.translate(
+                            'check_circle_icon',
+                          ),
                           ImageConst.checkCircleLogo,
                           width: 24,
                           height: 24,

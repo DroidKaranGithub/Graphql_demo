@@ -24,7 +24,7 @@ class AccountEditPage extends ConsumerWidget {
           },
           icon: SvgPicture.asset(
             ImageConst.arrowBack,
-            semanticsLabel: 'Back arrow',
+            semanticsLabel: LocalizationService.translate('back_arrow'),
             height: 22,
             width: 22,
           ),
@@ -80,6 +80,9 @@ class AccountEditPage extends ConsumerWidget {
                       left: 24,
                       right: 24,
                       child: SvgPicture.asset(
+                        semanticsLabel: LocalizationService.translate(
+                          'add_photo_icon',
+                        ),
                         ImageConst.addAPhotoIcon,
                       ),
                     ),

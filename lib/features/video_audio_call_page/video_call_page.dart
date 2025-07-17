@@ -87,6 +87,9 @@ class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
                       Column(
                         children: [
                           SvgPicture.asset(
+                            semanticsLabel: LocalizationService.translate(
+                          'credits_icon',
+                        ),
                             ImageConst.roundStarIcons,
                             height: 35,
                             width: 35,
@@ -106,6 +109,9 @@ class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
                               _showLookSelector(context);
                             },
                             child: SvgPicture.asset(
+                              semanticsLabel: LocalizationService.translate(
+                          'choose_look_icon',
+                        ),
                               ImageConst.chooseLookIcon,
                               height: 35,
                               width: 35,
@@ -143,6 +149,9 @@ class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
                         ),
                       ),
                       SvgPicture.asset(
+                        semanticsLabel: LocalizationService.translate(
+                          'credits_icon',
+                        ),
                         ImageConst.roundStarIcons,
                         height: 35,
                         width: 35,

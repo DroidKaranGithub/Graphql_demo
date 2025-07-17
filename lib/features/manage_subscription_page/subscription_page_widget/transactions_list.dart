@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -50,6 +51,9 @@ class TransactionsList extends ConsumerWidget {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: SvgPicture.asset(
+                      semanticsLabel: LocalizationService.translate(
+                        'payment_card_logo',
+                      ),
                       ImageConst.masterCardLogo,
                       height: 22,
                     ),

@@ -108,6 +108,9 @@ class ChatPage extends ConsumerWidget {
                     child: Row(
                       children: [
                         SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                            'credits_icon',
+                          ),
                           ImageConst.stars,
                           height: 20,
                           width: 20,
@@ -283,6 +286,10 @@ class ChatPage extends ConsumerWidget {
                                               }
                                             },
                                             child: SvgPicture.asset(
+                                              semanticsLabel:
+                                                  LocalizationService.translate(
+                                                'send_message_icons',
+                                              ),
                                               ImageConst.sendMessageIcons,
                                               fit: BoxFit.scaleDown,
                                             ),
@@ -316,6 +323,9 @@ class ChatPage extends ConsumerWidget {
                           color: state.isRecording ? Colors.white : null,
                         ),
                         child: SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                            'mic_icon',
+                          ),
                           ImageConst.micIcon,
                           width: 50,
                           height: 50,
@@ -422,7 +432,12 @@ class ChatPage extends ConsumerWidget {
                             ),
                             child: Column(
                               children: [
-                                SvgPicture.asset(ImageConst.videoCamIcon),
+                                SvgPicture.asset(
+                                  semanticsLabel: LocalizationService.translate(
+                                    'video_cam_icon',
+                                  ),
+                                  ImageConst.videoCamIcon,
+                                ),
                                 const SizedBox(height: 4),
                                 Text(
                                   'Video',

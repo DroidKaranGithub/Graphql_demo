@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -57,6 +58,9 @@ class CreditsList extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     SvgPicture.asset(
+                      semanticsLabel: LocalizationService.translate(
+                          'credits_icon',
+                        ),
                       ImageConst.stars,
                       height: 24,
                       width: 24,

@@ -1,6 +1,7 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/create_my_avatar_pages/create_my_avatar_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -93,6 +94,9 @@ Our recommendation is a high quality selfie video shot vertically''',
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             SvgPicture.asset(
+                              semanticsLabel: LocalizationService.translate(
+                                'profile_image_upload_logo',
+                              ),
                               'assets/images/icons/account_box.svg',
                             ),
                             Text(
@@ -270,8 +274,14 @@ Our recommendation is a high quality selfie video shot vertically''',
           width: 20,
         ),
         IconButton(
+          tooltip: LocalizationService.translate(
+            'delete_icon',
+          ),
           onPressed: () {},
           icon: SvgPicture.asset(
+            semanticsLabel: LocalizationService.translate(
+              'delete_icon',
+            ),
             ImageConst.deleteColorLogo,
           ),
         ),

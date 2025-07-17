@@ -9,14 +9,14 @@ import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
- 
+
 class UsersLooksProfile extends ConsumerWidget {
   const UsersLooksProfile({
     required this.chatDataList,
     super.key,
   });
   final ChatDataList chatDataList;
- 
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
@@ -94,7 +94,12 @@ class UsersLooksProfile extends ConsumerWidget {
                         ),
                         child: Column(
                           children: [
-                            SvgPicture.asset(ImageConst.videoCamIcon),
+                            SvgPicture.asset(
+                              semanticsLabel: LocalizationService.translate(
+                                'video_cam_icon',
+                              ),
+                              ImageConst.videoCamIcon,
+                            ),
                             const SizedBox(height: 4),
                             Text(
                               LocalizationService.translate('video'),
@@ -160,7 +165,12 @@ class UsersLooksProfile extends ConsumerWidget {
                         ),
                         child: Column(
                           children: [
-                            SvgPicture.asset(ImageConst.chatBubbleCllIcons),
+                            SvgPicture.asset(
+                              semanticsLabel: LocalizationService.translate(
+                                'chat_bubble_icon',
+                              ),
+                              ImageConst.chatBubbleCllIcons,
+                            ),
                             const SizedBox(height: 6),
                             Text(
                               LocalizationService.translate('chat'),

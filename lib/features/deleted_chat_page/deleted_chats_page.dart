@@ -18,18 +18,19 @@ class DeletedChatsPage extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
         leading: IconButton(
+          tooltip: LocalizationService.translate('back_arrow'),
           onPressed: () {
             context.pop();
           },
           icon: SvgPicture.asset(
+            semanticsLabel: LocalizationService.translate('back_arrow'),
             ImageConst.arrowBack,
             height: 22,
             width: 22,
           ),
         ),
         title: Text(
-            LocalizationService.translate('deleted_chats'),
- 
+          LocalizationService.translate('deleted_chats'),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,

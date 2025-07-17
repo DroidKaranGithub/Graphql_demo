@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -62,7 +63,8 @@ class CreditsOfferPage extends ConsumerWidget {
                 // Center square container
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final containerWidth = constraints.maxWidth - 120; // Consider padding
+                    final containerWidth =
+                        constraints.maxWidth - 120; // Consider padding
                     final containerHeight = constraints.maxWidth - 40;
                     return Container(
                       width: containerWidth,
@@ -93,6 +95,9 @@ class CreditsOfferPage extends ConsumerWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 SvgPicture.asset(
+                                   semanticsLabel: LocalizationService.translate(
+                                    'credits_icon',
+                                  ),
                                   'assets/images/icons/stars.svg',
                                   width: 32,
                                   height: 32,
@@ -100,6 +105,9 @@ class CreditsOfferPage extends ConsumerWidget {
                                 ),
                                 const SizedBox(width: 16),
                                 SvgPicture.asset(
+                                   semanticsLabel: LocalizationService.translate(
+                                    'credits_icon',
+                                  ),
                                   'assets/images/icons/stars.svg',
                                   width: 32,
                                   height: 32,
@@ -107,6 +115,9 @@ class CreditsOfferPage extends ConsumerWidget {
                                 ),
                                 const SizedBox(width: 16),
                                 SvgPicture.asset(
+                                  semanticsLabel: LocalizationService.translate(
+                                    'credits_icon',
+                                  ),
                                   'assets/images/icons/stars.svg',
                                   width: 32,
                                   height: 32,

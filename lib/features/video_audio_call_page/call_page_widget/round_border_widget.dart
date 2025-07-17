@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/video_audio_call_page/video_audi_call_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -44,6 +45,9 @@ class RoundBorderWidget extends ConsumerWidget {
                     : Colors.white.withValues(alpha: 0.5),
               )
             : SvgPicture.asset(
+                semanticsLabel: LocalizationService.translate(
+                          'video_cam_icon',
+                        ),
                 svgIcon!,
                 colorFilter: ColorFilter.mode(
                     state.videoCamOn

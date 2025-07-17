@@ -47,6 +47,9 @@ class SuccessPage extends StatelessWidget {
                 width: 120,
                 height: 120,
                 child: SvgPicture.asset(
+                   semanticsLabel: LocalizationService.translate(
+                                'check_circle_icon',
+                              ),
                   'assets/images/icons/check_circle.svg',
                   width: 120,
                   height: 120,

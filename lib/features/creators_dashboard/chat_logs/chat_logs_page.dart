@@ -4,6 +4,7 @@ import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_viewmode
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/bottom_part_widget.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -84,11 +85,17 @@ Tell me what was your last vacation like? Where did you go? Please answer with a
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
+                     semanticsLabel: LocalizationService.translate(
+                          'avatar_connex_logo',
+                        ),
                     ImageConst.avatarConnexLogo,
                   ),
                   Row(
                     children: [
                       SvgPicture.asset(
+                        semanticsLabel: LocalizationService.translate(
+                          'notification_icon',
+                        ),
                         ImageConst.notificationsReadIcon,
                       ),
                       const SizedBox(
@@ -119,6 +126,9 @@ Tell me what was your last vacation like? Where did you go? Please answer with a
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
+                       semanticsLabel: LocalizationService.translate(
+                          'chat_logs_text_logo',
+                        ),
                     ImageConst.chatLogsLogo,
                   ),
                   GestureDetector(

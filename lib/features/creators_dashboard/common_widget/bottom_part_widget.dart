@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -24,6 +25,9 @@ class BottomPartWidget extends ConsumerWidget {
           height: 10,
         ),
         SvgPicture.asset(
+          semanticsLabel: LocalizationService.translate(
+                          'avatar_connex_logo',
+                        ),
           ImageConst.avatarConnex1Logo,
         ),
         const SizedBox(

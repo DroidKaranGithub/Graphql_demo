@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/bottom_part_widget.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -26,11 +27,17 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
+                    semanticsLabel: LocalizationService.translate(
+                      'avatar_connex_logo',
+                    ),
                     ImageConst.avatarConnexLogo,
                   ),
                   Row(
                     children: [
                       SvgPicture.asset(
+                        semanticsLabel: LocalizationService.translate(
+                          'notification_icon',
+                        ),
                         ImageConst.notificationsReadIcon,
                       ),
                       const SizedBox(
@@ -61,6 +68,9 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
+                    semanticsLabel: LocalizationService.translate(
+                      'billing_payout_text_logo',
+                    ),
                     ImageConst.billingPayoutsLogo,
                   ),
                   GestureDetector(

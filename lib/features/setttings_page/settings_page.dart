@@ -32,6 +32,7 @@ class SettingsPage extends ConsumerWidget {
         ),
         centerTitle: true,
         title: SvgPicture.asset(
+          semanticsLabel: LocalizationService.translate('new_app_bar_icon'),
           ImageConst.appBarLogo,
         ),
       ),
@@ -47,7 +48,10 @@ class SettingsPage extends ConsumerWidget {
               const SizedBox(
                 height: 10,
               ),
-              SvgPicture.asset(ImageConst.settingsLogo),
+              SvgPicture.asset(
+                semanticsLabel: LocalizationService.translate('settings_icon'),
+                ImageConst.settingsLogo,
+              ),
               const SizedBox(
                 height: 30,
               ),

@@ -18,10 +18,12 @@ class PaymentInfoPage extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
         leading: IconButton(
+          tooltip: LocalizationService.translate('back_arrow'),
           onPressed: () {
             context.pop();
           },
           icon: SvgPicture.asset(
+            semanticsLabel: LocalizationService.translate('back_arrow'),
             ImageConst.arrowBack,
             height: 22,
             width: 22,

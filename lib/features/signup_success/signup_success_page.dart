@@ -52,7 +52,12 @@ class SignupSuccessPage extends ConsumerWidget {
               SizedBox(
                 width: 190,
                 height: 190,
-                child: SvgPicture.asset('assets/images/icons/check_circle.svg'),
+                child: SvgPicture.asset(
+                  semanticsLabel: LocalizationService.translate(
+                    'check_circle_icon',
+                  ),
+                  'assets/images/icons/check_circle.svg',
+                ),
               ),
               const SizedBox(height: 10),
               // Welcome text

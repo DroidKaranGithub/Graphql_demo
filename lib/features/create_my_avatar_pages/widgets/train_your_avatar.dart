@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/create_my_avatar_pages/create_my_avatar_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -96,6 +97,8 @@ Set up your new unique AI Avatar by uploading selfie videos that show how you lo
                         bottom: 0,
                         top: 0,
                         child: IconButton(
+                          tooltip: LocalizationService.translate(
+                              'video_play_puase_icon',),
                           iconSize: 60,
                           onPressed: viewModel.startVideo,
                           icon: Icon(

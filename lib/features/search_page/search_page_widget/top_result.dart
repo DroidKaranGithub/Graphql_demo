@@ -175,8 +175,14 @@ class TopResultList extends ConsumerWidget {
                         ],
                       ),
                       IconButton(
+                        tooltip: LocalizationService.translate(
+                          'more_option_icon',
+                        ),
                         onPressed: () {},
                         icon: SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                            'more_option_icon',
+                          ),
                           ImageConst.moreHorizIcon,
                         ),
                       ),

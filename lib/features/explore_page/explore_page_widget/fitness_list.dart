@@ -82,12 +82,15 @@ class FitnessList extends ConsumerWidget {
                     ],
                   ),
                   IconButton(
+                    tooltip: LocalizationService.translate(
+                      'more_option_icon',
+                    ),
                     onPressed: () {},
                     icon: SvgPicture.asset(
                       ImageConst.moreHorizIcon,
-                       semanticsLabel: LocalizationService.translate(
-                      'more_option_icon',
-                    ),
+                      semanticsLabel: LocalizationService.translate(
+                        'more_option_icon',
+                      ),
                     ),
                   ),
                 ],
@@ -99,7 +102,7 @@ class FitnessList extends ConsumerWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.asset(
-                      semanticLabel: LocalizationService.translate(
+                    semanticLabel: LocalizationService.translate(
                       'fitness_list_user_image',
                     ),
                     fitnessData[index].image!,

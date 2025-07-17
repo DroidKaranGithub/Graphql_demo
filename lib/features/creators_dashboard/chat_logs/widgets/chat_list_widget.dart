@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/chat_logs_chat_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/flagged_dialogue.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -68,6 +69,9 @@ class ChatListWidget extends ConsumerWidget {
                               msg.isSender &&
                               !msg.isFlagged)
                             IconButton(
+                              tooltip: LocalizationService.translate(
+                                'flagged_message_icons',
+                              ),
                               onPressed: () {
                                 showAdaptiveDialog<void>(
                                   context: context,
@@ -118,7 +122,7 @@ class ChatListWidget extends ConsumerWidget {
                                 horizontal: 12,
                                 vertical: 8,
                               ),
-                              // constraints: const BoxConstraints(maxWidth: 
+                              // constraints: const BoxConstraints(maxWidth:
                               // 300),
                               decoration: BoxDecoration(
                                 color: msg.isSender
@@ -190,6 +194,9 @@ class ChatListWidget extends ConsumerWidget {
                               !msg.isSender &&
                               !msg.isFlagged)
                             IconButton(
+                              tooltip: LocalizationService.translate(
+                                'flagged_message_icons',
+                              ),
                               onPressed: () {
                                 showAdaptiveDialog<void>(
                                   context: context,
@@ -242,6 +249,9 @@ class ChatListWidget extends ConsumerWidget {
                         child: TextButton.icon(
                           onPressed: () {},
                           icon: SvgPicture.asset(
+                             semanticsLabel: LocalizationService.translate(
+                          'Suggest_message_icon',
+                        ),
                             ImageConst.frameIcon,
                           ),
                           label: GestureDetector(

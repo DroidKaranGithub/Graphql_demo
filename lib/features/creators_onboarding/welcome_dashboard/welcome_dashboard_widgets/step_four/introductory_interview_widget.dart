@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -96,7 +97,7 @@ class IntroductoryInterviewWidget extends ConsumerWidget {
                     context.push(RoutePath.introductoryInterviewchatPage);
                     // Mark step 4 as completed
                     vm.markStepAsCompleted(4);
-                    
+
                     // // Return to onboarding page
                     // vm.goToMainStep(0);
                     // vm.previousSubStep(0);
@@ -183,8 +184,12 @@ class IntroductoryInterviewWidget extends ConsumerWidget {
           width: 20,
         ),
         IconButton(
+          tooltip: LocalizationService.translate('delete_icon'),
           onPressed: () {},
           icon: SvgPicture.asset(
+            semanticsLabel: LocalizationService.translate(
+                            'delete_icon',
+                          ),
             ImageConst.deleteColorLogo,
           ),
         ),

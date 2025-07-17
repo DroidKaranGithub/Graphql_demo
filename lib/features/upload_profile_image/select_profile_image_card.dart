@@ -38,7 +38,11 @@ class SelectProfileImageCard extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset('assets/images/icons/account_box.svg'),
+                SvgPicture.asset(
+                   semanticsLabel: LocalizationService.translate(
+                                'union_18_plus_icon',
+                              ),
+                  'assets/images/icons/account_box.svg',),
                 const SizedBox(height: 30),
                 SizedBox(
                   width: 150,

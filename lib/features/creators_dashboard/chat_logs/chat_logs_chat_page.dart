@@ -8,6 +8,7 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widg
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -47,11 +48,17 @@ class ChatLogsChatPage extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       SvgPicture.asset(
+                        semanticsLabel: LocalizationService.translate(
+                      'avatar_connex_logo',
+                    ),
                         ImageConst.avatarConnexLogo,
                       ),
                       Row(
                         children: [
                           SvgPicture.asset(
+                            semanticsLabel: LocalizationService.translate(
+                          'notification_icon',
+                        ),
                             ImageConst.notificationsReadIcon,
                           ),
                           const SizedBox(
@@ -79,6 +86,7 @@ class ChatLogsChatPage extends ConsumerWidget {
                   child: Row(
                     children: [
                       IconButton(
+                        tooltip: LocalizationService.translate('back_arrow'),
                         onPressed: () {
                           context.pop();
                         },
@@ -210,6 +218,9 @@ class ChatLogsChatPage extends ConsumerWidget {
                                               }
                                             },
                                             child: SvgPicture.asset(
+                                              semanticsLabel: LocalizationService.translate(
+                          'send_message_icons',
+                        ),
                                               ImageConst.sendMessageIcons,
                                               fit: BoxFit.scaleDown,
                                             ),
@@ -242,6 +253,9 @@ class ChatLogsChatPage extends ConsumerWidget {
                             color: state.isRecording ? Colors.white : null,
                           ),
                           child: SvgPicture.asset(
+                             semanticsLabel: LocalizationService.translate(
+                          'mic_icon',
+                        ),
                             ImageConst.micIcon,
                             width: 50,
                             height: 50,

@@ -39,6 +39,7 @@ class AccountMenuItemCard extends ConsumerWidget {
               children: [
                 if (imageIcon != null)
                   SvgPicture.asset(
+                    semanticsLabel: semanticLabel,
                     imageIcon!,
                     colorFilter: const ColorFilter.mode(
                       Colors.white,

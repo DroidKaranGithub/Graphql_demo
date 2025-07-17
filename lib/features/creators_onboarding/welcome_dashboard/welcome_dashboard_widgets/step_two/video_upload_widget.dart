@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -209,7 +210,7 @@ Our recommendation is a high quality selfie video shot vertically''',
                   onTap: () {
                     // Mark step 2 as completed
                     vm.markStepAsCompleted(2);
-                    
+
                     vm
                       ..goToMainStep(0)
                       ..previousSubStep(0);
@@ -302,8 +303,12 @@ Our recommendation is a high quality selfie video shot vertically''',
           width: 20,
         ),
         IconButton(
+          tooltip: LocalizationService.translate('delete_icon'),
           onPressed: () {},
           icon: SvgPicture.asset(
+             semanticsLabel: LocalizationService.translate(
+                                    'delete_icon',
+                                  ),
             ImageConst.deleteColorLogo,
           ),
         ),

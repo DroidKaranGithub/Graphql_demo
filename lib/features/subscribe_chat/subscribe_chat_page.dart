@@ -95,7 +95,12 @@ class SubscribeChatPage extends ConsumerWidget {
                       ),
                       Row(
                         children: [
-                          SvgPicture.asset(ImageConst.linkIcon),
+                          SvgPicture.asset(
+                            semanticsLabel: LocalizationService.translate(
+                              'web_link_icon',
+                            ),
+                            ImageConst.linkIcon,
+                          ),
                           const SizedBox(
                             width: 5,
                           ),
@@ -114,7 +119,12 @@ class SubscribeChatPage extends ConsumerWidget {
                       ),
                       Row(
                         children: [
-                          SvgPicture.asset(ImageConst.socialIcon),
+                          SvgPicture.asset(
+                            semanticsLabel: LocalizationService.translate(
+                              'social_icon',
+                            ),
+                            ImageConst.socialIcon,
+                          ),
                           const SizedBox(
                             width: 8,
                           ),
@@ -133,7 +143,12 @@ class SubscribeChatPage extends ConsumerWidget {
                       ),
                       Row(
                         children: [
-                          SvgPicture.asset(ImageConst.xIcon),
+                          SvgPicture.asset(
+                            semanticsLabel: LocalizationService.translate(
+                              'x_icon',
+                            ),
+                            ImageConst.xIcon,
+                          ),
                           const SizedBox(
                             width: 5,
                           ),

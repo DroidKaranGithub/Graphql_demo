@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -212,8 +213,12 @@ Please upload a government issued ID (Driver’s license, passport, state ID car
                         width: 10,
                       ),
                       IconButton(
+                        tooltip: LocalizationService.translate('delete_icon'),
                         onPressed: vm.deletePhotoId,
                         icon: SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                            'delete_icon',
+                          ),
                           ImageConst.deleteColorLogo,
                         ),
                       ),
@@ -225,6 +230,9 @@ Please upload a government issued ID (Driver’s license, passport, state ID car
                     onTap: vm.pickPhotoId,
                     child: Center(
                       child: SvgPicture.asset(
+                        semanticsLabel: LocalizationService.translate(
+                          'photo_upload_icon',
+                        ),
                         ImageConst.photoIdLogo,
                       ),
                     ),
@@ -304,8 +312,12 @@ Upload a photo holding an ID next to your face, making sure the document is read
                         width: 20,
                       ),
                       IconButton(
+                        tooltip: LocalizationService.translate('delete_icon'),
                         onPressed: vm.deleteSelfieWithId,
                         icon: SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                            'delete_icon',
+                          ),
                           ImageConst.deleteColorLogo,
                         ),
                       ),
@@ -317,6 +329,9 @@ Upload a photo holding an ID next to your face, making sure the document is read
                     onTap: vm.pickSelfieWithId,
                     child: Center(
                       child: SvgPicture.asset(
+                        semanticsLabel: LocalizationService.translate(
+                          'photo_upload_icon',
+                        ),
                         ImageConst.photoIdLogo,
                       ),
                     ),

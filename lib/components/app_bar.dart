@@ -27,6 +27,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
               tooltip: LocalizationService.translate('back_arrow'),
               key: const Key('back_button'),
               icon: SvgPicture.asset(
+                semanticsLabel: LocalizationService.translate('back_arrow'),
                 'assets/images/icons/arrow_back.svg',
                 height: 24,
                 colorFilter:
@@ -37,6 +38,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
           : null,
       title: Center(
         child: SvgPicture.asset(
+          semanticsLabel: LocalizationService.translate('new_app_bar_icon'),
           'assets/images/Logo.svg',
           key: const Key('app_logo'),
           height: 24,

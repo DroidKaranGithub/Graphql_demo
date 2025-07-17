@@ -66,6 +66,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             const SizedBox(width: 10),
             IconButton(
+              tooltip: LocalizationService.translate('notification_icon'),
               icon: SvgPicture.asset(
                 ImageConst.notificationsUnread,
                 height: 24,
