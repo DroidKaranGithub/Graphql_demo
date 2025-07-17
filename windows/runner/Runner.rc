@@ -89,11 +89,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example.verygoodcore.flutter-avatar-connex" "\0"
+            VALUE "CompanyName", "com.connex.ivatar" "\0"
             VALUE "FileDescription", "flutter_avatar_connex" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "flutter_avatar_connex" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 com.example.verygoodcore.flutter-avatar-connex. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 com.connex.ivatar. All rights reserved." "\0"
             VALUE "OriginalFilename", "flutter_avatar_connex.exe" "\0"
             VALUE "ProductName", "Flutter Avatar Connex" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
