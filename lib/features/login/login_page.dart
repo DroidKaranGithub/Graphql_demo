@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/features/login/login_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -36,9 +37,9 @@ class LoginPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 20),
-                const Text(
-                  'Log in to AvatarConnex',
-                  style: TextStyle(
+                Text(
+                  LocalizationService.translate('log_in_to_avatarConnex'),
+                  style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF8B5CF6),
@@ -49,17 +50,19 @@ class LoginPage extends ConsumerWidget {
                 // Display account locked error
                 if (loginState.isAccountLocked)
                   _buildErrorBox(
-                    'Login Failed',
+                    LocalizationService.translate(
+                      'login_fail',
+                    ),
                     loginState.errorMessage,
-                    'Reset your Password',
+                    LocalizationService.translate('reset_your_password'),
                     () => ref
                         .read(loginViewModelProvider.notifier)
                         .forgotPassword(context),
                   ),
 
-                const Text(
-                  'Username or Email',
-                  style: TextStyle(
+                Text(
+                  LocalizationService.translate('user_name_email'),
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
@@ -67,7 +70,7 @@ class LoginPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 _buildTextField(
-                  'Username or Email',
+                  LocalizationService.translate('user_name_email'),
                   onChanged: (value) => ref
                       .read(loginViewModelProvider.notifier)
                       .updateUsername(value),
@@ -75,9 +78,9 @@ class LoginPage extends ConsumerWidget {
                 ),
 
                 const SizedBox(height: 16),
-                const Text(
-                  'Password',
-                  style: TextStyle(
+                Text(
+                  LocalizationService.translate('password'),
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
@@ -85,7 +88,7 @@ class LoginPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 _buildTextField(
-                  'Password',
+                  LocalizationService.translate('password'),
                   isPassword: true,
                   onChanged: (value) => ref
                       .read(loginViewModelProvider.notifier)
@@ -105,16 +108,18 @@ class LoginPage extends ConsumerWidget {
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
-                    child: const Text(
-                      'Forgot Password?',
-                      style: TextStyle(color: Color(0xFF8B5CF6)),
+                    child: Text(
+                      LocalizationService.translate('forgot_password'),
+                      style: const TextStyle(color: Color(0xFF8B5CF6)),
                     ),
                   ),
                 ),
 
                 const SizedBox(height: 24),
                 _buildButton(
-                  text: loginState.isLoading ? 'Logging in...' : 'Log In',
+                  text: loginState.isLoading
+                      ? LocalizationService.translate('logging_in')
+                      : LocalizationService.translate('log_in'),
                   onPressed: loginState.isLoading
                       ? () {}
                       : () async {
@@ -135,8 +140,10 @@ class LoginPage extends ConsumerWidget {
                     Expanded(child: Divider(color: Color(0xFF663CA6))),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: Text('OR',
-                          style: TextStyle(color: Color(0xFF663CA6)),),
+                      child: Text(
+                        'OR',
+                        style: TextStyle(color: Color(0xFF663CA6)),
+                      ),
                     ),
                     Expanded(child: Divider(color: Color(0xFF663CA6))),
                   ],
@@ -144,7 +151,7 @@ class LoginPage extends ConsumerWidget {
 
                 const SizedBox(height: 24),
                 _buildButton(
-                  text: 'Sign In with Google',
+                  text: LocalizationService.translate('sign_in_with_google'),
                   onPressed: () => ref
                       .read(loginViewModelProvider.notifier)
                       .signInWithGoogle(context),
@@ -153,7 +160,7 @@ class LoginPage extends ConsumerWidget {
 
                 const SizedBox(height: 16),
                 _buildButton(
-                  text: 'Sign In with Apple',
+                  text: LocalizationService.translate('sign_in_with_apple'),
                   onPressed: () => ref
                       .read(loginViewModelProvider.notifier)
                       .signInWithApple(context),
@@ -168,7 +175,11 @@ class LoginPage extends ConsumerWidget {
   }
 
   Widget _buildErrorBox(
-      String title, String message, String actionText, VoidCallback onAction,) {
+    String title,
+    String message,
+    String actionText,
+    VoidCallback onAction,
+  ) {
     return Container(
       margin: const EdgeInsets.only(bottom: 20),
       padding: const EdgeInsets.all(16),
@@ -187,7 +198,9 @@ class LoginPage extends ConsumerWidget {
               Text(
                 title,
                 style: TextStyle(
-                    color: Colors.purple.shade300, fontWeight: FontWeight.bold,),
+                  color: Colors.purple.shade300,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -202,7 +215,9 @@ class LoginPage extends ConsumerWidget {
             child: Text(
               actionText,
               style: TextStyle(
-                  color: Colors.purple.shade300, fontWeight: FontWeight.bold,),
+                color: Colors.purple.shade300,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
@@ -222,7 +237,8 @@ class LoginPage extends ConsumerWidget {
       style: const TextStyle(color: Colors.white),
       onChanged: onChanged,
       decoration: InputDecoration(
-        hintText: 'Enter your ${hint.toLowerCase()}',
+        hintText:
+            '${LocalizationService.translate('enter_your')} ${hint.toLowerCase()}',
         hintStyle: TextStyle(color: Colors.grey.shade400),
         filled: true,
         fillColor: const Color(0xFF1E1433),
@@ -243,11 +259,15 @@ class LoginPage extends ConsumerWidget {
     showDialog<void>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Signin failed'),
+        title: Text(
+          LocalizationService.translate(
+            'sing_in_failed',
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('OK'),
+            child: Text(LocalizationService.translate('ok')),
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -27,7 +28,8 @@ class DeletedChatsPage extends ConsumerWidget {
           ),
         ),
         title: Text(
-          'Deleted Chats',
+            LocalizationService.translate('deleted_chats'),
+ 
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,

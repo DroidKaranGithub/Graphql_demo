@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -26,7 +27,7 @@ class AddCardPage extends ConsumerWidget {
           ),
         ),
         title: Text(
-          'Add Card',
+          LocalizationService.translate('add_card'),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,
@@ -61,7 +62,9 @@ class AddCardPage extends ConsumerWidget {
             // const SizedBox(
             //   height: 10,
             // ),
-            buildFieldTitle('Card Number'),
+            buildFieldTitle(
+              LocalizationService.translate('card_number'),
+            ),
             const SizedBox(
               height: 5,
             ),
@@ -78,7 +81,9 @@ class AddCardPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      buildFieldTitle('Exp. Date'),
+                      buildFieldTitle(
+                        LocalizationService.translate('exp_date'),
+                      ),
                       const SizedBox(
                         height: 5,
                       ),
@@ -99,7 +104,7 @@ class AddCardPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      buildFieldTitle('CVC'),
+                      buildFieldTitle(LocalizationService.translate('cvc')),
                       const SizedBox(
                         height: 5,
                       ),
@@ -118,12 +123,14 @@ class AddCardPage extends ConsumerWidget {
             const SizedBox(
               height: 20,
             ),
-            buildFieldTitle('Country'),
+            buildFieldTitle(
+              LocalizationService.translate('country'),
+            ),
             const SizedBox(
               height: 5,
             ),
             buildTextField(
-              hint: 'Country',
+              hint: LocalizationService.translate('country'),
               suffixIcon: Icons.arrow_drop_down,
               suffixIconColor: Colors.white.withValues(
                 alpha: 0.5,
@@ -132,7 +139,9 @@ class AddCardPage extends ConsumerWidget {
             const SizedBox(
               height: 20,
             ),
-            buildFieldTitle('Zip Code'),
+            buildFieldTitle(
+              LocalizationService.translate('zip_code'),
+            ),
             const SizedBox(
               height: 5,
             ),
@@ -155,7 +164,7 @@ class AddCardPage extends ConsumerWidget {
               ),
               child: Center(
                 child: Text(
-                  'Save Card',
+                  LocalizationService.translate('save_card'),
                   style: size18W700(
                     textColor: Colors.white.withValues(
                       alpha: 0.30,

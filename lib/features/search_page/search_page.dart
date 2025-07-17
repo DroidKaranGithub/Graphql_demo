@@ -151,7 +151,7 @@ class SearchPage extends ConsumerWidget {
                         style: const TextStyle(color: Colors.white),
                         decoration: InputDecoration(
                           isDense: true,
-                          hintText: 'Search',
+                          hintText: LocalizationService.translate('search'),
                           hintStyle: size14W400(
                             textColor: Colors.white.withValues(alpha: 0.5),
                             lineHeight: 1.29,

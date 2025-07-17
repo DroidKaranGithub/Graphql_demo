@@ -42,7 +42,7 @@ class TopResultList extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(8),
                     child: Text(
-                      'See All',
+                      LocalizationService.translate('see_all'),
                       semanticsLabel: LocalizationService.translate('see_all'),
                       style: size14W700(
                         textColor: Colors.white,

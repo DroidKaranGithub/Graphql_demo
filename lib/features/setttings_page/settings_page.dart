@@ -52,7 +52,7 @@ class SettingsPage extends ConsumerWidget {
                 height: 30,
               ),
               Text(
-                'Your Account',
+                LocalizationService.translate('your_account'),
                 style: size14W700(
                   lineHeight: 1.29,
                 ),
@@ -62,27 +62,33 @@ class SettingsPage extends ConsumerWidget {
               ),
               SettinsOptionCard(
                 icon: ImageConst.accountCircleIcon,
-                title: 'Account Info',
-                subTitle: 'Manage information about your profile and account.',
+                title: LocalizationService.translate('account_info'),
+                subTitle: LocalizationService.translate(
+                  'manage_information_account',
+                ),
                 onTap: () => context.push(RoutePath.accountEditPage),
               ),
               SettinsOptionCard(
                 icon: ImageConst.lockIcon,
-                title: 'Change Password',
-                subTitle: 'Change your password at any time.',
+                title: LocalizationService.translate('change_password'),
+                subTitle: LocalizationService.translate(
+                  'change_your_password_anytime',
+                ),
                 onTap: () => context.push(RoutePath.passwordUpdatePage),
               ),
               SettinsOptionCard(
                 icon: ImageConst.timelineIcon,
-                title: 'My Activity',
-                subTitle: 'Change your password at any time.',
+                title: LocalizationService.translate('my_activity'),
+                subTitle: LocalizationService.translate(
+                  'change_your_password_anytime',
+                ),
                 onTap: () => context.push(RoutePath.myActivityPage),
               ),
               const SizedBox(
                 height: 30,
               ),
               Text(
-                'Billing Info',
+                LocalizationService.translate('billing_info'),
                 style: size14W700(
                   lineHeight: 1.29,
                 ),
@@ -92,22 +98,21 @@ class SettingsPage extends ConsumerWidget {
               ),
               SettinsOptionCard(
                 icon: ImageConst.creditCardIcon,
-                title: 'Payment Info',
-                subTitle:
-                    'Update your preferred way to pay for in-app credits.',
+                title: LocalizationService.translate('payment_info'),
+                subTitle: LocalizationService.translate('update_your_credits'),
                 onTap: () => context.push(RoutePath.paymentInfoPage),
               ),
               SettinsOptionCard(
                 icon: ImageConst.currencyExchangeIcon,
-                title: 'Manage Subscriptions',
-                subTitle: 'View and manage which creators you pay to follow.',
+                title: LocalizationService.translate('manage_subscription'),
+                subTitle: LocalizationService.translate('view_and_manage'),
                 onTap: () => context.push(RoutePath.subscriptionPage),
               ),
               const SizedBox(
                 height: 30,
               ),
               Text(
-                'Preferences',
+                LocalizationService.translate('preferences'),
                 style: size14W700(
                   lineHeight: 1.29,
                 ),
@@ -117,23 +122,20 @@ class SettingsPage extends ConsumerWidget {
               ),
               SettinsOptionCard(
                 icon: ImageConst.contactsIcon,
-                title: 'Chat Experience',
-                subTitle:
-                    'Choose how you’d like to receive messages from creators.',
+                title: LocalizationService.translate('chat_experience'),
+                subTitle: LocalizationService.translate('choose_message'),
                 onTap: () => context.push(RoutePath.chatExperiencePage),
               ),
               SettinsOptionCard(
                 icon: ImageConst.favoriteWhiteIcon,
-                title: 'Favorites',
-                subTitle: '''
-See AvatarConnex creators that you’ve saved as your favorites.''',
+                title: LocalizationService.translate('favorites'),
+                subTitle: LocalizationService.translate('favorites_subtitle'),
                 onTap: () => context.push(RoutePath.favoritesPage),
               ),
               SettinsOptionCard(
                 icon: ImageConst.sellIcon,
-                title: 'Topics',
-                subTitle:
-                    'Pick which creator categories to see featured in the app.',
+                title: LocalizationService.translate('topics'),
+                subTitle: LocalizationService.translate('topics_subtitle'),
                 onTap: () => context.push(RoutePath.topicsPage),
               ),
               const SizedBox(

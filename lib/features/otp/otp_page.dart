@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // Custom TextEditingController to handle backspace key
 class OtpTextEditingController extends TextEditingController {
-
-  OtpTextEditingController(
-      {required this.index, required this.onBackspace, super.text,});
+  OtpTextEditingController({
+    required this.index,
+    required this.onBackspace,
+    super.text,
+  });
   final int index;
   final void Function(int) onBackspace;
 
@@ -47,7 +50,9 @@ class OtpPage extends ConsumerWidget {
             children: [
               const SizedBox(height: 16),
               Text(
-                viewModel.otpType == 'email' ? 'Check Your Email' : 'Check Your Phone',
+                viewModel.otpType == 'email'
+                    ? LocalizationService.translate('check_your_email')
+                    : LocalizationService.translate('check_your_phone'),
                 key: const Key('otp_page_title'),
                 style: const TextStyle(
                   fontSize: 28,
@@ -59,7 +64,7 @@ class OtpPage extends ConsumerWidget {
               SizedBox(
                 width: double.infinity,
                 child: Text(
-                  'Please enter the six-digit code sent to ${viewModel.otpType == 'email' ? otpState.email : otpState.phone}',
+                  '${LocalizationService.translate('please_enter_code')} ${viewModel.otpType == 'email' ? otpState.email : otpState.phone}',
                   key: const Key('otp_page_subtitle'),
                   style: const TextStyle(
                     fontSize: 12,
@@ -72,10 +77,10 @@ class OtpPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 28),
-              const Text(
-                'Code',
-                key: Key('otp_code_label'),
-                style: TextStyle(
+              Text(
+                LocalizationService.translate('code'),
+                key: const Key('otp_code_label'),
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: Colors.white,
@@ -161,7 +166,8 @@ class _OtpInputFieldState extends State<OtpInputField> {
       builder: (context, constraints) {
         // Calculate width of each input field (considering spacing)
         final availableWidth = constraints.maxWidth;
-        final boxWidth = (availableWidth - (5 * 8)) / 6; // 5 spaces, 6 input fields
+        final boxWidth =
+            (availableWidth - (5 * 8)) / 6; // 5 spaces, 6 input fields
 
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -176,36 +182,38 @@ class _OtpInputFieldState extends State<OtpInputField> {
                   border: Border.all(color: const Color(0xFF4A148C)),
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                 ),
-                child: Consumer(builder: (context, ref, child) {
-                  return TextField(
-                    controller: controllers[index],
-                    focusNode: focusNodes[index],
-                    textAlign: TextAlign.center,
-                    keyboardType: TextInputType.number,
-                    maxLength: 1,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: const InputDecoration(
-                      counterText: '',
-                      border: InputBorder.none,
-                    ),
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                    ],
-                    onChanged: (value) {
-                      // Update OTP value in ViewModel
-                      ref
-                          .read(otpViewModelProvider.notifier)
-                          .updateOtpDigit(index, value);
+                child: Consumer(
+                  builder: (context, ref, child) {
+                    return TextField(
+                      controller: controllers[index],
+                      focusNode: focusNodes[index],
+                      textAlign: TextAlign.center,
+                      keyboardType: TextInputType.number,
+                      maxLength: 1,
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        counterText: '',
+                        border: InputBorder.none,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
+                      onChanged: (value) {
+                        // Update OTP value in ViewModel
+                        ref
+                            .read(otpViewModelProvider.notifier)
+                            .updateOtpDigit(index, value);
 
-                      // If a digit is entered, automatically move to next field
-                      if (value.isNotEmpty && index < 5) {
-                        focusNodes[index + 1].requestFocus();
-                      } else if (value.isEmpty && index > 0) {
-                        focusNodes[index - 1].requestFocus();
-                      }
-                    },
-                  );
-                },),
+                        // If a digit is entered, automatically move to next field
+                        if (value.isNotEmpty && index < 5) {
+                          focusNodes[index + 1].requestFocus();
+                        } else if (value.isEmpty && index > 0) {
+                          focusNodes[index - 1].requestFocus();
+                        }
+                      },
+                    );
+                  },
+                ),
               ),
             ),
           ),
@@ -231,15 +239,16 @@ class VerifyButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF371F66), // Purple color as per design
+          backgroundColor:
+              const Color(0xFF371F66), // Purple color as per design
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(8)),
           ),
         ),
-        child: const Text(
-          'Verify Code',
-          style: TextStyle(
+        child: Text(
+          LocalizationService.translate('verify_code'),
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
             color: Colors.white,
@@ -264,18 +273,18 @@ class ResendRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          "Didn't receive anything?",
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('did_not_receive'),
+          style: const TextStyle(
             fontSize: 14,
             color: Colors.white70,
           ),
         ),
         TextButton(
           onPressed: onResend,
-          child: const Text(
-            'Re-send Link',
-            style: TextStyle(
+          child: Text(
+            LocalizationService.translate('resend_link'),
+            style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               color: Color(0xFF9C6AFF), // 亮紫色

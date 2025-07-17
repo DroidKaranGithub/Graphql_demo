@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/transactions_list.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -40,7 +41,7 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
           TextButton(
             onPressed: () {},
             child: Text(
-              'Unsubscribe',
+              LocalizationService.translate('unsubscribe'),
               style: size14W700(
                 textColor: ColorConst.gradientColor1,
                 letterSpacing: 0.28,
@@ -122,7 +123,7 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Transactions',
+                  LocalizationService.translate('transaction'),
                   style: size14W700(
                     textColor: ColorConst.gradientColor1,
                     lineHeight: 1.29,

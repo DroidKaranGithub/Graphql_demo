@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/setttings_page/settings_page_widget/settings_options_card_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -27,8 +28,8 @@ class MyActivityPage extends ConsumerWidget {
             width: 22,
           ),
         ),
-         title: Text(
-          'My Activity',
+        title: Text(
+          LocalizationService.translate('my_activity'),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,
@@ -67,7 +68,7 @@ class MyActivityPage extends ConsumerWidget {
               height: 10,
             ),
             Text(
-              'Chat',
+              LocalizationService.translate('chat'),
               style: size14W700(
                 textColor: ColorConst.gradientColor1,
                 lineHeight: 1.29,
@@ -76,16 +77,20 @@ class MyActivityPage extends ConsumerWidget {
             ),
             SettinsOptionCard(
               icon: ImageConst.deletIcon,
-              title: 'Deleted Chats',
-              subTitle: 'View deleted chat history.',
+              title: LocalizationService.translate('deleted_chats'),
+              subTitle: LocalizationService.translate(
+                'view_delete_chat_history',
+              ),
               onTap: () => context.push(
                 RoutePath.deletedChatsPage,
               ),
             ),
-            const SettinsOptionCard(
+            SettinsOptionCard(
               icon: ImageConst.errorIcon,
-              title: 'Reported Chats',
-              subTitle: 'View reported chat history.',
+              title: LocalizationService.translate('reported_chats'),
+              subTitle: LocalizationService.translate(
+                'view_reported_chat_history',
+              ),
             ),
           ],
         ),

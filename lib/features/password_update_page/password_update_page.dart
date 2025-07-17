@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -27,7 +28,7 @@ class PasswordUpdatePage extends ConsumerWidget {
         ),
         centerTitle: true,
         title: Text(
-          'Change Password',
+          LocalizationService.translate('change_password'),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,
@@ -71,7 +72,7 @@ class PasswordUpdatePage extends ConsumerWidget {
             // ),
 
             Text(
-              'Current Password',
+              LocalizationService.translate('current_password'),
               style: size14W700(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -86,7 +87,9 @@ class PasswordUpdatePage extends ConsumerWidget {
                   vertical: 16,
                   horizontal: 12,
                 ),
-                hintText: 'Enter curren password',
+                hintText: LocalizationService.translate(
+                  'enter_current_password',
+                ),
                 hintStyle: size14W400(
                   textColor: ColorConst.labelColor,
                   lineHeight: 1.28,
@@ -112,7 +115,7 @@ class PasswordUpdatePage extends ConsumerWidget {
               height: 30,
             ),
             Text(
-              'New Password',
+              LocalizationService.translate('new_password'),
               style: size14W700(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -127,7 +130,7 @@ class PasswordUpdatePage extends ConsumerWidget {
                   vertical: 16,
                   horizontal: 12,
                 ),
-                hintText: 'At least 8 characters',
+                hintText: LocalizationService.translate('at_least_8_character'),
                 hintStyle: size14W400(
                   textColor: ColorConst.labelColor,
                   lineHeight: 1.28,
@@ -153,7 +156,7 @@ class PasswordUpdatePage extends ConsumerWidget {
               height: 30,
             ),
             Text(
-              'Confirm Password',
+              LocalizationService.translate('confirm_password'),
               style: size14W700(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -168,7 +171,7 @@ class PasswordUpdatePage extends ConsumerWidget {
                   vertical: 16,
                   horizontal: 12,
                 ),
-                hintText: 'At least 8 characters',
+                hintText: LocalizationService.translate('at_least_8_character'),
                 hintStyle: size14W400(
                   textColor: ColorConst.labelColor,
                   lineHeight: 1.28,
@@ -200,7 +203,7 @@ class PasswordUpdatePage extends ConsumerWidget {
               ),
               child: Center(
                 child: Text(
-                  'Confirm',
+                  LocalizationService.translate('confirm'),
                   style: size18W700(
                     textColor: Colors.white.withValues(
                       alpha: 0.30,

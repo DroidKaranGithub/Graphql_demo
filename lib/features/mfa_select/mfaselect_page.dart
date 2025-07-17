@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_viewmodel.dart'
     as mfa_viewmodel;
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MFASelectPage extends ConsumerWidget {
@@ -38,19 +39,18 @@ class MFASelectPage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 24),
-              const Text(
-                'Authentication',
-                style: TextStyle(
+              Text(
+                LocalizationService.translate('authentication'),
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF9557F1),
                 ),
               ),
               const SizedBox(height: 12),
-              const Text(
-                "Please choose which of these options you'd like us to use "
-                'to send a verification code.',
-                style: TextStyle(
+              Text(
+                LocalizationService.translate('authentication_subtitle'),
+                style: const TextStyle(
                   fontSize: 14,
                   color: Colors.white70,
                 ),
@@ -59,8 +59,9 @@ class MFASelectPage extends ConsumerWidget {
               _buildOptionCard(
                 context: context,
                 icon: Icons.email_outlined,
-                title: 'Email',
-                subtitle: 'Get a code sent to ${mfaSelectState.email}',
+                title: LocalizationService.translate('email'),
+                subtitle:
+                    '${LocalizationService.translate('get_code_send_to')} ${mfaSelectState.email}',
                 isSelected: mfaSelectState.selectedMethod == 'email',
                 onTap: () => ref.read(provider.notifier).selectMethod('email'),
               ),
@@ -68,8 +69,9 @@ class MFASelectPage extends ConsumerWidget {
               _buildOptionCard(
                 context: context,
                 icon: Icons.smartphone_outlined,
-                title: 'SMS',
-                subtitle: 'Get a code sent to ${mfaSelectState.phone}',
+                title: LocalizationService.translate('sms'),
+                subtitle:
+                    '${LocalizationService.translate('get_code_send_to')} ${mfaSelectState.phone}',
                 isSelected: mfaSelectState.selectedMethod == 'sms',
                 onTap: () => ref.read(provider.notifier).selectMethod('sms'),
               ),
@@ -77,14 +79,16 @@ class MFASelectPage extends ConsumerWidget {
               _buildOptionCard(
                 context: context,
                 icon: Icons.security_outlined,
-                title: 'TOTP',
-                subtitle: 'Get a code from your Authenticator app',
+                title: LocalizationService.translate('totp'),
+                subtitle: LocalizationService.translate(
+                  'get_code_from_yopur_authenticated_app',
+                ),
                 isSelected: mfaSelectState.selectedMethod == 'totp',
                 onTap: () => ref.read(provider.notifier).selectMethod('totp'),
               ),
               const SizedBox(height: 32),
               CommonButton(
-                text: 'Send Code',
+                text: LocalizationService.translate('send_code'),
                 buttonKey: const Key('send_code_button'),
                 backgroundColor: mfaSelectState.selectedMethod.isEmpty
                     ? const Color(0xFF381F66)

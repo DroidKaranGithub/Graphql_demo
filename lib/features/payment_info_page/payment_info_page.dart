@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/payment_methods_list.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -26,8 +27,8 @@ class PaymentInfoPage extends ConsumerWidget {
             width: 22,
           ),
         ),
-         title: Text(
-          'Payment Info',
+        title: Text(
+          LocalizationService.translate('payment_info'),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,

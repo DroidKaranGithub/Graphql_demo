@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/widgets/favorites_list.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -27,7 +28,7 @@ class FavoritesPage extends ConsumerWidget {
           ),
         ),
         title: Text(
-          'Favorites',
+          LocalizationService.translate('favorites'),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,

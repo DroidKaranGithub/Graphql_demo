@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -27,62 +28,64 @@ class SelectInterestsPage extends ConsumerWidget {
   ];
 
   Widget _buildInterestButtons() {
-    return Consumer(builder: (context, ref, _) {
-      final state = ref.watch(selectInterestsViewModelProvider);
+    return Consumer(
+      builder: (context, ref, _) {
+        final state = ref.watch(selectInterestsViewModelProvider);
 
-      return Wrap(
-        spacing: 8,
-        runSpacing: 10,
-        alignment: WrapAlignment.center,
-        children: interests.map((interest) {
-          final isSelected = state.isInterestSelected(interest['name']!);
+        return Wrap(
+          spacing: 8,
+          runSpacing: 10,
+          alignment: WrapAlignment.center,
+          children: interests.map((interest) {
+            final isSelected = state.isInterestSelected(interest['name']!);
 
-          return IntrinsicWidth(
-            child: GestureDetector(
-              onTap: () {
-                ref
-                    .read(selectInterestsViewModelProvider.notifier)
-                    .toggleInterest(interest['name']!);
-              },
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? const Color(0x33341674)
-                      : const Color(0x1AFFFFFF),
-                  border: Border.all(
+            return IntrinsicWidth(
+              child: GestureDetector(
+                onTap: () {
+                  ref
+                      .read(selectInterestsViewModelProvider.notifier)
+                      .toggleInterest(interest['name']!);
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFF9457F1)
-                        : const Color(0x4DFFFFFF),
+                        ? const Color(0x33341674)
+                        : const Color(0x1AFFFFFF),
+                    border: Border.all(
+                      color: isSelected
+                          ? const Color(0xFF9457F1)
+                          : const Color(0x4DFFFFFF),
+                    ),
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SvgPicture.asset(
-                      interest['icon']!,
-                      width: 20,
-                      height: 20,
-                    ),
-                    const SizedBox(width: 16),
-                    Text(
-                      interest['name']!,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SvgPicture.asset(
+                        interest['icon']!,
+                        width: 20,
+                        height: 20,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 16),
+                      Text(
+                        interest['name']!,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        }).toList(),
-      );
-    },);
+            );
+          }).toList(),
+        );
+      },
+    );
   }
 
   @override
@@ -112,24 +115,24 @@ class SelectInterestsPage extends ConsumerWidget {
               ),
               const SizedBox(height: 30),
               // Page title
-              const Center(
+              Center(
                 child: Text(
-                  'Select Your Interests',
-                  style: TextStyle(
+                  LocalizationService.translate('select_your_interest'),
+                  style: const TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF9457F1),
                   ),
-                  key: Key('select_interests_title'),
+                  key: const Key('select_interests_title'),
                 ),
               ),
               const SizedBox(height: 22),
               // Subtitle
-              const Center(
+              Center(
                 child: Text(
-                  '''Personalize your experience\nwith featured creators that\nyou'll enjoy.''',
+                  LocalizationService.translate('select_interest_subtitle'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     color: Colors.white,
                     height: 1.7,
@@ -150,7 +153,7 @@ class SelectInterestsPage extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: CommonButton(
-                      text: 'Back',
+                      text: LocalizationService.translate('back'),
                       backgroundColor: Colors.transparent,
                       onPressed: () {},
                       buttonKey: const Key('back_button'),
@@ -158,23 +161,26 @@ class SelectInterestsPage extends ConsumerWidget {
                   ),
                   const SizedBox(width: 16),
                   Expanded(
-                    child: Consumer(builder: (context, ref, _) {
-                      final state = ref.watch(selectInterestsViewModelProvider);
-                      final canContinue = state.selectedInterests.isNotEmpty;
+                    child: Consumer(
+                      builder: (context, ref, _) {
+                        final state =
+                            ref.watch(selectInterestsViewModelProvider);
+                        final canContinue = state.selectedInterests.isNotEmpty;
 
-                      return CommonButton(
-                        text: 'Continue',
-                        backgroundColor: canContinue
-                            ? const Color(0xFF9457F1)
-                            : const Color(0xFF1A1035),
-                        onPressed: () {
-                          if (canContinue) {
-                            context.push(RoutePath.signupSuccess);
-                          }
-                        },
-                        buttonKey: const Key('continue_button'),
-                      );
-                    },),
+                        return CommonButton(
+                          text: LocalizationService.translate('continue'),
+                          backgroundColor: canContinue
+                              ? const Color(0xFF9457F1)
+                              : const Color(0xFF1A1035),
+                          onPressed: () {
+                            if (canContinue) {
+                              context.push(RoutePath.signupSuccess);
+                            }
+                          },
+                          buttonKey: const Key('continue_button'),
+                        );
+                      },
+                    ),
                   ),
                 ],
               ),
