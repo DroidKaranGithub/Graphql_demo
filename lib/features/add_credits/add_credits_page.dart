@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/credits_list.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/payment_methods_list.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/slider_confirm_button.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -28,18 +29,21 @@ class AddCreditsPage extends ConsumerWidget {
         // ),
         // title: SvgPicture.asset(ImageConst.addCreditsLogo),
         title: Text(
-          'Add Credits',
+          LocalizationService.translate('add_credits'),
+          semanticsLabel: LocalizationService.translate('add_credits'),
           style: size18W700(
             textColor: Colors.white,
           ),
         ),
         actions: [
           IconButton(
+            tooltip: LocalizationService.translate('close_icon'),
             onPressed: () {
               ref.read(addCreditsViewModelProvider.notifier).changeIndex(-1);
               Navigator.of(context).pop();
             },
-            icon: const Icon(
+            icon: Icon(
+              semanticLabel: LocalizationService.translate('close_icon'),
               Icons.close_rounded,
               color: Colors.white,
             ),
@@ -58,7 +62,7 @@ class AddCreditsPage extends ConsumerWidget {
             height: 10,
           ),
           Text(
-            'What you can do with credits',
+            LocalizationService.translate('what_you_can_do_with_credit'),
             style: size20W700(),
           ),
           const SizedBox(
@@ -72,6 +76,8 @@ class AddCreditsPage extends ConsumerWidget {
                 children: [
                   SvgPicture.asset(
                     ImageConst.starsColorIcon,
+                    semanticsLabel:
+                        LocalizationService.translate('credits_icon'),
                   ),
                   const SizedBox(
                     width: 4,
@@ -86,7 +92,9 @@ class AddCreditsPage extends ConsumerWidget {
                     width: 5,
                   ),
                   Text(
-                    'Avatar Video Reply',
+                    LocalizationService.translate('avatar_video_reply'),
+                    semanticsLabel:
+                        LocalizationService.translate('avatar_video_reply'),
                     style: size14W400(
                       textColor: Colors.white.withValues(alpha: 0.70),
                       lineHeight: 2.29,
@@ -100,6 +108,8 @@ class AddCreditsPage extends ConsumerWidget {
                 children: [
                   SvgPicture.asset(
                     ImageConst.starsColorIcon,
+                    semanticsLabel:
+                        LocalizationService.translate('credits_icon'),
                   ),
                   const SizedBox(
                     width: 4,
@@ -114,7 +124,9 @@ class AddCreditsPage extends ConsumerWidget {
                     width: 5,
                   ),
                   Text(
-                    'Avatar Audio Reply',
+                    LocalizationService.translate('avatar_audio_reply'),
+                    semanticsLabel:
+                        LocalizationService.translate('avatar_audio_reply'),
                     style: size14W400(
                       textColor: Colors.white.withValues(alpha: 0.70),
                       lineHeight: 2.29,
@@ -128,6 +140,8 @@ class AddCreditsPage extends ConsumerWidget {
                 children: [
                   SvgPicture.asset(
                     ImageConst.starsColorIcon,
+                    semanticsLabel:
+                        LocalizationService.translate('credits_icon'),
                   ),
                   const SizedBox(
                     width: 4,
@@ -142,7 +156,9 @@ class AddCreditsPage extends ConsumerWidget {
                     width: 5,
                   ),
                   Text(
-                    'Avatar Text Reply',
+                    LocalizationService.translate('avatar_text_reply'),
+                    semanticsLabel:
+                        LocalizationService.translate('avatar_text_reply'),
                     style: size14W400(
                       textColor: Colors.white.withValues(alpha: 0.70),
                       lineHeight: 2.29,
@@ -167,7 +183,7 @@ class AddCreditsPage extends ConsumerWidget {
             const PaymentMethodsList(),
           // if (vm.isPaymentMethodPage == false)
           //   CustomButtonWithGradient(
-          //     text: vm.selectedIndex == -1 ? 'Buy Credits' : 
+          //     text: vm.selectedIndex == -1 ? 'Buy Credits' :
           //'Payment Method',
           //     onPressed: () {
           //       ref
@@ -182,7 +198,13 @@ class AddCreditsPage extends ConsumerWidget {
               confirmedText: 'Continue',
               initialText: r'$19.99',
               onConfirm: () {},
+              semanticLable: LocalizationService.translate(
+                'confirm_payment_slider_button',
+              ),
             ),
+          const SizedBox(
+            height: 25,
+          ),
         ],
       ),
     );

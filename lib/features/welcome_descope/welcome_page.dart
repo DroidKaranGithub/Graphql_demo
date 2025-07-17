@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,14 +23,16 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Welcome to Flutter Avatar Connex',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            Text(
+              LocalizationService.translate('welcome_to_flutter_avatar_connex'),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: _startFlow,
-              child: const Text('Login/Register'),
+              child: Text(
+                LocalizationService.translate('loginRegister'),
+              ),
             ),
           ],
         ),

@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
+ 
 class SelectProfileImageCard extends StatelessWidget {
   const SelectProfileImageCard({
     required this.onSelectFilePressed,
     super.key,
   });
-
+ 
   final Future<void> Function() onSelectFilePressed;
-
+ 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Profile Image',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('profile_image'),
+          style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w700,
             color: Colors.white,
@@ -50,9 +51,9 @@ class SelectProfileImageCard extends StatelessWidget {
                       ),
                     ),
                     onPressed: onSelectFilePressed,
-                    child: const Text(
-                      'SELECT FILE',
-                      style: TextStyle(
+                    child: Text(
+                      LocalizationService.translate('select_file'),
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,

@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dar
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/subscribe_chat_app_bar.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/subscribe_chat_info.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -16,7 +17,7 @@ class SubscribeChatPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(subscribeChatViewModelProvider);
     return PopScope(
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           ref
               .read(subscribeChatViewModelProvider.notifier)
@@ -60,9 +61,10 @@ class SubscribeChatPage extends ConsumerWidget {
                             ),
                           ),
                           IconButton(
-                            onPressed: () {
-                            
-                            },
+                            tooltip: LocalizationService.translate(
+                              'favorite_heart_icon',
+                            ),
+                            onPressed: () {},
                             icon: const Icon(
                               Icons.favorite,
                               color: ColorConst.gradientColor1,
@@ -81,7 +83,7 @@ class SubscribeChatPage extends ConsumerWidget {
                       ),
                       Text(
                         '''
-      Just a SoCal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
+      Just a Soal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
                         style: size14W400(
                           textColor: Colors.white,
                           lineHeight: 1.28,
@@ -154,7 +156,7 @@ class SubscribeChatPage extends ConsumerWidget {
                               .read(subscribeChatViewModelProvider.notifier)
                               .changePage(isChanged: true);
                         },
-                        text: 'Chat Now',
+                        text: LocalizationService.translate('chat_now'),
                         useGradient: true,
                         margin: 0,
                       ),

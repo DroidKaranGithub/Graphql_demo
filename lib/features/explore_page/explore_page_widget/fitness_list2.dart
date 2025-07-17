@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -98,6 +99,9 @@ class FitnessList2 extends ConsumerWidget {
                 ),
                 SvgPicture.asset(
                   ImageConst.moreHorizIcon,
+                  semanticsLabel: LocalizationService.translate(
+                      'more_option_icon',
+                    ),
                 ),
               ],
             ),
@@ -108,6 +112,9 @@ class FitnessList2 extends ConsumerWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
+                   semanticLabel: LocalizationService.translate(
+                      'fitness_list_user_image',
+                    ),
                   fitnessData[index].image!,
                   fit: BoxFit.fill,
                   width: double.infinity,

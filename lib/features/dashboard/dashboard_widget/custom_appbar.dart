@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -27,7 +28,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         onTap: () {
           if (canNavigate != null) {
             context.push(RoutePath.accountMenuPage);
-            
           }
         },
         child: const Padding(
@@ -38,6 +38,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       title: SvgPicture.asset(
         ImageConst.newIvatarIcons,
+        semanticsLabel: LocalizationService.translate('i_vatar_logo'),
       ),
       actions: [
         Row(
@@ -52,6 +53,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   SvgPicture.asset(
                     ImageConst.stars,
                     height: 20,
+                    semanticsLabel:
+                        LocalizationService.translate('credits_icon'),
                   ),
                   const SizedBox(width: 4),
                   Text(
@@ -66,6 +69,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               icon: SvgPicture.asset(
                 ImageConst.notificationsUnread,
                 height: 24,
+                semanticsLabel:
+                    LocalizationService.translate('notification_icon'),
               ),
               onPressed: () {
                 context.push(RoutePath.notification);

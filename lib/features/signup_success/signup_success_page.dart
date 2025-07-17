@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -37,10 +38,10 @@ class SignupSuccessPage extends ConsumerWidget {
               ),
               const SizedBox(height: 30),
               // Page title
-              const Text(
-                'All set up!',
-                key: Key('signup_success_title'),
-                style: TextStyle(
+              Text(
+                LocalizationService.translate('all_set_up'),
+                key: const Key('signup_success_title'),
+                style: const TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF9457F1),
@@ -55,14 +56,13 @@ class SignupSuccessPage extends ConsumerWidget {
               ),
               const SizedBox(height: 10),
               // Welcome text
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  """
-Welcome to AvatarConnex, the world's largest community of influencer talent ready to chat any time, anywhere.""",
-                  key: Key('signup_success_text'),
+                  LocalizationService.translate('sign_up_success_text'),
+                  key: const Key('signup_success_text'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     color: Colors.white,
                     height: 1.6,
@@ -76,7 +76,7 @@ Welcome to AvatarConnex, the world's largest community of influencer talent read
                   // Back button
                   Expanded(
                     child: CommonButton(
-                      text: 'Back',
+                      text: LocalizationService.translate('back'),
                       backgroundColor: Colors.transparent,
                       onPressed: () {
                         // Go back to previous page
@@ -89,7 +89,7 @@ Welcome to AvatarConnex, the world's largest community of influencer talent read
                   // Continue button
                   Expanded(
                     child: CommonButton(
-                      text: 'Continue',
+                      text: LocalizationService.translate('continue'),
                       backgroundColor: const Color(0xFF9457F1),
                       onPressed: () {
                         context.push(RoutePath.creditsOffer);

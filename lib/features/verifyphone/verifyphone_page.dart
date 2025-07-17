@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/components/progress_bar.dart';
 import 'package:flutter_avatar_connex/features/success/success_page.dart';
 import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_state.dart';
 import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class VerifyPhonePage extends ConsumerWidget {
@@ -57,8 +58,11 @@ class VerifyPhonePage extends ConsumerWidget {
     );
   }
 
-  Widget _buildStepContent(BuildContext context, VerifyPhoneState state,
-      VerifyPhoneViewModel viewModel,) {
+  Widget _buildStepContent(
+    BuildContext context,
+    VerifyPhoneState state,
+    VerifyPhoneViewModel viewModel,
+  ) {
     switch (state.currentStep) {
       case 1:
         return _buildAddPhoneStep1(context, state, viewModel);
@@ -83,18 +87,21 @@ class VerifyPhonePage extends ConsumerWidget {
     }
   }
 
-  Widget _buildAddPhoneStep1(BuildContext context, VerifyPhoneState state,
-      VerifyPhoneViewModel viewModel,) {
+  Widget _buildAddPhoneStep1(
+    BuildContext context,
+    VerifyPhoneState state,
+    VerifyPhoneViewModel viewModel,
+  ) {
     return Column(
       children: [
         // Top progress bar is already in parent component
 
         // Title area
-        const Padding(
-          padding: EdgeInsets.only(top: 60), // Move padding upward
+        Padding(
+          padding: const EdgeInsets.only(top: 60), // Move padding upward
           child: Text(
-            'Add a Phone Number',
-            style: TextStyle(
+            LocalizationService.translate('add_phone_number'),
+            style: const TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
               color: Color(0xFF9557F1),
@@ -105,14 +112,15 @@ class VerifyPhonePage extends ConsumerWidget {
 
         // Description text area
         // (use maxLines to limit text lines and enable word wrap)
-        const Padding(
-          padding: EdgeInsets.only(top: 24),
+        Padding(
+          padding: const EdgeInsets.only(top: 24),
           child: SizedBox(
             width: 250,
             child: Text(
-              '''
-Optionally add a phone\nnumber for account security\nand recovery.''',
-              style: TextStyle(
+              LocalizationService.translate(
+                'optionally_add_phone_for_account_security_and_recovery',
+              ),
+              style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.normal,
                 color: Colors.white,
@@ -129,9 +137,9 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Phone Number',
-                style: TextStyle(
+              Text(
+                LocalizationService.translate('phone_number'),
+                style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   color: Colors.white,
@@ -177,9 +185,9 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
                 style: TextButton.styleFrom(
                   foregroundColor: Colors.white,
                 ),
-                child: const Text(
-                  'Skip for Now',
-                  style: TextStyle(
+                child: Text(
+                  LocalizationService.translate('skip_for_now'),
+                  style: const TextStyle(
                     fontSize: 16,
                     color: Colors.white,
                   ),
@@ -189,7 +197,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: CommonButton(
-                  text: 'Send Code',
+                  text: LocalizationService.translate('send_code'),
                   onPressed: () => viewModel.nextStep(),
                   buttonKey: const Key('send_code_button'),
                   backgroundColor: const Color(0xFF9557F1),
@@ -205,22 +213,27 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
   }
 
   // Step 2: Add phone number (number already filled)
-  Widget _buildAddPhoneStep2(BuildContext context, VerifyPhoneState state,
-      VerifyPhoneViewModel viewModel,) {
+  Widget _buildAddPhoneStep2(
+    BuildContext context,
+    VerifyPhoneState state,
+    VerifyPhoneViewModel viewModel,
+  ) {
     return Column(
       children: [
-        const Text(
-          'Confirm Phone Number',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('confirm_phone_number'),
+          style: const TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
             color: Color(0xFF9557F1),
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Optionally add a phone\nnumber for account security\nand recovery.',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate(
+            'optionally_add_a_phone_number_for_account_security_and_recovery',
+          ),
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.normal,
             color: Colors.white,
@@ -229,9 +242,9 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Phone Number',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('phone_number'),
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
             color: Colors.white,
@@ -258,7 +271,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
         ),
         const Spacer(),
         CommonButton(
-          text: 'Confirm',
+          text: LocalizationService.translate('confirm'),
           onPressed: () => viewModel.sendPhoneVerification(),
           buttonKey: const Key('confirm_button'),
           backgroundColor: const Color(0xFF9557F1),
@@ -271,22 +284,27 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
   }
 
   // Step 3: Verify phone (empty input fields)
-  Widget _buildVerifyPhoneStep1(BuildContext context, VerifyPhoneState state,
-      VerifyPhoneViewModel viewModel,) {
+  Widget _buildVerifyPhoneStep1(
+    BuildContext context,
+    VerifyPhoneState state,
+    VerifyPhoneViewModel viewModel,
+  ) {
     return Column(
       children: [
-        const Text(
-          'Check your Phone',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('check_your_phone'),
+          style: const TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
             color: Color(0xFF9557F1),
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Please enter the six-digit\ncode that was just sent.',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate(
+            'please_enter_the_six-digit_code_that_was_just_sent.',
+          ),
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.normal,
             color: Colors.white,
@@ -295,9 +313,9 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Code',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('code'),
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
             color: Colors.white,
@@ -313,9 +331,9 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           children: [
             TextButton(
               onPressed: () {},
-              child: const Text(
-                'Re-send Code',
-                style: TextStyle(
+              child: Text(
+                LocalizationService.translate('resend_code'),
+                style: const TextStyle(
                   fontSize: 16,
                   color: Colors.white,
                 ),
@@ -326,7 +344,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
         ),
         const SizedBox(height: 8),
         CommonButton(
-          text: 'Verify Code',
+          text: LocalizationService.translate('verfiy_code'),
           onPressed: () => viewModel.nextStep(),
           buttonKey: const Key('verify_code_button'),
           backgroundColor: const Color(0xFF9557F1),
@@ -346,18 +364,20 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
   ) {
     return Column(
       children: [
-        const Text(
-          'Check your Phone',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('check_your_phone'),
+          style: const TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
             color: Color(0xFF9557F1),
           ),
         ),
         const SizedBox(height: 16),
-        const Text(
-          'Please enter the six-digit\ncode that was just sent.',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate(
+            'please_enter_the_six_digit_code_that_was_just_sent',
+          ),
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.normal,
             color: Colors.white,
@@ -366,9 +386,9 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Code',
-          style: TextStyle(
+        Text(
+          LocalizationService.translate('code'),
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
             color: Colors.white,
@@ -383,9 +403,9 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
           children: [
             TextButton(
               onPressed: () {},
-              child: const Text(
-                'Re-send Code',
-                style: TextStyle(
+              child: Text(
+                LocalizationService.translate('resend_code'),
+                style: const TextStyle(
                   fontSize: 16,
                   color: Colors.white,
                 ),
@@ -396,7 +416,7 @@ Optionally add a phone\nnumber for account security\nand recovery.''',
         ),
         const SizedBox(height: 8),
         CommonButton(
-          text: 'Verify Code',
+          text: LocalizationService.translate('verfiy_code'),
           onPressed: () => viewModel.verifyOtp(),
           buttonKey: const Key('verify_code_button_filled'),
           backgroundColor: const Color(0xFF9557F1),

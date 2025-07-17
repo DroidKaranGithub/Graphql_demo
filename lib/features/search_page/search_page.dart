@@ -6,6 +6,7 @@ import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/see_all_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/top_result.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/topic_list.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -102,6 +103,8 @@ class SearchPage extends ConsumerWidget {
                       }
                     },
                     child: SvgPicture.asset(
+                      semanticsLabel:
+                          LocalizationService.translate('back_arrow'),
                       ImageConst.arrowBack,
                       height: 24,
                       width: 24,
@@ -191,6 +194,9 @@ class SearchPage extends ConsumerWidget {
                     ),
                     child: SvgPicture.asset(
                       ImageConst.noResultFound,
+                      semanticsLabel: LocalizationService.translate(
+                        'no_result_found_text_logo',
+                      ),
                     ),
                   ),
                 ],
@@ -269,7 +275,11 @@ class SearchPage extends ConsumerWidget {
                       const SizedBox(
                         height: 20,
                       ),
-                      SvgPicture.asset(ImageConst.topicLogo),
+                      SvgPicture.asset(
+                        ImageConst.topicLogo,
+                        semanticsLabel:
+                            LocalizationService.translate('topic_text_logo'),
+                      ),
                       const SizedBox(
                         height: 30,
                       ),
@@ -280,7 +290,11 @@ class SearchPage extends ConsumerWidget {
                       const SizedBox(
                         height: 40,
                       ),
-                      SvgPicture.asset(ImageConst.popularNowLogo),
+                      SvgPicture.asset(
+                        ImageConst.popularNowLogo,
+                        semanticsLabel:
+                            LocalizationService.translate('popular_logo'),
+                      ),
                       const SizedBox(
                         height: 30,
                       ),

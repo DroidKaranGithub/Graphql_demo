@@ -8,6 +8,7 @@ import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/music_list.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/my_favorite_list.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/popular_now_list.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,7 +42,12 @@ class ExplorePage extends ConsumerWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    SvgPicture.asset(ImageConst.myFavoritesLogo),
+                    SvgPicture.asset(
+                      ImageConst.myFavoritesLogo,
+                      semanticsLabel: LocalizationService.translate(
+                        'my_favorites_logo',
+                      ),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),
@@ -65,7 +71,11 @@ class ExplorePage extends ConsumerWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    SvgPicture.asset(ImageConst.fitnessLogo),
+                    SvgPicture.asset(
+                      ImageConst.fitnessLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('fitness_logo'),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),
@@ -89,7 +99,11 @@ class ExplorePage extends ConsumerWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    SvgPicture.asset(ImageConst.popularNowLogo),
+                    SvgPicture.asset(
+                      ImageConst.popularNowLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('popular_logo'),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),
@@ -97,7 +111,11 @@ class ExplorePage extends ConsumerWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    SvgPicture.asset(ImageConst.lifestyleLogo),
+                    SvgPicture.asset(
+                      ImageConst.lifestyleLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('lifestyle_logo'),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),
@@ -105,7 +123,11 @@ class ExplorePage extends ConsumerWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    SvgPicture.asset(ImageConst.fitnessLogo),
+                    SvgPicture.asset(
+                      ImageConst.fitnessLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('fitness_logo'),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),
@@ -116,7 +138,11 @@ class ExplorePage extends ConsumerWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    SvgPicture.asset(ImageConst.homeLogo),
+                    SvgPicture.asset(
+                      ImageConst.homeLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('home_text_logo'),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),
@@ -124,7 +150,11 @@ class ExplorePage extends ConsumerWidget {
                     const SizedBox(
                       height: 40,
                     ),
-                    SvgPicture.asset(ImageConst.musicLogo),
+                    SvgPicture.asset(
+                      ImageConst.musicLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('music_text_logo'),
+                    ),
                     const SizedBox(
                       height: 30,
                     ),

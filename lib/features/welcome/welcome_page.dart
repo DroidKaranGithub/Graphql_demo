@@ -3,17 +3,18 @@ import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
 import 'package:flutter_avatar_connex/components/profile_image_circle.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+ 
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
-
+ 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(welcomeViewModelProvider);
     final vm = ref.read(welcomeViewModelProvider.notifier);
-
+ 
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -37,9 +38,9 @@ class WelcomePage extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const SizedBox(height: 20),
-                const Text(
-                  'Welcome Back',
-                  style: TextStyle(
+                 Text(
+                  LocalizationService.translate('welcome_back'),
+                  style: const TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF9557F1),
@@ -52,8 +53,8 @@ class WelcomePage extends ConsumerWidget {
                 ),
                 const Spacer(),
                 CommonButton(
-                  text: 'Logout',
-                  onPressed: () => vm.logout(context),
+                  text:LocalizationService.translate('logout'),
+                 onPressed: () => vm.logout(context),
                   buttonKey: const Key('welcome_logout_button'),
                   backgroundColor: Colors.transparent,
                 ),

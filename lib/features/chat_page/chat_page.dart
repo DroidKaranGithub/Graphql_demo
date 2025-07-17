@@ -10,6 +10,7 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widg
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -86,6 +87,7 @@ class ChatPage extends ConsumerWidget {
               Row(
                 children: [
                   IconButton(
+                    tooltip: LocalizationService.translate('video_cam_icon'),
                     onPressed: () {
                       showCallDialog(
                         context,
@@ -94,6 +96,8 @@ class ChatPage extends ConsumerWidget {
                       );
                     },
                     icon: SvgPicture.asset(
+                      semanticsLabel:
+                          LocalizationService.translate('video_cam_icon'),
                       ImageConst.videoCamIcon,
                     ),
                   ),

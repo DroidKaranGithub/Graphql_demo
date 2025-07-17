@@ -34,6 +34,7 @@ class OnboardingPage extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(top: 20),
@@ -97,14 +98,15 @@ class OnboardingPage extends ConsumerWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 125),
+                  const SizedBox(height: 15),
+                  // Spacer()
                 ],
               ),
             ),
           ),
         ),
       ),
-      bottomSheet: Container(
+      bottomNavigationBar: Container(
         width: MediaQuery.of(context).size.width,
         padding: const EdgeInsets.symmetric(vertical: 24),
         decoration: const BoxDecoration(
@@ -127,23 +129,62 @@ class OnboardingPage extends ConsumerWidget {
             ),
 
             // Accept & Continue button
-            Semantics(
-              label: LocalizationService.translate('accept_continue_btn'),
-              child: TextButton(
-                onPressed: () {},
-                child: Text(
-                  LocalizationService.translate('accept_continue'),
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
+            TextButton(
+              onPressed: () {},
+              child: Text(
+                LocalizationService.translate('accept_continue'),
+                semanticsLabel:
+                    LocalizationService.translate('accept_continue_btn'),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
                 ),
               ),
             ),
           ],
         ),
       ),
+      // bottomSheet: Container(
+      //   width: MediaQuery.of(context).size.width,
+      //   padding: const EdgeInsets.symmetric(vertical: 24),
+      //   decoration: const BoxDecoration(
+      //     color: Color(0xFF100430),
+      //   ),
+      //   child: Column(
+      //     mainAxisSize: MainAxisSize.min,
+      //     children: [
+      //       // Cookie notice
+      //       Center(
+      //         child: Text(
+      //           LocalizationService.translate('use_third_party_cookies'),
+      //           textAlign: TextAlign.center,
+      //           style: const TextStyle(
+      //             fontSize: 12,
+      //             color: Color(0xFF9557F1), // #9557F1
+      //             height: 1.5,
+      //           ),
+      //         ),
+      //       ),
+
+      //       // Accept & Continue button
+      //       Semantics(
+      //         label: LocalizationService.translate('accept_continue_btn'),
+      //         child: TextButton(
+      //           onPressed: () {},
+      //           child: Text(
+      //             LocalizationService.translate('accept_continue'),
+      //             style: const TextStyle(
+      //               fontSize: 14,
+      //               fontWeight: FontWeight.bold,
+      //               color: Colors.white,
+      //             ),
+      //           ),
+      //         ),
+      //       ),
+      //     ],
+      //   ),
+      // ),
     );
   }
 }

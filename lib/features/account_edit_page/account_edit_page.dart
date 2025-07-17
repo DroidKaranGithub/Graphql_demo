@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/setttings_page/settings_page_widget/account_edit_avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -17,6 +18,7 @@ class AccountEditPage extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
         leading: IconButton(
+          tooltip: LocalizationService.translate('back_arrow'),
           onPressed: () {
             context.pop();
           },

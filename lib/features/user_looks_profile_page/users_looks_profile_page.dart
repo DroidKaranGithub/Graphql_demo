@@ -2,20 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/user_looks_profile_page/widgets/videos_list.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-
+ 
 class UsersLooksProfile extends ConsumerWidget {
   const UsersLooksProfile({
     required this.chatDataList,
     super.key,
   });
   final ChatDataList chatDataList;
-
+ 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
@@ -96,7 +97,7 @@ class UsersLooksProfile extends ConsumerWidget {
                             SvgPicture.asset(ImageConst.videoCamIcon),
                             const SizedBox(height: 4),
                             Text(
-                              'Video',
+                              LocalizationService.translate('video'),
                               style: size14W700(
                                 textColor: Colors.white,
                                 lineHeight: 1.29,
@@ -129,7 +130,7 @@ class UsersLooksProfile extends ConsumerWidget {
                             const Icon(Icons.call, color: Colors.white),
                             const SizedBox(height: 4),
                             Text(
-                              'Call',
+                              LocalizationService.translate('call'),
                               style: size14W700(
                                 textColor: Colors.white,
                                 lineHeight: 1.29,
@@ -162,7 +163,7 @@ class UsersLooksProfile extends ConsumerWidget {
                             SvgPicture.asset(ImageConst.chatBubbleCllIcons),
                             const SizedBox(height: 6),
                             Text(
-                              'Chat',
+                              LocalizationService.translate('chat'),
                               style: size14W700(
                                 textColor: Colors.white,
                                 lineHeight: 1.29,
@@ -182,13 +183,13 @@ class UsersLooksProfile extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Video',
+                    LocalizationService.translate('video'),
                     style: size14W700(
                       textColor: ColorConst.gradientColor1,
                     ),
                   ),
                   Text(
-                    'See All',
+                    LocalizationService.translate('see_all'),
                     style: size14W700(
                       textColor: Colors.white.withValues(
                         alpha: 0.5,
@@ -205,6 +206,4 @@ class UsersLooksProfile extends ConsumerWidget {
       ),
     );
   }
-
-  
 }

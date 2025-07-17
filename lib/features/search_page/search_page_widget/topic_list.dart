@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -38,70 +39,79 @@ class TopicsList extends ConsumerWidget {
       scrollDirection: Axis.horizontal,
       itemCount: topicsListData.length,
       itemBuilder: (context, index) {
-        return Container(
-          margin: const EdgeInsets.symmetric(horizontal: 5),
-          decoration: BoxDecoration(
-            gradient: vm.selectedTopicIndex == index
-                ? const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0xFF9557F1),
-                      Color(0xFFFFFFFF),
-                    ],
-                  )
-                : null,
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.1),
-            ),
-          ),
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              ref
-                  .read(searchPageViewModelProvider.notifier)
-                  .changeTopicIndex(index);
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-              decoration: BoxDecoration(
-                color: vm.selectedTopicIndex == index
-                    ? ColorConst.btnBgColor
-                    : Colors.white.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(8),
+        return Semantics(
+          label: LocalizationService.translate('topics_category_list'),
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 5),
+            decoration: BoxDecoration(
+              gradient: vm.selectedTopicIndex == index
+                  ? const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0xFF9557F1),
+                        Color(0xFFFFFFFF),
+                      ],
+                    )
+                  : null,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.1),
               ),
-              child:
-                  // index == 0
-                  //     ? Center(
-                  //         child: Text(
-                  //           'All',
-                  //           style: size12W900(
-                  //             textColor: Colors.white,
-                  //             lineHeight: 1.33,
-                  //             letterSpacing: 1.2,
-                  //           ),
-                  //         ),
-                  //       )
-                  //     :
-                  Row(
-                children: [
-                  if (index != 0)
-                    SvgPicture.asset(
-                      topicsListData[index].image ?? '',
-                      height: 15,
-                      width: 15,
+            ),
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () {
+                ref
+                    .read(searchPageViewModelProvider.notifier)
+                    .changeTopicIndex(index);
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: vm.selectedTopicIndex == index
+                      ? ColorConst.btnBgColor
+                      : Colors.white.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child:
+                    // index == 0
+                    //     ? Center(
+                    //         child: Text(
+                    //           'All',
+                    //           style: size12W900(
+                    //             textColor: Colors.white,
+                    //             lineHeight: 1.33,
+                    //             letterSpacing: 1.2,
+                    //           ),
+                    //         ),
+                    //       )
+                    //     :
+                    Row(
+                  children: [
+                    if (index != 0)
+                      SvgPicture.asset(
+                        topicsListData[index].image ?? '',
+                        height: 15,
+                        width: 15,
+                        semanticsLabel: LocalizationService.translate(
+                          'topic_list_icon',
+                        ),
+                      ),
+                    if (index != 0) const SizedBox(width: 10),
+                    Text(
+                      (topicsListData[index].name ?? '').toUpperCase(),
+                      style: size12W900(
+                        textColor: Colors.white,
+                        lineHeight: 1.33,
+                        letterSpacing: 1.2,
+                      ),
                     ),
-                  if (index != 0) const SizedBox(width: 10),
-                  Text(
-                    (topicsListData[index].name ?? '').toUpperCase(),
-                    style: size12W900(
-                      textColor: Colors.white,
-                      lineHeight: 1.33,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

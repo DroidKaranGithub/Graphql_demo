@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -31,7 +32,9 @@ class PaymentMethodsList extends ConsumerWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: hSize!),
             child: Text(
-              'Payment Methods',
+              LocalizationService.translate(
+                'payment_methods',
+              ),
               style: size14W700(
                 textColor: color ?? Colors.white,
               ),
@@ -98,7 +101,9 @@ class PaymentMethodsList extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Add a new Payment Method',
+                                      LocalizationService.translate(
+                                        'add_new_payment_methods',
+                                      ),
                                       style: size14W700(
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
@@ -135,7 +140,9 @@ class PaymentMethodsList extends ConsumerWidget {
                                   children: [
                                     const SizedBox(height: 2),
                                     Text(
-                                      'Mastercard',
+                                      LocalizationService.translate(
+                                        'mastercards',
+                                      ),
                                       style: size14W700(
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
@@ -158,7 +165,9 @@ class PaymentMethodsList extends ConsumerWidget {
                                 Row(
                                   children: [
                                     Text(
-                                      'Default',
+                                      LocalizationService.translate(
+                                        'default',
+                                      ),
                                       style: size14W700(
                                         textColor:
                                             Colors.white.withValues(alpha: 0.5),

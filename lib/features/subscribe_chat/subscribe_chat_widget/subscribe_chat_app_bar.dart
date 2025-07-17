@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,6 +61,7 @@ class SubscribeChatAppBar extends ConsumerWidget
       ),
       centerTitle: false,
       leading: IconButton(
+        tooltip: LocalizationService.translate('back_arrow'),
         icon: const Icon(Icons.arrow_back, color: Colors.white),
         onPressed: () {
           Navigator.pop(context);
@@ -76,7 +78,7 @@ class SubscribeChatAppBar extends ConsumerWidget
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: Text(
-              'Subscribe',
+              LocalizationService.translate('subscribe'),
               style: size14W700(
                 letterSpacing: 0.2,
               ),

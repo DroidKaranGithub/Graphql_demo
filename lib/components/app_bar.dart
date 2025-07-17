@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -23,6 +24,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: elevation,
       leading: showBackButton
           ? IconButton(
+              tooltip: LocalizationService.translate('back_arrow'),
               key: const Key('back_button'),
               icon: SvgPicture.asset(
                 'assets/images/icons/arrow_back.svg',
@@ -44,8 +46,10 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions ??
           [
             IconButton(
-                icon: const Icon(Icons.more_vert, color: Colors.transparent),
-                onPressed: () {},),
+              tooltip: LocalizationService.translate('more_option_icon'),
+              icon: const Icon(Icons.more_vert, color: Colors.transparent),
+              onPressed: () {},
+            ),
           ],
     );
   }

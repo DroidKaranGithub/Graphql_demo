@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page_widget/gradient_border_card.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -19,16 +20,19 @@ class ChatExperiencePage extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
         leading: IconButton(
+          tooltip: LocalizationService.translate('back_arrow'),
           onPressed: () {
             context.pop();
           },
           icon: SvgPicture.asset(
+            semanticsLabel: LocalizationService.translate('back_arrow'),
             ImageConst.arrowBack,
             height: 22,
             width: 22,
           ),
         ),
         title: Text(
+          semanticsLabel: LocalizationService.translate('chat_experience'),
           'Chat Experience',
           style: size18W700(
             textColor: Colors.white,

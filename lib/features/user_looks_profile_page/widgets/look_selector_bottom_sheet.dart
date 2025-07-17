@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/video_audio_call_page/video_audi_call_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -39,14 +40,19 @@ class LookSelectorBottomSheet extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                'Choose a Look',
+                semanticsLabel: LocalizationService.translate('choose_look'),
+                LocalizationService.translate('choose_look'),
                 style: size14W700(
                   textColor: Colors.white,
                   lineHeight: 1.29,
                 ),
               ),
               IconButton(
-                icon: SvgPicture.asset(ImageConst.closeRoundIcon),
+                tooltip: LocalizationService.translate('close_icon'),
+                icon: SvgPicture.asset(
+                  semanticsLabel: LocalizationService.translate('close_icon'),
+                  ImageConst.closeRoundIcon,
+                ),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ],
@@ -117,7 +123,7 @@ class LookSelectorBottomSheet extends ConsumerWidget {
               context.pop();
             },
             child: Text(
-              'Activated',
+              LocalizationService.translate('activated'),
               style: size18W700(
                 textColor: Colors.white,
               ),

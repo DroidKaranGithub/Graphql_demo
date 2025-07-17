@@ -4,6 +4,7 @@ import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dar
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/custom_appbar.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,12 +42,16 @@ class DashBoardPage extends ConsumerWidget {
         items: [
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
+              semanticsLabel:
+                  LocalizationService.translate('home_bottom_icon_option'),
               ImageConst.homeBottomUnselectedIcon,
               height: 26,
               colorFilter:
                   const ColorFilter.mode(Colors.white, BlendMode.srcIn),
             ),
             activeIcon: SvgPicture.asset(
+              semanticsLabel:
+                  LocalizationService.translate('home_bottom_icon_option'),
               ImageConst.homeBottomSelectedIcon,
               height: 26,
               colorFilter:
@@ -56,12 +61,16 @@ class DashBoardPage extends ConsumerWidget {
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
+              semanticsLabel:
+                  LocalizationService.translate('chat_bottom_icon_option'),
               ImageConst.chatBottomUnselectedIcon,
               height: 22,
               colorFilter:
                   const ColorFilter.mode(Colors.white, BlendMode.srcIn),
             ),
             activeIcon: SvgPicture.asset(
+              semanticsLabel:
+                  LocalizationService.translate('chat_bottom_icon_option'),
               ImageConst.chatBottomSelected1Icon,
               height: 24,
               colorFilter:
@@ -71,12 +80,16 @@ class DashBoardPage extends ConsumerWidget {
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
+              semanticsLabel:
+                  LocalizationService.translate('search_bottom_icon_option'),
               ImageConst.searchBottomUnselectedIcon,
               height: 22,
               colorFilter:
                   const ColorFilter.mode(Colors.white, BlendMode.srcIn),
             ),
             activeIcon: SvgPicture.asset(
+              semanticsLabel:
+                  LocalizationService.translate('search_bottom_icon_option'),
               ImageConst.searchBottomSelectedIcon,
               height: 26,
               colorFilter:

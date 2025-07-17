@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/features/account_menu_page/widgets/account
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -28,13 +29,15 @@ class AccountMenuPage extends ConsumerWidget {
           onTap: () {
             context.pop();
           },
-          child: const Icon(
+          child: Icon(
+            semanticLabel: LocalizationService.translate('back_arrow'),
             Icons.arrow_back,
             color: Colors.white,
           ),
         ),
         title: SvgPicture.asset(
           ImageConst.newAppBarIconLogo,
+          semanticsLabel: LocalizationService.translate('new_app_bar_icon'),
           height: 30,
           width: 30,
           colorFilter: const ColorFilter.mode(
@@ -82,26 +85,35 @@ class AccountMenuPage extends ConsumerWidget {
                   .changeCategoryIndex(1);
               context.pop();
             },
-            child: const AccountMenuItemCard(
+            child: AccountMenuItemCard(
               title: 'My Favorites',
               imageIcon: ImageConst.favoriteWhiteIcon,
               showArrowIcon: true,
+              semanticLabel:
+                  LocalizationService.translate('my_favorite_menu_option'),
+              iconLable: LocalizationService.translate('favorite_icon'),
             ),
           ),
-          const AccountMenuItemCard(
+          AccountMenuItemCard(
+            semanticLabel:
+                LocalizationService.translate('my_credits_menu_option'),
             title: 'My Credits',
             imageIcon: ImageConst.starsWhiteIcon,
             showArrowIcon: true,
+            iconLable: LocalizationService.translate('credits_icon'),
           ),
           GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
               context.push(RoutePath.settings);
             },
-            child: const AccountMenuItemCard(
+            child: AccountMenuItemCard(
+              semanticLabel:
+                  LocalizationService.translate('settings_menu_option'),
               title: 'Settings',
               imageIcon: ImageConst.settingsWhiteIcon,
               showArrowIcon: true,
+              iconLable: LocalizationService.translate('settings_icon'),
             ),
           ),
           GestureDetector(
@@ -111,9 +123,12 @@ class AccountMenuPage extends ConsumerWidget {
                   .read(accountMenuViewModelProvider.notifier)
                   .logout(context);
             },
-            child: const AccountMenuItemCard(
+            child: AccountMenuItemCard(
+              semanticLabel:
+                  LocalizationService.translate('logout_menu_option'),
               title: 'Log Out',
               showArrowIcon: false,
+              iconLable: LocalizationService.translate('logout_icon'),
             ),
           ),
         ],

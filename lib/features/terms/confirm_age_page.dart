@@ -5,10 +5,10 @@ import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
+ 
 class ConfirmAgePage extends ConsumerWidget {
   const ConfirmAgePage({super.key});
-
+ 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(confirmAgeViewModelProvider.notifier);
@@ -31,7 +31,7 @@ class ConfirmAgePage extends ConsumerWidget {
             child: Column(
               children: [
                 const SizedBox(height: 35),
-                 Text(
+                Text(
                   LocalizationService.translate('welcome_to_ivatar'),
                   style: const TextStyle(
                     fontSize: 30,
@@ -61,27 +61,27 @@ class ConfirmAgePage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 32),
-                const Text(
-                  'Our content is meant for\n users age 18 and older.',
+                Text(
+                  LocalizationService.translate(
+                      'our_content_is_meant_or_users_age_18_and_older',),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 22,
                     color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  '''
-By continuing, you agree to our Terms of Use and acknowledge that you understand the Privacy Policy.''',
+                Text(
+                  LocalizationService.translate('privacy_policy_text'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 16,
                     color: Color(0xFF9557F1),
                   ),
                 ),
                 const Spacer(),
                 NavigationButtons(
-                  nextText: 'Accept',
+                  nextText: LocalizationService.translate('accept'),
                   onBack: () => vm.goBack(context),
                   onNext: () => vm.startDescopeFlow(context),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/template/template_viewmodel.dart';
 import 'package:flutter_avatar_connex/l10n/l10n.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class TemplatePage extends ConsumerWidget {
@@ -13,14 +14,18 @@ class TemplatePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.counterAppBarTitle,
-            key: const Key('template_page_title'),),
+        title: Text(
+          l10n.counterAppBarTitle,
+          key: const Key('template_page_title'),
+        ),
         actions: [
           IconButton(
             key: const Key('logout_button'),
             icon: const Icon(Icons.logout),
             onPressed: () async {},
-            tooltip: 'Logout',
+            tooltip: LocalizationService.translate(
+              'logout_button',
+            ),
           ),
         ],
       ),
@@ -52,7 +57,6 @@ class TemplatePage extends ConsumerWidget {
 }
 
 class CounterText extends StatelessWidget {
-
   const CounterText({required this.count, super.key});
   final int count;
 

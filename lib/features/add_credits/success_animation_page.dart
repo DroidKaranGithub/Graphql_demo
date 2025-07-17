@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:go_router/go_router.dart';
@@ -39,17 +40,22 @@ class _SuccessAnimationPageState extends State<SuccessAnimationPage>
   }
 
   Widget _buildCheckmark() {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: CheckmarkPainter(
-            progress: _animation.value,
-            colors: gradientColors,
-          ),
-          size: const Size(120, 120),
-        );
-      },
+    return Semantics(
+      label: LocalizationService.translate(
+        'success_animation_icon',
+      ),
+      child: AnimatedBuilder(
+        animation: _animation,
+        builder: (context, child) {
+          return CustomPaint(
+            painter: CheckmarkPainter(
+              progress: _animation.value,
+              colors: gradientColors,
+            ),
+            size: const Size(120, 120),
+          );
+        },
+      ),
     );
   }
 
@@ -82,21 +88,23 @@ class _SuccessAnimationPageState extends State<SuccessAnimationPage>
                   ),
                   children: [
                     TextSpan(
-                      text: 'View your transactions and billing\nhistory in ',
+                      text: LocalizationService.translate(
+                        'view_transaction_history_my_account',
+                      ),
                       style: size14W400(
                         textColor: ColorConst.fontAppColor,
                         lineHeight: 1.6,
                         letterSpacing: 0.2,
                       ),
                     ),
-                    TextSpan(
-                      text: 'My Account',
-                      style: size14W400(
-                        textColor: ColorConst.fontAppColor,
-                        lineHeight: 1.6,
-                        letterSpacing: 0.2,
-                      ),
-                    ),
+                    // TextSpan(
+                    //   text: 'My Account',
+                    //   style: size14W400(
+                    //     textColor: ColorConst.fontAppColor,
+                    //     lineHeight: 1.6,
+                    //     letterSpacing: 0.2,
+                    //   ),
+                    // ),
                   ],
                 ),
                 textAlign: TextAlign.center,
@@ -108,7 +116,9 @@ class _SuccessAnimationPageState extends State<SuccessAnimationPage>
             left: 0,
             right: 0,
             child: CustomButtonWithGradient(
-              text: 'Continue',
+              text: LocalizationService.translate(
+                'continue',
+              ),
               onPressed: () {
                 context.go(RoutePath.dashBoard);
               },

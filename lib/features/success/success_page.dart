@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SuccessPage extends StatelessWidget {
@@ -32,9 +33,9 @@ class SuccessPage extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: 40),
-              const Text(
-                'Success',
-                style: TextStyle(
+              Text(
+                LocalizationService.translate('success'),
+                style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF9557F1),
@@ -64,7 +65,7 @@ class SuccessPage extends StatelessWidget {
               ),
               const Spacer(),
               CommonButton(
-                text: 'Continue',
+                text: LocalizationService.translate('continue'),
                 onPressed: onContinue ??
                     () {
                       Navigator.of(context).pop();

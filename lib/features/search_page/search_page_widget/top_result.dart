@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -28,7 +29,11 @@ class TopResultList extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(ImageConst.topresultLogo),
+                SvgPicture.asset(
+                  ImageConst.topresultLogo,
+                  semanticsLabel:
+                      LocalizationService.translate('top_result_text_logo'),
+                ),
                 GestureDetector(
                   onTap: () {
                     viewModel.changePageIndex(1);
@@ -38,6 +43,7 @@ class TopResultList extends ConsumerWidget {
                     padding: const EdgeInsets.all(8),
                     child: Text(
                       'See All',
+                      semanticsLabel: LocalizationService.translate('see_all'),
                       style: size14W700(
                         textColor: Colors.white,
                         lineHeight: 1.28,
@@ -101,7 +107,12 @@ class TopResultList extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(ImageConst.popularCreatorsLogo),
+                SvgPicture.asset(
+                  ImageConst.popularCreatorsLogo,
+                  semanticsLabel: LocalizationService.translate(
+                    'popular_creators_text_logo',
+                  ),
+                ),
                 GestureDetector(
                   onTap: () {
                     viewModel.changePageIndex(1);
@@ -111,6 +122,7 @@ class TopResultList extends ConsumerWidget {
                     padding: const EdgeInsets.all(8),
                     child: Text(
                       'See All',
+                      semanticsLabel: LocalizationService.translate('see_all'),
                       style: size14W700(
                         textColor: Colors.white,
                         lineHeight: 1.28,

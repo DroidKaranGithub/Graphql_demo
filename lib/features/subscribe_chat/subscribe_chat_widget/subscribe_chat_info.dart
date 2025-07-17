@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/slide_subscribe_button.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -27,8 +28,8 @@ class SubScribeChatInfo extends ConsumerWidget {
           height: 10,
         ),
         SlideSubscribeButton(
-          initialText: 'Slide to Subscribe',
-          confirmedText: 'Chat Now',
+          initialText: LocalizationService.translate('slide_to_subscribe'),
+          confirmedText: LocalizationService.translate('chat_now'),
           onConfirm: () {
             // context.push(RoutePath.subscribeChatSuccess);
           },

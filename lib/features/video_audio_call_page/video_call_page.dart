@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/features/user_looks_profile_page/widgets/l
 import 'package:flutter_avatar_connex/features/video_audio_call_page/call_page_widget/round_border_widget.dart';
 import 'package:flutter_avatar_connex/features/video_audio_call_page/call_page_widget/round_gradient_widget.dart';
 import 'package:flutter_avatar_connex/features/video_audio_call_page/video_audi_call_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -12,18 +13,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
-
+ 
 class VidoeCallPage extends ConsumerStatefulWidget {
   const VidoeCallPage({
     required this.chatDataList,
     super.key,
   });
   final ChatDataList chatDataList;
-
+ 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _VideoCallPageState();
 }
-
+ 
 class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
   @override
   void initState() {
@@ -32,16 +33,16 @@ class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
       ref.read(videoAudiCallViewModelProvider.notifier).initVideoPlayer();
     });
   }
-
+ 
   @override
   Widget build(BuildContext context) {
     final viewModel = ref.watch(videoAudiCallViewModelProvider.notifier);
     final state = ref.watch(videoAudiCallViewModelProvider);
-
+ 
     final duration = state.callDuration;
     final minutes = duration.inMinutes.remainder(60).toString().padLeft(2, '0');
     final seconds = duration.inSeconds.remainder(60).toString().padLeft(2, '0');
-
+ 
     return Scaffold(
       backgroundColor: ColorConst.appBarBgColor,
       body: Stack(
@@ -132,7 +133,10 @@ class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
                         width: 58,
                       ),
                       Text(
-                        state.timerRunning ? '$minutes:$seconds' : 'Dialing...',
+                        state.timerRunning
+                            ? '$minutes:$seconds'
+                            : LocalizationService.translate('dialing'),
+ 
                         style: size32W600(
                           textColor: Colors.white.withValues(alpha: 0.5),
                           lineHeight: 1.5,
@@ -230,7 +234,7 @@ class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
       ),
     );
   }
-
+ 
   void _showLookSelector(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,

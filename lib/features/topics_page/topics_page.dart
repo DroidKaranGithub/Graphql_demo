@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/topics_page/model/topic_list.dart';
 import 'package:flutter_avatar_connex/features/topics_page/topics_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -20,10 +21,12 @@ class TopicsPage extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
         leading: IconButton(
+          tooltip: LocalizationService.translate('back_arrow'),
           onPressed: () {
             context.pop();
           },
           icon: SvgPicture.asset(
+            semanticsLabel: LocalizationService.translate('back_arrow'),
             ImageConst.arrowBack,
             height: 22,
             width: 22,
@@ -31,7 +34,7 @@ class TopicsPage extends ConsumerWidget {
         ),
         centerTitle: true,
         title: Text(
-          'Topics',
+          LocalizationService.translate('topics'),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,
@@ -70,8 +73,9 @@ class TopicsPage extends ConsumerWidget {
               //   height: 20,
               // ),
               Text(
-                '''
-Personalize your experience with featured creator categories that you’ll enjoy.''',
+                LocalizationService.translate(
+                  'personalize_your_experience_featured_creator_categories',
+                ),
                 style: size14W400(
                   textColor: Colors.white,
                   lineHeight: 1.29,
@@ -82,7 +86,7 @@ Personalize your experience with featured creator categories that you’ll enjoy
                 height: 20,
               ),
               Text(
-                'Following',
+                LocalizationService.translate('following'),
                 style: size14W700(
                   textColor: ColorConst.gradientColor1,
                   lineHeight: 1.29,
@@ -93,9 +97,9 @@ Personalize your experience with featured creator categories that you’ll enjoy
               ),
               // Following List
               if (state.followingTopics.isEmpty)
-                const Text(
-                  'No topics followed',
-                  style: TextStyle(
+                Text(
+                  LocalizationService.translate('no_topics_followed'),
+                  style: const TextStyle(
                     color: Colors.white,
                   ),
                 )
@@ -116,7 +120,7 @@ Personalize your experience with featured creator categories that you’ll enjoy
 
               const SizedBox(height: 10),
               Text(
-                'Explore',
+                LocalizationService.translate('explore'),
                 style: size14W700(
                   textColor: ColorConst.gradientColor1,
                   lineHeight: 1.29,
@@ -183,6 +187,7 @@ Personalize your experience with featured creator categories that you’ll enjoy
           ),
           child: ListTile(
             leading: SvgPicture.asset(
+              semanticsLabel: LocalizationService.translate('topic_text_icon'),
               topic.icons ?? '',
               colorFilter: ColorFilter.mode(
                 topic.isFollowing
@@ -200,6 +205,7 @@ Personalize your experience with featured creator categories that you’ll enjoy
               ),
             ),
             trailing: IconButton(
+              tooltip: LocalizationService.translate('add_icon'),
               icon: Icon(actionIcon, color: Colors.white),
               onPressed: onTap,
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/app_bar.dart';
 import 'package:flutter_avatar_connex/components/navigation_buttons.dart';
 import 'package:flutter_avatar_connex/features/terms/terms_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class TermsPage extends ConsumerWidget {
@@ -32,23 +33,26 @@ class TermsPage extends ConsumerWidget {
   }
 
   Widget _buildAgeConfirmationSection(
-      BuildContext context, WidgetRef ref, termsState,) {
+    BuildContext context,
+    WidgetRef ref,
+    termsState,
+  ) {
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text(
-            'Welcome to',
-            style: TextStyle(
+          Text(
+            LocalizationService.translate('welcome_to'),
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
           ),
-          const Text(
-            'AvatarConnex',
-            style: TextStyle(
+          Text(
+            LocalizationService.translate('avatar_connex'),
+            style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Color(0xFF9557F1),
@@ -62,10 +66,10 @@ class TermsPage extends ConsumerWidget {
               shape: BoxShape.circle,
               border: Border.all(color: const Color(0xFF9557F1)),
             ),
-            child: const Center(
+            child: Center(
               child: Text(
-                '18+',
-                style: TextStyle(
+                LocalizationService.translate('18+'),
+                style: const TextStyle(
                   fontSize: 48,
                   fontWeight: FontWeight.bold,
                   color: Color(0xFF9557F1),
@@ -74,16 +78,16 @@ class TermsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 40),
-          const Text(
-            'Our content is meant for',
-            style: TextStyle(
+          Text(
+            LocalizationService.translate('our_content_is_meant_for'),
+            style: const TextStyle(
               fontSize: 16,
               color: Colors.white,
             ),
           ),
-          const Text(
-            'users age 18 and older.',
-            style: TextStyle(
+          Text(
+            LocalizationService.translate('users_age_18_and_older'),
+            style: const TextStyle(
               fontSize: 16,
               color: Colors.white,
             ),
@@ -94,39 +98,43 @@ class TermsPage extends ConsumerWidget {
                 .read(termsViewModelProvider.notifier)
                 .toggleAgeConfirmation(),
             child: RichText(
-              text: const TextSpan(
+              text: TextSpan(
                 children: [
                   TextSpan(
-                    text: 'By continuing, you agree to our ',
-                    style: TextStyle(
+                    text: LocalizationService.translate(
+                      'by_continuing_you_agree_to_our',
+                    ),
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white70,
                     ),
                   ),
                   TextSpan(
-                    text: 'Terms of Use',
-                    style: TextStyle(
+                    text: LocalizationService.translate('terms_of_use'),
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Color(0xFF9557F1),
                       decoration: TextDecoration.underline,
                     ),
                   ),
                   TextSpan(
-                    text: ' and acknowledge that you understand the ',
-                    style: TextStyle(
+                    text: LocalizationService.translate(
+                      'and_acknowledge_that_you_understand_the',
+                    ),
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white70,
                     ),
                   ),
                   TextSpan(
-                    text: 'Privacy Policy',
-                    style: TextStyle(
+                    text: LocalizationService.translate('privacy_policy'),
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Color(0xFF9557F1),
                       decoration: TextDecoration.underline,
                     ),
                   ),
-                  TextSpan(
+                  const TextSpan(
                     text: '.',
                     style: TextStyle(
                       fontSize: 14,
@@ -139,7 +147,7 @@ class TermsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 40),
           NavigationButtons(
-            nextText: 'Accept',
+            nextText: LocalizationService.translate('accept'),
             onBack: () =>
                 ref.read(termsViewModelProvider.notifier).goBack(context),
             onNext: () =>
@@ -160,6 +168,7 @@ class TermsPage extends ConsumerWidget {
           Row(
             children: [
               IconButton(
+                tooltip: LocalizationService.translate('back_arrow'),
                 icon: const Icon(
                   Icons.arrow_back,
                   color: Colors.white,
@@ -167,9 +176,9 @@ class TermsPage extends ConsumerWidget {
                 onPressed: () {},
               ),
               const SizedBox(width: 8),
-              const Text(
-                'Terms of Use',
-                style: TextStyle(
+              Text(
+                LocalizationService.translate('terms_of_use'),
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
@@ -178,33 +187,33 @@ class TermsPage extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 24),
-          const Expanded(
+          Expanded(
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '''
-Welcome to AvatarConnex! We provide an online marketplace for users to discover and commission digital avatars from talented 3D artists. Please read these Talent Terms of Use. If you have "any questions" about any of this, you can contact us at support@AvatarConnexapp.me, and we'll do our best to help. The AvatarConnex website is owned and provided by a company with a much longer corporate name. Instead, we'll refer to the company as "AvatarConnex". And when we say "we," "us," "our," that's also referring to the company. We encourage you to read these Talent Terms, our Privacy Policy, Acceptable Use Policy and our Community Guidelines, carefully because they - along with our other posted policies - govern your interaction with our website (www.AvatarConnex.com) (the "Site"), the other features and software and technologies we provide, including any web-based, computer or mobile application (collectively, the "App") we provide, and our Services. These Terms are easier to read. We use the word "Services" here to collectively describe and encompass our Site, the App, the other features and software and technologies we provide, and our communications with you. These Talent Terms apply solely to Talent users. If you do not understand and accept these Talent Terms and you accept and agree to be bound and abide by these Talent Terms. If you do not agree with any part of the Talent Terms, you must not use the Services.''',
-                    style: TextStyle(
+                    LocalizationService.translate('terms_of_use_text'),
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white70,
                     ),
                   ),
-                  SizedBox(height: 16),
+                  const SizedBox(height: 16),
                   Text(
-                    'Important Notice Regarding Arbitration',
-                    style: TextStyle(
+                    LocalizationService.translate(
+                      'important_notice_regarding_arbitration',
+                    ),
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Text(
-                    '''
-PLEASE READ THESE TALENT TERMS OF USE CAREFULLY, AS THEY CONTAIN AN AGREEMENT TO ARBITRATE AND OTHER IMPORTANT INFORMATION REGARDING YOUR LEGAL RIGHTS, REMEDIES, AND OBLIGATIONS.''',
-                    style: TextStyle(
+                    LocalizationService.translate('terms_of_use_description'),
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white70,
                     ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:go_router/go_router.dart';
@@ -69,7 +70,7 @@ class _SubScribeChatSuccessAnimationPageState
                 _buildCheckmark(),
                 const SizedBox(height: 32),
                 Text(
-                  'Thanks for subscribing to\n@rubycollins.',
+                  LocalizationService.translate('thanks_for_subscribing',),
                   textAlign: TextAlign.center,
                   style: size20W500(
                     textColor: Colors.white,
@@ -78,7 +79,9 @@ class _SubScribeChatSuccessAnimationPageState
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'View your transactions and billing\nhistory in My Account.',
+                  LocalizationService.translate(
+                    'view_your_trasation_billing_history',
+                  ),
                   textAlign: TextAlign.center,
                   style: size14W400(
                     textColor: ColorConst.fontAppColor,
@@ -93,7 +96,7 @@ class _SubScribeChatSuccessAnimationPageState
               left: 0,
               right: 0,
               child: CustomButtonWithGradient(
-                text: 'Chat Now',
+                text: LocalizationService.translate('chat_now'),
                 onPressed: () {
                   context.go(RoutePath.dashBoard);
                 },
