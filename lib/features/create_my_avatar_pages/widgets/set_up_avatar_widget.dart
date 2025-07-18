@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/create_my_avatar_pages/create_my_avatar_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/create_my_avatar_pages/widgets/custom_text_field.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -23,7 +24,12 @@ class SetUpAvatarWidget extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Set up for your Avatar',
+            semanticsLabel: LocalizationService.translate(
+              'set_up_for_your_avatar',
+            ),
+            LocalizationService.translate(
+              'set_up_for_your_avatar',
+            ),
             style: size14W700(
               lineHeight: 1.29,
               textColor: Colors.white,
@@ -33,8 +39,12 @@ class SetUpAvatarWidget extends ConsumerWidget {
             height: 10,
           ),
           Text(
-            '''
-We recommend giving each Avatar a distinct name, description, and appearance to help create more diverse and unique profiles.''',
+            semanticsLabel: LocalizationService.translate(
+              'set_up_for_your_avatar_subtitle',
+            ),
+            LocalizationService.translate(
+              'set_up_for_your_avatar_subtitle',
+            ),
             style: size14W400(
               lineHeight: 1.29,
               textColor: Colors.white,
@@ -58,7 +68,12 @@ We recommend giving each Avatar a distinct name, description, and appearance to 
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Avatar’s Profile',
+                  semanticsLabel: LocalizationService.translate(
+                    'avtars_profile',
+                  ),
+                  LocalizationService.translate(
+                    'avtars_profile',
+                  ),
                   style: size18W700(
                     textColor: Colors.white,
                   ),
@@ -67,7 +82,12 @@ We recommend giving each Avatar a distinct name, description, and appearance to 
                   height: 20,
                 ),
                 Text(
-                  'Display Name*',
+                  semanticsLabel: LocalizationService.translate(
+                    'display_name',
+                  ),
+                  '${LocalizationService.translate(
+                    'display_name',
+                  )}*',
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.29,
@@ -89,7 +109,12 @@ We recommend giving each Avatar a distinct name, description, and appearance to 
                   height: 20,
                 ),
                 Text(
-                  'Description',
+                  semanticsLabel: LocalizationService.translate(
+                    'description',
+                  ),
+                  LocalizationService.translate(
+                    'description',
+                  ),
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.29,
@@ -100,7 +125,9 @@ We recommend giving each Avatar a distinct name, description, and appearance to 
                   height: 10,
                 ),
                 CustomTextField(
-                  hintText: 'Description',
+                  hintText: LocalizationService.translate(
+                    'description',
+                  ),
                   controller: viewModel.controller2,
                   focusNode: viewModel.focusNode2,
                   maxLines: 5,
@@ -111,7 +138,12 @@ We recommend giving each Avatar a distinct name, description, and appearance to 
                   height: 20,
                 ),
                 Text(
-                  'Description*',
+                  semanticsLabel: LocalizationService.translate(
+                    'description',
+                  ),
+                  '${LocalizationService.translate(
+                    'description',
+                  )}*',
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.29,
@@ -159,7 +191,12 @@ We recommend giving each Avatar a distinct name, description, and appearance to 
                     ),
                     child: Center(
                       child: Text(
-                        'Save & Continue',
+                        semanticsLabel: LocalizationService.translate(
+                          'save_continue',
+                        ),
+                        LocalizationService.translate(
+                          'save_continue',
+                        ),
                         style: size18W700(
                           textColor: Colors.white,
                         ),
@@ -182,7 +219,12 @@ We recommend giving each Avatar a distinct name, description, and appearance to 
                     ),
                     child: Center(
                       child: Text(
-                        'Cancel',
+                        semanticsLabel: LocalizationService.translate(
+                          'cancle',
+                        ),
+                        LocalizationService.translate(
+                          'cancle',
+                        ),
                         style: size18W700(
                           textColor: Colors.white,
                         ),

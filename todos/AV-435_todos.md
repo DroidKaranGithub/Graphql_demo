@@ -1,0 +1,319 @@
+# AV-435: Ensuring Smooth Navigation & Interaction
+
+## Jira Description
+**User Experience:** Users should be able to navigate and interact with the system efficiently using various input methods, including keyboard navigation, screen readers, and assistive technologies. Ensuring a seamless user journey through intuitive interactions and accessibility features enhances usability for all users, including those with disabilities.
+
+**System Process:** The system should allow smooth and predictable navigation, providing clear focus indicators, logical tab orders, and accessibility shortcuts. Drop-down menus, forms, and interactive elements should be fully functional with keyboard navigation. Users should also have control over time-sensitive interactions and be able to navigate away from any potentially harmful content, such as flashing animations.
+
+**Benefits:** Enabling smooth navigation ensures that users with motor impairments or those who rely on keyboard navigation can access and interact with all functionalities. This results in a more inclusive experience, increasing usability for all users and ensuring compliance with accessibility standards.
+
+## Acceptance Criteria
+
+### AC1: Logical Sequence for Keyboard Navigation
+- **Given** a user is navigating with a keyboard
+- **When** they press the Tab key
+- **Then** all interactive elements should be accessible in a logical sequence
+
+### AC2: Arrow Key Navigation for Drop-Down Menu
+- **Given** a drop-down menu is present
+- **When** a user navigates using the arrow keys
+- **Then** the menu options should be selectable
+
+### AC3: Action Trigger on Enter or Space Key
+- **Given** an interactive element receives focus
+- **When** the user presses Enter or Space
+- **Then** the intended action should be triggered
+
+### AC4 Detailed Scenarios:
+
+#### Scenario 1: Focus Indicator for Interactive Elements
+- **Given** a user is navigating using a keyboard
+- **When** they focus on an interactive element (e.g., button, link, form field)
+- **Then** the system should provide a clear and visible focus indicator, ensuring the user knows which element is selected
+
+#### Scenario 2: Escape Key to Close Modal or Popup
+- **Given** a modal or popup is open
+- **When** a user presses the Esc key
+- **Then** the modal or popup should close, returning the focus to the element that triggered it
+
+## Implementation Tasks
+
+### 1. Current State Analysis
+- [ ] **Audit current keyboard navigation implementation**
+  - Test tab order across all major app screens
+  - Identify missing focus indicators and tab stops
+  - Document current keyboard shortcut support
+  - Test with existing dropdown menus and modals
+  - Priority: High | Estimated: 6 hours
+
+- [ ] **Analyze assistive technology compatibility**
+  - Test with external keyboards on mobile devices
+  - Verify compatibility with switch control devices
+  - Check voice control accessibility
+  - Document current limitations and gaps
+  - Priority: Medium | Estimated: 4 hours
+
+### 2. Core Navigation Infrastructure
+- [ ] **Implement comprehensive focus management system**
+  - Create `FocusManager` utility class for focus control
+  - Implement focus trap functionality for modals
+  - Add focus restoration after modal close
+  - Create focus debugging tools for development
+  - Location: `lib/utils/focus_manager.dart`
+  - Priority: High | Estimated: 8 hours
+
+- [ ] **Create keyboard navigation utilities**
+  - Implement `KeyboardNavigationUtils` with common handlers
+  - Add directional navigation helpers (arrow keys)
+  - Create tab order validation utilities
+  - Implement keyboard shortcut system
+  - Location: `lib/utils/keyboard_navigation_utils.dart`
+  - Priority: High | Estimated: 6 hours
+
+### 3. Focus Indicators Implementation
+- [ ] **Design and implement consistent focus indicators**
+  - Create custom focus indicator widget
+  - Implement high-contrast focus styles
+  - Add animated focus transitions
+  - Ensure focus indicators work with all themes
+  - Location: `lib/components/focus_indicator.dart`
+  - Priority: High | Estimated: 5 hours
+
+- [ ] **Update all interactive components with focus indicators**
+  - Enhance `CommonButton` with focus indicators
+  - Add focus styling to text fields and form elements
+  - Implement focus indicators for custom interactive widgets
+  - Test focus visibility across all color schemes
+  - Priority: High | Estimated: 8 hours
+
+### 4. Tab Order and Sequential Navigation
+- [ ] **Implement logical tab order for all pages**
+  - Define tab order priorities for different UI patterns
+  - Add `FocusTraversalOrder` widgets where needed
+  - Implement custom traversal policies for complex layouts
+  - Create tab order testing utilities
+  - Priority: High | Estimated: 10 hours
+
+- [ ] **Enhance form navigation**
+  - Implement proper tab order for all forms
+  - Add skip-to-main-content functionality
+  - Create form navigation shortcuts
+  - Implement field validation with keyboard feedback
+  - Location: Form components in `lib/features/`
+  - Priority: High | Estimated: 8 hours
+
+### 5. Keyboard Action Implementation
+- [ ] **Implement Enter/Space key activation**
+  - Add keyboard activation to all button components
+  - Implement Enter key form submission
+  - Add Space key activation for toggles and checkboxes
+  - Create consistent keyboard action patterns
+  - Priority: High | Estimated: 6 hours
+
+- [ ] **Create keyboard shortcut system**
+  - Implement common app shortcuts (Ctrl+R for refresh, etc.)
+  - Add navigation shortcuts (Alt+1 for home, etc.)
+  - Create context-specific shortcuts
+  - Add shortcut help overlay
+  - Location: `lib/utils/keyboard_shortcuts.dart`
+  - Priority: Medium | Estimated: 8 hours
+
+### 6. Dropdown and Menu Navigation
+- [ ] **Implement arrow key navigation for dropdown menus**
+  - Create `AccessibleDropdown` component
+  - Add up/down arrow navigation
+  - Implement proper ARIA attributes for menus
+  - Add keyboard activation and selection
+  - Location: `lib/components/accessible_dropdown.dart`
+  - Priority: High | Estimated: 6 hours
+
+- [ ] **Enhance navigation menu keyboard support**
+  - Add arrow key navigation to main navigation
+  - Implement proper focus management for menu items
+  - Add keyboard shortcuts for menu actions
+  - Create submenu navigation with arrow keys
+  - Location: `lib/components/app_bar.dart`, navigation components
+  - Priority: High | Estimated: 5 hours
+
+### 7. Modal and Popup Management
+- [ ] **Implement modal keyboard navigation**
+  - Add Escape key to close modals
+  - Implement focus trapping within modals
+  - Add focus restoration after modal close
+  - Create modal keyboard navigation patterns
+  - Priority: High | Estimated: 7 hours
+
+- [ ] **Create accessible popup components**
+  - Implement `AccessiblePopup` with keyboard support
+  - Add proper ARIA attributes and roles
+  - Implement popup positioning for keyboard users
+  - Add keyboard navigation within popups
+  - Location: `lib/components/accessible_popup.dart`
+  - Priority: Medium | Estimated: 6 hours
+
+### 8. Advanced Navigation Features
+- [ ] **Implement skip navigation links**
+  - Add "Skip to main content" functionality
+  - Create skip links for repetitive navigation
+  - Implement landmark navigation shortcuts
+  - Add skip links for complex forms
+  - Priority: Medium | Estimated: 4 hours
+
+- [ ] **Create keyboard navigation help system**
+  - Add keyboard shortcut overlay (press ? key)
+  - Create contextual help for keyboard navigation
+  - Implement tutorial mode for keyboard users
+  - Add accessibility settings for keyboard behavior
+  - Location: `lib/features/accessibility/keyboard_help.dart`
+  - Priority: Low | Estimated: 6 hours
+
+### 9. Testing & Validation
+- [ ] **Create automated keyboard navigation testing**
+  - Implement tab order validation tests
+  - Create keyboard interaction integration tests
+  - Add focus indicator visibility tests
+  - Test modal focus management
+  - Location: `test/accessibility/keyboard_navigation_test.dart`
+  - Priority: Medium | Estimated: 8 hours
+
+- [ ] **Comprehensive manual testing**
+  - Test with external keyboards on mobile devices
+  - Validate with switch control and voice control
+  - Test with different keyboard layouts
+  - Verify compatibility with assistive technologies
+  - Priority: High | Estimated: 10 hours
+
+- [ ] **User experience testing**
+  - Conduct usability testing with keyboard-only users
+  - Test with users who rely on assistive technologies
+  - Validate navigation efficiency and intuitiveness
+  - Document user feedback and improvement areas
+  - Priority: Medium | Estimated: 8 hours
+
+### 10. Documentation & Guidelines
+- [ ] **Create keyboard navigation guidelines**
+  - Document keyboard navigation patterns
+  - Create accessibility widget usage examples
+  - Add keyboard testing procedures
+  - Include focus management best practices
+  - Location: `ai-context/KEYBOARD-NAVIGATION-GUIDELINES.md`
+  - Priority: Low | Estimated: 4 hours
+
+- [ ] **Update developer documentation**
+  - Add keyboard navigation to coding guidelines
+  - Create focus management examples
+  - Document accessibility testing procedures
+  - Include keyboard shortcut implementation guide
+  - Priority: Low | Estimated: 3 hours
+
+## Technical Implementation Details
+
+### Flutter Focus Management
+- `FocusNode` - Individual focus control for widgets
+- `FocusScope` - Managing focus within widget trees
+- `FocusTraversalOrder` - Controlling tab order
+- `FocusTraversalPolicy` - Custom traversal behavior
+- `Shortcuts` - Keyboard shortcut implementation
+- `Actions` - Action handling for keyboard inputs
+
+### Key Keyboard Events
+- `LogicalKeyboardKey.tab` - Tab navigation
+- `LogicalKeyboardKey.enter` - Activation
+- `LogicalKeyboardKey.space` - Alternative activation
+- `LogicalKeyboardKey.escape` - Cancel/close
+- `LogicalKeyboardKey.arrowUp/Down/Left/Right` - Directional navigation
+
+### Focus Indicator Design
+- High contrast border (minimum 3:1 ratio)
+- Animated focus transitions
+- Theme-aware focus colors
+- Visible focus indicators that don't rely on color alone
+- Focus indicators that work with high-contrast mode
+
+## Files Requiring Updates
+
+### Core Components
+- `lib/components/common_button.dart` - Focus indicators and keyboard activation
+- `lib/components/app_bar.dart` - Navigation keyboard support
+- `lib/components/navigation_buttons.dart` - Tab order and focus management
+
+### New Components
+- `lib/components/accessible_dropdown.dart` - Keyboard-accessible dropdown
+- `lib/components/accessible_popup.dart` - Keyboard-accessible popup
+- `lib/components/focus_indicator.dart` - Custom focus indicator
+- `lib/utils/focus_manager.dart` - Focus management utilities
+- `lib/utils/keyboard_navigation_utils.dart` - Navigation utilities
+
+### Feature Pages (High Priority)
+- `lib/features/login/login_page.dart` - Form keyboard navigation
+- `lib/features/signup/signup_page.dart` - Form keyboard navigation
+- `lib/features/dashboard/dashboard_page.dart` - Dashboard navigation
+- `lib/features/chat_page/chat_page.dart` - Chat interface keyboard support
+- `lib/features/settings/settings_page.dart` - Settings navigation
+
+### Modal and Popup Components
+- `lib/features/add_credits/add_credits_page.dart` - Modal keyboard handling
+- `lib/features/upload_profile_image/upload_profile_image_page.dart` - Popup navigation
+- `lib/features/user_looks_profile_page/widgets/look_selector_bottom_sheet.dart` - Bottom sheet keyboard support
+
+## Success Metrics
+- [ ] 100% of interactive elements accessible via keyboard
+- [ ] All modals and popups support Escape key closure
+- [ ] Tab order follows logical reading sequence on all pages
+- [ ] Focus indicators visible and meeting contrast requirements
+- [ ] All dropdown menus navigable with arrow keys
+- [ ] Zero critical keyboard navigation issues in testing
+- [ ] Successful task completion by keyboard-only users
+
+## WCAG 2.1 Compliance Targets
+- **2.1.1 Keyboard** - All functionality available via keyboard
+- **2.1.2 No Keyboard Trap** - Focus not trapped in interface components
+- **2.4.3 Focus Order** - Logical and meaningful focus order
+- **2.4.7 Focus Visible** - Visible focus indicators
+- **3.2.1 On Focus** - No context changes on focus
+- **3.2.2 On Input** - No context changes on input
+
+## Testing Strategy
+1. **Automated Testing** - Tab order and keyboard interaction validation
+2. **Manual Testing** - External keyboard testing on mobile devices
+3. **Assistive Technology Testing** - Switch control and voice control
+4. **User Testing** - Keyboard-only users and motor impairment users
+5. **Cross-Platform Testing** - iOS, Android, Web keyboard behavior
+
+## Platform-Specific Considerations
+- **iOS**: External keyboard support, VoiceOver integration
+- **Android**: Hardware keyboard support, TalkBack integration
+- **Web**: Standard keyboard navigation expectations
+- **Windows**: Desktop keyboard navigation patterns
+
+## Dependencies
+- Current focus management implementation
+- Theme system for focus indicator styling
+- Existing modal and popup components
+- Testing infrastructure for keyboard validation
+
+## Risk Assessment
+- **Medium Risk** - Complex focus management may require significant refactoring
+- **Low Risk** - Most changes are additive and don't break existing functionality
+- **Mitigation** - Implement incrementally with thorough testing at each step
+
+## Timeline Estimate
+- **Total**: 121 hours over 4-5 sprints
+- **Sprint 1**: Analysis and core infrastructure (20 hours)
+- **Sprint 2**: Focus indicators and tab order (26 hours)
+- **Sprint 3**: Keyboard actions and dropdown navigation (25 hours)
+- **Sprint 4**: Modal management and advanced features (28 hours)
+- **Sprint 5**: Testing and documentation (22 hours)
+
+## Implementation Priority
+1. **Phase 1** - Core focus management and indicators
+2. **Phase 2** - Tab order and basic keyboard navigation
+3. **Phase 3** - Dropdown and menu navigation
+4. **Phase 4** - Modal and popup keyboard handling
+5. **Phase 5** - Advanced features and shortcuts
+
+## Known Challenges
+- **Mobile Keyboard Navigation** - Limited external keyboard support on mobile
+- **Complex UI Components** - Chat interface and media selection complexity
+- **Cross-Platform Consistency** - Different keyboard behavior expectations
+- **Performance** - Focus management overhead in complex layouts

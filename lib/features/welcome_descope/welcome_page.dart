@@ -31,6 +31,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             ElevatedButton(
               onPressed: _startFlow,
               child: Text(
+                 semanticsLabel: LocalizationService.translate(
+              'loginRegister',
+            ),
                 LocalizationService.translate('loginRegister'),
               ),
             ),

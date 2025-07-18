@@ -49,16 +49,16 @@ class ChatLogsChatPage extends ConsumerWidget {
                     children: [
                       SvgPicture.asset(
                         semanticsLabel: LocalizationService.translate(
-                      'avatar_connex_logo',
-                    ),
+                          'avatar_connex_logo',
+                        ),
                         ImageConst.avatarConnexLogo,
                       ),
                       Row(
                         children: [
                           SvgPicture.asset(
                             semanticsLabel: LocalizationService.translate(
-                          'notification_icon',
-                        ),
+                              'notification_icon',
+                            ),
                             ImageConst.notificationsReadIcon,
                           ),
                           const SizedBox(
@@ -218,9 +218,10 @@ class ChatLogsChatPage extends ConsumerWidget {
                                               }
                                             },
                                             child: SvgPicture.asset(
-                                              semanticsLabel: LocalizationService.translate(
-                          'send_message_icons',
-                        ),
+                                              semanticsLabel:
+                                                  LocalizationService.translate(
+                                                'send_message_icons',
+                                              ),
                                               ImageConst.sendMessageIcons,
                                               fit: BoxFit.scaleDown,
                                             ),
@@ -253,9 +254,9 @@ class ChatLogsChatPage extends ConsumerWidget {
                             color: state.isRecording ? Colors.white : null,
                           ),
                           child: SvgPicture.asset(
-                             semanticsLabel: LocalizationService.translate(
-                          'mic_icon',
-                        ),
+                            semanticsLabel: LocalizationService.translate(
+                              'mic_icon',
+                            ),
                             ImageConst.micIcon,
                             width: 50,
                             height: 50,

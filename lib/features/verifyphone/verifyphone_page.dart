@@ -100,6 +100,9 @@ class VerifyPhonePage extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(top: 60), // Move padding upward
           child: Text(
+            semanticsLabel: LocalizationService.translate(
+            'add_phone_number',
+          ),
             LocalizationService.translate('add_phone_number'),
             style: const TextStyle(
               fontSize: 28,
@@ -117,6 +120,9 @@ class VerifyPhonePage extends ConsumerWidget {
           child: SizedBox(
             width: 250,
             child: Text(
+               semanticsLabel: LocalizationService.translate(
+            'optionally_add_phone_for_account_security_and_recovery',
+          ),
               LocalizationService.translate(
                 'optionally_add_phone_for_account_security_and_recovery',
               ),
@@ -138,6 +144,9 @@ class VerifyPhonePage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
+                 semanticsLabel: LocalizationService.translate(
+            'phone_number',
+          ),
                 LocalizationService.translate('phone_number'),
                 style: const TextStyle(
                   fontSize: 14,
@@ -186,6 +195,9 @@ class VerifyPhonePage extends ConsumerWidget {
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
+                  semanticsLabel: LocalizationService.translate(
+            'skip_for_now',
+          ),
                   LocalizationService.translate('skip_for_now'),
                   style: const TextStyle(
                     fontSize: 16,
@@ -197,6 +209,9 @@ class VerifyPhonePage extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: CommonButton(
+                  semanticsLabel: LocalizationService.translate(
+                    'send_code_button',
+                  ),
                   text: LocalizationService.translate('send_code'),
                   onPressed: () => viewModel.nextStep(),
                   buttonKey: const Key('send_code_button'),
@@ -221,6 +236,9 @@ class VerifyPhonePage extends ConsumerWidget {
     return Column(
       children: [
         Text(
+            semanticsLabel: LocalizationService.translate(
+            'confirm_phone_number',
+          ),
           LocalizationService.translate('confirm_phone_number'),
           style: const TextStyle(
             fontSize: 28,
@@ -230,6 +248,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'optionally_add_a_phone_number_for_account_security_and_recovery',
+          ),
           LocalizationService.translate(
             'optionally_add_a_phone_number_for_account_security_and_recovery',
           ),
@@ -243,6 +264,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 24),
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'phone_number',
+          ),
           LocalizationService.translate('phone_number'),
           style: const TextStyle(
             fontSize: 16,
@@ -271,6 +295,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const Spacer(),
         CommonButton(
+          semanticsLabel: LocalizationService.translate(
+            'confirm_button',
+          ),
           text: LocalizationService.translate('confirm'),
           onPressed: () => viewModel.sendPhoneVerification(),
           buttonKey: const Key('confirm_button'),
@@ -292,6 +319,9 @@ class VerifyPhonePage extends ConsumerWidget {
     return Column(
       children: [
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'check_your_phone',
+          ),
           LocalizationService.translate('check_your_phone'),
           style: const TextStyle(
             fontSize: 28,
@@ -301,6 +331,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'digit_code_that_was_just_sent',
+          ),
           LocalizationService.translate(
             'please_enter_the_six-digit_code_that_was_just_sent.',
           ),
@@ -314,6 +347,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 24),
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'code',
+          ),
           LocalizationService.translate('code'),
           style: const TextStyle(
             fontSize: 16,
@@ -332,6 +368,9 @@ class VerifyPhonePage extends ConsumerWidget {
             TextButton(
               onPressed: () {},
               child: Text(
+                semanticsLabel: LocalizationService.translate(
+                  'resend_code',
+                ),
                 LocalizationService.translate('resend_code'),
                 style: const TextStyle(
                   fontSize: 16,
@@ -344,6 +383,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         CommonButton(
+          semanticsLabel: LocalizationService.translate(
+            'verfiy_code_button',
+          ),
           text: LocalizationService.translate('verfiy_code'),
           onPressed: () => viewModel.nextStep(),
           buttonKey: const Key('verify_code_button'),
@@ -365,6 +407,9 @@ class VerifyPhonePage extends ConsumerWidget {
     return Column(
       children: [
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'check_your_phone',
+          ),
           LocalizationService.translate('check_your_phone'),
           style: const TextStyle(
             fontSize: 28,
@@ -374,6 +419,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'please_enter_the_six_digit_code_that_was_just_sent',
+          ),
           LocalizationService.translate(
             'please_enter_the_six_digit_code_that_was_just_sent',
           ),
@@ -387,6 +435,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 24),
         Text(
+          semanticsLabel: LocalizationService.translate(
+            'code',
+          ),
           LocalizationService.translate('code'),
           style: const TextStyle(
             fontSize: 16,
@@ -404,6 +455,9 @@ class VerifyPhonePage extends ConsumerWidget {
             TextButton(
               onPressed: () {},
               child: Text(
+                semanticsLabel: LocalizationService.translate(
+                  'resend_code',
+                ),
                 LocalizationService.translate('resend_code'),
                 style: const TextStyle(
                   fontSize: 16,
@@ -416,6 +470,9 @@ class VerifyPhonePage extends ConsumerWidget {
         ),
         const SizedBox(height: 8),
         CommonButton(
+          semanticsLabel: LocalizationService.translate(
+            'verfiy_code_button',
+          ),
           text: LocalizationService.translate('verfiy_code'),
           onPressed: () => viewModel.verifyOtp(),
           buttonKey: const Key('verify_code_button_filled'),

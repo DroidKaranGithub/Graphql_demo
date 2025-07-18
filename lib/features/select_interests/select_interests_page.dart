@@ -153,6 +153,9 @@ class SelectInterestsPage extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: CommonButton(
+                      semanticsLabel: LocalizationService.translate(
+                        'back_button',
+                      ),
                       text: LocalizationService.translate('back'),
                       backgroundColor: Colors.transparent,
                       onPressed: () {},
@@ -168,6 +171,9 @@ class SelectInterestsPage extends ConsumerWidget {
                         final canContinue = state.selectedInterests.isNotEmpty;
 
                         return CommonButton(
+                           semanticsLabel: LocalizationService.translate(
+                        'continue_button',
+                      ),
                           text: LocalizationService.translate('continue'),
                           backgroundColor: canContinue
                               ? const Color(0xFF9457F1)

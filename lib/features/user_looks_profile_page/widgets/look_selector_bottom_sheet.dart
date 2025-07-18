@@ -123,6 +123,9 @@ class LookSelectorBottomSheet extends ConsumerWidget {
               context.pop();
             },
             child: Text(
+                semanticsLabel: LocalizationService.translate(
+            'activated',
+          ),
               LocalizationService.translate('activated'),
               style: size18W700(
                 textColor: Colors.white,

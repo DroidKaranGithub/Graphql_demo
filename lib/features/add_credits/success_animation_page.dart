@@ -72,7 +72,12 @@ class _SuccessAnimationPageState extends State<SuccessAnimationPage>
               _buildCheckmark(),
               const SizedBox(height: 32),
               Text(
-                'Thanks for your purchase.',
+                 semanticsLabel: LocalizationService.translate(
+              'thanks_for_your_purchase',
+            ),
+               LocalizationService.translate(
+              'thanks_for_your_purchase',
+            ),
                 style: size20W500(
                   textColor: Colors.white,
                   lineHeight: 1.6,

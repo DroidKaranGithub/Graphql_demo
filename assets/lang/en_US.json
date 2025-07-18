@@ -72,7 +72,12 @@
     "notification_text_logo": "Notification Text Logo",
     "photo_upload_icon": "Upload Video/Photo",
     "transaction_text_logo": "Transaction text Logo",
-    
+    "user_profile_image": "User profile_image",
+    "verfiy_code_button":"Verify Code Button",
+    "confirm_button":"Confirm Button",
+    "send_code_button":"Send Code Button",
+    "continue_button":"Continue Button",
+    "back_button":"Back Button",
     
     "avatar_connex_logo": "Avatar Connex Logo",
     "sign_up_btn": "Sign Up Button",
@@ -92,9 +97,9 @@
     "reset_your_password":"Reset your Password",
     "user_name_email":"Username or Email",
     "password":"Password",
-    "password_field":"Password_filed",
+    "password_field":"Password",
     "forgot_password":"Forgot Password?",
-    "login_button":"login_button",
+    "login_button":"LogIn",
     "sign_in_with_google":"Sign In with Google",
     "sign_in_with_apple":"Sign In with Apple",
     "or":"OR",
@@ -150,7 +155,7 @@
     "explore":"Explore",
  
     "profile_image":"Profile Image",
-    "our_content_is_meant_or_users_age_18_and_older":"'Our content is meant for\n users age 18 and older.",
+    "our_content_is_meant_or_users_age_18_and_older":"Our content is meant for\n users age 18 and older.",
     "select_file":"SELECT FILE",
  
     "camera":"Camera",
@@ -177,6 +182,7 @@
     "code":"Code",
     "resend_code":"Re-send Code",
     "verfiy_code":"Verify Code",
+    
     "avatar_connex":"AvatarConnex",
  
     "dialing":"Dialing...",
@@ -304,6 +310,8 @@
     "step_to_create_avatar":"There are a just a few more additional steps to create your first avatar.",
     "getting_started":"Getting Started",
  
+
+    "unknow_path":"Unknow Path",
     "today":"Today",
     "this_week":"This Week",
     "month":"Month",
@@ -378,7 +386,7 @@
  
  
     "set_up_for_your_avatar":"Set up for your Avatar",
-    "set_up_for_your_avatar_subtitle":"SWe recommend giving each Avatar a distinct name, description, and appearance to help create more diverse and unique profiles.",
+    "set_up_for_your_avatar_subtitle":"We recommend giving each Avatar a distinct name, description, and appearance to help create more diverse and unique profiles.",
     "avtars_profile":"Avatar’s Profile",
     "description":"Description",
     "train_your_avtar":"Train your Avatar",

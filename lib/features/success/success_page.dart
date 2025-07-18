@@ -34,6 +34,7 @@ class SuccessPage extends StatelessWidget {
             children: [
               const SizedBox(height: 40),
               Text(
+               semanticsLabel:  LocalizationService.translate('success'),
                 LocalizationService.translate('success'),
                 style: const TextStyle(
                   fontSize: 28,
@@ -68,6 +69,9 @@ class SuccessPage extends StatelessWidget {
               ),
               const Spacer(),
               CommonButton(
+                 semanticsLabel: LocalizationService.translate(
+                    'continue_button',
+                  ),
                 text: LocalizationService.translate('continue'),
                 onPressed: onContinue ??
                     () {

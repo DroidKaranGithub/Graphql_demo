@@ -35,7 +35,12 @@ class _TrainYourAvatarState extends ConsumerState<TrainYourAvatar> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Train your Avatar',
+            semanticsLabel: LocalizationService.translate(
+              'train_your_avtar',
+            ),
+            LocalizationService.translate(
+              'train_your_avtar',
+            ),
             style: size14W700(
               lineHeight: 1.29,
               textColor: Colors.white,
@@ -45,8 +50,12 @@ class _TrainYourAvatarState extends ConsumerState<TrainYourAvatar> {
             height: 10,
           ),
           Text(
-            '''
-Set up your new unique AI Avatar by uploading selfie videos that show how you look, speak, and interact.''',
+            semanticsLabel: LocalizationService.translate(
+              'train_your_avtar_description',
+            ),
+            LocalizationService.translate(
+              'train_your_avtar_description',
+            ),
             style: size14W400(
               lineHeight: 1.29,
               textColor: Colors.white,
@@ -70,7 +79,12 @@ Set up your new unique AI Avatar by uploading selfie videos that show how you lo
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Example Video',
+                  semanticsLabel: LocalizationService.translate(
+                    'example_video',
+                  ),
+                  LocalizationService.translate(
+                    'example_video',
+                  ),
                   style: size18W700(
                     textColor: Colors.white,
                   ),
@@ -98,7 +112,8 @@ Set up your new unique AI Avatar by uploading selfie videos that show how you lo
                         top: 0,
                         child: IconButton(
                           tooltip: LocalizationService.translate(
-                              'video_play_puase_icon',),
+                            'video_play_puase_icon',
+                          ),
                           iconSize: 60,
                           onPressed: viewModel.startVideo,
                           icon: Icon(
@@ -140,7 +155,12 @@ Set up your new unique AI Avatar by uploading selfie videos that show how you lo
                     ),
                     child: Center(
                       child: Text(
-                        'Continue',
+                        semanticsLabel: LocalizationService.translate(
+                          'continue',
+                        ),
+                        LocalizationService.translate(
+                          'continue',
+                        ),
                         style: size18W700(
                           textColor: Colors.white,
                         ),
@@ -163,7 +183,12 @@ Set up your new unique AI Avatar by uploading selfie videos that show how you lo
                     ),
                     child: Center(
                       child: Text(
-                        'Cancel',
+                        semanticsLabel: LocalizationService.translate(
+                          'cancle',
+                        ),
+                        LocalizationService.translate(
+                          'cancle',
+                        ),
                         style: size18W700(
                           textColor: Colors.white,
                         ),

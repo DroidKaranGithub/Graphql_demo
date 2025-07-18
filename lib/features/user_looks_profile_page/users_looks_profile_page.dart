@@ -102,6 +102,7 @@ class UsersLooksProfile extends ConsumerWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
+                             semanticsLabel:  LocalizationService.translate('video'),
                               LocalizationService.translate('video'),
                               style: size14W700(
                                 textColor: Colors.white,
@@ -135,6 +136,7 @@ class UsersLooksProfile extends ConsumerWidget {
                             const Icon(Icons.call, color: Colors.white),
                             const SizedBox(height: 4),
                             Text(
+                            semanticsLabel:   LocalizationService.translate('call'),
                               LocalizationService.translate('call'),
                               style: size14W700(
                                 textColor: Colors.white,
@@ -173,6 +175,7 @@ class UsersLooksProfile extends ConsumerWidget {
                             ),
                             const SizedBox(height: 6),
                             Text(
+                             semanticsLabel:  LocalizationService.translate('chat'),
                               LocalizationService.translate('chat'),
                               style: size14W700(
                                 textColor: Colors.white,
@@ -193,12 +196,14 @@ class UsersLooksProfile extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
+                  semanticsLabel:   LocalizationService.translate('video'),
                     LocalizationService.translate('video'),
                     style: size14W700(
                       textColor: ColorConst.gradientColor1,
                     ),
                   ),
                   Text(
+                   semanticsLabel:  LocalizationService.translate('see_all'),
                     LocalizationService.translate('see_all'),
                     style: size14W700(
                       textColor: Colors.white.withValues(

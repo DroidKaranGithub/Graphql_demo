@@ -70,7 +70,11 @@ class _SubScribeChatSuccessAnimationPageState
                 _buildCheckmark(),
                 const SizedBox(height: 32),
                 Text(
-                  LocalizationService.translate('thanks_for_subscribing',),
+                semanticsLabel:   LocalizationService.translate(
+                    'thanks_for_subscribing',
+                  ), LocalizationService.translate(
+                    'thanks_for_subscribing',
+                  ),
                   textAlign: TextAlign.center,
                   style: size20W500(
                     textColor: Colors.white,
@@ -79,6 +83,9 @@ class _SubScribeChatSuccessAnimationPageState
                 ),
                 const SizedBox(height: 12),
                 Text(
+                  semanticsLabel: LocalizationService.translate(
+                    'view_your_trasation_billing_history',
+                  ),
                   LocalizationService.translate(
                     'view_your_trasation_billing_history',
                   ),

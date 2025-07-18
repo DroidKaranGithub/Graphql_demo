@@ -34,6 +34,7 @@ class TopicsPage extends ConsumerWidget {
         ),
         centerTitle: true,
         title: Text(
+          semanticsLabel: LocalizationService.translate('topics'),
           LocalizationService.translate('topics'),
           style: size18W700(
             textColor: Colors.white,
@@ -73,6 +74,9 @@ class TopicsPage extends ConsumerWidget {
               //   height: 20,
               // ),
               Text(
+                semanticsLabel: LocalizationService.translate(
+                  'personalize_your_experience_featured_creator_categories',
+                ),
                 LocalizationService.translate(
                   'personalize_your_experience_featured_creator_categories',
                 ),
@@ -86,6 +90,7 @@ class TopicsPage extends ConsumerWidget {
                 height: 20,
               ),
               Text(
+                semanticsLabel: LocalizationService.translate('following'),
                 LocalizationService.translate('following'),
                 style: size14W700(
                   textColor: ColorConst.gradientColor1,
@@ -98,6 +103,9 @@ class TopicsPage extends ConsumerWidget {
               // Following List
               if (state.followingTopics.isEmpty)
                 Text(
+                  semanticsLabel: LocalizationService.translate(
+                    'no_topics_followed',
+                  ),
                   LocalizationService.translate('no_topics_followed'),
                   style: const TextStyle(
                     color: Colors.white,
@@ -120,6 +128,7 @@ class TopicsPage extends ConsumerWidget {
 
               const SizedBox(height: 10),
               Text(
+                semanticsLabel: LocalizationService.translate('explore'),
                 LocalizationService.translate('explore'),
                 style: size14W700(
                   textColor: ColorConst.gradientColor1,

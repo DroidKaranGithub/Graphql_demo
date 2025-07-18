@@ -16,6 +16,7 @@ class SelectProfileImageCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
+        semanticsLabel:   LocalizationService.translate('profile_image'),
           LocalizationService.translate('profile_image'),
           style: const TextStyle(
             fontSize: 14,
@@ -56,6 +57,7 @@ class SelectProfileImageCard extends StatelessWidget {
                     ),
                     onPressed: onSelectFilePressed,
                     child: Text(
+                     semanticsLabel:  LocalizationService.translate('select_file'),
                       LocalizationService.translate('select_file'),
                       style: const TextStyle(
                         color: Colors.white,

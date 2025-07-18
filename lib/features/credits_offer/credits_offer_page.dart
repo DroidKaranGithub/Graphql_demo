@@ -147,6 +147,8 @@ class CreditsOfferPage extends ConsumerWidget {
                 const Spacer(),
 
                 CommonButton(
+                   semanticsLabel:
+                            LocalizationService.translate('continue_button',),
                   text: 'Continue',
                   onPressed: () {
                     if (!creditsOfferState.isLoading) {

@@ -81,6 +81,9 @@ class SignupSuccessPage extends ConsumerWidget {
                   // Back button
                   Expanded(
                     child: CommonButton(
+                      semanticsLabel: LocalizationService.translate(
+                        'back_button',
+                      ),
                       text: LocalizationService.translate('back'),
                       backgroundColor: Colors.transparent,
                       onPressed: () {
@@ -94,6 +97,9 @@ class SignupSuccessPage extends ConsumerWidget {
                   // Continue button
                   Expanded(
                     child: CommonButton(
+                      semanticsLabel: LocalizationService.translate(
+                        'continue_button',
+                      ),
                       text: LocalizationService.translate('continue'),
                       backgroundColor: const Color(0xFF9457F1),
                       onPressed: () {

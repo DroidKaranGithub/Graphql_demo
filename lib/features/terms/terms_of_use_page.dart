@@ -62,6 +62,8 @@ class TermsOfUsePage extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
+                        semanticsLabel:
+                            LocalizationService.translate('terms_of_use'),
                         LocalizationService.translate('terms_of_use'),
                         style: const TextStyle(
                           fontSize: 24,
@@ -71,6 +73,9 @@ class TermsOfUsePage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 16),
                       Text(
+                        semanticsLabel: LocalizationService.translate(
+                          'terms_of_use_text',
+                        ),
                         LocalizationService.translate('terms_of_use_text'),
                         style: const TextStyle(
                           fontSize: 14,
@@ -79,6 +84,9 @@ class TermsOfUsePage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 24),
                       Text(
+                        semanticsLabel: LocalizationService.translate(
+                          'important_notice_regarding_arbitration',
+                        ),
                         LocalizationService.translate(
                           'important_notice_regarding_arbitration',
                         ),
@@ -90,6 +98,9 @@ class TermsOfUsePage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
+                        semanticsLabel: LocalizationService.translate(
+                          'terms_of_use_description',
+                        ),
                         LocalizationService.translate(
                           'terms_of_use_description',
                         ),
@@ -100,6 +111,9 @@ class TermsOfUsePage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 24),
                       Text(
+                        semanticsLabel: LocalizationService.translate(
+                          'changes_to_talent_terms_and_services',
+                        ),
                         LocalizationService.translate(
                           'changes_to_talent_terms_and_services',
                         ),
@@ -112,6 +126,7 @@ class TermsOfUsePage extends ConsumerWidget {
                       const SizedBox(height: 12),
                       Text(
                         LocalizationService.translate('text1'),
+                        semanticsLabel: LocalizationService.translate('text1'),
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.white,

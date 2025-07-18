@@ -18,8 +18,7 @@ class OnboardingPage extends ConsumerWidget {
 
     return Scaffold(
       body: Semantics(
-        label:
-            LocalizationService.translate('Onboarding_screen_background_image'),
+        label: 'Onboarding screen background image',
         child: Container(
           decoration: const BoxDecoration(
             image: DecorationImage(

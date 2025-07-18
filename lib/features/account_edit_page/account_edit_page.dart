@@ -31,7 +31,12 @@ class AccountEditPage extends ConsumerWidget {
         ),
         centerTitle: true,
         title: Text(
-          'Account Info',
+          semanticsLabel: LocalizationService.translate(
+            'account_info',
+          ),
+          LocalizationService.translate(
+            'account_info',
+          ),
           style: size18W700(
             textColor: Colors.white,
             letterSpacing: 0.2,
@@ -94,7 +99,12 @@ class AccountEditPage extends ConsumerWidget {
               height: 20,
             ),
             Text(
-              'Username',
+              semanticsLabel: LocalizationService.translate(
+                'Username',
+              ),
+              LocalizationService.translate(
+                'Username',
+              ),
               style: size14W700(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -142,7 +152,12 @@ class AccountEditPage extends ConsumerWidget {
               height: 3,
             ),
             Text(
-              'Your username cannot be changed.',
+              semanticsLabel: LocalizationService.translate(
+                'username_cannot_change',
+              ),
+              LocalizationService.translate(
+                'username_cannot_change',
+              ),
               style: size14W400(
                 textColor: Colors.white.withValues(
                   alpha: 0.5,
@@ -155,7 +170,12 @@ class AccountEditPage extends ConsumerWidget {
               height: 30,
             ),
             Text(
-              'Display Name',
+              semanticsLabel: LocalizationService.translate(
+                'display_name',
+              ),
+              LocalizationService.translate(
+                'display_name',
+              ),
               style: size14W700(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -198,7 +218,12 @@ class AccountEditPage extends ConsumerWidget {
               height: 20,
             ),
             Text(
-              'Email',
+              semanticsLabel: LocalizationService.translate(
+                'email',
+              ),
+              LocalizationService.translate(
+                'email',
+              ),
               style: size14W700(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -241,7 +266,12 @@ class AccountEditPage extends ConsumerWidget {
               height: 20,
             ),
             Text(
-              'Phone Number',
+              semanticsLabel: LocalizationService.translate(
+                'phone_number',
+              ),
+              LocalizationService.translate(
+                'phone_number',
+              ),
               style: size14W700(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -290,7 +320,12 @@ class AccountEditPage extends ConsumerWidget {
               ),
               child: Center(
                 child: Text(
-                  'Confirm',
+                   semanticsLabel: LocalizationService.translate(
+                'confirm',
+              ),
+              LocalizationService.translate(
+                'confirm',
+              ),
                   style: size18W700(
                     textColor: Colors.white.withValues(
                       alpha: 0.30,

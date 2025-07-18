@@ -51,14 +51,15 @@ import 'package:flutter_avatar_connex/features/verifyphone/verifyphone_page.dart
 import 'package:flutter_avatar_connex/features/video_audio_call_page/video_call_page.dart';
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: RoutePath.onboarding,
-    // initialLocation: RoutePath.dashBoard,
+    // initialLocation: RoutePath.onboarding,
+    initialLocation: RoutePath.dashBoard,
     // initialLocation: RoutePath.creatorsOnBoardingWelcomePage,
     // initialLocation: RoutePath.creatorsOnDashboardPage,
     redirect: (context, state) {
@@ -285,7 +286,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(
-        child: Text('Unknow Path: ${state.uri.path}'),
+        child: Text(
+            semanticsLabel: LocalizationService.translate(
+              'unknow_path',
+            ),
+            '${LocalizationService.translate(
+              'unknow_path',
+            )} ${state.uri.path}'),
       ),
     ),
   );

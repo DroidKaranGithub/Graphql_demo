@@ -62,6 +62,9 @@ class AddCreditsPage extends ConsumerWidget {
             height: 10,
           ),
           Text(
+             semanticsLabel: LocalizationService.translate(
+              'what_you_can_do_with_credit',
+            ),
             LocalizationService.translate('what_you_can_do_with_credit'),
             style: size20W700(),
           ),

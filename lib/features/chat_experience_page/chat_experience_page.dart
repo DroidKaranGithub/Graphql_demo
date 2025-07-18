@@ -72,8 +72,12 @@ class ChatExperiencePage extends ConsumerWidget {
             //   height: 30,
             // ),
             Text(
-              '''
-You can customize your chat experience to receive your favorite kind of replies from avatars when messaging.''',
+              semanticsLabel: LocalizationService.translate(
+                'customize_your_chat_exp',
+              ),
+              LocalizationService.translate(
+                'customize_your_chat_exp',
+              ),
               style: size14W400(
                 textColor: Colors.white,
                 lineHeight: 1.29,
@@ -84,7 +88,12 @@ You can customize your chat experience to receive your favorite kind of replies 
               height: 30,
             ),
             Text(
-              'Choose an Experience',
+               semanticsLabel: LocalizationService.translate(
+                'choose_an_exp',
+              ),
+             LocalizationService.translate(
+                'choose_an_exp',
+              ),
               style: size14W700(
                 textColor: ColorConst.gradientColor1,
                 lineHeight: 1.29,

@@ -88,6 +88,8 @@ class MFASelectPage extends ConsumerWidget {
               ),
               const SizedBox(height: 32),
               CommonButton(
+                 semanticsLabel:
+                            LocalizationService.translate('send_code_button',),
                 text: LocalizationService.translate('send_code'),
                 buttonKey: const Key('send_code_button'),
                 backgroundColor: mfaSelectState.selectedMethod.isEmpty

@@ -78,6 +78,7 @@ class SubscribeChatAppBar extends ConsumerWidget
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: Text(
+              semanticsLabel: LocalizationService.translate('subscribe'),
               LocalizationService.translate('subscribe'),
               style: size14W700(
                 letterSpacing: 0.2,

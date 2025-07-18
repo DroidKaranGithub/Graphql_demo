@@ -59,7 +59,12 @@ class AccountMenuPage extends ConsumerWidget {
             height: 10,
           ),
           Text(
-            'Welcome back,',
+            semanticsLabel: LocalizationService.translate(
+              'welcome_back',
+            ),
+            '${LocalizationService.translate(
+              'welcome_back',
+            )},',
             style: size32W700(
               textColor: Colors.white,
             ),

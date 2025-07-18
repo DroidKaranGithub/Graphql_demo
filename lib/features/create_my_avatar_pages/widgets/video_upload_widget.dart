@@ -24,7 +24,12 @@ class VideoUploadWidget extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Video Uploads',
+            semanticsLabel: LocalizationService.translate(
+              'video_uploads',
+            ),
+            LocalizationService.translate(
+              'video_uploads',
+            ),
             style: size14W700(
               lineHeight: 1.29,
               textColor: Colors.white,
@@ -34,8 +39,12 @@ class VideoUploadWidget extends ConsumerWidget {
             height: 10,
           ),
           Text(
-            '''
-Please upload at least one video. Videos should be no longer than 2 minutes.''',
+            semanticsLabel: LocalizationService.translate(
+              'please_upload_atleast_one_video',
+            ),
+            LocalizationService.translate(
+              'please_upload_atleast_one_video',
+            ),
             style: size14W400(
               lineHeight: 1.29,
               textColor: Colors.white,
@@ -46,8 +55,12 @@ Please upload at least one video. Videos should be no longer than 2 minutes.''',
             height: 10,
           ),
           Text(
-            '''
-Our recommendation is a high quality selfie video shot vertically''',
+            semanticsLabel: LocalizationService.translate(
+              'our_recommendation',
+            ),
+            LocalizationService.translate(
+              'our_recommendation',
+            ),
             style: size14W400(
               lineHeight: 1.29,
               textColor: Colors.white,
@@ -71,7 +84,12 @@ Our recommendation is a high quality selfie video shot vertically''',
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Select Files',
+                  semanticsLabel: LocalizationService.translate(
+                    'select_files',
+                  ),
+                  LocalizationService.translate(
+                    'select_files',
+                  ),
                   style: size18W700(
                     textColor: Colors.white,
                   ),
@@ -100,7 +118,12 @@ Our recommendation is a high quality selfie video shot vertically''',
                               'assets/images/icons/account_box.svg',
                             ),
                             Text(
-                              'Upload a file',
+                              semanticsLabel: LocalizationService.translate(
+                                'upload_a_file',
+                              ),
+                              LocalizationService.translate(
+                                'upload_a_file',
+                              ),
                               style: size14W400(
                                 lineHeight: 1.29,
                                 letterSpacing: 0.28,
@@ -120,9 +143,14 @@ Our recommendation is a high quality selfie video shot vertically''',
                                   ),
                                 ),
                                 onPressed: viewModel.selectFileClick,
-                                child: const Text(
-                                  'SELECT FILE',
-                                  style: TextStyle(
+                                child: Text(
+                                  semanticsLabel: LocalizationService.translate(
+                                    'select_file',
+                                  ),
+                                  LocalizationService.translate(
+                                    'select_file',
+                                  ),
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
@@ -180,7 +208,12 @@ Our recommendation is a high quality selfie video shot vertically''',
                     ),
                     child: Center(
                       child: Text(
-                        'Save & Continue',
+                        semanticsLabel: LocalizationService.translate(
+                          'save_continue',
+                        ),
+                        LocalizationService.translate(
+                          'save_continue',
+                        ),
                         style: size18W700(
                           textColor: Colors.white,
                         ),
@@ -203,7 +236,12 @@ Our recommendation is a high quality selfie video shot vertically''',
                     ),
                     child: Center(
                       child: Text(
-                        'Cancel',
+                        semanticsLabel: LocalizationService.translate(
+                          'cancel',
+                        ),
+                        LocalizationService.translate(
+                          'cancel',
+                        ),
                         style: size18W700(
                           textColor: Colors.white,
                         ),

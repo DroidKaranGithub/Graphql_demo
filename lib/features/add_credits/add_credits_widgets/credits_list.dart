@@ -59,8 +59,8 @@ class CreditsList extends ConsumerWidget {
                   children: [
                     SvgPicture.asset(
                       semanticsLabel: LocalizationService.translate(
-                          'credits_icon',
-                        ),
+                        'credits_icon',
+                      ),
                       ImageConst.stars,
                       height: 24,
                       width: 24,
@@ -73,7 +73,12 @@ class CreditsList extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      'CREDITS',
+                      semanticsLabel: LocalizationService.translate(
+                        'credits',
+                      ),
+                      LocalizationService.translate(
+                        'credits',
+                      ).toUpperCase(),
                       style: size12W900(
                         textColor: Colors.white,
                         lineHeight: 1.3,

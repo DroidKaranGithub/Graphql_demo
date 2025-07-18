@@ -5,10 +5,10 @@ import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
- 
+
 class ConfirmAgePage extends ConsumerWidget {
   const ConfirmAgePage({super.key});
- 
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(confirmAgeViewModelProvider.notifier);
@@ -50,6 +50,7 @@ class ConfirmAgePage extends ConsumerWidget {
                   ),
                   child: Center(
                     child: SvgPicture.asset(
+                      semanticsLabel: "'union_18_plus_icon'",
                       'assets/images/icons/Union_18_icon.svg',
                       width: 140.7,
                       height: 140.7,
@@ -63,7 +64,8 @@ class ConfirmAgePage extends ConsumerWidget {
                 const SizedBox(height: 32),
                 Text(
                   LocalizationService.translate(
-                      'our_content_is_meant_or_users_age_18_and_older',),
+                    'our_content_is_meant_or_users_age_18_and_older',
+                  ),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 22,
@@ -72,6 +74,9 @@ class ConfirmAgePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
+                  semanticsLabel: LocalizationService.translate(
+                    'privacy_policy_text',
+                  ),
                   LocalizationService.translate('privacy_policy_text'),
                   textAlign: TextAlign.center,
                   style: const TextStyle(

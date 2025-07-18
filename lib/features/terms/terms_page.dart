@@ -43,6 +43,7 @@ class TermsPage extends ConsumerWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
+            semanticsLabel: LocalizationService.translate('welcome_to'),
             LocalizationService.translate('welcome_to'),
             style: const TextStyle(
               fontSize: 24,
@@ -51,6 +52,7 @@ class TermsPage extends ConsumerWidget {
             ),
           ),
           Text(
+            semanticsLabel: LocalizationService.translate('avatar_connex'),
             LocalizationService.translate('avatar_connex'),
             style: const TextStyle(
               fontSize: 24,
@@ -68,6 +70,7 @@ class TermsPage extends ConsumerWidget {
             ),
             child: Center(
               child: Text(
+                semanticsLabel: LocalizationService.translate('18+'),
                 LocalizationService.translate('18+'),
                 style: const TextStyle(
                   fontSize: 48,
@@ -79,6 +82,9 @@ class TermsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 40),
           Text(
+            semanticsLabel: LocalizationService.translate(
+              'our_content_is_meant_for',
+            ),
             LocalizationService.translate('our_content_is_meant_for'),
             style: const TextStyle(
               fontSize: 16,
@@ -86,7 +92,12 @@ class TermsPage extends ConsumerWidget {
             ),
           ),
           Text(
-            LocalizationService.translate('users_age_18_and_older'),
+            semanticsLabel: LocalizationService.translate(
+              'users_age_18_and_older',
+            ),
+            LocalizationService.translate(
+              'users_age_18_and_older',
+            ),
             style: const TextStyle(
               fontSize: 16,
               color: Colors.white,
@@ -101,6 +112,9 @@ class TermsPage extends ConsumerWidget {
               text: TextSpan(
                 children: [
                   TextSpan(
+                    semanticsLabel: LocalizationService.translate(
+                      'by_continuing_you_agree_to_our',
+                    ),
                     text: LocalizationService.translate(
                       'by_continuing_you_agree_to_our',
                     ),
@@ -177,6 +191,7 @@ class TermsPage extends ConsumerWidget {
               ),
               const SizedBox(width: 8),
               Text(
+                semanticsLabel: LocalizationService.translate('terms_of_use'),
                 LocalizationService.translate('terms_of_use'),
                 style: const TextStyle(
                   fontSize: 24,
@@ -193,6 +208,9 @@ class TermsPage extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
+                    semanticsLabel: LocalizationService.translate(
+                      'terms_of_use_text',
+                    ),
                     LocalizationService.translate('terms_of_use_text'),
                     style: const TextStyle(
                       fontSize: 14,
@@ -201,6 +219,9 @@ class TermsPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
+                    semanticsLabel: LocalizationService.translate(
+                      'important_notice_regarding_arbitration',
+                    ),
                     LocalizationService.translate(
                       'important_notice_regarding_arbitration',
                     ),
@@ -212,6 +233,8 @@ class TermsPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
+                    semanticsLabel: LocalizationService.translate(
+                        'terms_of_use_description'),
                     LocalizationService.translate('terms_of_use_description'),
                     style: const TextStyle(
                       fontSize: 14,

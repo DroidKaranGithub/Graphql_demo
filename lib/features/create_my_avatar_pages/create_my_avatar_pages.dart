@@ -124,7 +124,12 @@ class CreateMyAvatarPage extends ConsumerWidget {
                         width: 10,
                       ),
                       Text(
-                        'Back to Setup',
+                        semanticsLabel: LocalizationService.translate(
+                          'back_to_setup',
+                        ),
+                        LocalizationService.translate(
+                          'back_to_setup',
+                        ),
                         style: size14W400(
                           textColor: ColorConst.labelColor,
                           lineHeight: 1.29,

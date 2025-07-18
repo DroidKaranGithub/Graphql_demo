@@ -108,7 +108,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Billing Info',
+                            semanticsLabel: LocalizationService.translate(
+                              'billing_info',
+                            ),
+                            LocalizationService.translate(
+                              'billing_info',
+                            ),
                             style: size32W600(
                               textColor: Colors.white,
                               lineHeight: 1.5,
@@ -118,7 +123,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                             height: 20,
                           ),
                           Text(
-                            'CREDIT CARD DETAILS',
+                            semanticsLabel: LocalizationService.translate(
+                              'credit_card_details',
+                            ),
+                            LocalizationService.translate(
+                              'credit_card_details',
+                            ),
                             style: size12W900(
                               textColor: ColorConst.fontAppColor,
                               lineHeight: 1.33,
@@ -210,7 +220,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                             height: 30,
                           ),
                           Text(
-                            'BILLING ADDRESS',
+                            semanticsLabel: LocalizationService.translate(
+                              'billing_address',
+                            ),
+                            LocalizationService.translate(
+                              'billing_address',
+                            ),
                             style: size12W900(
                               textColor: ColorConst.fontAppColor,
                               lineHeight: 1.33,
@@ -329,7 +344,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                             height: 30,
                           ),
                           Text(
-                            'Payout Info',
+                            semanticsLabel: LocalizationService.translate(
+                              'payout_info',
+                            ),
+                            LocalizationService.translate(
+                              'payout_info',
+                            ),
                             style: size32W600(
                               textColor: Colors.white,
                               lineHeight: 1.5,
@@ -339,7 +359,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                             height: 30,
                           ),
                           Text(
-                            'BANK INFO',
+                            semanticsLabel: LocalizationService.translate(
+                              'bank_info',
+                            ),
+                            LocalizationService.translate(
+                              'bank_info',
+                            ),
                             style: size12W900(
                               textColor: ColorConst.fontAppColor,
                               lineHeight: 1.33,
@@ -393,7 +418,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                             height: 30,
                           ),
                           Text(
-                            'BANK INFO',
+                            semanticsLabel: LocalizationService.translate(
+                              'bank_info',
+                            ),
+                            LocalizationService.translate(
+                              'bank_info',
+                            ),
                             style: size12W900(
                               textColor: ColorConst.fontAppColor,
                               lineHeight: 1.33,
@@ -415,7 +445,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                             height: 30,
                           ),
                           Text(
-                            'Subscription Pricing',
+                            semanticsLabel: LocalizationService.translate(
+                              'subscription_pricing',
+                            ),
+                            LocalizationService.translate(
+                              'subscription_pricing',
+                            ),
                             style: size32W600(
                               textColor: Colors.white,
                               lineHeight: 1.5,
@@ -425,7 +460,12 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                             height: 30,
                           ),
                           Text(
-                            'MONTHLY COST',
+                            semanticsLabel: LocalizationService.translate(
+                              'monthly_cost',
+                            ),
+                            LocalizationService.translate(
+                              'monthly_cost',
+                            ),
                             style: size12W900(
                               textColor: ColorConst.fontAppColor,
                               lineHeight: 1.33,
@@ -463,7 +503,13 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                                     ),
                                     child: Center(
                                       child: Text(
-                                        'Cancel',
+                                        semanticsLabel:
+                                            LocalizationService.translate(
+                                          'cancel',
+                                        ),
+                                        LocalizationService.translate(
+                                          'cancel',
+                                        ),
                                         style: size18W700(
                                           textColor: Colors.white,
                                         ),
@@ -494,7 +540,13 @@ class BillingAndPayoutsPage extends ConsumerWidget {
                                     ),
                                     child: Center(
                                       child: Text(
-                                        'Update',
+                                        semanticsLabel:
+                                            LocalizationService.translate(
+                                          'update',
+                                        ),
+                                        LocalizationService.translate(
+                                          'update',
+                                        ),
                                         style: size18W700(
                                           textColor: Colors.white,
                                         ),

@@ -32,6 +32,9 @@ class PaymentMethodsList extends ConsumerWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: hSize!),
             child: Text(
+              semanticsLabel: LocalizationService.translate(
+                'payment_methods',
+              ),
               LocalizationService.translate(
                 'payment_methods',
               ),
@@ -101,6 +104,10 @@ class PaymentMethodsList extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
+                                      semanticsLabel:
+                                          LocalizationService.translate(
+                                        'add_new_payment_methods',
+                                      ),
                                       LocalizationService.translate(
                                         'add_new_payment_methods',
                                       ),
@@ -130,7 +137,8 @@ class PaymentMethodsList extends ConsumerWidget {
                                 ),
                                 child: SvgPicture.asset(
                                   semanticsLabel: LocalizationService.translate(
-                                      'payment_card_logo',),
+                                    'payment_card_logo',
+                                  ),
                                   ImageConst.masterCardLogo,
                                   height: 22,
                                 ),
@@ -142,6 +150,10 @@ class PaymentMethodsList extends ConsumerWidget {
                                   children: [
                                     const SizedBox(height: 2),
                                     Text(
+                                      semanticsLabel:
+                                          LocalizationService.translate(
+                                        'mastercards',
+                                      ),
                                       LocalizationService.translate(
                                         'mastercards',
                                       ),
@@ -167,6 +179,10 @@ class PaymentMethodsList extends ConsumerWidget {
                                 Row(
                                   children: [
                                     Text(
+                                      semanticsLabel:
+                                          LocalizationService.translate(
+                                        'default',
+                                      ),
                                       LocalizationService.translate(
                                         'default',
                                       ),

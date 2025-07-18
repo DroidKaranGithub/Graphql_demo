@@ -6,6 +6,7 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/select_profile_image_card.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_helper.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_viewmodel.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/theme/spacing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -41,9 +42,14 @@ class UploadProfileImagePage extends ConsumerWidget {
                   totalSteps: 5,
                 ),
                 const SizedBox(height: 30),
-                const Text(
-                  'Complete Your Profile',
-                  style: TextStyle(
+                Text(
+                  semanticsLabel: LocalizationService.translate(
+                    'complete_your_profile',
+                  ),
+                  LocalizationService.translate(
+                    'complete_your_profile',
+                  ),
+                  style: const TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF9557F1),
@@ -51,9 +57,14 @@ class UploadProfileImagePage extends ConsumerWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Finish setting up your profile for use on AvatarConnex.',
-                  style: TextStyle(
+                Text(
+                  semanticsLabel: LocalizationService.translate(
+                    'finish_setting_up_your_profile_for_use_on_avatarConnex',
+                  ),
+                  LocalizationService.translate(
+                    'finish_setting_up_your_profile_for_use_on_avatarConnex',
+                  ),
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.normal,
                     color: Colors.white,

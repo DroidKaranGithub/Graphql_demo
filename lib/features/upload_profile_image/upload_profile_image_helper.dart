@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:image_picker/image_picker.dart';
- 
+
 Future<ImageSource?> showPickImageSheet(BuildContext context) {
   return showModalBottomSheet<ImageSource>(
     context: context,
@@ -20,6 +20,7 @@ Future<ImageSource?> showPickImageSheet(BuildContext context) {
               ListTile(
                 leading: const Icon(Icons.camera_alt),
                 title: Text(
+                  semanticsLabel: LocalizationService.translate('camera'),
                   LocalizationService.translate('camera'),
                 ),
                 onTap: () {
@@ -28,7 +29,10 @@ Future<ImageSource?> showPickImageSheet(BuildContext context) {
               ),
               ListTile(
                 leading: const Icon(Icons.photo_library),
-                title:  Text( LocalizationService.translate('album'),),
+                title: Text(
+                  semanticsLabel: LocalizationService.translate('album'),
+                  LocalizationService.translate('album'),
+                ),
                 onTap: () {
                   Navigator.of(context).pop(ImageSource.gallery);
                 },
