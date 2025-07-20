@@ -344,6 +344,161 @@ The codebase can support all the requirements in the user story:
 - [Android Accessibility Guidelines](https://developer.android.com/guide/topics/ui/accessibility)
 - [iOS Accessibility Guidelines](https://developer.apple.com/accessibility/ios/)
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### AccessibleImage Widget Tests
+```dart
+// test/widgets/accessible_image_test.dart
+- Test: Image has semantic label
+- Test: Semantic label matches alt text
+- Test: Image marked with isImage semantic flag
+- Test: Different image providers work correctly
+- Test: Null/empty alt text handling
+```
+
+#### AltTextInput Widget Tests
+```dart
+// test/widgets/alt_text_input_test.dart
+- Test: Required indicator shows when isRequired=true
+- Test: Validation fails for empty text when required
+- Test: Validation fails for text < 5 characters
+- Test: Valid text passes validation
+- Test: Character counter shows correctly
+- Test: Helper text displays properly
+```
+
+#### ImageUploadValidator Tests
+```dart
+// test/utils/image_upload_validator_test.dart
+- Test: validateAltText returns error for null/empty
+- Test: validateAltText returns error for short text
+- Test: validateAltText passes for valid text
+- Test: shouldPromptForAltText returns true when missing
+```
+
+#### AltTextWarningDialog Tests
+```dart
+// test/dialogs/alt_text_warning_dialog_test.dart
+- Test: Dialog displays warning message
+- Test: Add Alt Text button triggers callback
+- Test: Continue Without button triggers callback
+- Test: Dialog is dismissible
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/alt_text_flow_test.dart
+- Test: Complete image upload flow with alt text
+- Test: Warning appears when alt text missing
+- Test: Alt text persists after image upload
+- Test: Screen reader announces alt text correctly
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS Simulator (iPhone 14, iOS 16+)
+  - Android Emulator (Pixel 6, API 33+)
+  
+accessibility_tools:
+  - VoiceOver (iOS)
+  - TalkBack (Android)
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Image Upload with Alt Text
+```
+1. Launch app and navigate to profile image upload
+2. Take screenshot: "01_profile_upload_initial.png"
+3. Tap on upload button
+4. Select image from gallery
+5. Take screenshot: "02_image_selected.png"
+6. Verify alt text input field appears
+7. Enter alt text: "Professional headshot wearing blue shirt"
+8. Take screenshot: "03_alt_text_entered.png"
+9. Save image
+10. Navigate to profile view
+11. Enable screen reader
+12. Focus on image
+13. Verify screen reader announces alt text
+14. Log: "[MCP DEBUG] Alt text announced: {actual_text}"
+```
+
+##### Scenario 2: Missing Alt Text Warning
+```
+1. Launch app and navigate to image upload
+2. Select image without entering alt text
+3. Attempt to save
+4. Take screenshot: "04_warning_dialog.png"
+5. Verify warning dialog appears
+6. Log: "[MCP DEBUG] Warning dialog displayed: true"
+7. Tap "Add Alt Text"
+8. Verify focus moves to alt text input
+9. Enter alt text and save
+10. Verify image saves successfully
+```
+
+##### Scenario 3: Alt Text Validation
+```
+1. Navigate to image upload
+2. Select image
+3. Enter short alt text: "pic"
+4. Attempt to save
+5. Take screenshot: "05_validation_error.png"
+6. Verify validation error appears
+7. Log: "[MCP DEBUG] Validation error: {error_message}"
+8. Enter valid alt text (>5 chars)
+9. Save successfully
+```
+
+##### Scenario 4: Screen Reader Navigation
+```
+1. Enable VoiceOver/TalkBack
+2. Navigate to screen with multiple images
+3. Swipe through images
+4. For each image:
+   - Log: "[MCP DEBUG] Image {index}: alt_text='{announced_text}'"
+   - Verify proper announcement
+5. Take screenshot: "06_screen_reader_focus.png"
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[ALT_TEXT] Image selected: ${image.path}');
+debugPrint('[ALT_TEXT] Alt text entered: $altText');
+debugPrint('[ALT_TEXT] Validation result: $isValid');
+debugPrint('[ALT_TEXT] Warning shown: ${showWarning}');
+debugPrint('[ALT_TEXT] Semantic label set: $semanticLabel');
+debugPrint('[ALT_TEXT] Screen reader active: ${MediaQuery.of(context).accessibleNavigation}');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 90%+
+- All widget tests passing
+- All validation tests passing
+- All dialog tests passing
+
+#### Integration Test Success Criteria
+- Image upload flow completes with alt text
+- Alt text persists and displays correctly
+- Screen readers announce alt text properly
+- Warning dialogs work as expected
+
+#### MCP Test Success Metrics
+- Alt text input appears 100% of uploads
+- Validation catches 100% of invalid inputs
+- Screen reader announces 100% of alt texts
+- Warning dialog shows 100% when alt text missing
+- No crashes or hangs during accessibility testing
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

@@ -418,6 +418,233 @@ class FormValidationUtils {
 - Error message clarity and actionability validation
 - Cross-platform form accessibility testing
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### AccessibleFormField Tests
+```dart
+// test/widgets/accessible_form_field_test.dart
+- Test: Label properly associated with field
+- Test: Required indicator shows when isRequired=true
+- Test: Instruction text displays correctly
+- Test: Error messages announced to screen reader
+- Test: Hint text shows appropriately
+- Test: Keyboard type set correctly
+- Test: Focus behavior works properly
+```
+
+#### FormValidationUtils Tests
+```dart
+// test/utils/form_validation_utils_test.dart
+- Test: Email validation accepts valid emails
+- Test: Email validation rejects invalid formats
+- Test: Password validation enforces minimum length
+- Test: Password validation checks complexity
+- Test: Required field validation works
+- Test: Error messages are user-friendly
+```
+
+#### Form Label Association Tests
+```dart
+// test/accessibility/form_label_test.dart
+- Test: Every input has associated label
+- Test: Labels visible when field focused
+- Test: Required fields marked semantically
+- Test: Instructions linked to fields
+- Test: Error messages associated correctly
+```
+
+#### Live Region Tests
+```dart
+// test/accessibility/live_region_test.dart
+- Test: Error announcements work
+- Test: Success messages announced
+- Test: Form submission feedback
+- Test: Validation messages priority
+- Test: Dynamic content updates
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/form_accessibility_flow_test.dart
+- Test: Complete form with screen reader
+- Test: All validation messages accessible
+- Test: Tab navigation through forms
+- Test: Error recovery flow works
+- Test: Multi-step form navigation
+- Test: Form submission success path
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS with VoiceOver
+  - Android with TalkBack
+  - iPad with external keyboard
+  - Various screen sizes
+  
+test_scenarios:
+  - Visual user flow
+  - Screen reader flow
+  - Keyboard-only flow
+  - Low vision user flow
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Form Label Visibility
+```
+1. Navigate to signup form
+2. Take screenshot: "01_form_initial.png"
+3. For each field:
+   - Verify label is visible
+   - Log: "[MCP DEBUG] Field: {name}, Label: {text}"
+   - Check label positioning
+   - Verify contrast ratio
+4. Focus each field:
+   - Verify label remains visible
+   - Check for instruction text
+   - Log: "[MCP DEBUG] Instructions: {text}"
+5. Test required fields:
+   - Verify asterisk or indicator
+   - Check semantic marking
+6. Take screenshot: "02_form_labels.png"
+```
+
+##### Scenario 2: Screen Reader Form Navigation
+```
+1. Enable screen reader
+2. Navigate to login form
+3. Swipe to first field
+4. Log: "[MCP DEBUG] Field announced: {announcement}"
+5. Verify announcement includes:
+   - Field label
+   - Field type
+   - Required status
+   - Any instructions
+6. Enter invalid data
+7. Move to next field
+8. Log: "[MCP DEBUG] Error announced: {message}"
+9. Complete form with screen reader
+10. Verify success announcement
+11. Take screenshot: "03_screen_reader_form.png"
+```
+
+##### Scenario 3: Form Validation Flow
+```
+1. Navigate to complex form
+2. Skip required fields
+3. Attempt submission
+4. Take screenshot: "04_validation_errors.png"
+5. For each error:
+   - Log: "[MCP DEBUG] Error: {field} - {message}"
+   - Verify error associated with field
+   - Check error visibility
+   - Test error dismissal
+6. Fix errors one by one:
+   - Enter valid data
+   - Verify error clears
+   - Log: "[MCP DEBUG] Field {name} validated"
+7. Submit valid form
+8. Log: "[MCP DEBUG] Form submitted successfully"
+```
+
+##### Scenario 4: Instruction Clarity Testing
+```
+1. Navigate to payment form
+2. For each field with instructions:
+   - Read instruction text
+   - Log: "[MCP DEBUG] Field: {name}, Instruction: {text}"
+   - Attempt to complete field
+   - Note any confusion
+3. Test format hints:
+   - Credit card: "1234 5678 9012 3456"
+   - Phone: "(555) 123-4567"
+   - Date: "MM/DD/YYYY"
+4. Verify examples help completion
+5. Take screenshot: "05_form_instructions.png"
+```
+
+##### Scenario 5: Error Message Quality
+```
+1. Trigger various validation errors:
+   - Empty required field
+   - Invalid email format
+   - Weak password
+   - Mismatched passwords
+2. For each error:
+   - Log: "[MCP DEBUG] Error type: {type}"
+   - Log: "[MCP DEBUG] Message: {text}"
+   - Rate message clarity (1-5)
+   - Check actionability
+3. Test error recovery:
+   - Follow error guidance
+   - Verify fix works
+   - Log time to recover
+4. Generate error message report
+```
+
+##### Scenario 6: Multi-Step Form Testing
+```
+1. Navigate to multi-step form
+2. Complete step 1
+3. Log: "[MCP DEBUG] Step 1 complete"
+4. Verify progress indication
+5. Test backward navigation:
+   - Go back to step 1
+   - Verify data retained
+   - Log: "[MCP DEBUG] Data persistence: {bool}"
+6. Complete all steps:
+   - Track time per step
+   - Note any confusion
+   - Log completion rate
+7. Test error in middle step:
+   - Verify can fix and continue
+   - Check progress not lost
+8. Take screenshot: "06_multistep_form.png"
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[FORM] Field focused: ${field.label}');
+debugPrint('[FORM] Validation triggered: ${field.isValid}');
+debugPrint('[FORM] Error message: ${field.errorText}');
+debugPrint('[FORM] Screen reader announcement: $announcement');
+debugPrint('[FORM] Form submitted: ${form.isValid}');
+debugPrint('[FORM] Instruction shown: ${field.instructionText}');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 95%+
+- All form components tested
+- Validation logic complete
+- Label association verified
+- Screen reader support tested
+- Edge cases handled
+
+#### Integration Test Success Criteria
+- 100% of fields have visible labels
+- All forms completable with screen reader
+- Validation messages always accessible
+- Tab order logical and complete
+- Error recovery straightforward
+- Multi-step forms navigable
+
+#### MCP Test Success Metrics
+- Label visibility: 100% always visible
+- Screen reader: 100% of fields announced
+- Required fields: 100% clearly marked
+- Instructions: 95%+ understood first read
+- Error messages: 100% actionable
+- Form completion: 90%+ success rate
+- Recovery time: <30s from any error
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

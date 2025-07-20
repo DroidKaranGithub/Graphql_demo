@@ -435,6 +435,190 @@ class TooltipConfig {
 - Any future keyboard navigation improvements
 - Focus management enhancements
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### AccessibleIconButton Tests
+```dart
+// test/widgets/accessible_icon_button_test.dart
+- Test: Button has semantic label
+- Test: Tooltip shows on hover/long press
+- Test: Button marked as button in semantics
+- Test: Disabled state properly announced
+- Test: Focus state shows correctly
+- Test: Tap triggers callback
+```
+
+#### AccessibleSvgIcon Tests
+```dart
+// test/widgets/accessible_svg_icon_test.dart
+- Test: SVG has semantic label
+- Test: Image semantic flag is set
+- Test: Different SVG assets load correctly
+- Test: Color tinting works properly
+- Test: Size constraints applied correctly
+```
+
+#### NavigationIconButton Tests
+```dart
+// test/widgets/navigation_icon_button_test.dart
+- Test: Selected state announced correctly
+- Test: Label shows below icon
+- Test: Tooltip matches label
+- Test: Tap navigation works
+- Test: Semantic selected flag updates
+```
+
+#### SemanticLabels Constants Tests
+```dart
+// test/constants/semantic_labels_test.dart
+- Test: All labels are non-empty strings
+- Test: Labels are descriptive (>5 chars)
+- Test: No duplicate labels
+- Test: Labels follow naming convention
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/icon_accessibility_flow_test.dart
+- Test: Navigate through app with screen reader
+- Test: All navigation icons announce correctly
+- Test: Action buttons provide feedback
+- Test: State changes are announced
+- Test: Tooltips appear on hover/long press
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS Simulator (iPhone 14, iOS 16+)
+  - Android Emulator (Pixel 6, API 33+)
+  
+accessibility_tools:
+  - VoiceOver (iOS)
+  - TalkBack (Android)
+  - External keyboard support
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Navigation Icon Accessibility
+```
+1. Launch app and enable screen reader
+2. Navigate to main screen
+3. Take screenshot: "01_main_screen_icons.png"
+4. Swipe to home navigation icon
+5. Log: "[MCP DEBUG] Home icon announced: {announcement}"
+6. Verify announcement: "Navigate to home"
+7. Double tap to activate
+8. Verify navigation occurred
+9. Repeat for all navigation icons:
+   - Search: "Search content"
+   - Chat: "View messages"
+   - Profile: "View profile"
+   - Settings: "Open settings"
+10. Take screenshot: "02_navigation_complete.png"
+```
+
+##### Scenario 2: Action Button Tooltips
+```
+1. Launch app (screen reader OFF)
+2. Navigate to screen with icon buttons
+3. Long press on camera icon
+4. Take screenshot: "03_camera_tooltip.png"
+5. Verify tooltip shows "Take photo"
+6. Log: "[MCP DEBUG] Tooltip displayed: {tooltip_text}"
+7. Release and verify tooltip disappears
+8. Test all action icons:
+   - Send button
+   - Delete button
+   - Favorite button
+   - Share button
+9. Log tooltip timing and visibility
+```
+
+##### Scenario 3: Interactive Icon States
+```
+1. Enable screen reader
+2. Navigate to favorite button (unfavorited)
+3. Log: "[MCP DEBUG] Initial state: {announcement}"
+4. Verify announces "Add to favorites"
+5. Double tap to activate
+6. Log: "[MCP DEBUG] After activation: {announcement}"
+7. Verify announces "Remove from favorites"
+8. Take screenshot: "04_favorite_toggled.png"
+9. Test other stateful icons:
+   - Mute/Unmute
+   - Play/Pause
+   - Expand/Collapse
+```
+
+##### Scenario 4: Dropdown Menu Navigation
+```
+1. Navigate to dropdown menu with arrow keys
+2. Take screenshot: "05_dropdown_closed.png"
+3. Press Enter to open dropdown
+4. Log: "[MCP DEBUG] Dropdown opened: true"
+5. Use arrow keys to navigate options
+6. For each option:
+   - Log: "[MCP DEBUG] Option {index}: {label}"
+   - Verify screen reader announcement
+7. Press Enter to select option
+8. Verify selection and dropdown closes
+9. Take screenshot: "06_dropdown_selected.png"
+```
+
+##### Scenario 5: Icon-Only Button Focus
+```
+1. Connect external keyboard
+2. Navigate with Tab key through interface
+3. For each icon button reached:
+   - Take screenshot showing focus indicator
+   - Log: "[MCP DEBUG] Focused element: {semantic_label}"
+   - Press Space/Enter to activate
+   - Verify action triggered
+4. Verify Tab order is logical
+5. Test Shift+Tab for reverse navigation
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[ICON_A11Y] Icon button created: $semanticLabel');
+debugPrint('[ICON_A11Y] Tooltip shown: $tooltipMessage');
+debugPrint('[ICON_A11Y] Button state changed: $isSelected');
+debugPrint('[ICON_A11Y] Screen reader active: ${MediaQuery.of(context).accessibleNavigation}');
+debugPrint('[ICON_A11Y] Focus gained: $hasFocus');
+debugPrint('[ICON_A11Y] Dropdown item selected: $value');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 95%+
+- All component tests passing
+- All semantic label tests passing
+- All interaction tests passing
+- Tooltip timing tests passing
+
+#### Integration Test Success Criteria
+- 100% of icons have semantic labels
+- All navigation flows work with screen reader
+- Tooltips appear consistently
+- State changes properly announced
+- No unlabeled interactive elements
+
+#### MCP Test Success Metrics
+- Screen reader announces 100% of icons correctly
+- Tooltips appear within 500ms on long press
+- All state changes announced immediately
+- Dropdown navigation works with arrow keys
+- Focus indicators visible on all icons
+- No accessibility violations detected
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

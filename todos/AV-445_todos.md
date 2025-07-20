@@ -377,6 +377,220 @@ class ReadabilityUtils {
 - Multilingual content validation
 - Content consistency checking across the application
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### ReadabilityUtils Tests
+```dart
+// test/utils/readability_utils_test.dart
+- Test: Flesch-Kincaid calculation accuracy
+- Test: Grade level 8 validation works
+- Test: Sentence counting correct
+- Test: Word counting accurate
+- Test: Syllable counting algorithm
+- Test: Edge cases (empty text, single word)
+```
+
+#### ContentValidator Tests
+```dart
+// test/utils/content_validator_test.dart
+- Test: Sentence length validation (max 20 words)
+- Test: Jargon detection works
+- Test: Active vs passive voice detection
+- Test: Complex word identification
+- Test: Readability suggestions generated
+```
+
+#### Localization Content Tests
+```dart
+// test/localization/content_simplicity_test.dart
+- Test: All error messages under Grade 8
+- Test: Button labels are action-oriented
+- Test: Form instructions clear and simple
+- Test: No technical jargon in UI text
+- Test: Consistent terminology used
+```
+
+#### Plain Language Widget Tests
+```dart
+// test/widgets/plain_language_text_test.dart
+- Test: Text displays with proper styling
+- Test: Long text wraps correctly
+- Test: Accessibility semantics maintained
+- Test: Localization switching works
+- Test: Text scaling for accessibility
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/content_readability_test.dart
+- Test: All screens meet readability standards
+- Test: Error messages are understandable
+- Test: Form completion with simple instructions
+- Test: Navigation labels are clear
+- Test: Help text is actually helpful
+- Test: Consistent language throughout app
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS and Android devices
+  - Various screen sizes
+  - Different language settings
+  
+test_users:
+  - Native English speakers
+  - Non-native English speakers
+  - Spanish speakers
+  - Users with cognitive disabilities
+  - Low literacy users
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Content Complexity Audit
+```
+1. Launch app with content analyzer
+2. Navigate through all major screens
+3. For each screen:
+   - Extract all text content
+   - Run readability analysis
+   - Log: "[MCP DEBUG] Screen: {name}, Grade level: {level}"
+   - Take screenshot with overlay
+4. Generate readability report:
+   - Average grade level
+   - Complex sentences found
+   - Technical terms identified
+5. Export to CSV for review
+```
+
+##### Scenario 2: Error Message Testing
+```
+1. Trigger various error conditions:
+   - Invalid login
+   - Network error
+   - Form validation errors
+   - Permission denied
+2. For each error:
+   - Take screenshot: "error_{type}.png"
+   - Log: "[MCP DEBUG] Error text: {message}"
+   - Run readability check
+   - Log: "[MCP DEBUG] Grade level: {level}"
+3. Test error recovery:
+   - Follow error instructions
+   - Verify clarity of guidance
+   - Log success/confusion
+```
+
+##### Scenario 3: Form Instruction Clarity
+```
+1. Navigate to signup form
+2. For each field:
+   - Read label and instructions
+   - Log: "[MCP DEBUG] Field: {name}, Instructions: {text}"
+   - Attempt to complete without prior knowledge
+   - Note any confusion points
+3. Test validation messages:
+   - Enter invalid data
+   - Read error messages
+   - Follow correction guidance
+   - Log: "[MCP DEBUG] Validation clear: {bool}"
+4. Take screenshot: "form_instructions.png"
+```
+
+##### Scenario 4: Button Label Testing
+```
+1. Audit all button labels
+2. For each button:
+   - Log: "[MCP DEBUG] Button: {label}"
+   - Verify action-oriented text
+   - Check word count (≤3 preferred)
+   - Verify no ambiguity
+3. Test button context:
+   - Does label explain action?
+   - Is outcome clear?
+   - Any technical terms?
+4. Generate button audit report
+```
+
+##### Scenario 5: User Comprehension Testing
+```
+1. Present app to test user
+2. Ask them to complete tasks:
+   - Create account
+   - Navigate to settings
+   - Complete a purchase
+   - Find help
+3. For each task:
+   - Log: "[MCP DEBUG] Task: {name}, Time: {seconds}"
+   - Note confusion points
+   - Record questions asked
+   - Document text that caused issues
+4. Post-task interview:
+   - Which text was confusing?
+   - What would be clearer?
+   - Rate text clarity 1-10
+```
+
+##### Scenario 6: Localization Comparison
+```
+1. Switch to Spanish language
+2. Compare text complexity:
+   - Same screens as English
+   - Run readability analysis
+   - Log: "[MCP DEBUG] Spanish grade level: {level}"
+3. Test with Spanish speakers:
+   - Same tasks as English
+   - Note any confusion
+   - Compare completion times
+4. Document translation issues:
+   - Overly literal translations
+   - Cultural mismatches
+   - Technical terms not translated
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[CONTENT] Text analyzed: "${text.substring(0, 50)}..."');
+debugPrint('[CONTENT] Grade level: ${gradeLevel.toStringAsFixed(1)}');
+debugPrint('[CONTENT] Sentence length: $wordCount words');
+debugPrint('[CONTENT] Complex words found: $complexWords');
+debugPrint('[CONTENT] Jargon detected: $jargonTerms');
+debugPrint('[CONTENT] Suggestion: $simplifiedText');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 90%+
+- Readability calculations accurate
+- Content validation working
+- Localization content tested
+- Widget rendering correct
+- Edge cases handled
+
+#### Integration Test Success Criteria
+- Average grade level ≤8 across app
+- All error messages actionable
+- Form instructions clear
+- No technical jargon in UI
+- Consistent terminology
+- Task completion improved
+
+#### MCP Test Success Metrics
+- Content grade level: 100% ≤ Grade 8
+- Error message clarity: 95%+ understood
+- Button labels: 100% action-oriented
+- Form completion: 90%+ first try
+- User comprehension: 8+/10 rating
+- Task time: 30% faster with simple text
+- Spanish content: Same clarity as English
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

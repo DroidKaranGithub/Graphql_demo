@@ -318,6 +318,222 @@
 - **Cross-Platform Consistency** - Different keyboard behavior expectations
 - **Performance** - Focus management overhead in complex layouts
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### FocusManager Tests
+```dart
+// test/utils/focus_manager_test.dart
+- Test: Focus trap functionality in modals
+- Test: Focus restoration after modal close
+- Test: Focus debugging tools work correctly
+- Test: Focus state persistence
+- Test: Focus cycle detection
+```
+
+#### KeyboardNavigationUtils Tests
+```dart
+// test/utils/keyboard_navigation_utils_test.dart
+- Test: Tab order validation works
+- Test: Arrow key navigation handlers
+- Test: Keyboard shortcut registration
+- Test: Key event handling
+- Test: Platform-specific key mapping
+```
+
+#### FocusIndicator Tests
+```dart
+// test/widgets/focus_indicator_test.dart
+- Test: Focus indicator visibility
+- Test: High-contrast focus styles
+- Test: Animation transitions
+- Test: Theme compatibility
+- Test: Custom focus shapes
+```
+
+#### AccessibleDropdown Tests
+```dart
+// test/widgets/accessible_dropdown_test.dart
+- Test: Arrow key navigation in dropdown
+- Test: Enter/Space selection
+- Test: Escape closes dropdown
+- Test: Focus trap when open
+- Test: Screen reader announcements
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/keyboard_navigation_flow_test.dart
+- Test: Tab through entire app interface
+- Test: Shift+Tab reverse navigation
+- Test: Enter/Space activation on all buttons
+- Test: Arrow key navigation in lists/menus
+- Test: Escape key closes modals/popups
+- Test: Custom keyboard shortcuts work
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS Simulator with external keyboard
+  - Android Emulator with external keyboard
+  - iPad Pro with keyboard case
+  - Android tablet with Bluetooth keyboard
+  
+keyboards:
+  - Standard QWERTY layout
+  - Compact/mobile keyboards
+  - International layouts (test localization)
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Tab Navigation Flow
+```
+1. Connect external keyboard to device
+2. Launch app at login screen
+3. Take screenshot: "01_tab_start.png"
+4. Press Tab key
+5. Log: "[MCP DEBUG] Focus moved to: {element}"
+6. Verify focus indicator visible
+7. Continue tabbing through all elements
+8. For each element:
+   - Log: "[MCP DEBUG] Tab {count}: {element_name}"
+   - Verify focus indicator visible
+   - Take screenshot if key element
+9. Reach last element and press Tab
+10. Verify focus cycles to first element
+11. Test Shift+Tab for reverse
+12. Log: "[MCP DEBUG] Tab cycle complete: {total_elements}"
+```
+
+##### Scenario 2: Modal Focus Management
+```
+1. Navigate to trigger modal button
+2. Press Enter to open modal
+3. Take screenshot: "02_modal_opened.png"
+4. Log: "[MCP DEBUG] Modal opened, focus trapped: true"
+5. Tab through modal elements
+6. Verify focus stays within modal
+7. Press Tab at last element
+8. Verify focus cycles to first modal element
+9. Press Escape
+10. Log: "[MCP DEBUG] Modal closed, focus restored to: {trigger_element}"
+11. Verify focus returns to trigger
+12. Take screenshot: "03_focus_restored.png"
+```
+
+##### Scenario 3: Dropdown Menu Navigation
+```
+1. Tab to dropdown menu
+2. Take screenshot: "04_dropdown_focused.png"
+3. Press Enter to open
+4. Log: "[MCP DEBUG] Dropdown opened: true"
+5. Use arrow keys to navigate:
+   - Down arrow: next item
+   - Up arrow: previous item
+   - Home: first item
+   - End: last item
+6. For each navigation:
+   - Log: "[MCP DEBUG] Dropdown selection: {item}"
+7. Press Enter to select
+8. Verify dropdown closes and value selected
+9. Take screenshot: "05_dropdown_selected.png"
+```
+
+##### Scenario 4: Form Navigation
+```
+1. Navigate to form page
+2. Tab to first field
+3. Enter text
+4. Press Tab to next field
+5. Log: "[MCP DEBUG] Field navigation: {from} -> {to}"
+6. Test special keys:
+   - Enter in text field: moves to next
+   - Enter on last field: submits form
+   - Escape: clears field or cancels
+7. Submit form with Enter on button
+8. Log: "[MCP DEBUG] Form submitted via keyboard"
+9. Verify validation messages focusable
+10. Take screenshot: "06_form_complete.png"
+```
+
+##### Scenario 5: Keyboard Shortcuts
+```
+1. Test global shortcuts:
+   - Cmd/Ctrl+S: Save
+   - Cmd/Ctrl+F: Search
+   - Cmd/Ctrl+N: New
+   - Escape: Cancel/Close
+2. For each shortcut:
+   - Press key combination
+   - Log: "[MCP DEBUG] Shortcut triggered: {keys} -> {action}"
+   - Verify action executed
+   - Take screenshot of result
+3. Test navigation shortcuts:
+   - Alt+1: Home
+   - Alt+2: Search
+   - Alt+3: Profile
+4. Open help with "?"
+5. Verify shortcut guide displays
+6. Take screenshot: "07_keyboard_help.png"
+```
+
+##### Scenario 6: Skip Links
+```
+1. Load content-heavy page
+2. Press Tab once
+3. Log: "[MCP DEBUG] Skip link appeared: {text}"
+4. Verify "Skip to main content" appears
+5. Press Enter
+6. Log: "[MCP DEBUG] Focus jumped to: {main_content}"
+7. Verify focus moved past navigation
+8. Test other skip links:
+   - Skip to search
+   - Skip to footer
+9. Take screenshot: "08_skip_links.png"
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[NAV] Focus moved from: ${previousFocus?.widget} to: ${currentFocus?.widget}');
+debugPrint('[NAV] Tab order index: $currentIndex of $totalElements');
+debugPrint('[NAV] Key pressed: ${event.logicalKey}');
+debugPrint('[NAV] Modal focus trap: $isTrapped');
+debugPrint('[NAV] Shortcut executed: $shortcut -> $action');
+debugPrint('[NAV] Skip link activated: $skipTarget');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 95%+
+- All focus management utilities tested
+- Keyboard navigation handlers complete
+- Focus indicators working correctly
+- Modal/popup focus management tested
+
+#### Integration Test Success Criteria
+- 100% of elements reachable via Tab
+- All modals trap focus correctly
+- Dropdown navigation works with arrows
+- Form submission via Enter key
+- Escape closes all dismissible elements
+- Shortcuts execute correct actions
+
+#### MCP Test Success Metrics
+- Tab order follows visual layout 100%
+- Focus indicators visible on all elements
+- Modal focus trap 100% effective
+- Dropdown arrow navigation smooth
+- All shortcuts trigger within 50ms
+- Skip links reduce navigation by 70%+
+- No focus lost or stuck states
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

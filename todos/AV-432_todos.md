@@ -173,6 +173,185 @@
 - **Sprint 2**: UI components, testing (12 hours)
 - **Sprint 3**: Documentation, refinement (8 hours)
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### ContrastUtils Tests
+```dart
+// test/utils/contrast_utils_test.dart
+- Test: Calculate correct contrast ratio between colors
+- Test: Validate AA compliance (4.5:1 normal, 3:1 large)
+- Test: Validate AAA compliance (7:1 normal, 4.5:1 large)
+- Test: Handle edge cases (same colors, null values)
+- Test: RGB to relative luminance conversion
+```
+
+#### ColorSuggestionService Tests
+```dart
+// test/services/color_suggestion_service_test.dart
+- Test: Suggest compliant alternative for low contrast
+- Test: Preserve brand colors when possible
+- Test: Generate accessible color palette
+- Test: Handle dark/light theme suggestions
+- Test: Validate suggested colors meet standards
+```
+
+#### AccessibilityState Tests
+```dart
+// test/state/accessibility_state_test.dart
+- Test: High-contrast mode toggle works
+- Test: Settings persist with SharedPreferences
+- Test: State notifies listeners on change
+- Test: Default state initialization
+- Test: Theme updates when mode changes
+```
+
+#### ContrastWarningWidget Tests
+```dart
+// test/widgets/contrast_warning_widget_test.dart
+- Test: Warning shows for low contrast
+- Test: Suggested colors display correctly
+- Test: Warning hidden for compliant colors
+- Test: Interactive color picker works
+- Test: Apply suggestion updates colors
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/color_contrast_flow_test.dart
+- Test: High-contrast mode toggle in settings
+- Test: Theme changes apply globally
+- Test: All text remains readable in high-contrast
+- Test: Interactive elements maintain visibility
+- Test: Settings persist across app restarts
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS Simulator (iPhone 14, iOS 16+)
+  - Android Emulator (Pixel 6, API 33+)
+  
+tools:
+  - Accessibility Scanner (Android)
+  - Accessibility Inspector (iOS)
+  - Color contrast analyzer tools
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Contrast Ratio Analysis
+```
+1. Launch app in normal mode
+2. Navigate to each major screen
+3. For each screen:
+   - Take screenshot: "contrast_normal_{screen_name}.png"
+   - Run contrast analysis tool
+   - Log: "[MCP DEBUG] Screen: {name}, Failed elements: {count}"
+   - Document failing color combinations
+4. Create contrast report with all violations
+5. Export contrast ratios to CSV
+```
+
+##### Scenario 2: High-Contrast Mode Activation
+```
+1. Navigate to Settings > Accessibility
+2. Take screenshot: "01_settings_normal.png"
+3. Toggle "High-Contrast Mode"
+4. Log: "[MCP DEBUG] High-contrast enabled: true"
+5. Verify immediate theme change
+6. Take screenshot: "02_settings_high_contrast.png"
+7. Navigate through main screens:
+   - Dashboard
+   - Chat
+   - Profile
+   - Forms
+8. For each screen:
+   - Take screenshot
+   - Verify all text visible
+   - Log contrast improvements
+```
+
+##### Scenario 3: Color Suggestion Testing
+```
+1. Open developer/design mode
+2. Select low-contrast element
+3. Take screenshot: "03_low_contrast_selected.png"
+4. Verify warning appears
+5. Log: "[MCP DEBUG] Original contrast: {ratio}"
+6. View suggested alternatives
+7. Take screenshot: "04_color_suggestions.png"
+8. Apply suggestion
+9. Log: "[MCP DEBUG] New contrast: {ratio}"
+10. Verify compliance achieved
+```
+
+##### Scenario 4: Text Readability Verification
+```
+1. Enable high-contrast mode
+2. Navigate to text-heavy screens
+3. For each text type:
+   - Heading text
+   - Body text
+   - Button text
+   - Error messages
+   - Placeholder text
+4. Take screenshots with contrast analyzer overlay
+5. Log: "[MCP DEBUG] Text type: {type}, Contrast: {ratio}, Pass: {bool}"
+6. Test with different backgrounds
+7. Verify all combinations meet WCAG AA
+```
+
+##### Scenario 5: System High-Contrast Integration
+```
+1. Enable system-level high contrast (iOS/Android)
+2. Launch app
+3. Log: "[MCP DEBUG] System high-contrast detected: {bool}"
+4. Verify app respects system setting
+5. Take screenshot: "05_system_high_contrast.png"
+6. Toggle app setting
+7. Verify app setting overrides system
+8. Test interaction between settings
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[CONTRAST] Current ratio: ${contrastRatio.toStringAsFixed(2)}');
+debugPrint('[CONTRAST] WCAG AA compliance: $meetsAA');
+debugPrint('[CONTRAST] Suggested color: #${suggestedColor.value.toRadixString(16)}');
+debugPrint('[CONTRAST] High-contrast mode: $isHighContrastEnabled');
+debugPrint('[CONTRAST] Theme updated: ${theme.brightness}');
+debugPrint('[CONTRAST] Failed elements: ${failedElements.length}');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 90%+
+- Contrast calculation accuracy 100%
+- Color suggestion algorithm working
+- State management functioning
+- Warning widget displaying correctly
+
+#### Integration Test Success Criteria
+- High-contrast mode toggles successfully
+- All screens update with new theme
+- Settings persist across sessions
+- No contrast violations in high-contrast mode
+- Smooth theme transitions
+
+#### MCP Test Success Metrics
+- Normal mode: <5 contrast violations per screen
+- High-contrast mode: 0 contrast violations
+- All text meets WCAG AA (4.5:1 normal, 3:1 large)
+- Color suggestions improve contrast 100%
+- System integration works on both platforms
+- Performance: Theme switch <100ms
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

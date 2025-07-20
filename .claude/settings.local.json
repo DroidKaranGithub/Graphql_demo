@@ -1,13 +1,7 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(find:*)",
-      "Bash(flutter:*)",
-      "Bash(grep:*)",
-      "Bash(mkdir:*)",
-      "Bash(rm:*)",
-      "Bash(ls:*)"
-    ],
+    "allow": [],
     "deny": []
-  }
+  },
+  "includeCoAuthoredBy": false
 }

@@ -264,6 +264,201 @@
 3. **Phase 3** - Complex interactions (chat, media upload)
 4. **Phase 4** - Advanced features and refinements
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### AccessibilityUtils Tests
+```dart
+// test/utils/accessibility_utils_test.dart
+- Test: Semantic announcement helpers work correctly
+- Test: Focus management utilities function properly
+- Test: Screen reader detection returns correct state
+- Test: Semantic action handlers trigger correctly
+- Test: Live region updates work as expected
+```
+
+#### AccessibleFormField Tests
+```dart
+// test/widgets/accessible_form_field_test.dart
+- Test: Field has proper semantic label
+- Test: Error messages announced to screen reader
+- Test: Required fields marked semantically
+- Test: Instructions associated with field
+- Test: Keyboard type properly set
+```
+
+#### Screen Reader Announcement Tests
+```dart
+// test/accessibility/screen_reader_test.dart
+- Test: Button actions announced correctly
+- Test: Navigation changes announced
+- Test: Form validation announced
+- Test: Loading states announced
+- Test: Success/error states announced
+```
+
+#### Semantic Structure Tests
+```dart
+// test/accessibility/semantic_structure_test.dart
+- Test: Headings marked with proper semantics
+- Test: Lists have correct semantic structure
+- Test: Images have semantic labels
+- Test: Interactive elements properly marked
+- Test: Focus order follows visual order
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/screen_reader_navigation_test.dart
+- Test: Complete app navigation with screen reader
+- Test: Form completion with screen reader only
+- Test: All interactive elements reachable
+- Test: Dynamic content updates announced
+- Test: Modal/dialog accessibility
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS Simulator (iPhone 14, iOS 16+) with VoiceOver
+  - Android Emulator (Pixel 6, API 33+) with TalkBack
+  
+screen_readers:
+  - VoiceOver (iOS) - Triple-click home/side button
+  - TalkBack (Android) - Volume keys shortcut
+  
+navigation:
+  - iOS: Swipe right/left, double-tap
+  - Android: Swipe right/left, double-tap
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Authentication Flow with Screen Reader
+```
+1. Enable VoiceOver/TalkBack
+2. Launch app at login screen
+3. Take screenshot: "01_login_screen_reader.png"
+4. Swipe to username field
+5. Log: "[MCP DEBUG] Field announced: {announcement}"
+6. Double-tap to focus field
+7. Enter username via keyboard
+8. Swipe to password field
+9. Log: "[MCP DEBUG] Password field: {announcement}"
+10. Enter password
+11. Swipe to login button
+12. Log: "[MCP DEBUG] Button announced: {announcement}"
+13. Double-tap to login
+14. Verify navigation announcement
+15. Log: "[MCP DEBUG] Screen changed to: {new_screen}"
+```
+
+##### Scenario 2: Form Validation Accessibility
+```
+1. Navigate to signup form with screen reader
+2. Skip required fields and attempt submit
+3. Take screenshot: "02_form_errors.png"
+4. For each error:
+   - Log: "[MCP DEBUG] Error announced: {message}"
+   - Verify error associated with field
+5. Navigate to first error field
+6. Verify focus moves to field
+7. Correct error and move to next
+8. Submit valid form
+9. Log: "[MCP DEBUG] Success message: {announcement}"
+10. Verify navigation to next screen
+```
+
+##### Scenario 3: Interactive Elements Navigation
+```
+1. Navigate to dashboard with screen reader
+2. Take screenshot: "03_dashboard_screen_reader.png"
+3. Swipe through all elements
+4. For each element:
+   - Log: "[MCP DEBUG] Element {index}: {announcement}"
+   - Verify semantic role (button, link, image)
+   - Test activation if interactive
+5. Test tab navigation:
+   - Log: "[MCP DEBUG] Tab {name} selected"
+   - Verify content change announced
+6. Navigate to settings
+7. Test toggle switches:
+   - Log: "[MCP DEBUG] Toggle {name}: {state}"
+   - Verify state changes announced
+```
+
+##### Scenario 4: Chat Interface Accessibility
+```
+1. Navigate to chat with screen reader
+2. Take screenshot: "04_chat_screen_reader.png"
+3. Navigate through message list
+4. For each message:
+   - Log: "[MCP DEBUG] Message from {sender}: {preview}"
+   - Verify timestamp announced
+5. Compose new message:
+   - Navigate to input field
+   - Enter message
+   - Find send button
+   - Log: "[MCP DEBUG] Send button: {state}"
+6. Send message and verify announcement
+7. Test message actions (delete, edit, reply)
+8. Verify all actions accessible
+```
+
+##### Scenario 5: Dynamic Content Updates
+```
+1. Navigate to screen with live updates
+2. Enable screen reader
+3. Wait for content update
+4. Log: "[MCP DEBUG] Live region updated: {content}"
+5. Verify update announced without focus loss
+6. Test different update types:
+   - New notifications
+   - Status changes
+   - Progress updates
+   - Error messages
+7. Take screenshot: "05_live_updates.png"
+8. Verify polite vs assertive announcements
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[A11Y] Semantics enabled: ${SemanticsBinding.instance.semanticsEnabled}');
+debugPrint('[A11Y] Element announced: $label');
+debugPrint('[A11Y] Focus moved to: ${node.label}');
+debugPrint('[A11Y] Live region update: $message');
+debugPrint('[A11Y] Form error: $errorText');
+debugPrint('[A11Y] Navigation: $fromRoute -> $toRoute');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 95%+
+- All semantic utilities tested
+- Form accessibility complete
+- Navigation announcements working
+- Dynamic updates functioning
+
+#### Integration Test Success Criteria
+- 100% of UI elements accessible via screen reader
+- All forms completable with screen reader
+- Navigation flows work without visual feedback
+- Dynamic content properly announced
+- No accessibility dead ends
+
+#### MCP Test Success Metrics
+- Screen reader announces 100% of interactive elements
+- Form errors announced immediately
+- Navigation changes announced clearly
+- Live updates don't interrupt user
+- All actions completable via screen reader
+- Average task completion time <3x visual user
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

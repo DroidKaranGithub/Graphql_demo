@@ -381,6 +381,235 @@ class KeyboardAccessibleButton extends StatelessWidget {
 - User acceptance testing with accessibility users
 - Performance testing for focus management overhead
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### KeyboardNavigationMixin Tests
+```dart
+// test/mixins/keyboard_navigation_mixin_test.dart
+- Test: Key event handlers registered correctly
+- Test: Enter key triggers onPressed callback
+- Test: Space key triggers onPressed callback
+- Test: Disabled state prevents activation
+- Test: Focus state updates properly
+```
+
+#### FocusableWidget Tests
+```dart
+// test/widgets/focusable_widget_test.dart
+- Test: Widget gains/loses focus correctly
+- Test: Focus indicator shows/hides
+- Test: Keyboard events propagate properly
+- Test: Tab order maintained
+- Test: Focus restoration works
+```
+
+#### KeyboardAccessibleButton Tests
+```dart
+// test/widgets/keyboard_accessible_button_test.dart
+- Test: Enter key activates button
+- Test: Space key activates button
+- Test: Focus indicator visible when focused
+- Test: Disabled state prevents keyboard activation
+- Test: Loading state announced properly
+- Test: Semantic button role set
+```
+
+#### Form Keyboard Navigation Tests
+```dart
+// test/forms/form_keyboard_navigation_test.dart
+- Test: Tab moves between fields in order
+- Test: Enter submits form from last field
+- Test: Escape clears current field
+- Test: Validation errors focusable
+- Test: Required fields announced
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/keyboard_accessible_elements_test.dart
+- Test: All buttons keyboard accessible
+- Test: All forms completable via keyboard
+- Test: All navigation works with keyboard
+- Test: All modals/dialogs keyboard navigable
+- Test: No keyboard traps exist
+- Test: Tab order is logical throughout app
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS Simulator with Magic Keyboard
+  - Android Emulator with USB keyboard
+  - iPad with Smart Keyboard
+  - Android tablet with Bluetooth keyboard
+  
+test_modes:
+  - Keyboard only (no touch)
+  - Mixed input (keyboard + touch)
+  - Assistive technology mode
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Button Keyboard Accessibility
+```
+1. Connect keyboard to device
+2. Navigate to screen with buttons
+3. Take screenshot: "01_buttons_initial.png"
+4. Tab to first button
+5. Log: "[MCP DEBUG] Button focused: {label}"
+6. Verify focus indicator visible
+7. Press Space
+8. Log: "[MCP DEBUG] Space activated: {result}"
+9. Tab to next button
+10. Press Enter
+11. Log: "[MCP DEBUG] Enter activated: {result}"
+12. Test disabled button:
+    - Tab to disabled button
+    - Press Enter/Space
+    - Verify no activation
+    - Log: "[MCP DEBUG] Disabled button: no activation"
+13. Take screenshot: "02_buttons_tested.png"
+```
+
+##### Scenario 2: Form Field Navigation
+```
+1. Navigate to signup form
+2. Take screenshot: "03_form_initial.png"
+3. Tab to first field
+4. Type text
+5. Press Tab
+6. Log: "[MCP DEBUG] Field transition: {from} -> {to}"
+7. Continue through all fields:
+   - Username
+   - Email
+   - Password
+   - Confirm Password
+8. At last field, press Enter
+9. Log: "[MCP DEBUG] Form submitted via Enter"
+10. If validation errors:
+    - Tab to error message
+    - Log: "[MCP DEBUG] Error focused: {message}"
+11. Fix errors and resubmit
+12. Take screenshot: "04_form_complete.png"
+```
+
+##### Scenario 3: Navigation Menu Keyboard Access
+```
+1. Start at home screen
+2. Tab to navigation menu
+3. Take screenshot: "05_nav_menu_focused.png"
+4. For each menu item:
+   - Log: "[MCP DEBUG] Nav item: {name}"
+   - Press Enter to navigate
+   - Verify page change
+   - Tab back to menu
+5. Test bottom navigation:
+   - Tab to bottom nav
+   - Use arrow keys to move between tabs
+   - Press Enter to select
+   - Log: "[MCP DEBUG] Bottom nav: {selected_tab}"
+6. Take screenshot: "06_navigation_complete.png"
+```
+
+##### Scenario 4: Modal/Dialog Keyboard Navigation
+```
+1. Tab to button that opens modal
+2. Press Enter
+3. Log: "[MCP DEBUG] Modal opened via keyboard"
+4. Take screenshot: "07_modal_opened.png"
+5. Verify focus moved into modal
+6. Tab through modal content
+7. Test modal buttons:
+   - Cancel (Escape key)
+   - Confirm (Enter key)
+8. Log: "[MCP DEBUG] Modal action: {action}"
+9. Verify focus returns to trigger
+10. Take screenshot: "08_focus_returned.png"
+```
+
+##### Scenario 5: Complex Component Navigation
+```
+1. Navigate to dashboard
+2. Tab to data table/list
+3. Use arrow keys to navigate rows
+4. Log: "[MCP DEBUG] Row selected: {index}"
+5. Press Enter to activate row
+6. Navigate dropdown menus:
+   - Tab to dropdown
+   - Enter to open
+   - Arrows to navigate
+   - Enter to select
+   - Log: "[MCP DEBUG] Dropdown selected: {value}"
+7. Test date picker:
+   - Tab to date field
+   - Enter to open picker
+   - Arrow keys to change date
+   - Enter to confirm
+8. Take screenshot: "09_complex_components.png"
+```
+
+##### Scenario 6: Chat Interface Keyboard
+```
+1. Navigate to chat screen
+2. Tab to message input
+3. Type message
+4. Tab to send button (or Ctrl+Enter)
+5. Log: "[MCP DEBUG] Message sent via keyboard"
+6. Tab to message list
+7. Arrow keys to navigate messages
+8. Enter to open message menu
+9. Arrow keys in menu
+10. Test quick actions:
+    - R for reply
+    - E for edit
+    - D for delete
+11. Log: "[MCP DEBUG] Quick action: {action}"
+12. Take screenshot: "10_chat_keyboard.png"
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[KEYBOARD] Element focused: ${focusNode.hasFocus}');
+debugPrint('[KEYBOARD] Key pressed: ${event.logicalKey}');
+debugPrint('[KEYBOARD] Button activated: $label via ${event.character}');
+debugPrint('[KEYBOARD] Form field: ${field.controller.text}');
+debugPrint('[KEYBOARD] Navigation: $fromRoute -> $toRoute');
+debugPrint('[KEYBOARD] Tab index: $currentIndex of $totalElements');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 95%+
+- All keyboard mixins tested
+- Button keyboard activation working
+- Form navigation complete
+- Focus management tested
+- Platform variations handled
+
+#### Integration Test Success Criteria
+- 100% of buttons keyboard accessible
+- All forms completable without mouse
+- Navigation fully keyboard operable
+- All modals properly trap focus
+- No keyboard dead ends
+- Logical tab order throughout
+
+#### MCP Test Success Metrics
+- All interactive elements respond to Enter/Space
+- Tab order matches visual layout
+- Focus indicators always visible
+- Form submission works via Enter
+- Modal escape works consistently
+- Average task time <2x mouse user
+- Zero keyboard traps detected
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

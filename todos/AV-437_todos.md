@@ -396,6 +396,234 @@ class FocusableButton extends StatefulWidget {
 - Performance testing for focus indicator animations
 - User acceptance testing with keyboard navigation users
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### FocusIndicator Widget Tests
+```dart
+// test/widgets/focus_indicator_test.dart
+- Test: Focus indicator shows when hasFocus=true
+- Test: Focus indicator hides when hasFocus=false
+- Test: Animation duration is 150ms
+- Test: Custom focus color applied correctly
+- Test: Border width and radius applied
+- Test: Theme-aware colors work
+```
+
+#### FocusIndicatorUtils Tests
+```dart
+// test/utils/focus_indicator_utils_test.dart
+- Test: Focus state detection works
+- Test: Animation controllers initialized
+- Test: Focus indicator testing utilities
+- Test: Contrast validation for focus colors
+- Test: Platform-specific focus styles
+```
+
+#### FocusStateManager Tests
+```dart
+// test/utils/focus_state_manager_test.dart
+- Test: Global focus tracking works
+- Test: Focus persistence across navigation
+- Test: Focus restoration after modal
+- Test: Focus debugging tools function
+- Test: Multiple focus nodes handled
+```
+
+#### Focus Indicator Contrast Tests
+```dart
+// test/accessibility/focus_contrast_test.dart
+- Test: Focus indicator meets 3:1 contrast ratio
+- Test: Works on light backgrounds
+- Test: Works on dark backgrounds
+- Test: High-contrast mode compliance
+- Test: Error state focus indicators
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/focus_indicator_flow_test.dart
+- Test: Focus indicators visible on all buttons
+- Test: Focus indicators on form fields
+- Test: Focus indicators on navigation
+- Test: Focus animation smooth
+- Test: Focus persists during state changes
+- Test: Focus indicators in modals
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iOS Simulator with keyboard
+  - Android Emulator with keyboard
+  - Various screen sizes and resolutions
+  
+themes:
+  - Light theme
+  - Dark theme  
+  - High-contrast theme
+  - Custom brand themes
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Focus Indicator Visibility
+```
+1. Connect keyboard to device
+2. Launch app in light theme
+3. Tab to first interactive element
+4. Take screenshot: "01_focus_light_theme.png"
+5. Log: "[MCP DEBUG] Focus indicator visible: {true/false}"
+6. Measure contrast ratio
+7. Log: "[MCP DEBUG] Contrast ratio: {ratio}"
+8. Tab through multiple elements:
+   - Buttons
+   - Text fields
+   - Links
+   - Icons
+9. For each element:
+   - Verify focus indicator visible
+   - Log contrast ratio
+10. Switch to dark theme
+11. Repeat visibility tests
+12. Take screenshot: "02_focus_dark_theme.png"
+```
+
+##### Scenario 2: Focus Animation Testing
+```
+1. Set up high-speed camera mode
+2. Tab to button
+3. Record focus appearing
+4. Log: "[MCP DEBUG] Focus animation start"
+5. Measure animation duration
+6. Log: "[MCP DEBUG] Animation duration: {ms}"
+7. Verify smooth transition
+8. Tab away from button
+9. Record focus disappearing
+10. Verify animation reverses smoothly
+11. Test rapid tabbing:
+    - Tab quickly between elements
+    - Verify no animation glitches
+    - Log any performance issues
+12. Take screenshot: "03_focus_animation.png"
+```
+
+##### Scenario 3: Focus State Persistence
+```
+1. Tab to interactive element
+2. Verify focus indicator present
+3. Change element state:
+   - Enable/disable button
+   - Show/hide loading state
+   - Update button text
+4. Log: "[MCP DEBUG] Focus retained after state change: {bool}"
+5. Navigate to new screen
+6. Navigate back
+7. Log: "[MCP DEBUG] Focus restored: {bool}"
+8. Open modal with focused element
+9. Close modal
+10. Verify focus returns to element
+11. Take screenshot: "04_focus_persistence.png"
+```
+
+##### Scenario 4: Complex Component Focus
+```
+1. Navigate to dashboard
+2. Tab to card component
+3. Verify entire card has focus indicator
+4. Tab to dropdown
+5. Open dropdown
+6. Verify focus indicator on dropdown items
+7. Navigate list items:
+   - Tab through list
+   - Verify each item shows focus
+   - Log: "[MCP DEBUG] List item {index} focused"
+8. Test data table:
+   - Tab into table
+   - Navigate cells with arrows
+   - Verify cell focus indicators
+9. Take screenshot: "05_complex_focus.png"
+```
+
+##### Scenario 5: Contrast Compliance Testing
+```
+1. Enable accessibility scanner
+2. Navigate through app with Tab
+3. For each focused element:
+   - Run contrast analysis
+   - Log: "[MCP DEBUG] Element: {name}, Contrast: {ratio}"
+   - Flag any below 3:1
+4. Test on different backgrounds:
+   - White background
+   - Black background
+   - Gradient backgrounds
+   - Image backgrounds
+5. Generate contrast report
+6. Take screenshots of failures
+7. Test with high-contrast mode
+8. Verify all pass in high-contrast
+```
+
+##### Scenario 6: Theme-Specific Focus Testing
+```
+1. Test each app theme:
+   - Default light
+   - Default dark
+   - High contrast
+   - Custom themes
+2. For each theme:
+   - Tab through key screens
+   - Verify focus indicator visible
+   - Check color consistency
+   - Log: "[MCP DEBUG] Theme: {name}, Pass rate: {%}"
+3. Test theme switching:
+   - Focus on element
+   - Switch theme
+   - Verify focus indicator updates
+   - No focus loss during switch
+4. Take screenshot per theme
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[FOCUS] Indicator shown for: ${widget.child.runtimeType}');
+debugPrint('[FOCUS] Animation started: ${_controller.isAnimating}');
+debugPrint('[FOCUS] Contrast ratio: ${_calculateContrast()}');
+debugPrint('[FOCUS] Theme: ${Theme.of(context).brightness}');
+debugPrint('[FOCUS] Focus color: ${focusColor.toString()}');
+debugPrint('[FOCUS] Border width: ${borderWidth}px');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 98%+
+- All focus indicator components tested
+- Animation timing validated
+- Contrast calculations verified
+- State management tested
+- Theme integration complete
+
+#### Integration Test Success Criteria
+- 100% of interactive elements show focus
+- All focus indicators meet contrast requirements
+- Animations complete in 150ms ±10ms
+- No focus indicators lost on state change
+- Focus indicators visible in all themes
+
+#### MCP Test Success Metrics
+- Focus indicators visible on 100% of elements
+- Contrast ratio ≥3:1 for all indicators
+- Animation duration consistent at 150ms
+- Zero focus indicator glitches
+- Theme switching maintains focus
+- High-contrast mode shows enhanced indicators
+- Performance impact <2% CPU
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20

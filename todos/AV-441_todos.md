@@ -391,6 +391,231 @@ class TouchTargetValidator {
 - User testing with motor impairment considerations
 - Performance testing for touch target wrapper overhead
 
+## Test-Driven Development (TDD) Approach
+
+### 1. Unit Tests to Write First
+
+#### TouchTargetWrapper Tests
+```dart
+// test/widgets/touch_target_wrapper_test.dart
+- Test: Minimum size enforced (44x44 mobile, 32x32 desktop)
+- Test: Tap callback triggered correctly
+- Test: Padding applied when needed
+- Test: Custom minimum size works
+- Test: Gesture detection area expanded
+- Test: Platform-specific sizing
+```
+
+#### TouchTargetValidator Tests
+```dart
+// test/utils/touch_target_validator_test.dart
+- Test: Size validation returns correct results
+- Test: Spacing validation works
+- Test: Platform-specific validation
+- Test: Batch validation of multiple targets
+- Test: Edge case handling (null, zero sizes)
+```
+
+#### TouchTargetConstants Tests
+```dart
+// test/constants/touch_target_constants_test.dart
+- Test: Constants match platform guidelines
+- Test: iOS minimum is 44px
+- Test: Android minimum is 48px
+- Test: Desktop minimum is 32px
+- Test: Spacing constants correct
+```
+
+#### Visual Feedback Tests
+```dart
+// test/accessibility/touch_feedback_test.dart
+- Test: Hover effects show on desktop
+- Test: Touch ripple on mobile
+- Test: Disabled state styling
+- Test: Pressed state visible
+- Test: Focus and hover combined
+```
+
+### 2. Integration Tests
+
+```dart
+// integration_test/touch_target_compliance_test.dart
+- Test: All buttons meet minimum size
+- Test: Form inputs have adequate touch areas
+- Test: Navigation elements properly sized
+- Test: Adequate spacing between targets
+- Test: No overlapping touch areas
+- Test: Responsive sizing works
+```
+
+### 3. Mobile MCP (Model Context Protocol) Test Plan
+
+#### Test Setup
+```yaml
+devices:
+  - iPhone 14 Pro (6.1")
+  - iPhone SE (4.7") 
+  - iPad Pro 12.9"
+  - Pixel 6 (6.4")
+  - Galaxy S23 (6.1")
+  - Android tablet 10"
+  
+tools:
+  - Touch target overlay tool
+  - Accessibility scanner
+  - Touch heatmap recorder
+```
+
+#### MCP Test Scenarios
+
+##### Scenario 1: Touch Target Size Audit
+```
+1. Launch app with touch target overlay
+2. Navigate to each major screen
+3. Enable touch target visualization
+4. Take screenshot: "01_targets_home.png"
+5. For each interactive element:
+   - Measure touch target size
+   - Log: "[MCP DEBUG] Element: {name}, Size: {width}x{height}"
+   - Flag if below minimum
+6. Generate compliance report:
+   - Total elements: X
+   - Compliant: Y
+   - Non-compliant: Z
+7. Export measurements to CSV
+```
+
+##### Scenario 2: Touch Target Spacing Test
+```
+1. Navigate to screen with button groups
+2. Enable spacing measurement tool
+3. Take screenshot: "02_button_spacing.png"
+4. Measure spacing between adjacent buttons
+5. For each pair:
+   - Log: "[MCP DEBUG] Spacing between {A} and {B}: {px}"
+   - Verify minimum 8px spacing
+6. Test form fields:
+   - Measure vertical spacing
+   - Measure horizontal spacing
+7. Test navigation bars:
+   - Bottom nav spacing
+   - Tab bar spacing
+8. Document spacing violations
+```
+
+##### Scenario 3: Misclick Testing
+```
+1. Navigate to dense UI screen
+2. Enable touch recording
+3. Attempt to tap small targets
+4. For each tap attempt:
+   - Log: "[MCP DEBUG] Target: {intended}, Hit: {actual}"
+   - Record misclick if different
+5. Calculate misclick rate
+6. Test edge taps:
+   - Tap near edges of buttons
+   - Verify activation area
+7. Test rapid tapping:
+   - Quick successive taps
+   - Verify correct target hit
+8. Take screenshot: "03_touch_heatmap.png"
+```
+
+##### Scenario 4: Visual Feedback Testing
+```
+1. Navigate to button screen
+2. Test touch feedback:
+   - Tap button
+   - Log: "[MCP DEBUG] Touch feedback visible: {bool}"
+   - Verify ripple effect (Android)
+   - Verify highlight (iOS)
+3. Test hover on tablets:
+   - Hover stylus/mouse
+   - Verify hover state
+   - Take screenshot: "04_hover_state.png"
+4. Test disabled buttons:
+   - Tap disabled button
+   - Verify no activation
+   - Verify visual difference
+5. Test loading states:
+   - Trigger loading button
+   - Verify touch area maintained
+```
+
+##### Scenario 5: Form Input Touch Targets
+```
+1. Navigate to form screen
+2. Measure text field touch targets
+3. For each field:
+   - Tap above/below field
+   - Log: "[MCP DEBUG] Field {name} tap area: {size}"
+   - Verify expanded touch area
+4. Test field accessories:
+   - Password visibility toggle
+   - Clear button
+   - Dropdown arrows
+5. Test checkbox/radio touch areas:
+   - Tap near but not on control
+   - Verify activation
+6. Take screenshot: "05_form_touch_areas.png"
+```
+
+##### Scenario 6: Platform-Specific Testing
+```
+1. Test on iOS:
+   - Verify 44x44px minimum
+   - Test with Apple Pencil
+   - Test 3D Touch/Haptic Touch
+2. Test on Android:
+   - Verify 48x48dp minimum
+   - Test with stylus
+   - Test on different DPI screens
+3. Test responsive behavior:
+   - Rotate device
+   - Verify targets resize
+   - Log: "[MCP DEBUG] Orientation: {portrait/landscape}, Sizes maintained: {bool}"
+4. Test on foldables:
+   - Different screen modes
+   - Verify adaptation
+```
+
+#### Debug Logging Points
+```dart
+// Add these debug logs in implementation:
+debugPrint('[TOUCH] Target size: ${size.width}x${size.height}');
+debugPrint('[TOUCH] Platform minimum: ${TouchTargetConstants.minimumSize}');
+debugPrint('[TOUCH] Spacing to nearest: ${nearestSpacing}px');
+debugPrint('[TOUCH] Touch feedback triggered: $feedbackType');
+debugPrint('[TOUCH] Expanded touch area: ${expandedBounds}');
+debugPrint('[TOUCH] Misclick detected: intended=$intended, actual=$actual');
+```
+
+### 4. Expected Test Results
+
+#### Unit Test Coverage Target: 95%+
+- Touch target wrapper fully tested
+- Validation utilities complete
+- Platform constants verified
+- Visual feedback tested
+- Edge cases handled
+
+#### Integration Test Success Criteria
+- 100% of buttons meet minimum size
+- All form inputs properly sized
+- Navigation elements compliant
+- 8px minimum spacing maintained
+- No overlapping touch areas
+- Visual feedback working
+
+#### MCP Test Success Metrics
+- iOS: 100% meet 44x44px minimum
+- Android: 100% meet 48x48dp minimum
+- Spacing: 100% have 8px+ separation
+- Misclick rate: <2% on all screens
+- Visual feedback: 100% of taps show feedback
+- Form fields: 100% easily tappable
+- Platform compliance: 100% on all devices
+
 ## Implementation Review Status
 
 ### Review Date: 2025-07-20
