@@ -1,23 +1,24 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/network/dio_provider.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
-  AuthRepositoryImpl(this._dio);
+  AuthRepositoryImpl(this._dio, this._tokenStorage);
 
   final Dio _dio;
-  String? _token;
+  final SecureTokenStorageService _tokenStorage;
   String? _otpType;
 
   @override
-  bool isLoggedIn() {
-    return _token != null && _token!.isNotEmpty;
+  Future<bool> isLoggedIn() async {
+    return _tokenStorage.hasValidSession();
   }
 
   @override
   Future<void> logout() async {
-    _token = null;
+    await _tokenStorage.clearTokens();
   }
 
   @override
@@ -37,8 +38,16 @@ class AuthRepositoryImpl implements AuthRepository {
       final data = response.data;
       if (data != null && data.containsKey('sessionJwt')) {
         final token = data['sessionJwt'] as String;
-        // _dio.options.headers['Authorization'] = 'Bearer $token';
-        _token = token;
+        
+        // Store token securely
+        await _tokenStorage.storeToken(
+          accessToken: token,
+          // TODO: Add proper token expiration parsing from JWT
+          expiresAt: DateTime.now().add(const Duration(hours: 24)),
+        );
+        
+        // Store user data securely
+        await _tokenStorage.storeUserData(data);
         
         // Return success with the full user data for storage in UserRepository
         return {
@@ -118,9 +127,20 @@ class AuthRepositoryImpl implements AuthRepository {
   void setOtpType(String otpType) {
     _otpType = otpType;
   }
+
+  /// Get current access token
+  Future<String?> getCurrentToken() async {
+    return _tokenStorage.getAccessToken();
+  }
+
+  /// Get stored user data
+  Future<Map<String, dynamic>?> getStoredUserData() async {
+    return _tokenStorage.getUserData();
+  }
 }
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final dio = ref.watch(dioProvider);
-  return AuthRepositoryImpl(dio);
+  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  return AuthRepositoryImpl(dio, tokenStorage);
 });
