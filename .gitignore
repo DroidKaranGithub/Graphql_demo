@@ -89,6 +89,12 @@ unlinked_spec.ds
 # Coverage
 coverage/
 
+# Environment files (contain sensitive credentials)
+.env
+.env.development
+.env.staging
+.env.production
+
 # Submodules
 packages/**/pubspec.lock
 

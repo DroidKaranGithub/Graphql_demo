@@ -1,0 +1,191 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+/// Service for securely storing and managing JWT tokens
+class SecureTokenStorageService {
+  SecureTokenStorageService(this._secureStorage);
+
+  final FlutterSecureStorage _secureStorage;
+
+  // Storage keys
+  static const String _accessTokenKey = 'jwt_access_token';
+  static const String _refreshTokenKey = 'jwt_refresh_token';
+  static const String _tokenExpiryKey = 'jwt_token_expiry';
+  static const String _userDataKey = 'user_data';
+
+  /// Store JWT token securely with expiration
+  Future<void> storeToken({
+    required String accessToken,
+    String? refreshToken,
+    DateTime? expiresAt,
+  }) async {
+    try {
+      await _secureStorage.write(key: _accessTokenKey, value: accessToken);
+      
+      if (refreshToken != null) {
+        await _secureStorage.write(key: _refreshTokenKey, value: refreshToken);
+      }
+      
+      if (expiresAt != null) {
+        await _secureStorage.write(
+          key: _tokenExpiryKey,
+          value: expiresAt.millisecondsSinceEpoch.toString(),
+        );
+      }
+      
+      log('JWT token stored securely');
+    } catch (e) {
+      log('Error storing token: $e');
+      rethrow;
+    }
+  }
+
+  /// Retrieve access token if valid and not expired
+  Future<String?> getAccessToken() async {
+    try {
+      final token = await _secureStorage.read(key: _accessTokenKey);
+      
+      if (token == null) return null;
+      
+      // Check if token is expired
+      if (await isTokenExpired()) {
+        log('Access token expired, clearing storage');
+        await clearTokens();
+        return null;
+      }
+      
+      return token;
+    } catch (e) {
+      log('Error retrieving access token: $e');
+      return null;
+    }
+  }
+
+  /// Retrieve refresh token
+  Future<String?> getRefreshToken() async {
+    try {
+      return await _secureStorage.read(key: _refreshTokenKey);
+    } catch (e) {
+      log('Error retrieving refresh token: $e');
+      return null;
+    }
+  }
+
+  /// Check if stored token is expired
+  Future<bool> isTokenExpired() async {
+    try {
+      final expiryString = await _secureStorage.read(key: _tokenExpiryKey);
+      
+      if (expiryString == null) return false; // No expiry set
+      
+      final expiryTimestamp = int.tryParse(expiryString);
+      if (expiryTimestamp == null) return false;
+      
+      final expiryDate = DateTime.fromMillisecondsSinceEpoch(expiryTimestamp);
+      final now = DateTime.now();
+      
+      // Consider expired if within 5 minutes of expiry (buffer time)
+      final isExpired = now.isAfter(
+        expiryDate.subtract(const Duration(minutes: 5)),
+      );
+      
+      return isExpired;
+    } catch (e) {
+      log('Error checking token expiry: $e');
+      return true; // Assume expired on error
+    }
+  }
+
+  /// Store user data securely
+  Future<void> storeUserData(Map<String, dynamic> userData) async {
+    try {
+      final jsonString = jsonEncode(userData);
+      await _secureStorage.write(key: _userDataKey, value: jsonString);
+      log('User data stored securely');
+    } catch (e) {
+      log('Error storing user data: $e');
+      rethrow;
+    }
+  }
+
+  /// Retrieve user data
+  Future<Map<String, dynamic>?> getUserData() async {
+    try {
+      final jsonString = await _secureStorage.read(key: _userDataKey);
+      
+      if (jsonString == null) return null;
+      
+      return jsonDecode(jsonString) as Map<String, dynamic>;
+    } catch (e) {
+      log('Error retrieving user data: $e');
+      return null;
+    }
+  }
+
+  /// Check if user has valid stored session
+  Future<bool> hasValidSession() async {
+    try {
+      final token = await getAccessToken();
+      return token != null;
+    } catch (e) {
+      log('Error checking session validity: $e');
+      return false;
+    }
+  }
+
+  /// Clear all stored tokens and user data
+  Future<void> clearTokens() async {
+    try {
+      await Future.wait([
+        _secureStorage.delete(key: _accessTokenKey),
+        _secureStorage.delete(key: _refreshTokenKey),
+        _secureStorage.delete(key: _tokenExpiryKey),
+        _secureStorage.delete(key: _userDataKey),
+      ]);
+      log('All tokens and user data cleared');
+    } catch (e) {
+      log('Error clearing tokens: $e');
+      rethrow;
+    }
+  }
+
+  /// Update access token (for refresh scenarios)
+  Future<void> updateAccessToken({
+    required String accessToken,
+    DateTime? expiresAt,
+  }) async {
+    try {
+      await _secureStorage.write(key: _accessTokenKey, value: accessToken);
+      
+      if (expiresAt != null) {
+        await _secureStorage.write(
+          key: _tokenExpiryKey,
+          value: expiresAt.millisecondsSinceEpoch.toString(),
+        );
+      }
+      
+      log('Access token updated');
+    } catch (e) {
+      log('Error updating access token: $e');
+      rethrow;
+    }
+  }
+}
+
+// Provider for SecureTokenStorageService
+final secureTokenStorageServiceProvider =
+    Provider<SecureTokenStorageService>((ref) {
+  const secureStorage = FlutterSecureStorage(
+    aOptions: AndroidOptions(
+      encryptedSharedPreferences: true,
+    ),
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock_this_device,
+    ),
+  );
+  
+  return SecureTokenStorageService(secureStorage);
+});

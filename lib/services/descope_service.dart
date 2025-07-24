@@ -1,5 +1,6 @@
 import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
@@ -20,8 +21,7 @@ class DescopeService {
     try {
       final options = DescopeFlowOptions(
         mobile: DescopeMobileFlowOptions(
-          flowUrl:
-              'https://auth.descope.io/login/P2uwMzPpOM1sK2VTPyaTPeWg3vom?flow=sign-up-or-in-passwords-or-social',
+          flowUrl: AppConfig.instance.descopeFlowUrl,
         ),
       );
 

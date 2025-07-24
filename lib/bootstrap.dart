@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:bloc/bloc.dart';
 import 'package:descope/descope.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/firebase_messaging_service.dart';
 import 'package:flutter_windowmanager_plus/flutter_windowmanager_plus.dart';
@@ -42,7 +43,7 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   await LocalizationService.load(deviceLocale);
 
   // Add cross-flavor configuration here
-  Descope.setup('P2uwMzPpOM1sK2VTPyaTPeWg3vom');
+  Descope.setup(AppConfig.instance.descopeProjectId);
   await Descope.sessionManager.loadSession();
 
   // Initialize Firebase Messaging

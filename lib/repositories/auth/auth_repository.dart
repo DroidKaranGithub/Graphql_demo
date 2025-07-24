@@ -1,5 +1,5 @@
 abstract class AuthRepository {
-  bool isLoggedIn();
+  Future<bool> isLoggedIn();
 
   Future<void> logout();
 
