@@ -8,9 +8,10 @@ This is a Flutter application called Avatar Connex - a social/content creation p
 
 ## Additional Documentation
 
-For detailed information, see the `ai-context/` directory:
-- **[Architecture Documentation](./ai-context/ARCHITECTURE.md)**: Comprehensive architecture overview, patterns, and design decisions
-- **[Coding Guidelines](./ai-context/CODING-GUIDELINES.md)**: Detailed coding standards, conventions, and best practices
+For detailed information, see the main project documentation:
+- **[Project Documentation](../docs/README.md)**: Comprehensive documentation for the entire project
+- **[Flutter Architecture](../docs/app-flutter/architecture.md)**: Architecture overview, patterns, and design decisions
+- **[Coding Guidelines](../docs/app-flutter/coding-guidelines.md)**: Mandatory coding standards, security rules, and best practices
 
 ## Key Development Commands
 
@@ -61,7 +62,7 @@ flutter gen-l10n --arb-dir="lib/l10n/arb"
 
 The codebase follows **clean architecture** with **MVVM pattern** using Riverpod/StateNotifier. Each feature is self-contained with View (Page), ViewModel (StateNotifier), State (Immutable), and Widgets.
 
-For detailed architecture information, see [Architecture Documentation](./ai-context/ARCHITECTURE.md).
+For detailed architecture information, see [Architecture Documentation](../docs/app-flutter/architecture.md).
 
 ## Key Technologies
 
@@ -80,7 +81,7 @@ Key patterns used in the codebase:
 3. **Feature Structure**: Self-contained modules with clear separation of concerns
 4. **Dependency Injection**: Riverpod providers for all dependencies
 
-For detailed patterns and examples, see [Coding Guidelines](./ai-context/CODING-GUIDELINES.md).
+For detailed patterns and examples, see [Coding Guidelines](../docs/app-flutter/coding-guidelines.md).
 
 ## Key Features
 
@@ -100,7 +101,7 @@ For detailed patterns and examples, see [Coding Guidelines](./ai-context/CODING-
 5. **Testing**: Write tests for new features in appropriate test directories
 6. **Localization**: Add new strings to app_en.arb and app_es.arb
 
-For comprehensive guidelines, see [Coding Guidelines](./ai-context/CODING-GUIDELINES.md).
+For comprehensive guidelines, see [Coding Guidelines](../docs/app-flutter/coding-guidelines.md).
 
 ## Common Tasks
 
@@ -141,4 +142,4 @@ For comprehensive guidelines, see [Coding Guidelines](./ai-context/CODING-GUIDEL
 - Some deprecated API usage warnings
 - BuildContext usage across async gaps in some files
 
-For complete architecture and coding standards, refer to the documentation in the `ai-context/` directory.
+For complete architecture and coding standards, refer to the documentation in the `/docs/` directory.
