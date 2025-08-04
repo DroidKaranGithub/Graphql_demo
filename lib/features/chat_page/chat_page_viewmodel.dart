@@ -1,11 +1,14 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/core/permissions/permission_manager.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_state.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sound/flutter_sound.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class ChatPageViewmodel extends StateNotifier<ChatPageState> {
@@ -23,6 +26,7 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
 
   final FlutterSoundRecorder _recorder = FlutterSoundRecorder();
   bool _recorderReady = false;
+  bool _permissionsGranted = false;
 
   void addMessage(
     String message, {
@@ -47,8 +51,9 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
     required int index,
     required bool isFlagged,
   }) {
-    debugPrint(
-      'Updating message at index $index to flagged: $isFlagged',
+    AppLogger.debug(
+      'Updating message flag at index $index to $isFlagged',
+      'CHAT',
     );
     if (index < 0 || index >= state.chatMessages.length) return;
     final oldMessage = state.chatMessages[index];
@@ -75,12 +80,54 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
   }
 
   Future<void> initRecorder() async {
-    // Ask for mic permission once
-    final status = await Permission.microphone.request();
-    if (!status.isGranted) return;
+    try {
+      AppLogger.debug('Initializing audio recorder', 'CHAT');
 
-    await _recorder.openRecorder();
-    _recorderReady = true;
+      // Request microphone permission with comprehensive handling
+      final permissionResult =
+          await PermissionManager.requestMicrophonePermission();
+
+      if (permissionResult.isGranted) {
+        await _recorder.openRecorder();
+        _recorderReady = true;
+        _permissionsGranted = true;
+        AppLogger.debug('Audio recorder initialized successfully', 'CHAT');
+      } else {
+        _recorderReady = false;
+        _permissionsGranted = false;
+
+        if (permissionResult.isPermanentlyDenied) {
+          AppLogger.warning('Microphone permission permanently denied', 'CHAT');
+          state = state.copyWith(
+            errorMessage: '''
+Microphone permission is required for voice messages. Please enable it in Settings.''',
+            hasError: true,
+          );
+        } else if (permissionResult.isDenied) {
+          AppLogger.warning('Microphone permission denied', 'CHAT');
+          state = state.copyWith(
+            errorMessage:
+                'Microphone permission is required for voice messages.',
+            hasError: true,
+          );
+        } else if (permissionResult.isError) {
+          AppLogger.error('Error requesting microphone permission', 'CHAT');
+          state = state.copyWith(
+            errorMessage:
+                'Failed to request microphone permission. Please try again.',
+            hasError: true,
+          );
+        }
+      }
+    } catch (e) {
+      AppLogger.error('Error initializing recorder', 'CHAT', e);
+      _recorderReady = false;
+      _permissionsGranted = false;
+      state = state.copyWith(
+        errorMessage: 'Failed to initialize audio recorder.',
+        hasError: true,
+      );
+    }
   }
 
   //  Recording helpers
@@ -95,40 +142,121 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
   }
 
   Future<void> startRecording() async {
-    if (!_recorderReady) return;
+    try {
+      // Check if recorder is ready and permissions are granted
+      if (!_recorderReady || !_permissionsGranted) {
+        AppLogger.warning(
+          '''
+Cannot start recording: recorder not ready or permissions not granted''',
+          'CHAT',
+        );
 
-    final dir = await getTemporaryDirectory();
-    final path =
-        '${dir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.aac';
-    recordFilePath = path;
+        // Try to reinitialize if permissions weren't granted
+        if (!_permissionsGranted) {
+          await initRecorder();
+          if (!_permissionsGranted) {
+            state = state.copyWith(
+              errorMessage:
+                  'Microphone permission required to record voice messages.',
+              hasError: true,
+            );
+            return;
+          }
+        }
 
-    await _recorder.startRecorder(
-      toFile: path,
-      codec: Codec.aacADTS,
-      bitRate: 128000,
-      sampleRate: 44100,
-    );
-    _recordingDuration = 0;
-    _recordingTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      _recordingDuration++;
-      state = state.copyWith(
-        recordingSeconds: _recordingDuration,
+        if (!_recorderReady) {
+          state = state.copyWith(
+            errorMessage: 'Audio recorder is not ready. Please try again.',
+            hasError: true,
+          );
+          return;
+        }
+      }
+
+      // Double-check permission before recording
+      final hasPermission =
+          await PermissionManager.isPermissionGranted(Permission.microphone);
+      if (!hasPermission) {
+        AppLogger.warning('Microphone permission revoked', 'CHAT');
+        state = state.copyWith(
+          errorMessage:
+              '''
+Microphone permission was revoked. Please grant permission to record.''',
+          hasError: true,
+        );
+        return;
+      }
+
+      final secureFile = await SecureFileHandler.createSecureTempFile(
+        'voice_${DateTime.now().millisecondsSinceEpoch}.aac',
       );
-    });
+      recordFilePath = secureFile.path;
 
-    state = state.copyWith(isRecording: true);
+      await _recorder.startRecorder(
+        toFile: secureFile.path,
+        codec: Codec.aacADTS,
+        bitRate: 128000,
+        sampleRate: 44100,
+      );
+
+      _recordingDuration = 0;
+      _recordingTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        _recordingDuration++;
+        state = state.copyWith(
+          recordingSeconds: _recordingDuration,
+          hasError: false, // Clear any previous errors
+        );
+      });
+
+      state = state.copyWith(
+        isRecording: true,
+        hasError: false,
+      );
+
+      AppLogger.debug('Started audio recording', 'CHAT');
+    } catch (e) {
+      AppLogger.error('Error starting recording', 'CHAT', e);
+      state = state.copyWith(
+        errorMessage: 'Failed to start recording. Please try again.',
+        hasError: true,
+        isRecording: false,
+      );
+    }
   }
 
   Future<void> stopRecording() async {
-    if (!_recorderReady) return;
-    _recordingTimer?.cancel();
+    try {
+      if (!_recorderReady) {
+        AppLogger.warning('Cannot stop recording: recorder not ready', 'CHAT');
+        return;
+      }
 
-    final resultPath = await _recorder.stopRecorder(); // null if not running
-    if (resultPath != null) {
-      addAudioMessage(resultPath, isSender: true);
+      _recordingTimer?.cancel();
+
+      final resultPath = await _recorder.stopRecorder();
+      if (resultPath != null) {
+        addAudioMessage(resultPath, isSender: true);
+        AppLogger.debug('Audio recording saved: $resultPath', 'CHAT');
+      } else {
+        AppLogger.warning('Recording stopped but no file was saved', 'CHAT');
+        state = state.copyWith(
+          errorMessage: 'Recording failed. No audio file was created.',
+          hasError: true,
+        );
+      }
+
+      state = state.copyWith(
+        isRecording: false,
+        recordingSeconds: 0,
+      );
+    } catch (e) {
+      AppLogger.error('Error stopping recording', 'CHAT', e);
+      state = state.copyWith(
+        errorMessage: 'Failed to stop recording properly.',
+        hasError: true,
+        isRecording: false,
+      );
     }
-
-    state = state.copyWith(isRecording: false);
   }
 
   //add audio message
@@ -148,12 +276,59 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
   }
 
   void toggleAudioMessagePlaying() {
-    debugPrint(
-      'Toggling audio message playing state: ${state.isAudioMessagePlaying}',
-    );
+    AppLogger.debug('Toggling audio message playing state', 'CHAT');
     state = state.copyWith(isAudioMessagePlaying: !state.isAudioMessagePlaying);
   }
-  void disposeRecorder() {}
+
+  /// Request permissions again if they were denied
+  Future<bool> retryPermissions() async {
+    AppLogger.debug('Retrying permissions for chat functionality', 'CHAT');
+
+    final result = await PermissionManager.requestMicrophonePermission();
+
+    if (result.isGranted) {
+      await initRecorder();
+      state = state.copyWith(
+        hasError: false,
+      );
+      return true;
+    } else {
+      if (result.isPermanentlyDenied) {
+        state = state.copyWith(
+          errorMessage:
+              '''
+Please enable microphone permission in Settings to use voice messages.''',
+          hasError: true,
+        );
+      }
+      return false;
+    }
+  }
+
+  /// Check if voice recording is available
+  bool get canRecord => _recorderReady && _permissionsGranted;
+
+  /// Clear error state
+  void clearError() {
+    state = state.copyWith(
+      hasError: false,
+    );
+  }
+
+  void disposeRecorder() {
+    _recordingTimer?.cancel();
+    if (_recorderReady) {
+      _recorder.closeRecorder();
+    }
+
+    // Clean up secure temporary files
+    if (recordFilePath != null) {
+      final file = File(recordFilePath!);
+      SecureFileHandler.secureDelete(file).catchError((e) {
+        AppLogger.error('Error cleaning up temp audio file', 'CHAT', e);
+      });
+    }
+  }
 }
 
 final chatPageViewModelProvider =

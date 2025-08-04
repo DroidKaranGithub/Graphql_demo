@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -48,10 +49,29 @@ class GradientBorderAvatar extends StatelessWidget {
                 color: ColorConst.cardBgColor,
               ),
               child: ClipOval(
-                child: Image.asset(
-                  imageUrl!,
-                  fit: BoxFit.cover,
+                child: CachedNetworkImage(
+                  imageUrl: imageUrl ?? '',
+                  progressIndicatorBuilder: (context, url, downloadProgress) =>
+                      Center(
+                    child: SizedBox(
+                      height: 15,
+                      width: 15,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1,
+                        value: downloadProgress.progress,
+                      ),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => const Icon(
+                    Icons.image_not_supported,
+                    color: Colors.white,
+                  ),
                 ),
+
+                // Image.asset(
+                //   imageUrl!,
+                //   fit: BoxFit.cover,
+                // ),
               ),
             ),
           ),

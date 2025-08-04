@@ -10,6 +10,8 @@ class ChatPageState {
     this.isRecording = false,
     this.isAudioMessagePlaying = false,
     this.recordingSeconds = 0,
+    this.hasError = false,
+    this.errorMessage,
   });
 
   final List<ChatMessage> chatMessages;
@@ -20,6 +22,8 @@ class ChatPageState {
   final bool isRecording;
   final bool isAudioMessagePlaying;
   final int recordingSeconds;
+  final bool hasError;
+  final String? errorMessage;
 
   ChatPageState copyWith({
     List<ChatMessage>? chatMessages,
@@ -30,6 +34,8 @@ class ChatPageState {
     bool? isRecording,
     bool? isAudioMessagePlaying,
     int? recordingSeconds,
+    bool? hasError,
+    String? errorMessage,
   }) {
     return ChatPageState(
       chatMessages: chatMessages ?? this.chatMessages,
@@ -41,6 +47,8 @@ class ChatPageState {
       isAudioMessagePlaying:
           isAudioMessagePlaying ?? this.isAudioMessagePlaying,
       recordingSeconds: recordingSeconds ?? this.recordingSeconds,
+      hasError: hasError ?? this.hasError,
+      errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 }

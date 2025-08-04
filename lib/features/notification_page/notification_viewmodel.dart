@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/notification_page/notification_state.dart';
+import 'package:flutter_avatar_connex/router/app_router.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/utils/error_alertdialog_box.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+class NotificationViewModel extends StateNotifier<NotificationState> {
+  NotificationViewModel(this._graphQLService)
+      : super(const NotificationState());
+
+  final GraphQLService _graphQLService;
+
+  Future<void> init() async {
+    await getNotificationList();
+  }
+
+  Future<void> getNotificationList() async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getNotificationList();
+      state = state.copyWith(
+        notificationList: response,
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching categories: $e');
+      await showDialog<void>(
+        context: navigatorKey.currentContext!,
+        builder: (context) => ErrorAlertDialog(
+          title: 'Notifications',
+          message: e.toString(),
+        ),
+      );
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+}
+
+final notificationViewModelProvider =
+    StateNotifierProvider<NotificationViewModel, NotificationState>((ref) {
+  final graphQLService = ref.watch(graphqlServiceProvider);
+  return NotificationViewModel(graphQLService)..init();
+});

@@ -234,8 +234,11 @@ class TermsPage extends ConsumerWidget {
                   const SizedBox(height: 8),
                   Text(
                     semanticsLabel: LocalizationService.translate(
-                        'terms_of_use_description'),
-                    LocalizationService.translate('terms_of_use_description'),
+                      'terms_of_use_description',
+                    ),
+                    LocalizationService.translate(
+                      'terms_of_use_description',
+                    ),
                     style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white70,

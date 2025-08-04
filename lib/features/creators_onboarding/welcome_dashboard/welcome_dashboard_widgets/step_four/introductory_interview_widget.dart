@@ -24,10 +24,10 @@ class IntroductoryInterviewWidget extends ConsumerWidget {
             behavior: HitTestBehavior.translucent,
             onTap: () {
               // Mark step 4 as completed
-              vm.markStepAsCompleted(4);
+              vm..markStepAsCompleted(4)
               // Return to onboarding page
-              vm.goToMainStep(0);
-              vm.previousSubStep(0);
+              ..goToMainStep(0)
+              ..previousSubStep(0);
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),

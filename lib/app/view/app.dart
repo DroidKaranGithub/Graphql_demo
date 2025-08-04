@@ -13,7 +13,6 @@ class App extends StatelessWidget {
       child: Consumer(
         builder: (context, ref, _) {
           final router = ref.watch(routerProvider);
-
           return MaterialApp.router(
             theme: ThemeData(
               appBarTheme: AppBarTheme(

@@ -56,10 +56,13 @@ import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    // initialLocation: RoutePath.onboarding,
-    initialLocation: RoutePath.dashBoard,
+    navigatorKey: navigatorKey,
+    initialLocation: RoutePath.onboarding,
+    // initialLocation: RoutePath.dashBoard,
     // initialLocation: RoutePath.creatorsOnBoardingWelcomePage,
     // initialLocation: RoutePath.creatorsOnDashboardPage,
     redirect: (context, state) {

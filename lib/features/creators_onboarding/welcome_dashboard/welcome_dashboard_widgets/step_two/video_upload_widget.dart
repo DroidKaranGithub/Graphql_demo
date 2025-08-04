@@ -209,9 +209,9 @@ Our recommendation is a high quality selfie video shot vertically''',
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     // Mark step 2 as completed
-                    vm.markStepAsCompleted(2);
+                    vm..markStepAsCompleted(2)
 
-                    vm
+                    
                       ..goToMainStep(0)
                       ..previousSubStep(0);
                   },

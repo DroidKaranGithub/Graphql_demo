@@ -16,10 +16,10 @@ class FakeTemplateViewModel extends TemplateViewModel {
     };
     _loadCount();
   }
-  
+
   final TemplateState _state;
   late Future<void> Function() _loadCount;
-  
+
   @override
   TemplateState get state => _state;
 }
@@ -28,7 +28,7 @@ void main() {
   group('App', () {
     testWidgets('renders CounterPage', (tester) async {
       const loadedState = TemplateState(count: 42);
-      
+
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -39,9 +39,9 @@ void main() {
           child: const App(),
         ),
       );
-      
+
       await tester.pumpAndSettle();
-      
+
       expect(find.byType(TemplatePage), findsOneWidget);
     });
   });

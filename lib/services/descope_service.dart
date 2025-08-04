@@ -2,15 +2,18 @@ import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class DescopeService {
-  DescopeService(this._userRegistrationRepository);
+  DescopeService(this._userRegistrationRepository, this._tokenStorage);
 
   final UserRegistrationRepository _userRegistrationRepository;
+  final SecureTokenStorageService _tokenStorage;
 
   bool get isLoggedIn =>
       Descope.sessionManager.session?.refreshToken.jwt != null;
@@ -27,19 +30,28 @@ class DescopeService {
 
       final authResponse = await Descope.flow.start(options);
       final session = DescopeSession.fromAuthenticationResponse(authResponse);
-      debugPrint(
-        'Success during Descope: ${authResponse.user.name}',
+      AppLogger.auth('Descope authentication successful');
+      AppLogger.debug('User: ${authResponse.user.name}', 'DESCOPE');
+      AppLogger.debug(
+        'First auth: ${authResponse.isFirstAuthentication}',
+        'DESCOPE',
       );
-      debugPrint(
-        'Success during Descope: ${authResponse.isFirstAuthentication}',
+      AppLogger.debug(
+        'First auth: ${authResponse.sessionToken.jwt}',
+        'DESCOPE',
       );
-      debugPrint('Success during Descope flow session: ${session.sessionJwt}');
+      await _tokenStorage.storeToken(
+        accessToken: session.sessionJwt,
+        refreshToken: session.refreshJwt,
+      );
+      AppLogger.sensitive('Session JWT received', 'DESCOPE');
+      // Store session JWT securely for later use
+      
       Descope.sessionManager.manageSession(session);
 
       if (authResponse.isFirstAuthentication &&
           authResponse.user.email != null) {
-        debugPrint(
-            'New user detected, registering: ${authResponse.user.email}',);
+        AppLogger.auth('New user detected, starting registration');
 
         final registrationResult =
             await _userRegistrationRepository.registerDescopeUser(
@@ -49,14 +61,13 @@ class DescopeService {
         );
 
         if (registrationResult['success'] == true) {
-          debugPrint(
-              'User registered successfully: ${registrationResult['user']}',);
+          AppLogger.auth('User registered successfully');
         } else {
-          debugPrint('Registration failed: ${registrationResult['message']}');
+          AppLogger.error('Registration failed', 'DESCOPE');
         }
       }
 
-      // TODO: need to handel regiser api failed
+      // TODO(auth): Handle registration API failure
       if (context.mounted) {
         if (authResponse.isFirstAuthentication) {
           context.go(RoutePath.dashBoard);
@@ -65,7 +76,7 @@ class DescopeService {
         }
       }
     } catch (e) {
-      debugPrint('Error during Descope flow: $e');
+      AppLogger.error('Descope flow error', 'DESCOPE', e);
     }
   }
 
@@ -78,9 +89,12 @@ class DescopeService {
         await Descope.auth
             .revokeSessions(RevokeType.currentSession, refreshJwt);
       } catch (e) {
-        debugPrint('Failed to revoke session: $e');
+        AppLogger.error('Failed to revoke session', 'DESCOPE', e);
       }
     }
+
+    // Clear stored tokens on logout
+    await _tokenStorage.clearTokens();
 
     if (context.mounted) {
       context.go(RoutePath.onboarding);
@@ -91,5 +105,6 @@ class DescopeService {
 final descopeServiceProvider = Provider<DescopeService>((ref) {
   final userRegistrationRepository =
       ref.watch(userRegistrationRepositoryProvider);
-  return DescopeService(userRegistrationRepository);
+  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  return DescopeService(userRegistrationRepository, tokenStorage);
 });

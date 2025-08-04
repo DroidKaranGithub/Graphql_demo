@@ -58,7 +58,7 @@ class _FirebaseTokenPageState extends State<FirebaseTokenPage> {
         foregroundColor: Colors.white,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -89,7 +89,9 @@ class _FirebaseTokenPageState extends State<FirebaseTokenPage> {
                 ),
               ),
             const SizedBox(height: 16),
-            if (_token != null && _token!.isNotEmpty && !_token!.startsWith('Error'))
+            if (_token != null &&
+                _token!.isNotEmpty &&
+                !_token!.startsWith('Error'))
               Row(
                 children: [
                   ElevatedButton.icon(

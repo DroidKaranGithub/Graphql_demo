@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -74,7 +74,7 @@ class UserRegistrationService {
         'message': 'Unknown error occurred during registration',
       };
     } catch (e) {
-      debugPrint('Registration service error: $e');
+      AppLogger.error('Registration service error', 'REGISTRATION', e);
       return {
         'success': false,
         'message': 'Network error during registration',
@@ -85,6 +85,6 @@ class UserRegistrationService {
 
 final userRegistrationServiceProvider =
     Provider<UserRegistrationService>((ref) {
-  final dio = ref.watch(graphqlDioProvider);
+  final dio = ref.watch(graphqlUserDioProvider);
   return UserRegistrationService(dio);
 });

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
@@ -10,11 +11,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class PopularNowList extends ConsumerWidget {
-  const PopularNowList({super.key});
+  const PopularNowList({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(explorePageViewModelProvider);
+    final viewModel = ref.watch(explorePageViewModelProvider);
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
@@ -24,8 +27,10 @@ class PopularNowList extends ConsumerWidget {
         mainAxisSpacing: 12,
         childAspectRatio: 0.65,
       ),
-      itemCount: state.popularList.length,
+      itemCount: viewModel.influencersListResponse?.getInfluencers.length ?? 0,
       itemBuilder: (context, index) {
+        final listData =
+            viewModel.influencersListResponse?.getInfluencers[index];
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () {
@@ -43,7 +48,7 @@ class PopularNowList extends ConsumerWidget {
                     child: Row(
                       children: [
                         GradientBorderAvatar(
-                          imageUrl: state.popularList[index].image ?? '',
+                          imageUrl: listData?.profilePicture ?? '',
                         ), // Custom avatar widget
                         const SizedBox(
                           width: 5,
@@ -52,7 +57,7 @@ class PopularNowList extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              state.popularList[index].name ?? '',
+                              listData?.displayName ?? '',
                               style: size14W700(
                                 textColor: Colors.white,
                                 lineHeight: 1.28,
@@ -62,7 +67,7 @@ class PopularNowList extends ConsumerWidget {
                               height: 4,
                             ),
                             Text(
-                              state.popularList[index].name1 ?? '',
+                              listData?.username ?? '',
                               style: size14W500(
                                 lineHeight: 1.28,
                               ),
@@ -88,14 +93,31 @@ class PopularNowList extends ConsumerWidget {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.asset(
-                        semanticLabel: LocalizationService.translate(
-                          'popular_now_user_image',
+                      child: CachedNetworkImage(
+                        fit: BoxFit.cover,
+                        imageUrl: listData?.profilePicture ?? '',
+                        progressIndicatorBuilder:
+                            (context, url, downloadProgress) => Center(
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1,
+                            value: downloadProgress.progress,
+                          ),
                         ),
-                        state.popularList[index].image ?? '',
-                        fit: BoxFit.fill,
-                        width: double.infinity,
+                        errorWidget: (context, url, error) => const Center(
+                          child: Icon(
+                            Icons.image_not_supported,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
+                      // Image.asset(
+                      //   semanticLabel: LocalizationService.translate(
+                      //     'popular_now_user_image',
+                      //   ),
+                      //   viewModel.popularList[index].image ?? '',
+                      //   fit: BoxFit.fill,
+                      //   width: double.infinity,
+                      // ),
                     ),
                   ],
                 ),

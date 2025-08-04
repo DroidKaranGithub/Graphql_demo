@@ -48,7 +48,8 @@ class FirebaseMessagingService {
       // Handle notification taps when app is in background/terminated
       FirebaseMessaging.onMessageOpenedApp.listen(_handleMessageOpenedApp);
 
-      // Handle notification tap when app is terminated and opened by notification
+      // Handle notification tap when app is terminated and opened by 
+      // notification
       final initialMessage = await _firebaseMessaging.getInitialMessage();
       if (initialMessage != null) {
         _handleMessageOpenedApp(initialMessage);

@@ -421,6 +421,9 @@
     "view_your_trasation_billing_history":"View your transactions and billing\nhistory in ",
     "thanks_for_subscribing":"Thanks for subscribing to",
     "description*":"Description*",
-    "chat_now":"Chat Now"
+    "chat_now":"Chat Now",
+
+    "your_session_expired_login_again":"Your session has expired. Please log in again.",
+    "session_expired":"Session Expired"
 
 }

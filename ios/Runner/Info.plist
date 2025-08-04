@@ -53,7 +53,39 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-    <string>We need your mic to send voice messages.</string>
+	<string>This app needs microphone access to record voice messages and enable voice chat features.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>This app needs camera access to record videos for avatar creation, capture profile photos, and enable video calls.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app needs photo library access to select videos and images for avatar creation and profile customization.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>This app needs permission to save photos and videos to your photo library.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>This app uses Face ID for secure authentication and account access.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>This app would like to access your advertising identifier to provide personalized content and improve your experience.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>This app needs local network access to discover and connect to nearby devices for enhanced features.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>This app uses motion data to enhance user experience and provide interactive features.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app uses location data to provide location-based features and improve your experience.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>This app uses location data to provide location-based features and improve your experience.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>This app needs access to your contacts to help you connect with friends and share content.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>This app needs calendar access to schedule events and meetings related to your avatar interactions.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>This app needs reminders access to help you manage your avatar-related tasks and activities.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>This app uses speech recognition to convert your voice messages to text for accessibility and improved user experience.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>This app needs Apple Music access to enhance your avatar creation experience with music integration.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>This app uses Bluetooth to connect with nearby devices and accessories for enhanced features.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>This app uses Bluetooth to connect with nearby devices and accessories for enhanced features.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

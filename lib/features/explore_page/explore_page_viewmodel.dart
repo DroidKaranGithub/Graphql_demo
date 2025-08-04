@@ -1,10 +1,14 @@
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
+import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/influencers_list_response/get_influencers_all_list_response.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
-  ExplorePageViewModel()
+  ExplorePageViewModel(this._graphQLService)
       : super(
           ExplorePageState(
             popularList: [
@@ -32,6 +36,61 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
           ),
         );
 
+  final GraphQLService _graphQLService;
+
+  Future<void> init() async {
+    await getCategories();
+    await geetInfluencers();
+  }
+
+  Future<void> getCategories() async {
+    state = state.copyWith(
+      isCategoryListLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getCategoryList();
+
+      // Add a dummy "ALL" category at the beginning
+      const allCategory = Category(
+        id: '0',
+        name: 'ALL',
+        description: 'All categories',
+      );
+
+      final updatedList = [allCategory, ...response.getCategories];
+      //
+      state = state.copyWith(
+        categoryList: response.copyWith(getCategories: updatedList),
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching categories: $e');
+    } finally {
+      state = state.copyWith(
+        isCategoryListLoading: false,
+      );
+    }
+  }
+
+  Future<void> geetInfluencers() async {
+    state = state.copyWith(
+      isInfluencersListLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getAllInfluencersList();
+      final getInfluencersAllListResponse =
+          GetInfluencersAllListResponse.fromJson(response);
+      state = state.copyWith(
+        influencersListResponse: getInfluencersAllListResponse,
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching inluencers list: $e');
+    } finally {
+      state = state.copyWith(
+        isInfluencersListLoading: false,
+      );
+    }
+  }
+
   void toggleFavorite(int index) {
     final updatedList = List<MockDataList>.from(state.popularList);
     final item = updatedList[index];
@@ -49,5 +108,6 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
 final explorePageViewModelProvider =
     StateNotifierProvider<ExplorePageViewModel, ExplorePageState>((ref) {
-  return ExplorePageViewModel();
+  final graphQLService = ref.watch(graphqlServiceProvider);
+  return ExplorePageViewModel(graphQLService)..init();
 });

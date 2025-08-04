@@ -9,19 +9,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginViewModel extends StateNotifier<LoginState> {
-  LoginViewModel(this._authRepository, this._userRepository) : super(const LoginState());
+  LoginViewModel(this._authRepository, this._userRepository)
+      : super(
+          const LoginState(),
+        );
 
   final AuthRepository _authRepository;
   final UserRepository _userRepository;
 
   void updateUsername(String username) {
     state = state.copyWith(
-        username: username, errorType: LoginErrorType.none, errorMessage: '',);
+      username: username,
+      errorType: LoginErrorType.none,
+      errorMessage: '',
+    );
   }
 
   void updatePassword(String password) {
     state = state.copyWith(
-        password: password, errorType: LoginErrorType.none, errorMessage: '',);
+      password: password,
+      errorType: LoginErrorType.none,
+      errorMessage: '',
+    );
   }
 
   Future<bool> login(BuildContext context) async {
@@ -34,8 +43,9 @@ class LoginViewModel extends StateNotifier<LoginState> {
 
     if (result['success'] == true && result['userData'] != null) {
       // Save user profile data
-      _userRepository.setUserProfile(result['userData'] as Map<String, dynamic>);
-      
+      _userRepository
+          .setUserProfile(result['userData'] as Map<String, dynamic>);
+
       state = state.copyWith(
         isLoading: false,
         errorType: LoginErrorType.none,

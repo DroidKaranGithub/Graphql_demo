@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_state.dart';
 import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
@@ -47,6 +49,23 @@ class CreatorsOnboardingViewmodel
     focusNode3.dispose();
     focusNode4.dispose();
     focusNode5.dispose();
+
+    // Clean up camera controller
+    if (controller != null) {
+      controller!.dispose();
+    }
+
+    // Secure cleanup of video files
+    if (state.videoFile != null) {
+      SecureFileHandler.secureDelete(state.videoFile!).catchError((Object e) {
+        AppLogger.error('Error cleaning up video file', 'VIDEO', e);
+      });
+    }
+
+    // Clean up old temp files
+    SecureFileHandler.cleanupOldTempFiles().catchError((Object e) {
+      AppLogger.error('Error cleaning up old temp files', 'VIDEO', e);
+    });
   }
 
   Future<void> pickPhotoId() async {
@@ -139,14 +158,35 @@ class CreatorsOnboardingViewmodel
     if (controller != null && controller!.value.isInitialized) return;
 
     final cameras = await availableCameras();
+    if (cameras.isEmpty) {
+      // Handle the case where no cameras are available.
+      AppLogger.debug('Error: No cameras available on this device.');
+      return;
+    }
     final frontCamera = cameras.firstWhere(
       (cam) => cam.lensDirection == CameraLensDirection.front,
       orElse: () => cameras.first,
     );
 
     controller = CameraController(frontCamera, ResolutionPreset.medium);
-    await controller!.initialize();
-    state = state.copyWith(); // trigger rebuild
+    try {
+      await controller!.initialize();
+      state = state.copyWith();
+    } on CameraException catch (e) {
+      AppLogger.error(
+        'Camera initialization error',
+        'CAMERA',
+        e,
+      );
+      return;
+    } catch (e) {
+      AppLogger.error(
+        'Unexpected error initializing camera',
+        'CAMERA',
+        e,
+      );
+      return;
+    }
   }
 
   Future<void> startRecording() async {
@@ -156,13 +196,16 @@ class CreatorsOnboardingViewmodel
       return;
     }
     try {
-      // final tempDir = await getTemporaryDirectory();
-      // final String filePath =
-      //     '${tempDir.path}/${DateTime.now().millisecondsSinceEpoch}.mp4';
+      // Note: Camera plugin handles its own temp file creation
+      // We'll validate and secure the file after recording stops
       await controller!.startVideoRecording();
-      state = state.copyWith(isRecording: true);
+      state = state.copyWith(
+        isRecording: true,
+      );
+
+      AppLogger.debug('Started video recording', 'VIDEO');
     } catch (e) {
-      debugPrint('Start recording error: $e');
+      AppLogger.error('Start recording error', 'VIDEO', e);
     }
   }
 
@@ -170,6 +213,20 @@ class CreatorsOnboardingViewmodel
     if (controller != null && !controller!.value.isRecordingVideo) return;
     try {
       final file = await controller!.stopVideoRecording();
+
+      // Validate the recorded video file for security
+      if (!SecureFileHandler.isValidVideoFile(file.path)) {
+        AppLogger.warning('Recorded video file validation failed', 'VIDEO');
+        // Delete the invalid file for security
+        await SecureFileHandler.secureDelete(File(file.path));
+        state = state.copyWith(
+          isRecording: false,
+          isRecordingStop: false,
+        );
+        return;
+      }
+
+      // File is valid, proceed with playback setup
       videoPlayerController = VideoPlayerController.file(File(file.path));
       await videoPlayerController.initialize();
       await videoPlayerController.setLooping(true);
@@ -181,9 +238,14 @@ class CreatorsOnboardingViewmodel
         videoFile: File(file.path),
         videoPlayerController: videoPlayerController,
       );
-      debugPrint('Video saved at: ${file.path}');
+
+      AppLogger.debug('Video recorded and validated successfully', 'VIDEO');
     } catch (e) {
-      debugPrint('Stop recording error: $e');
+      AppLogger.error('Stop recording error', 'VIDEO', e);
+      state = state.copyWith(
+        isRecording: false,
+        isRecordingStop: false,
+      );
     }
   }
 
@@ -198,7 +260,7 @@ class CreatorsOnboardingViewmodel
         await videoPlayerController.dispose();
       }
     } catch (e) {
-      debugPrint('Error in stopPalying: $e');
+      AppLogger.error('Error stopping video playback', 'VIDEO', e);
     }
   }
 
@@ -209,7 +271,7 @@ class CreatorsOnboardingViewmodel
         await videoPlayerController.dispose();
       }
     } catch (e) {
-      debugPrint('Error in cancelAndRetry: $e');
+      AppLogger.error('Error in cancel and retry', 'VIDEO', e);
     }
     state = state.copyWith(
       isRecording: false,
