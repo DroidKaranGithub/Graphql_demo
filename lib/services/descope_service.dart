@@ -22,6 +22,35 @@ class DescopeService {
 
   Future<void> startFlow(BuildContext context) async {
     try {
+      // Check if Descope is properly configured
+      if (AppConfig.instance.descopeProjectId.isEmpty || 
+          AppConfig.instance.descopeFlowUrl.isEmpty) {
+        debugPrint('Error: Descope configuration is missing');
+        debugPrint('Project ID: ${AppConfig.instance.descopeProjectId}');
+        debugPrint('Flow URL: ${AppConfig.instance.descopeFlowUrl}');
+        
+        if (context.mounted) {
+          await showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: const Text('Configuration Error'),
+              content: const Text(
+                'Descope authentication is not configured. '
+                'Please set DESCOPE_PROJECT_ID and DESCOPE_FLOW_URL '
+                'environment variables.',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('OK'),
+                ),
+              ],
+            ),
+          );
+        }
+        return;
+      }
+
       final options = DescopeFlowOptions(
         mobile: DescopeMobileFlowOptions(
           flowUrl: AppConfig.instance.descopeFlowUrl,
@@ -76,11 +105,7 @@ class DescopeService {
 
       // (auth): Handle registration API failure
       if (context.mounted) {
-        if (authResponse.isFirstAuthentication) {
-          context.go(RoutePath.dashBoard);
-        } else {
-          context.go(RoutePath.dashBoard);
-        }
+        context.go(RoutePath.dashBoard);
       }
     } catch (e) {
       AppLogger.error('Descope flow error', 'DESCOPE', e);
