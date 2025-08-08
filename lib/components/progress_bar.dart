@@ -56,7 +56,7 @@ class ProgressBar extends StatelessWidget {
     return Row(
       children: List.generate(totalSteps * 2 - 1, (index) {
         // If it's an even index, it's a spacer
-        if (index % 2 == 1) {
+        if (index.isOdd) {
           return SizedBox(width: spacing);
         }
 

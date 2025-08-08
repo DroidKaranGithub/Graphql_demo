@@ -1,6 +1,6 @@
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/get_influencers_all_list_response.dart';
+import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 
 class ExplorePageState {
   ExplorePageState({

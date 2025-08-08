@@ -1,10 +1,19 @@
 import 'dart:ui';
 
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_state.dart';
+import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
-  AddCreditsViewModel() : super(const AddCreditsState());
+  AddCreditsViewModel(this._graphQLService) : super(const AddCreditsState());
+
+  final GraphQLService _graphQLService;
+
+  Future<void> init() async {
+    await getCreditListPlans();
+  }
 
   void changeIndex(int index) {
     state = state.copyWith(selectedIndex: index);
@@ -37,9 +46,29 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   void changePaymentCardIndex(int index) {
     state = state.copyWith(selectedPaymentCardIndex: index);
   }
+
+  Future<void> getCreditListPlans() async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getCreditsListPlans();
+      final creditPlansResponse = ListCreditPlansResponse.fromJson(response);
+      state = state.copyWith(
+        creditPlansResponse: creditPlansResponse,
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching categories: $e');
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
 }
 
 final addCreditsViewModelProvider =
     StateNotifierProvider<AddCreditsViewModel, AddCreditsState>((ref) {
-  return AddCreditsViewModel();
+  final graphQLService = ref.watch(graphqlServiceProvider);
+  return AddCreditsViewModel(graphQLService)..init();
 });

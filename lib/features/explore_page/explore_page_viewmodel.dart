@@ -2,7 +2,7 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/get_influencers_all_list_response.dart';
+import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,6 +39,9 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
   final GraphQLService _graphQLService;
 
   Future<void> init() async {
+    // Add a small delay to ensure token is fully available
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+
     await getCategories();
     await geetInfluencers();
   }
@@ -55,9 +58,14 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         id: '0',
         name: 'ALL',
         description: 'All categories',
+        active: true,
+        displayName: '',
+        createdAt: '',
+        updatedAt: '',
+        cms_category_id: '',
       );
 
-      final updatedList = [allCategory, ...response.getCategories];
+      final updatedList = [allCategory, ...?response.getCategories];
       //
       state = state.copyWith(
         categoryList: response.copyWith(getCategories: updatedList),
@@ -77,8 +85,14 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     );
     try {
       final response = await _graphQLService.getAllInfluencersList();
+      AppLogger.info(
+        'Viewmodel fetching inluencers list: $response',
+      );
       final getInfluencersAllListResponse =
           GetInfluencersAllListResponse.fromJson(response);
+      AppLogger.info(
+        'Viewmodel fetching inluencers list: $getInfluencersAllListResponse',
+      );
       state = state.copyWith(
         influencersListResponse: getInfluencersAllListResponse,
       );

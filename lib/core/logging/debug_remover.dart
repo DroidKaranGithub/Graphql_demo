@@ -21,25 +21,28 @@ void main() async {
   for (final filePath in files) {
     await _processFile(filePath);
   }
-  
+
   print('Debug print removal completed');
 }
 
 Future<void> _processFile(String filePath) async {
   final file = File(filePath);
-  if (!await file.exists()) {
+  if (!file.existsSync()) {
     print('File not found: $filePath');
     return;
   }
 
   var content = await file.readAsString();
-  
+
   // Add import if not present
-  if (!content.contains("import 'package:flutter_avatar_connex/core/logging/app_logger.dart'")) {
+  if (!content.contains(
+    "import 'package:flutter_avatar_connex/core/logging/app_logger.dart'",
+  )) {
     final importIndex = content.indexOf('import ');
     if (importIndex != -1) {
       final firstImportEnd = content.indexOf('\n', importIndex);
-      content = "${content.substring(0, firstImportEnd + 1)}import 'package:flutter_avatar_connex/core/logging/app_logger.dart';\n${content.substring(firstImportEnd + 1)}";
+      content =
+          "${content.substring(0, firstImportEnd + 1)}import 'package:flutter_avatar_connex/core/logging/app_logger.dart';\n${content.substring(firstImportEnd + 1)}";
     }
   }
 
@@ -48,9 +51,13 @@ Future<void> _processFile(String filePath) async {
     RegExp(r'debugPrint\((.*?)\);', multiLine: true, dotAll: true),
     (match) {
       final message = match.group(1)?.trim() ?? '';
-      if (message.contains('Token') || message.contains('JWT') || message.contains('session')) {
+      if (message.contains('Token') ||
+          message.contains('JWT') ||
+          message.contains('session')) {
         return "AppLogger.sensitive('Sensitive data redacted');";
-      } else if (message.contains('Error') || message.contains('error') || message.contains('failed')) {
+      } else if (message.contains('Error') ||
+          message.contains('error') ||
+          message.contains('failed')) {
         return "AppLogger.error('Debug message removed for production');";
       } else {
         return "AppLogger.debug('Debug message removed for production');";
@@ -63,9 +70,13 @@ Future<void> _processFile(String filePath) async {
     RegExp(r'print\((.*?)\);', multiLine: true, dotAll: true),
     (match) {
       final message = match.group(1)?.trim() ?? '';
-      if (message.contains('Token') || message.contains('FCM') || message.contains('session')) {
+      if (message.contains('Token') ||
+          message.contains('FCM') ||
+          message.contains('session')) {
         return "AppLogger.sensitive('Sensitive data redacted');";
-      } else if (message.contains('Error') || message.contains('error') || message.contains('failed')) {
+      } else if (message.contains('Error') ||
+          message.contains('error') ||
+          message.contains('failed')) {
         return "AppLogger.error('Debug message removed for production');";
       } else {
         return "AppLogger.debug('Debug message removed for production');";

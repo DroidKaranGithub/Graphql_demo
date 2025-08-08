@@ -3,9 +3,16 @@ class GraphQlQueries {
   static const String categoriesFetch = '''
   query GetCategories {
     $categoriesField {
-      name
-      description
-      id
+     id
+    icon
+    displayName
+    description
+    updatedAt
+    name
+    base64Icon
+    createdAt
+    cms_category_id
+    active
     }
   }
   ''';
@@ -25,6 +32,32 @@ query GetNotificationList(\$limit: Float) {
   }
 }''';
 
+  static const String submitAccessibilityFeedbackField =
+      'submitAccessibilityFeedback';
+  static const String submitAccessibilityFeedback = '''
+mutation SubmitAccessibilityFeedback(
+  \$issueType: String!
+  \$description: String!
+  \$assistiveTechnology: String
+  \$severity: String!
+  \$deviceInfo: String!
+  \$email: String
+) {
+  $submitAccessibilityFeedbackField(
+    issueType: \$issueType
+    description: \$description
+    assistiveTechnology: \$assistiveTechnology
+    severity: \$severity
+    deviceInfo: \$deviceInfo
+    email: \$email
+  ) {
+    success
+    message
+    ticketId
+  }
+}
+''';
+
   static const String allinfluencerListFetch = 'getInfluencers';
   static const String allInfluencersListFetch = '''
 query GetInfluencers {
@@ -43,6 +76,26 @@ query GetInfluencers {
     createdAt
     bio
     agencyId
+  }
+}''';
+
+  static const String creditsListPlansField = 'listCreditPlans';
+  static const String creditsListPlansFetch = '''
+query ListCreditPlans {
+  $creditsListPlansField {
+    updatedAt
+    trial
+    stripeProductId
+    starCount
+    publishedAt
+    price
+    name
+    isPublished
+    id
+    description
+    credits
+    createdAt
+    active
   }
 }''';
 }

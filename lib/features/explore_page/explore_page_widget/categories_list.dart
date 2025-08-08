@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
@@ -15,10 +17,9 @@ class CategoriesList extends ConsumerWidget {
     return ListView.builder(
       clipBehavior: Clip.none,
       scrollDirection: Axis.horizontal,
-      itemCount: vm.categoryList?.getCategories.length ?? 1,
+      itemCount: vm.categoryList?.getCategories?.length ?? 1,
       itemBuilder: (context, index) {
-       
-        final listData = vm.categoryList?.getCategories[index];
+        final listData = vm.categoryList?.getCategories?[index];
         return Semantics(
           label: LocalizationService.translate(
             'categories_icon',
@@ -59,46 +60,22 @@ class CategoriesList extends ConsumerWidget {
                       : Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child:
-                    // index == 0
-                    //     ? Center(
-                    //         child: Text(
-                    //           'All',
-                    //           style: size12W900(
-                    //             textColor: Colors.white,
-                    //             lineHeight: 1.33,
-                    //             letterSpacing: 1.2,
-                    //           ),
-                    //         ),
-                    //       )
-                    //     :
-                    Row(
+                child: Row(
                   children: [
-                    // if (index != 0)
-                    //   SvgPicture.asset(
-                    //     categoriesList[index].image ?? '',
-                    //     height: 15,
-                    //     width: 15,
-                    //   ),
-                    if (index != 0) const SizedBox(width: 10),
-                    if (index == 0)
-                      Text(
-                        'ALL',
-                        style: size12W900(
-                          textColor: Colors.white,
-                          lineHeight: 1.33,
-                          letterSpacing: 1.2,
-                        ),
-                      )
-                    else
-                      Text(
-                        (listData?.name ?? '').toUpperCase(),
-                        style: size12W900(
-                          textColor: Colors.white,
-                          lineHeight: 1.33,
-                          letterSpacing: 1.2,
-                        ),
+                    if (listData?.base64Icon != null)
+                      Image.memory(
+                        base64Decode(listData?.base64Icon ?? ''),
                       ),
+                    if (index != 0 && listData?.base64Icon != null)
+                      const SizedBox(width: 10),
+                    Text(
+                      (listData?.name ?? '').toUpperCase(),
+                      style: size12W900(
+                        textColor: Colors.white,
+                        lineHeight: 1.33,
+                        letterSpacing: 1.2,
+                      ),
+                    ),
                   ],
                 ),
               ),

@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository_impl.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_repository_impl.dart';
+import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -53,7 +54,7 @@ class MFASelectViewModel extends StateNotifier<MFASelectState> {
     }
 
     if (response == true) {
-      context.replace(RoutePath.otp);
+      navigatorKey.currentContext!.replace(RoutePath.otp);
     }
   }
 }

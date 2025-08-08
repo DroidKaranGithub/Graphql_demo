@@ -22,6 +22,7 @@ class RoutePath {
   static const String subscribeChat = '/subscribe-chat';
   static const String subscribeChatSuccess = '/subscribe-chat-success';
   static const String settings = '/settings';
+  static const String accessibilityFeedback = '/accessibility-feedback';
   static const String accountEditPage = '/account-edit-page';
   static const String passwordUpdatePage = '/password_update-page';
   static const String myActivityPage = '/my-activity-page';

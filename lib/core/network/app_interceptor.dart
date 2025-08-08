@@ -16,8 +16,9 @@ class AppInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
+    final data = err.response?.data as Map<String, dynamic>?;
     if (err.response?.statusCode == 401 &&
-        err.response?.data['message'] == 'Token validation failed') {
+        data?['message'] == 'Token validation failed') {
       AppLogger.error('🔥 401 DETECTED - Calling _handleTokenExpired');
       showDialog<void>(
         context: navigatorKey.currentContext!,

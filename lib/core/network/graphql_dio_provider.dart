@@ -52,3 +52,28 @@ final graphqlNotificationDioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(AppInterceptor(ref));
   return dio;
 });
+
+
+final graphqlFinanceDioProvider = Provider<Dio>((ref) {
+  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: 'https://preprod.avatarconnex.creto.space/finance/graphql',
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    ),
+  );
+
+  dio.interceptors.add(
+    LogInterceptor(
+      requestBody: true,
+      responseBody: true,
+    ),
+  );
+  dio.interceptors.add(AppInterceptor(ref));
+  return dio;
+});

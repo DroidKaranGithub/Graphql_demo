@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/accessibility_feedback/accessibility_feedback_page.dart';
 import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_page.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/account_menu_page.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_page.dart';
@@ -61,6 +62,7 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: navigatorKey,
+    // initialLocation: RoutePath.accountEditPage,
     initialLocation: RoutePath.onboarding,
     // initialLocation: RoutePath.dashBoard,
     // initialLocation: RoutePath.creatorsOnBoardingWelcomePage,
@@ -163,6 +165,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.settings,
         builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: RoutePath.accessibilityFeedback,
+        builder: (context, state) => const AccessibilityFeedbackPage(),
       ),
       GoRoute(
         path: RoutePath.accountEditPage,

@@ -129,7 +129,8 @@ class PermissionDialogHelper {
       final userConsent = await showPermissionRationale(
         context,
         title: 'Microphone Permission Required',
-        message: 'This app needs microphone access to record voice messages and enable voice chat features.',
+        message: '''
+This app needs microphone access to record voice messages and enable voice chat features.''',
       );
 
       if (!userConsent) {
@@ -146,7 +147,8 @@ class PermissionDialogHelper {
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Microphone Permission Denied',
-        message: result.message ?? 'Microphone access is required for voice features.',
+        message: result.message ??
+            'Microphone access is required for voice features.',
       );
 
       if (openSettings) {
@@ -175,7 +177,8 @@ class PermissionDialogHelper {
       final userConsent = await showPermissionRationale(
         context,
         title: 'Camera Permission Required',
-        message: 'This app needs camera access to record videos and capture photos for avatar creation.',
+        message:
+            'This app needs camera access to record videos and capture photos for avatar creation.',
       );
 
       if (!userConsent) return false;
@@ -189,7 +192,8 @@ class PermissionDialogHelper {
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Camera Permission Denied',
-        message: result.message ?? 'Camera access is required for video features.',
+        message:
+            result.message ?? 'Camera access is required for video features.',
       );
 
       if (openSettings) {
@@ -218,7 +222,8 @@ class PermissionDialogHelper {
       final userConsent = await showPermissionRationale(
         context,
         title: 'Photo Library Permission Required',
-        message: 'This app needs access to your photo library to select images and videos.',
+        message:
+            'This app needs access to your photo library to select images and videos.',
       );
 
       if (!userConsent) return false;
@@ -243,7 +248,8 @@ class PermissionDialogHelper {
       await showErrorDialog(
         context,
         title: 'Permission Error',
-        message: result.message ?? 'Failed to request photo library permission.',
+        message:
+            result.message ?? 'Failed to request photo library permission.',
       );
       return false;
     }
@@ -261,7 +267,8 @@ class PermissionDialogHelper {
     final userConsent = await showPermissionRationale(
       context,
       title: 'Permissions Required',
-      message: 'This app needs several permissions to provide the full chat experience:\n\n'
+      message:
+          'This app needs several permissions to provide the full chat experience:\n\n'
           '• Microphone: For voice messages\n'
           '• Camera: For video recording\n'
           '• Photo Library: For sharing media\n'
@@ -276,7 +283,7 @@ class PermissionDialogHelper {
     }
 
     final result = await PermissionManager.requestChatPermissions();
-    
+
     if (result.allGranted) {
       return const ChatPermissionDialogResult(success: true);
     }
@@ -332,6 +339,6 @@ class ChatPermissionDialogResult {
   final bool userCancelled;
   final ChatPermissionResult? result;
 
-  bool get hasPartialPermissions => 
+  bool get hasPartialPermissions =>
       result != null && !result!.allGranted && !userCancelled;
 }

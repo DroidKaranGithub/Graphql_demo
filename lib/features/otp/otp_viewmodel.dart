@@ -4,6 +4,7 @@ import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository_impl.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_repository_impl.dart';
+import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -76,7 +77,7 @@ class OtpViewModel extends StateNotifier<OtpState> {
       state = state.copyWith(hasError: false, errorMessage: '');
       // Show success dialog
       await showDialog<void>(
-        context: context,
+        context: navigatorKey.currentContext!,
         barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(
@@ -98,7 +99,7 @@ class OtpViewModel extends StateNotifier<OtpState> {
       setError('Invalid OTP code. Please try again.');
       // Show failure dialog
       await showDialog<void>(
-        context: context,
+        context: navigatorKey.currentContext!,
         barrierDismissible: false,
         builder: (BuildContext context) {
           return AlertDialog(

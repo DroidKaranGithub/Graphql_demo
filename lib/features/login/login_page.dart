@@ -75,6 +75,8 @@ class LoginPage extends ConsumerWidget {
                       .read(loginViewModelProvider.notifier)
                       .updateUsername(value),
                   key: const Key('username_field'),
+                  hasError: loginState.hasUsernameValidationError,
+                  errorText: loginState.usernameError,
                 ),
 
                 const SizedBox(height: 16),
@@ -94,6 +96,8 @@ class LoginPage extends ConsumerWidget {
                       .read(loginViewModelProvider.notifier)
                       .updatePassword(value),
                   key: const Key('password_field'),
+                  hasError: loginState.hasPasswordValidationError,
+                  errorText: loginState.passwordError,
                 ),
 
                 const SizedBox(height: 12),
@@ -127,8 +131,18 @@ class LoginPage extends ConsumerWidget {
                               ref.read(loginViewModelProvider.notifier);
                           final result = await viewModel.login(context);
 
+                          // Only show error dialog if validation passed 
+                          // but API failed
                           if (!result && context.mounted) {
-                            _showErrorDialog(context);
+                            final currentState = 
+                                ref.read(loginViewModelProvider);
+                            final hasValidationErrors = 
+                                currentState.hasUsernameValidationError || 
+                                currentState.hasPasswordValidationError;
+                            
+                            if (!hasValidationErrors) {
+                              _showErrorDialog(context);
+                            }
                           }
                         },
                   buttonKey: const Key('login_button'),
@@ -230,27 +244,52 @@ class LoginPage extends ConsumerWidget {
     bool isPassword = false,
     void Function(String)? onChanged,
     Key? key,
+    bool hasError = false,
+    String? errorText,
   }) {
-    return TextField(
-      key: key,
-      obscureText: isPassword,
-      style: const TextStyle(color: Colors.white),
-      onChanged: onChanged,
-      decoration: InputDecoration(
-        hintText:
-            '${LocalizationService.translate('enter_your')} ${hint.toLowerCase()}',
-        hintStyle: TextStyle(color: Colors.grey.shade400),
-        filled: true,
-        fillColor: const Color(0xFF1E1433),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide.none,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          key: key,
+          obscureText: isPassword,
+          style: const TextStyle(color: Colors.white),
+          onChanged: onChanged,
+          decoration: InputDecoration(
+            hintText: '${LocalizationService.translate('enter_your')} '
+                '${hint.toLowerCase()}',
+            hintStyle: TextStyle(color: Colors.grey.shade400),
+            filled: true,
+            fillColor: const Color(0xFF1E1433),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: hasError
+                  ? BorderSide(color: Colors.red.shade400)
+                  : BorderSide.none,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: hasError
+                  ? BorderSide(color: Colors.red.shade400)
+                  : const BorderSide(color: Color(0xFF8B5CF6)),
+            ),
+            suffixIcon: hasError
+                ? Icon(Icons.error_outline, color: Colors.red.shade400)
+                : null,
+          ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: Color(0xFF8B5CF6)),
-        ),
-      ),
+        if (hasError && errorText != null && errorText.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, left: 12),
+            child: Text(
+              errorText,
+              style: TextStyle(
+                color: Colors.red.shade400,
+                fontSize: 12,
+              ),
+            ),
+          ),
+      ],
     );
   }
 

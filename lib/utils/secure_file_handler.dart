@@ -11,7 +11,7 @@ class SecureFileHandler {
     final tempDir = await getTemporaryDirectory();
     final secureDir = Directory(path.join(tempDir.path, 'secure_temp'));
 
-    if (!await secureDir.exists()) {
+    if (!secureDir.existsSync()) {
       await secureDir.create(recursive: true);
       // Set secure permissions (Unix/Linux only)
       if (Platform.isLinux || Platform.isMacOS) {
@@ -27,7 +27,7 @@ class SecureFileHandler {
     final secureDir = await createSecureTempDirectory();
     final file = File(path.join(secureDir.path, fileName));
 
-    if (!await file.exists()) {
+    if (!file.existsSync()) {
       await file.create();
       // Set secure permissions (Unix/Linux only)
       if (Platform.isLinux || Platform.isMacOS) {
@@ -40,7 +40,7 @@ class SecureFileHandler {
 
   /// Securely deletes a file by overwriting it before deletion
   static Future<void> secureDelete(File file) async {
-    if (await file.exists()) {
+    if (file.existsSync()) {
       try {
         // Overwrite file content with random data multiple times
         final fileSize = await file.length();
@@ -61,7 +61,10 @@ class SecureFileHandler {
           await file.delete();
         } catch (deleteError) {
           AppLogger.error(
-              'Normal deletion also failed', 'SECURITY', deleteError,);
+            'Normal deletion also failed',
+            'SECURITY',
+            deleteError,
+          );
         }
       }
     }
@@ -77,7 +80,7 @@ class SecureFileHandler {
 
       for (final entity in files) {
         if (entity is File) {
-          final stat = await entity.stat();
+          final stat = entity.statSync();
           final age = DateTime.now().difference(stat.modified);
 
           if (age > maxAge) {

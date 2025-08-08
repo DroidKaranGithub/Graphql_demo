@@ -20,15 +20,15 @@ class PermissionManager {
   }) async {
     try {
       AppLogger.debug('Requesting permission: $permission');
-      
+
       final status = await permission.status;
-      
+
       // Permission already granted
       if (status.isGranted) {
         AppLogger.debug('Permission already granted: $permission');
         return PermissionResult.granted();
       }
-      
+
       // Permission permanently denied
       if (status.isPermanentlyDenied) {
         AppLogger.warning('Permission permanently denied: $permission');
@@ -36,15 +36,17 @@ class PermissionManager {
           _permissionMessages[permission] ?? 'Permission required',
         );
       }
-      
+
       // Request permission
       final result = await permission.request();
-      
+
       if (result.isGranted) {
         AppLogger.debug('Permission granted: $permission');
         return PermissionResult.granted();
       } else if (result.isPermanentlyDenied) {
-        AppLogger.warning('Permission permanently denied after request: $permission');
+        AppLogger.warning(
+          'Permission permanently denied after request: $permission',
+        );
         return PermissionResult.permanentlyDenied(
           _permissionMessages[permission] ?? 'Permission required',
         );
@@ -67,11 +69,11 @@ class PermissionManager {
     List<Permission> permissions,
   ) async {
     final results = <Permission, PermissionResult>{};
-    
+
     for (final permission in permissions) {
       results[permission] = await requestPermission(permission);
     }
-    
+
     return results;
   }
 
@@ -92,7 +94,7 @@ class PermissionManager {
   ) async {
     try {
       final status = await permission.status;
-      
+
       return PermissionStatusInfo(
         permission: permission,
         status: status,
@@ -157,12 +159,12 @@ class PermissionManager {
   /// Request all permissions needed for chat functionality
   static Future<ChatPermissionResult> requestChatPermissions() async {
     AppLogger.debug('Requesting chat permissions');
-    
+
     final micResult = await requestMicrophonePermission();
     final cameraResult = await requestCameraPermission();
     final photoResult = await requestPhotoPermission();
     final storageResult = await requestStoragePermission();
-    
+
     return ChatPermissionResult(
       microphone: micResult,
       camera: cameraResult,
@@ -174,7 +176,6 @@ class PermissionManager {
 
 /// Result of a permission request
 class PermissionResult {
-
   factory PermissionResult.granted() => const PermissionResult._(
         isGranted: true,
         isDenied: false,
@@ -190,7 +191,7 @@ class PermissionResult {
         message: message,
       );
 
-  factory PermissionResult.permanentlyDenied(String message) => 
+  factory PermissionResult.permanentlyDenied(String message) =>
       PermissionResult._(
         isGranted: false,
         isDenied: true,
@@ -254,22 +255,22 @@ class ChatPermissionResult {
   final PermissionResult photos;
   final PermissionResult storage;
 
-  bool get allGranted => 
-      microphone.isGranted && 
-      camera.isGranted && 
-      photos.isGranted && 
+  bool get allGranted =>
+      microphone.isGranted &&
+      camera.isGranted &&
+      photos.isGranted &&
       storage.isGranted;
 
-  bool get hasAnyDenied => 
-      microphone.isDenied || 
-      camera.isDenied || 
-      photos.isDenied || 
+  bool get hasAnyDenied =>
+      microphone.isDenied ||
+      camera.isDenied ||
+      photos.isDenied ||
       storage.isDenied;
 
-  bool get hasAnyPermanentlyDenied => 
-      microphone.isPermanentlyDenied || 
-      camera.isPermanentlyDenied || 
-      photos.isPermanentlyDenied || 
+  bool get hasAnyPermanentlyDenied =>
+      microphone.isPermanentlyDenied ||
+      camera.isPermanentlyDenied ||
+      photos.isPermanentlyDenied ||
       storage.isPermanentlyDenied;
 
   List<String> get deniedPermissionMessages {

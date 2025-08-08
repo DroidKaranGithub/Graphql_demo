@@ -20,7 +20,7 @@ CategoryResponseList _$CategoryResponseListFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoryResponseList {
-  List<Category> get getCategories => throw _privateConstructorUsedError;
+  List<Category>? get getCategories => throw _privateConstructorUsedError;
 
   /// Serializes this CategoryResponseList to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -38,7 +38,7 @@ abstract class $CategoryResponseListCopyWith<$Res> {
           $Res Function(CategoryResponseList) then) =
       _$CategoryResponseListCopyWithImpl<$Res, CategoryResponseList>;
   @useResult
-  $Res call({List<Category> getCategories});
+  $Res call({List<Category>? getCategories});
 }
 
 /// @nodoc
@@ -57,13 +57,13 @@ class _$CategoryResponseListCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? getCategories = null,
+    Object? getCategories = freezed,
   }) {
     return _then(_value.copyWith(
-      getCategories: null == getCategories
+      getCategories: freezed == getCategories
           ? _value.getCategories
           : getCategories // ignore: cast_nullable_to_non_nullable
-              as List<Category>,
+              as List<Category>?,
     ) as $Val);
   }
 }
@@ -76,7 +76,7 @@ abstract class _$$CategoryResponseListImplCopyWith<$Res>
       __$$CategoryResponseListImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<Category> getCategories});
+  $Res call({List<Category>? getCategories});
 }
 
 /// @nodoc
@@ -92,13 +92,13 @@ class __$$CategoryResponseListImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? getCategories = null,
+    Object? getCategories = freezed,
   }) {
     return _then(_$CategoryResponseListImpl(
-      getCategories: null == getCategories
+      getCategories: freezed == getCategories
           ? _value._getCategories
           : getCategories // ignore: cast_nullable_to_non_nullable
-              as List<Category>,
+              as List<Category>?,
     ));
   }
 }
@@ -106,19 +106,20 @@ class __$$CategoryResponseListImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$CategoryResponseListImpl implements _CategoryResponseList {
-  const _$CategoryResponseListImpl(
-      {required final List<Category> getCategories})
+  const _$CategoryResponseListImpl({final List<Category>? getCategories})
       : _getCategories = getCategories;
 
   factory _$CategoryResponseListImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryResponseListImplFromJson(json);
 
-  final List<Category> _getCategories;
+  final List<Category>? _getCategories;
   @override
-  List<Category> get getCategories {
+  List<Category>? get getCategories {
+    final value = _getCategories;
+    if (value == null) return null;
     if (_getCategories is EqualUnmodifiableListView) return _getCategories;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_getCategories);
+    return EqualUnmodifiableListView(value);
   }
 
   @override
@@ -159,15 +160,14 @@ class _$CategoryResponseListImpl implements _CategoryResponseList {
 }
 
 abstract class _CategoryResponseList implements CategoryResponseList {
-  const factory _CategoryResponseList(
-          {required final List<Category> getCategories}) =
+  const factory _CategoryResponseList({final List<Category>? getCategories}) =
       _$CategoryResponseListImpl;
 
   factory _CategoryResponseList.fromJson(Map<String, dynamic> json) =
       _$CategoryResponseListImpl.fromJson;
 
   @override
-  List<Category> get getCategories;
+  List<Category>? get getCategories;
 
   /// Create a copy of CategoryResponseList
   /// with the given fields replaced by the non-null parameter values.
@@ -183,9 +183,16 @@ Category _$CategoryFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Category {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get description => throw _privateConstructorUsedError;
+  String? get updatedAt => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
+  String? get id => throw _privateConstructorUsedError;
+  String? get icon => throw _privateConstructorUsedError;
+  String? get displayName => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  String? get createdAt => throw _privateConstructorUsedError;
+  String? get cms_category_id => throw _privateConstructorUsedError;
+  String? get base64Icon => throw _privateConstructorUsedError;
+  bool? get active => throw _privateConstructorUsedError;
 
   /// Serializes this Category to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -202,7 +209,17 @@ abstract class $CategoryCopyWith<$Res> {
   factory $CategoryCopyWith(Category value, $Res Function(Category) then) =
       _$CategoryCopyWithImpl<$Res, Category>;
   @useResult
-  $Res call({String id, String name, String description});
+  $Res call(
+      {String? updatedAt,
+      String? name,
+      String? id,
+      String? icon,
+      String? displayName,
+      String? description,
+      String? createdAt,
+      String? cms_category_id,
+      String? base64Icon,
+      bool? active});
 }
 
 /// @nodoc
@@ -220,23 +237,58 @@ class _$CategoryCopyWithImpl<$Res, $Val extends Category>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
+    Object? updatedAt = freezed,
+    Object? name = freezed,
+    Object? id = freezed,
+    Object? icon = freezed,
+    Object? displayName = freezed,
+    Object? description = freezed,
+    Object? createdAt = freezed,
+    Object? cms_category_id = freezed,
+    Object? base64Icon = freezed,
+    Object? active = freezed,
   }) {
     return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
+              as String?,
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      icon: freezed == icon
+          ? _value.icon
+          : icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as String?,
+      cms_category_id: freezed == cms_category_id
+          ? _value.cms_category_id
+          : cms_category_id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      base64Icon: freezed == base64Icon
+          ? _value.base64Icon
+          : base64Icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      active: freezed == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ) as $Val);
   }
 }
@@ -249,7 +301,17 @@ abstract class _$$CategoryImplCopyWith<$Res>
       __$$CategoryImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String id, String name, String description});
+  $Res call(
+      {String? updatedAt,
+      String? name,
+      String? id,
+      String? icon,
+      String? displayName,
+      String? description,
+      String? createdAt,
+      String? cms_category_id,
+      String? base64Icon,
+      bool? active});
 }
 
 /// @nodoc
@@ -265,23 +327,58 @@ class __$$CategoryImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? description = null,
+    Object? updatedAt = freezed,
+    Object? name = freezed,
+    Object? id = freezed,
+    Object? icon = freezed,
+    Object? displayName = freezed,
+    Object? description = freezed,
+    Object? createdAt = freezed,
+    Object? cms_category_id = freezed,
+    Object? base64Icon = freezed,
+    Object? active = freezed,
   }) {
     return _then(_$CategoryImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      name: null == name
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
+              as String?,
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      icon: freezed == icon
+          ? _value.icon
+          : icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as String?,
+      cms_category_id: freezed == cms_category_id
+          ? _value.cms_category_id
+          : cms_category_id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      base64Icon: freezed == base64Icon
+          ? _value.base64Icon
+          : base64Icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      active: freezed == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool?,
     ));
   }
 }
@@ -290,21 +387,44 @@ class __$$CategoryImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryImpl implements _Category {
   const _$CategoryImpl(
-      {required this.id, required this.name, required this.description});
+      {this.updatedAt,
+      this.name,
+      this.id,
+      this.icon,
+      this.displayName,
+      this.description,
+      this.createdAt,
+      this.cms_category_id,
+      this.base64Icon,
+      this.active});
 
   factory _$CategoryImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryImplFromJson(json);
 
   @override
-  final String id;
+  final String? updatedAt;
   @override
-  final String name;
+  final String? name;
   @override
-  final String description;
+  final String? id;
+  @override
+  final String? icon;
+  @override
+  final String? displayName;
+  @override
+  final String? description;
+  @override
+  final String? createdAt;
+  @override
+  final String? cms_category_id;
+  @override
+  final String? base64Icon;
+  @override
+  final bool? active;
 
   @override
   String toString() {
-    return 'Category(id: $id, name: $name, description: $description)';
+    return 'Category(updatedAt: $updatedAt, name: $name, id: $id, icon: $icon, displayName: $displayName, description: $description, createdAt: $createdAt, cms_category_id: $cms_category_id, base64Icon: $base64Icon, active: $active)';
   }
 
   @override
@@ -312,15 +432,28 @@ class _$CategoryImpl implements _Category {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CategoryImpl &&
-            (identical(other.id, id) || other.id == id) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName) &&
             (identical(other.description, description) ||
-                other.description == description));
+                other.description == description) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.cms_category_id, cms_category_id) ||
+                other.cms_category_id == cms_category_id) &&
+            (identical(other.base64Icon, base64Icon) ||
+                other.base64Icon == base64Icon) &&
+            (identical(other.active, active) || other.active == active));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, description);
+  int get hashCode => Object.hash(runtimeType, updatedAt, name, id, icon,
+      displayName, description, createdAt, cms_category_id, base64Icon, active);
 
   /// Create a copy of Category
   /// with the given fields replaced by the non-null parameter values.
@@ -340,19 +473,40 @@ class _$CategoryImpl implements _Category {
 
 abstract class _Category implements Category {
   const factory _Category(
-      {required final String id,
-      required final String name,
-      required final String description}) = _$CategoryImpl;
+      {final String? updatedAt,
+      final String? name,
+      final String? id,
+      final String? icon,
+      final String? displayName,
+      final String? description,
+      final String? createdAt,
+      final String? cms_category_id,
+      final String? base64Icon,
+      final bool? active}) = _$CategoryImpl;
 
   factory _Category.fromJson(Map<String, dynamic> json) =
       _$CategoryImpl.fromJson;
 
   @override
-  String get id;
+  String? get updatedAt;
   @override
-  String get name;
+  String? get name;
   @override
-  String get description;
+  String? get id;
+  @override
+  String? get icon;
+  @override
+  String? get displayName;
+  @override
+  String? get description;
+  @override
+  String? get createdAt;
+  @override
+  String? get cms_category_id;
+  @override
+  String? get base64Icon;
+  @override
+  bool? get active;
 
   /// Create a copy of Category
   /// with the given fields replaced by the non-null parameter values.

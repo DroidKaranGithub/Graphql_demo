@@ -19,7 +19,8 @@ class OtpTextEditingController extends TextEditingController {
   set value(TextEditingValue newValue) {
     // Detect if it's a delete operation
     if (text.isNotEmpty && newValue.text.isEmpty) {
-      // When text changes from non-empty to empty, it indicates a delete operation
+      // When text changes from non-empty to empty,
+      // it indicates a delete operation
       onBackspace(index);
     }
     super.value = newValue;
@@ -139,7 +140,8 @@ class _OtpInputFieldState extends State<OtpInputField> {
       (index) => OtpTextEditingController(
         index: index,
         onBackspace: (idx) {
-          // When backspace is pressed and current field is empty, move focus to previous field
+          // When backspace is pressed and current field is empty,
+          // move focus to previous field
           if (idx > 0) {
             focusNodes[idx - 1].requestFocus();
           }
@@ -204,7 +206,8 @@ class _OtpInputFieldState extends State<OtpInputField> {
                             .read(otpViewModelProvider.notifier)
                             .updateOtpDigit(index, value);
 
-                        // If a digit is entered, automatically move to next field
+                        // If a digit is entered, automatically
+                        //move to next field
                         if (value.isNotEmpty && index < 5) {
                           focusNodes[index + 1].requestFocus();
                         } else if (value.isEmpty && index > 0) {

@@ -1,3 +1,5 @@
+import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
+
 class AddCreditsState {
   const AddCreditsState({
     this.selectedIndex = -1,
@@ -5,6 +7,9 @@ class AddCreditsState {
     this.isConfirmed = false,
     this.dragPosition = 0.0,
     this.selectedPaymentCardIndex = -1,
+    this.isLoading = false,
+    this.creditPlansResponse =
+        const ListCreditPlansResponse(listCreditPlans: []),
   });
 
   final int selectedIndex;
@@ -12,6 +17,8 @@ class AddCreditsState {
   final bool isConfirmed;
   final double dragPosition;
   final int selectedPaymentCardIndex;
+  final ListCreditPlansResponse creditPlansResponse;
+  final bool isLoading;
 
   AddCreditsState copyWith({
     int? selectedIndex,
@@ -19,6 +26,8 @@ class AddCreditsState {
     bool? isConfirmed,
     double? dragPosition,
     int? selectedPaymentCardIndex,
+    ListCreditPlansResponse? creditPlansResponse,
+    bool? isLoading,
   }) {
     return AddCreditsState(
       selectedIndex: selectedIndex ?? this.selectedIndex,
@@ -27,6 +36,8 @@ class AddCreditsState {
       dragPosition: dragPosition ?? this.dragPosition,
       selectedPaymentCardIndex:
           selectedPaymentCardIndex ?? this.selectedPaymentCardIndex,
+      creditPlansResponse: creditPlansResponse ?? this.creditPlansResponse,
+      isLoading: isLoading ?? this.isLoading,
     );
   }
 }

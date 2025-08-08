@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/setttings_page/settings_page_widget/account_edit_avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -13,6 +14,18 @@ class AccountEditPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final accountEditState = ref.watch(accountEditViewModelProvider);
+    
+    // Initialize data on first build
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (accountEditState.displayName.isEmpty) {
+        ref.read(accountEditViewModelProvider.notifier).initializeData(
+          displayName: 'Dave Jones',
+          email: 'david@email.com',
+          phoneNumber: '(123)-555-6789',
+        );
+      }
+    });
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -184,35 +197,13 @@ class AccountEditPage extends ConsumerWidget {
             const SizedBox(
               height: 10,
             ),
-            TextField(
-              controller: TextEditingController(
-                text: 'Dave Jones',
-              ),
-              style: size14W400(
-                textColor: Colors.white,
-                lineHeight: 1.28,
-                letterSpacing: 0.2,
-              ),
-              decoration: InputDecoration(
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 16,
-                  horizontal: 12,
-                ),
-                filled: true,
-                fillColor: Colors.transparent,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.lineBgColor,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.gradientColor1,
-                  ),
-                ),
-              ),
+            _buildTextField(
+              value: accountEditState.displayName,
+              onChanged: (value) => ref
+                  .read(accountEditViewModelProvider.notifier)
+                  .updateDisplayName(value),
+              hasError: accountEditState.hasDisplayNameValidationError,
+              errorText: accountEditState.displayNameError,
             ),
             const SizedBox(
               height: 20,
@@ -232,35 +223,13 @@ class AccountEditPage extends ConsumerWidget {
             const SizedBox(
               height: 10,
             ),
-            TextField(
-              controller: TextEditingController(
-                text: 'david@email.com',
-              ),
-              style: size14W400(
-                textColor: Colors.white,
-                lineHeight: 1.28,
-                letterSpacing: 0.2,
-              ),
-              decoration: InputDecoration(
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 16,
-                  horizontal: 12,
-                ),
-                filled: true,
-                fillColor: Colors.transparent,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.lineBgColor,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.gradientColor1,
-                  ),
-                ),
-              ),
+            _buildTextField(
+              value: accountEditState.email,
+              onChanged: (value) => ref
+                  .read(accountEditViewModelProvider.notifier)
+                  .updateEmail(value),
+              hasError: accountEditState.hasEmailValidationError,
+              errorText: accountEditState.emailError,
             ),
             const SizedBox(
               height: 20,
@@ -280,57 +249,63 @@ class AccountEditPage extends ConsumerWidget {
             const SizedBox(
               height: 10,
             ),
-            TextField(
-              controller: TextEditingController(
-                text: '(123)-555-6789',
-              ),
-              style: size14W400(
-                textColor: Colors.white,
-                lineHeight: 1.28,
-                letterSpacing: 0.2,
-              ),
-              decoration: InputDecoration(
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 16,
-                  horizontal: 12,
-                ),
-                filled: true,
-                fillColor: Colors.transparent,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.lineBgColor,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.gradientColor1,
-                  ),
-                ),
-              ),
+            _buildTextField(
+              value: accountEditState.phoneNumber,
+              onChanged: (value) => ref
+                  .read(accountEditViewModelProvider.notifier)
+                  .updatePhoneNumber(value),
+              hasError: accountEditState.hasPhoneNumberValidationError,
+              errorText: accountEditState.phoneNumberError,
             ),
             const Spacer(),
-            Container(
-              height: 50,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: ColorConst.btnBgColor,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Center(
-                child: Text(
-                   semanticsLabel: LocalizationService.translate(
-                'confirm',
-              ),
-              LocalizationService.translate(
-                'confirm',
-              ),
-                  style: size18W700(
-                    textColor: Colors.white.withValues(
-                      alpha: 0.30,
-                    ),
-                  ),
+            GestureDetector(
+              onTap: accountEditState.isLoading
+                  ? null
+                  : () async {
+                      final viewModel = ref
+                          .read(accountEditViewModelProvider.notifier);
+                      final result = await viewModel.saveAccountInfo(context);
+
+                      if (result && context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              LocalizationService.translate(
+                                'account_updated_successfully',
+                              ),
+                            ),
+                            backgroundColor: Colors.green,
+                          ),
+                        );
+                        context.pop();
+                      }
+                    },
+              child: Container(
+                height: 50,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: accountEditState.isLoading
+                      ? ColorConst.btnBgColor.withValues(alpha: 0.6)
+                      : ColorConst.btnBgColor,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Center(
+                  child: accountEditState.isLoading
+                      ? const CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        )
+                      : Text(
+                          semanticsLabel: LocalizationService.translate(
+                            'confirm',
+                          ),
+                          LocalizationService.translate(
+                            'confirm',
+                          ),
+                          style: size18W700(
+                            textColor: Colors.white,
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -355,6 +330,69 @@ class AccountEditPage extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildTextField({
+    required String value,
+    required void Function(String) onChanged,
+    bool hasError = false,
+    String? errorText,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: TextEditingController(text: value)
+            ..selection = TextSelection.fromPosition(
+              TextPosition(offset: value.length),
+            ),
+          onChanged: onChanged,
+          style: size14W400(
+            textColor: Colors.white,
+            lineHeight: 1.28,
+            letterSpacing: 0.2,
+          ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 16,
+              horizontal: 12,
+            ),
+            filled: true,
+            fillColor: Colors.transparent,
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: hasError 
+                    ? Colors.red.shade400 
+                    : ColorConst.lineBgColor,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: hasError 
+                    ? Colors.red.shade400 
+                    : ColorConst.gradientColor1,
+              ),
+            ),
+            suffixIcon: hasError
+                ? Icon(Icons.error_outline, color: Colors.red.shade400)
+                : null,
+          ),
+        ),
+        if (hasError && errorText != null && errorText.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, left: 12),
+            child: Text(
+              errorText,
+              style: TextStyle(
+                color: Colors.red.shade400,
+                fontSize: 12,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

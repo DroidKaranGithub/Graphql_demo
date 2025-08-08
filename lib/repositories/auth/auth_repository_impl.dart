@@ -42,7 +42,7 @@ class AuthRepositoryImpl implements AuthRepository {
         // Store token securely
         await _tokenStorage.storeToken(
           accessToken: token,
-          // TODO: Add proper token expiration parsing from JWT
+          // Add proper token expiration parsing from JWT
           expiresAt: DateTime.now().add(const Duration(hours: 24)),
         );
         

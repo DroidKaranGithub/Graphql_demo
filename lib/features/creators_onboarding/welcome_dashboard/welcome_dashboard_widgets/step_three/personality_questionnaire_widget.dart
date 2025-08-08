@@ -7,22 +7,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class PersonalityQuestionnairedWidget extends ConsumerStatefulWidget {
   const PersonalityQuestionnairedWidget({super.key});
-  
+
   @override
-  ConsumerState<PersonalityQuestionnairedWidget> createState() => 
+  ConsumerState<PersonalityQuestionnairedWidget> createState() =>
       _PersonalityQuestionnairedWidgetState();
 }
 
-class _PersonalityQuestionnairedWidgetState extends ConsumerState<PersonalityQuestionnairedWidget> {
+class _PersonalityQuestionnairedWidgetState
+    extends ConsumerState<PersonalityQuestionnairedWidget> {
   // Build progress indicator
   Widget _buildProgressIndicator(bool isCompleted) {
     return Expanded(
       child: Container(
         height: 5,
         decoration: BoxDecoration(
-          color: isCompleted 
-              ? Colors.white 
-              : Colors.white.withValues(alpha: 0.5),
+          color:
+              isCompleted ? Colors.white : Colors.white.withValues(alpha: 0.5),
           borderRadius: const BorderRadius.all(
             Radius.circular(12),
           ),
@@ -279,9 +279,10 @@ Do you have any pet peeves? Could you give me at least one example?''',
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     // Mark step 3 as completed
-                    vm..markStepAsCompleted(3)
-                    ..goToMainStep(0)
-                    ..previousSubStep(0);
+                    vm
+                      ..markStepAsCompleted(3)
+                      ..goToMainStep(0)
+                      ..previousSubStep(0);
                   },
                   child: Container(
                     width: double.infinity,

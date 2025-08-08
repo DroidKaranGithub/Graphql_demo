@@ -15,16 +15,22 @@ class LoginState {
     this.isLoading = false,
     this.errorType = LoginErrorType.none,
     this.errorMessage = '',
+    this.usernameError = '',
+    this.passwordError = '',
   });
   final String username;
   final String password;
   final bool isLoading;
   final LoginErrorType errorType;
   final String errorMessage;
+  final String usernameError;
+  final String passwordError;
   
   bool get hasPasswordError => errorType == LoginErrorType.passwordError;
   bool get isAccountLocked => errorType == LoginErrorType.accountLocked;
   bool get hasError => errorType != LoginErrorType.none;
+  bool get hasUsernameValidationError => usernameError.isNotEmpty;
+  bool get hasPasswordValidationError => passwordError.isNotEmpty;
 
   LoginState copyWith({
     String? username,
@@ -32,6 +38,8 @@ class LoginState {
     bool? isLoading,
     LoginErrorType? errorType,
     String? errorMessage,
+    String? usernameError,
+    String? passwordError,
   }) {
     return LoginState(
       username: username ?? this.username,
@@ -39,6 +47,8 @@ class LoginState {
       isLoading: isLoading ?? this.isLoading,
       errorType: errorType ?? this.errorType,
       errorMessage: errorMessage ?? this.errorMessage,
+      usernameError: usernameError ?? this.usernameError,
+      passwordError: passwordError ?? this.passwordError,
     );
   }
 }

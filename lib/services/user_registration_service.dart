@@ -54,13 +54,14 @@ class UserRegistrationService {
 
       final data = response.data;
       if (data != null && data['data'] != null) {
+        final innerData = data['data'] as Map<String, dynamic>;
         final registerUserResponse =
-            data['data']['registerUser'] as Map<String, dynamic>;
+            innerData['registerUser'] as Map<String, dynamic>;
         return registerUserResponse;
       }
 
       if (data != null && data['errors'] != null) {
-        final errors = data['errors'] as List;
+        final errors = data['errors'] as List<Map<String, dynamic>>;
         if (errors.isNotEmpty) {
           return {
             'success': false,

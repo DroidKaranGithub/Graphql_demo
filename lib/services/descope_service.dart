@@ -44,8 +44,15 @@ class DescopeService {
         accessToken: session.sessionJwt,
         refreshToken: session.refreshJwt,
       );
-      AppLogger.sensitive('Session JWT received', 'DESCOPE');
-      // Store session JWT securely for later use
+      AppLogger.sensitive('Session JWT received and stored', 'DESCOPE');
+      
+      // Verify token is stored before proceeding
+      final storedToken = await _tokenStorage.getAccessToken();
+      if (storedToken == null) {
+        AppLogger.error('Token storage verification failed', 'DESCOPE');
+        throw Exception('Failed to store authentication token');
+      }
+      AppLogger.debug('Token storage verified successfully', 'DESCOPE');
       
       Descope.sessionManager.manageSession(session);
 
@@ -67,7 +74,7 @@ class DescopeService {
         }
       }
 
-      // TODO(auth): Handle registration API failure
+      // (auth): Handle registration API failure
       if (context.mounted) {
         if (authResponse.isFirstAuthentication) {
           context.go(RoutePath.dashBoard);

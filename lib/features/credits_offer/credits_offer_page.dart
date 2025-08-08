@@ -49,7 +49,8 @@ class CreditsOfferPage extends ConsumerWidget {
 
                 // Subtitle
                 const Text(
-                  'Enjoy 500 free trial credits to\nget started on AvatarConnex!',
+                  '''
+Enjoy 500 free trial credits to\nget started on AvatarConnex!''',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.normal,
@@ -95,23 +96,16 @@ class CreditsOfferPage extends ConsumerWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 SvgPicture.asset(
-                                   semanticsLabel: LocalizationService.translate(
+                                  semanticsLabel: LocalizationService.translate(
                                     'credits_icon',
                                   ),
                                   'assets/images/icons/stars.svg',
                                   width: 32,
                                   height: 32,
-                                  color: const Color(0xFF9557F1),
-                                ),
-                                const SizedBox(width: 16),
-                                SvgPicture.asset(
-                                   semanticsLabel: LocalizationService.translate(
-                                    'credits_icon',
+                                  colorFilter: const ColorFilter.mode(
+                                    Color(0xFF9557F1),
+                                    BlendMode.srcIn,
                                   ),
-                                  'assets/images/icons/stars.svg',
-                                  width: 32,
-                                  height: 32,
-                                  color: const Color(0xFF9557F1),
                                 ),
                                 const SizedBox(width: 16),
                                 SvgPicture.asset(
@@ -121,7 +115,23 @@ class CreditsOfferPage extends ConsumerWidget {
                                   'assets/images/icons/stars.svg',
                                   width: 32,
                                   height: 32,
-                                  color: const Color(0xFF9557F1),
+                                  colorFilter: const ColorFilter.mode(
+                                    Color(0xFF9557F1),
+                                    BlendMode.srcIn,
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                SvgPicture.asset(
+                                  semanticsLabel: LocalizationService.translate(
+                                    'credits_icon',
+                                  ),
+                                  'assets/images/icons/stars.svg',
+                                  width: 32,
+                                  height: 32,
+                                  colorFilter: const ColorFilter.mode(
+                                    Color(0xFF9557F1),
+                                    BlendMode.srcIn,
+                                  ),
                                 ),
                               ],
                             ),
@@ -147,8 +157,9 @@ class CreditsOfferPage extends ConsumerWidget {
                 const Spacer(),
 
                 CommonButton(
-                   semanticsLabel:
-                            LocalizationService.translate('continue_button',),
+                  semanticsLabel: LocalizationService.translate(
+                    'continue_button',
+                  ),
                   text: 'Continue',
                   onPressed: () {
                     if (!creditsOfferState.isLoading) {

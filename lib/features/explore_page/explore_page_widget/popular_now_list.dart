@@ -27,10 +27,11 @@ class PopularNowList extends ConsumerWidget {
         mainAxisSpacing: 12,
         childAspectRatio: 0.65,
       ),
-      itemCount: viewModel.influencersListResponse?.getInfluencers.length ?? 0,
+      itemCount:
+          viewModel.influencersListResponse?.data?.getInfluencers?.length ?? 0,
       itemBuilder: (context, index) {
         final listData =
-            viewModel.influencersListResponse?.getInfluencers[index];
+            viewModel.influencersListResponse?.data?.getInfluencers?[index];
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () {
@@ -53,26 +54,28 @@ class PopularNowList extends ConsumerWidget {
                         const SizedBox(
                           width: 5,
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              listData?.displayName ?? '',
-                              style: size14W700(
-                                textColor: Colors.white,
-                                lineHeight: 1.28,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                listData?.displayName ?? '',
+                                style: size14W700(
+                                  textColor: Colors.white,
+                                  lineHeight: 1.28,
+                                ),
                               ),
-                            ),
-                            const SizedBox(
-                              height: 4,
-                            ),
-                            Text(
-                              listData?.username ?? '',
-                              style: size14W500(
-                                lineHeight: 1.28,
+                              const SizedBox(
+                                height: 4,
                               ),
-                            ),
-                          ],
+                              Text(
+                                listData?.displayName ?? '',
+                                style: size14W500(
+                                  lineHeight: 1.28,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

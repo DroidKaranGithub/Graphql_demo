@@ -6,7 +6,7 @@ part 'category_response_list.g.dart';
 @freezed
 class CategoryResponseList with _$CategoryResponseList {
   const factory CategoryResponseList({
-    required List<Category> getCategories,
+     List<Category>? getCategories,
   }) = _CategoryResponseList;
 
   factory CategoryResponseList.fromJson(Map<String, dynamic> json) =>
@@ -16,9 +16,16 @@ class CategoryResponseList with _$CategoryResponseList {
 @freezed
 class Category with _$Category {
   const factory Category({
-    required String id,
-    required String name,
-    required String description,
+     String? updatedAt,
+     String? name,
+     String? id,
+    String? icon,
+     String? displayName,
+     String? description,
+     String? createdAt,
+     String? cms_category_id,
+    String? base64Icon,
+     bool? active,
   }) = _Category;
 
   factory Category.fromJson(Map<String, dynamic> json) =>

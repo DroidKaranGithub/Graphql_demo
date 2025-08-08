@@ -42,16 +42,16 @@ class EngagementPage extends ConsumerWidget {
                   children: [
                     SvgPicture.asset(
                       semanticsLabel: LocalizationService.translate(
-                          'avatar_connex_logo',
-                        ),
+                        'avatar_connex_logo',
+                      ),
                       ImageConst.avatarConnexLogo,
                     ),
                     Row(
                       children: [
                         SvgPicture.asset(
                           semanticsLabel: LocalizationService.translate(
-                          'notification_icon',
-                        ),
+                            'notification_icon',
+                          ),
                           ImageConst.notificationsReadIcon,
                         ),
                         const SizedBox(
@@ -82,9 +82,9 @@ class EngagementPage extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SvgPicture.asset(
-                        semanticsLabel: LocalizationService.translate(
-                          'engagements_text_logo',
-                        ),
+                      semanticsLabel: LocalizationService.translate(
+                        'engagements_text_logo',
+                      ),
                       ImageConst.engagementsLogo,
                     ),
                     GestureDetector(
@@ -222,7 +222,8 @@ class EngagementPage extends ConsumerWidget {
                               physics: const NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
                               gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                  const SliverGridDelegateWithFixedCrossAxisCount
+                                  (
                                 crossAxisCount: 2,
                                 crossAxisSpacing: 8,
                                 mainAxisSpacing: 8,

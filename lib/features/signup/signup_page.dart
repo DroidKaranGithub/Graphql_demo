@@ -67,6 +67,11 @@ class SignupPage extends ConsumerWidget {
                 _buildTextField(
                   'Enter your email address',
                   key: const Key('email_field'),
+                  onChanged: (value) => ref
+                      .read(signupViewModelProvider.notifier)
+                      .updateEmail(value),
+                  hasError: signupState.hasEmailValidationError,
+                  errorText: signupState.emailError,
                 ),
 
                 const SizedBox(height: 16),
@@ -83,6 +88,11 @@ class SignupPage extends ConsumerWidget {
                   'Enter your password',
                   isPassword: true,
                   key: const Key('password_field'),
+                  onChanged: (value) => ref
+                      .read(signupViewModelProvider.notifier)
+                      .updatePassword(value),
+                  hasError: signupState.hasPasswordValidationError,
+                  errorText: signupState.passwordError,
                 ),
 
                 const SizedBox(height: 16),
@@ -96,15 +106,38 @@ class SignupPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 _buildTextField(
-                  'Enter your password',
+                  'Confirm your password',
                   isPassword: true,
                   key: const Key('confirm_password_field'),
+                  onChanged: (value) => ref
+                      .read(signupViewModelProvider.notifier)
+                      .updateConfirmPassword(value),
+                  hasError: signupState.hasConfirmPasswordValidationError,
+                  errorText: signupState.confirmPasswordError,
                 ),
 
                 const SizedBox(height: 24),
                 _buildButton(
                   text: signupState.isLoading ? 'Signing up...' : 'Sign Up',
-                  onPressed: () {},
+                  onPressed: signupState.isLoading
+                      ? () {}
+                      : () async {
+                          final viewModel =
+                              ref.read(signupViewModelProvider.notifier);
+                          final result = await viewModel.signup(context);
+
+                          // Handle successful signup
+                          if (result && context.mounted) {
+                            // (signup): Navigate to next step or show 
+                            // success
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Signup successful!'),
+                                backgroundColor: Colors.green,
+                              ),
+                            );
+                          }
+                        },
                   buttonKey: const Key('signup_button'),
                 ),
 
@@ -156,34 +189,51 @@ class SignupPage extends ConsumerWidget {
     bool isPassword = false,
     void Function(String)? onChanged,
     Key? key,
-    bool errorIcon = false,
+    bool hasError = false,
+    String? errorText,
   }) {
-    return TextField(
-      key: key,
-      obscureText: isPassword,
-      style: const TextStyle(color: Colors.white),
-      onChanged: onChanged,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: TextStyle(color: Colors.grey.shade400),
-        filled: true,
-        fillColor: const Color(0xFF1E1433),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: errorIcon
-              ? BorderSide(color: Colors.red.shade400)
-              : BorderSide.none,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          key: key,
+          obscureText: isPassword,
+          style: const TextStyle(color: Colors.white),
+          onChanged: onChanged,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(color: Colors.grey.shade400),
+            filled: true,
+            fillColor: const Color(0xFF1E1433),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: hasError
+                  ? BorderSide(color: Colors.red.shade400)
+                  : BorderSide.none,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: hasError
+                  ? BorderSide(color: Colors.red.shade400)
+                  : const BorderSide(color: Color(0xFF8B5CF6)),
+            ),
+            suffixIcon: hasError
+                ? Icon(Icons.error_outline, color: Colors.red.shade400)
+                : null,
+          ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: errorIcon
-              ? BorderSide(color: Colors.red.shade400)
-              : const BorderSide(color: Color(0xFF8B5CF6)),
-        ),
-        suffixIcon: errorIcon
-            ? Icon(Icons.error_outline, color: Colors.red.shade400)
-            : null,
-      ),
+        if (hasError && errorText != null && errorText.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, left: 12),
+            child: Text(
+              errorText,
+              style: TextStyle(
+                color: Colors.red.shade400,
+                fontSize: 12,
+              ),
+            ),
+          ),
+      ],
     );
   }
 

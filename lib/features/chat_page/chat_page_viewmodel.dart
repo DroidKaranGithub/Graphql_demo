@@ -179,8 +179,7 @@ Cannot start recording: recorder not ready or permissions not granted''',
       if (!hasPermission) {
         AppLogger.warning('Microphone permission revoked', 'CHAT');
         state = state.copyWith(
-          errorMessage:
-              '''
+          errorMessage: '''
 Microphone permission was revoked. Please grant permission to record.''',
           hasError: true,
         );
@@ -295,8 +294,7 @@ Microphone permission was revoked. Please grant permission to record.''',
     } else {
       if (result.isPermanentlyDenied) {
         state = state.copyWith(
-          errorMessage:
-              '''
+          errorMessage: '''
 Please enable microphone permission in Settings to use voice messages.''',
           hasError: true,
         );
@@ -324,7 +322,7 @@ Please enable microphone permission in Settings to use voice messages.''',
     // Clean up secure temporary files
     if (recordFilePath != null) {
       final file = File(recordFilePath!);
-      SecureFileHandler.secureDelete(file).catchError((e) {
+      SecureFileHandler.secureDelete(file).catchError((Object e) {
         AppLogger.error('Error cleaning up temp audio file', 'CHAT', e);
       });
     }
