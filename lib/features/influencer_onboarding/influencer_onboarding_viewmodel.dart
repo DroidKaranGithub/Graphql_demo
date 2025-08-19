@@ -3,8 +3,9 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_state.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_state.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -12,7 +13,8 @@ import 'package:video_player/video_player.dart';
 
 class CreatorsOnboardingViewmodel
     extends StateNotifier<CreatorsOnboardingState> {
-  CreatorsOnboardingViewmodel() : super(const CreatorsOnboardingState());
+  CreatorsOnboardingViewmodel(this._graphQLService)
+      : super(const CreatorsOnboardingState());
   final ImagePicker picker = ImagePicker();
   // 🧠 Controllers & FocusNodes for each TextField
   final controller1 = TextEditingController();
@@ -27,6 +29,8 @@ class CreatorsOnboardingViewmodel
   final focusNode3 = FocusNode();
   final focusNode4 = FocusNode();
   final focusNode5 = FocusNode();
+
+  final GraphQLService _graphQLService;
 
   // No need for additional methods, directly check if text is empty in the UI
 
@@ -214,18 +218,6 @@ class CreatorsOnboardingViewmodel
     try {
       final file = await controller!.stopVideoRecording();
 
-      // Validate the recorded video file for security
-      if (!SecureFileHandler.isValidVideoFile(file.path)) {
-        AppLogger.warning('Recorded video file validation failed', 'VIDEO');
-        // Delete the invalid file for security
-        await SecureFileHandler.secureDelete(File(file.path));
-        state = state.copyWith(
-          isRecording: false,
-          isRecordingStop: false,
-        );
-        return;
-      }
-
       // File is valid, proceed with playback setup
       videoPlayerController = VideoPlayerController.file(File(file.path));
       await videoPlayerController.initialize();
@@ -298,12 +290,34 @@ class CreatorsOnboardingViewmodel
     ];
     state = state.copyWith(chatMessages: updatedList);
   }
+
+  Future<Map<String, dynamic>> uploadVideo() async {
+    if (state.videoFile == null) {
+      throw Exception('No video file to upload');
+    }
+
+    final videoFile = state.videoFile!;
+    final fileName = videoFile.path.split('/').last;
+
+    // Securely upload the video file
+    final response = await _graphQLService.uploadConsentVideo(
+      '56005857-827f-404c-abcf-df3d244e228d',
+      videoFile.path,
+    );
+
+    if (response['success'] != true) {
+      throw Exception('Video upload failed: ${response['message']}');
+    }
+
+    return response;
+  }
 }
 
 final creatorsOnboardingViewmodelProvider =
     StateNotifierProvider<CreatorsOnboardingViewmodel, CreatorsOnboardingState>(
         (ref) {
-  final vm = CreatorsOnboardingViewmodel();
+  final graphQLService = ref.watch(graphqlServiceProvider);
+  final vm = CreatorsOnboardingViewmodel(graphQLService);
   ref.onDispose(vm.disposeFields);
   return vm;
 });

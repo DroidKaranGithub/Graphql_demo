@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/core/network/app_interceptor.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +10,7 @@ final graphqlUserDioProvider = Provider<Dio>((ref) {
 
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://preprod.avatarconnex.creto.space/user/graphql',
+      baseUrl: '${AppConfig.instance.apiBaseUrl}/user/graphql',
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
       headers: {
@@ -34,7 +35,7 @@ final graphqlNotificationDioProvider = Provider<Dio>((ref) {
 
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://preprod.avatarconnex.creto.space/notification/graphql',
+      baseUrl: '${AppConfig.instance.apiBaseUrl}/notification/graphql',
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
       headers: {
@@ -59,7 +60,7 @@ final graphqlFinanceDioProvider = Provider<Dio>((ref) {
 
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'https://preprod.avatarconnex.creto.space/finance/graphql',
+      baseUrl: '${AppConfig.instance.apiBaseUrl}/finance/graphql',
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
       headers: {

@@ -69,7 +69,7 @@ class CategoriesList extends ConsumerWidget {
                     if (index != 0 && listData?.base64Icon != null)
                       const SizedBox(width: 10),
                     Text(
-                      (listData?.name ?? '').toUpperCase(),
+                      (listData?.displayName ?? '').toUpperCase(),
                       style: size12W900(
                         textColor: Colors.white,
                         lineHeight: 1.33,

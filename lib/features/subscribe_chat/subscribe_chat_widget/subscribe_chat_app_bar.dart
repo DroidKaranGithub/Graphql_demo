@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SubscribeChatAppBar extends ConsumerWidget
     implements PreferredSizeWidget {
-  const SubscribeChatAppBar({super.key});
+  const SubscribeChatAppBar({
+   required this.listData,
+    super.key,
+  });
+  final Influencer listData;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -19,7 +24,9 @@ class SubscribeChatAppBar extends ConsumerWidget
       backgroundColor: ColorConst.lineBgColor,
       title: Row(
         children: [
-          const GradientBorderAvatar(),
+           GradientBorderAvatar(
+            imageUrl: listData.profilePicture ?? '',
+           ),
           const SizedBox(
             width: 10,
           ),
@@ -29,7 +36,7 @@ class SubscribeChatAppBar extends ConsumerWidget
               Row(
                 children: [
                   Text(
-                    'Ruby Collins',
+                   listData.displayName ?? '',
                     style: size14W700(
                       textColor: Colors.white,
                       lineHeight: 1.28,
@@ -49,7 +56,7 @@ class SubscribeChatAppBar extends ConsumerWidget
                 height: 4,
               ),
               Text(
-                '@jesswilliams',
+                listData.username ?? '',
                 style: size14W500(
                   textColor: Colors.white.withValues(alpha: 0.5),
                   lineHeight: 1.28,

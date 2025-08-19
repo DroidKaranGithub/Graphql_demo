@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/categories_list.dart';
-import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/popular_now_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/fan_dashboard_influencers_list.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -47,7 +47,7 @@ class ExplorePage extends ConsumerWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               else
-                const PopularNowList(),
+                const FanDashboardInfluencersList(),
               // if (vm.selectedCategoryIndex == 1)
               //   Column(
               //     crossAxisAlignment: CrossAxisAlignment.start,

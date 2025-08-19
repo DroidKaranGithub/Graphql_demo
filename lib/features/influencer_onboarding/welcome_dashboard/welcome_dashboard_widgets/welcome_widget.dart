@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/creators_onboarding_viewmodel.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/welcome_dashboard_widgets/getting_start_card_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/getting_start_card_widget.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

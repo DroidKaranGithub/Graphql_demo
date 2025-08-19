@@ -65,7 +65,7 @@ class OtpPage extends ConsumerWidget {
               SizedBox(
                 width: double.infinity,
                 child: Text(
-                  '${LocalizationService.translate('please_enter_code')} ${viewModel.otpType == 'email' ? otpState.email : otpState.phone}',
+                  '''${LocalizationService.translate('please_enter_code')} ${viewModel.otpType == 'email' ? otpState.email : otpState.phone}''',
                   key: const Key('otp_page_subtitle'),
                   style: const TextStyle(
                     fontSize: 12,

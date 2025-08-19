@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 class FeedbackFormField extends StatelessWidget {
 
   const FeedbackFormField({
+    required this.label, required this.hintText, required this.onChanged, 
     super.key,
-    required this.label,
-    required this.hintText,
-    required this.onChanged,
     this.errorText,
     this.isRequired = false,
     this.maxLines = 1,

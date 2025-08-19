@@ -72,7 +72,9 @@ class PermissionErrorWidget extends StatelessWidget {
                   if (!opened && context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Could not open settings. Please open manually.'),
+                        content: Text(
+                          'Could not open settings. Please open manually.',
+                        ),
                       ),
                     );
                   }
@@ -137,8 +139,9 @@ class MicrophonePermissionWidget extends StatelessWidget {
           const SizedBox(height: 24),
           ElevatedButton.icon(
             onPressed: () async {
-              final granted = await PermissionDialogHelper
-                  .requestMicrophoneWithDialog(context);
+              final granted =
+                  await PermissionDialogHelper.requestMicrophoneWithDialog(
+                      context,);
               if (granted) {
                 onPermissionGranted();
               }

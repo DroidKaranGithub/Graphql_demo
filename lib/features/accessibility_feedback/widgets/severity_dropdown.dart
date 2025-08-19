@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 class SeverityDropdown extends StatelessWidget {
-
   const SeverityDropdown({
-    super.key,
     required this.value,
     required this.onChanged,
+    super.key,
   });
   final String value;
   final ValueChanged<String?> onChanged;
@@ -39,7 +38,10 @@ class SeverityDropdown extends StatelessWidget {
           child: DropdownButtonFormField<String>(
             value: value,
             decoration: const InputDecoration(
-              contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 12,
+              ),
               border: InputBorder.none,
               fillColor: Color(0xFF1F2937),
               filled: true,

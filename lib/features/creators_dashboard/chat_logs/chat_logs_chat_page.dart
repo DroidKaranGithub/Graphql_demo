@@ -5,9 +5,9 @@ import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_li
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/chat_list_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/slide_to_cancel_shimmer.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';

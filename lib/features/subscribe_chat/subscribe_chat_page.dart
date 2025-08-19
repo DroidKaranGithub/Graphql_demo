@@ -1,9 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/subscribe_chat_app_bar.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/subscribe_chat_info.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -11,7 +13,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 
 class SubscribeChatPage extends ConsumerWidget {
-  const SubscribeChatPage({super.key});
+  const SubscribeChatPage({
+    required this.listData,
+    super.key,
+  });
+  final Influencer listData;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,7 +32,9 @@ class SubscribeChatPage extends ConsumerWidget {
       },
       child: Scaffold(
         backgroundColor: ColorConst.appBgColor,
-        appBar: const SubscribeChatAppBar(),
+        appBar: SubscribeChatAppBar(
+          listData: listData,
+        ),
         body: vm.isSubscribePage
             ? const SafeArea(child: SubScribeChatInfo())
             : SingleChildScrollView(
@@ -41,11 +49,32 @@ class SubscribeChatPage extends ConsumerWidget {
                         color: ColorConst.cardBgColor,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(12),
-                          child: Image.asset(
-                            ImageConst.demoImage1Logo,
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                          ),
+                          child: listData.profilePicture != null
+                              ? CachedNetworkImage(
+                                  fit: BoxFit.cover,
+                                  imageUrl: listData.profilePicture ?? '',
+                                  progressIndicatorBuilder:
+                                      (context, url, downloadProgress) =>
+                                          Center(
+                                    child: SizedBox(
+                                      height: 15,
+                                      width: 15,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 1,
+                                        value: downloadProgress.progress,
+                                      ),
+                                    ),
+                                  ),
+                                  errorWidget: (context, url, error) =>
+                                      const Icon(
+                                    Icons.image_not_supported,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : Image.asset(
+                                  ImageConst.demoImage1Logo,
+                                  fit: BoxFit.cover,
+                                ),
                         ),
                       ),
                       const SizedBox(
@@ -55,7 +84,7 @@ class SubscribeChatPage extends ConsumerWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Ruby Collins',
+                            listData.displayName ?? '',
                             style: size32W700(
                               textColor: Colors.white,
                             ),
@@ -73,7 +102,7 @@ class SubscribeChatPage extends ConsumerWidget {
                         ],
                       ),
                       Text(
-                        '@rubycollins',
+                        listData.username ?? '',
                         style: size32W700(
                           textColor: ColorConst.gradientColor1,
                         ),
@@ -82,8 +111,9 @@ class SubscribeChatPage extends ConsumerWidget {
                         height: 10,
                       ),
                       Text(
-                        '''
-      Just a Soal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
+                        listData.bio ?? '',
+                        // '''
+                        // Just a Soal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
                         style: size14W400(
                           textColor: Colors.white,
                           lineHeight: 1.28,

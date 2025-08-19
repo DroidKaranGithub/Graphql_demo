@@ -3,11 +3,13 @@ import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final accessibilityFeedbackViewModelProvider = StateNotifierProvider<
-    AccessibilityFeedbackViewModel,
-    AccessibilityFeedbackState>((ref) => AccessibilityFeedbackViewModel(ref.read(graphqlServiceProvider)));
+        AccessibilityFeedbackViewModel, AccessibilityFeedbackState>(
+    (ref) => AccessibilityFeedbackViewModel(ref.read(graphqlServiceProvider)),);
 
-class AccessibilityFeedbackViewModel extends StateNotifier<AccessibilityFeedbackState> {
-  AccessibilityFeedbackViewModel(this._graphqlService) : super(const AccessibilityFeedbackState());
+class AccessibilityFeedbackViewModel
+    extends StateNotifier<AccessibilityFeedbackState> {
+  AccessibilityFeedbackViewModel(this._graphqlService)
+      : super(const AccessibilityFeedbackState());
 
   final GraphQLService _graphqlService;
 
@@ -40,8 +42,8 @@ class AccessibilityFeedbackViewModel extends StateNotifier<AccessibilityFeedback
   }
 
   void _clearValidationError(String field) {
-    final updatedErrors = Map<String, String>.from(state.validationErrors);
-    updatedErrors.remove(field);
+    final updatedErrors = Map<String, String>.from(state.validationErrors)
+    ..remove(field);
     state = state.copyWith(validationErrors: updatedErrors);
   }
 
@@ -85,7 +87,9 @@ class AccessibilityFeedbackViewModel extends StateNotifier<AccessibilityFeedback
       final result = await _graphqlService.submitAccessibilityFeedback(
         issueType: state.issueType,
         description: state.description,
-        assistiveTechnology: state.assistiveTechnology.isNotEmpty ? state.assistiveTechnology : null,
+        assistiveTechnology: state.assistiveTechnology.isNotEmpty
+            ? state.assistiveTechnology
+            : null,
         severity: state.severity,
         deviceInfo: state.deviceInfo,
         email: state.email.isNotEmpty ? state.email : null,
@@ -94,7 +98,8 @@ class AccessibilityFeedbackViewModel extends StateNotifier<AccessibilityFeedback
       final ticketId = result['ticketId'] ?? 'N/A';
       state = state.copyWith(
         isLoading: false,
-        successMessage: 'Your accessibility feedback has been submitted successfully! '
+        successMessage: '''
+Your accessibility feedback has been submitted successfully! '''
             'Reference ID: $ticketId. Thank you for helping us improve!',
       );
     } catch (e) {

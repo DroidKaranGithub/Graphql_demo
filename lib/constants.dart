@@ -35,7 +35,7 @@ class RoutePath {
   static const String subscriptionUserDetailsPage =
       '/subscription-user-details-page';
 
-  static const String creatorsOnBoardingWelcomePage =
+  static const String influencerOnBoardingWelcomePage =
       '/creators_onboarding_welcome-page';
   static const String creatorsOnDashboardPage = '/creators_dashboard-page';
   static const String myAvatarsPage = '/my-avatars-page';

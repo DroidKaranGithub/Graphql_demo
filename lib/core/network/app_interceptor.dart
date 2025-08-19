@@ -16,6 +16,9 @@ class AppInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
+    AppLogger.error('DioException occurred: ${err.type} - ${err.message}');
+
+    // Handle 401 token expiration
     final data = err.response?.data as Map<String, dynamic>?;
     if (err.response?.statusCode == 401 &&
         data?['message'] == 'Token validation failed') {

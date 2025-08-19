@@ -14,20 +14,20 @@ class App extends StatelessWidget {
         builder: (context, ref, _) {
           final router = ref.watch(routerProvider);
           return MaterialApp.router(
-            theme: ThemeData(
-              appBarTheme: AppBarTheme(
-                backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+              theme: ThemeData(
+                appBarTheme: AppBarTheme(
+                  backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+                ),
+                useMaterial3: true,
               ),
-              useMaterial3: true,
-            ),
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            routerConfig: router,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: router,
           );
         },
       ),

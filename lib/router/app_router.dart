@@ -18,13 +18,13 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/my_account_pag
 import 'package:flutter_avatar_connex/features/creators_dashboard/my_avatars_page/my_avatars_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/password_settings_page/password_settings_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/transactions_page/transactions_list_page.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/creators_onboarding_welcome_page.dart';
-import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/inroductory_interview_chat_page.dart';
 import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_page.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_page.dart';
 import 'package:flutter_avatar_connex/features/deleted_chat_page/deleted_chats_page.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/favorites_page.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/creators_onboarding_welcome_page.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/inroductory_interview_chat_page.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_page.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
@@ -53,6 +53,7 @@ import 'package:flutter_avatar_connex/features/video_audio_call_page/video_call_
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -62,10 +63,9 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: navigatorKey,
-    // initialLocation: RoutePath.accountEditPage,
-    initialLocation: RoutePath.onboarding,
+    // initialLocation: RoutePath.onboarding,
     // initialLocation: RoutePath.dashBoard,
-    // initialLocation: RoutePath.creatorsOnBoardingWelcomePage,
+    initialLocation: RoutePath.influencerOnBoardingWelcomePage,
     // initialLocation: RoutePath.creatorsOnDashboardPage,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
@@ -73,7 +73,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       final currentPath = state.uri.toString();
 
       if (isLoggedIn && currentPath == RoutePath.onboarding) {
-        return RoutePath.dashBoard;
+        // return RoutePath.dashBoard; // valid
+        return RoutePath.influencerOnBoardingWelcomePage;
       }
       return null;
     },
@@ -156,7 +157,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: RoutePath.subscribeChat,
-        builder: (context, state) => const SubscribeChatPage(),
+        builder: (context, state) => SubscribeChatPage(
+          listData: state.extra!
+              as Influencer, // Ensure the extra is of type Influencer
+        ),
       ),
       GoRoute(
         path: RoutePath.subscribeChatSuccess,
@@ -213,7 +217,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
-        path: RoutePath.creatorsOnBoardingWelcomePage,
+        path: RoutePath.influencerOnBoardingWelcomePage,
         builder: (context, state) => const CreatorsOnBoardiningWelcomePage(),
       ),
       GoRoute(
@@ -235,10 +239,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.chatLogsPage,
         builder: (context, state) => const ChatLogsPage(),
-      ),
-      GoRoute(
-        path: RoutePath.introductoryInterviewchatPage,
-        builder: (context, state) => const IntroductoryInterviewChatPage(),
       ),
       GoRoute(
         path: RoutePath.introductoryInterviewchatPage,

@@ -5,6 +5,9 @@ import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http; // << use http.MultipartFile
+import 'package:http_parser/http_parser.dart'; // MediaType
+import 'package:path/path.dart' as p; // basename
 
 class GraphQLService {
   GraphQLService(
@@ -75,6 +78,7 @@ class GraphQLService {
         '',
         data: {
           'query': GraphQlQueries.allInfluencersListFetch,
+          'variables': {'categories': <void>[]},
         },
         options: Options(
           headers: {
@@ -231,6 +235,63 @@ class GraphQLService {
       }
       rethrow;
     }
+  }
+
+  Future<Map<String, dynamic>> uploadConsentVideo(
+    String influencerId,
+    String videoFile,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      final file = await http.MultipartFile.fromPath(
+        'file', // field name is ignored by GraphQL; can be any
+        videoFile,
+        contentType: MediaType('video', _inferSubtype(videoFile)),
+        filename: p.basename(videoFile),
+      );
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.stepOneUploadConsentVideoFetch,
+          'variables': {
+            'influencerId': influencerId,
+            'file': videoFile,
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!['data'] as Map<String, dynamic>;
+      } else {
+        throw Exception('No Credits List Plans data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  String _inferSubtype(String path) {
+    final lower = path.toLowerCase();
+    if (lower.endsWith('.mp4')) return 'mp4';
+    if (lower.endsWith('.mov')) return 'quicktime';
+    if (lower.endsWith('.webm')) return 'webm';
+    if (lower.endsWith('.mkv')) return 'x-matroska';
+    return 'mp4';
   }
 }
 

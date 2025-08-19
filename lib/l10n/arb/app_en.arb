@@ -51,5 +51,33 @@
     "changesContent": "Our Services are evolving, and hence we may update them and the Talent Terms from time to time. If we modify the Talent Terms, we'll let you know either by posting the updated Talent Terms within the Services or through other communications. It's important that you review the Talent Terms whenever we update them or when you use the Services. If you continue to use the Services after we have posted updated Talent Terms, you are agreeing to be bound by the updated Talent Terms. If you don't agree to be bound by the updated Talent Terms, then you may not use the Services anymore and you are prohibited from doing so. We may, at our sole discretion, change or discontinue all or any part of the offerings we provide via our Services, at any time and without notice.",
     "@changesContent": {
         "description": "Content for changes section"
+    },
+    "session_expired": "Session Expired",
+    "@session_expired": {
+        "description": "Title for session expired dialog"
+    },
+    "your_session_expired_login_again": "Your session has expired, please login again",
+    "@your_session_expired_login_again": {
+        "description": "Message for session expired dialog"
+    },
+    "ok": "OK",
+    "@ok": {
+        "description": "OK button text"
+    },
+    "no_internet_connection": "No Internet Connection",
+    "@no_internet_connection": {
+        "description": "Title for network error dialog"
+    },
+    "check_internet_connection_try_again": "Please check your internet connection and try again.",
+    "@check_internet_connection_try_again": {
+        "description": "Message for network error dialog"
+    },
+    "retry": "Retry",
+    "@retry": {
+        "description": "Retry button text"
+    },
+    "dismiss": "Dismiss",
+    "@dismiss": {
+        "description": "Dismiss button text"
     }
 }

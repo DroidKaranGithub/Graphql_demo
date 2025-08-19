@@ -222,8 +222,7 @@ class EngagementPage extends ConsumerWidget {
                               physics: const NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
                               gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount
-                                  (
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
                                 crossAxisSpacing: 8,
                                 mainAxisSpacing: 8,

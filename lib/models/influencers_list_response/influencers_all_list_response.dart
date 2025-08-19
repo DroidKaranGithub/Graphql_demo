@@ -6,7 +6,7 @@ part 'influencers_all_list_response.g.dart';
 @freezed
 class GetInfluencersAllListResponse with _$GetInfluencersAllListResponse {
   const factory GetInfluencersAllListResponse({
-    GetInfluencersData? data,
+    required Data data,
   }) = _GetInfluencersAllListResponse;
 
   factory GetInfluencersAllListResponse.fromJson(Map<String, dynamic> json) =>
@@ -14,40 +14,37 @@ class GetInfluencersAllListResponse with _$GetInfluencersAllListResponse {
 }
 
 @freezed
-class GetInfluencersData with _$GetInfluencersData {
-  const factory GetInfluencersData({
-    List<Influencer>? getInfluencers,
-  }) = _GetInfluencersData;
+class Data with _$Data {
+  const factory Data({
+    required List<Influencer> getInfluencers,
+  }) = _Data;
 
-  factory GetInfluencersData.fromJson(Map<String, dynamic> json) =>
-      _$GetInfluencersDataFromJson(json);
+  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
 }
 
 @freezed
 class Influencer with _$Influencer {
   const factory Influencer({
-    String? id,
+    String? agencyId,
+    String? bio,
+    List<String>? categories,
+    String? createdAt,
     String? displayImage,
     String? displayName,
     String? firstName,
-    String? lastName,
-    String? profilePicture,
-    String? phoneNumber,
-    bool? is_liked,
+    String? id,
+    List<ImageAsset>? imageAssets,
     bool? isVerified,
-    String? image,
+    bool? isLiked,
+    String? lastName,
+    String? phoneNumber,
+    String? profilePicture,
+    List<dynamic>? socialMediaLinks,
+    List<dynamic>? videoAssets,
     String? username,
-    String? video,
-    String? bio,
-    String? agencyId,
-    String? status,
-    String? createdAt,
-    String? updatedAt,
     String? userId,
-    List<SocialMediaLink>? socialMediaLinks,
-    dynamic agency,
-    dynamic categories,
-    InfluencerUser? user,
+    String? updatedAt,
+    String? status,
   }) = _Influencer;
 
   factory Influencer.fromJson(Map<String, dynamic> json) =>
@@ -55,42 +52,17 @@ class Influencer with _$Influencer {
 }
 
 @freezed
-class SocialMediaLink with _$SocialMediaLink {
-  const factory SocialMediaLink({
-    String? id,
-    String? influencerId,
-    String? linkOrHandler,
-    String? platform,
-    String? createdAt,
+class ImageAsset with _$ImageAsset {
+  const factory ImageAsset({
+    String? userId,
     String? updatedAt,
-  }) = _SocialMediaLink;
-
-  factory SocialMediaLink.fromJson(Map<String, dynamic> json) =>
-      _$SocialMediaLinkFromJson(json);
-}
-
-@freezed
-class InfluencerUser with _$InfluencerUser {
-  const factory InfluencerUser({
+    String? imageUrl,
+    String? imageType,
     String? id,
-    String? firstName,
-    String? lastName,
-    String? fullName,
-    String? email,
-    String? phoneNumber,
-    String? userType,
-    String? profileImagePath,
-    String? profileImageTimestamp,
-    bool? isTwoFactorEnabled,
-    bool? isPhoneNumberVerified,
-    bool? isEmailVerified,
-    String? status,
     String? createdAt,
-    String? updatedAt,
-    String? ciamUserId,
-  }) = _InfluencerUser;
+    String? alt,
+  }) = _ImageAsset;
 
-  factory InfluencerUser.fromJson(Map<String, dynamic> json) =>
-      _$InfluencerUserFromJson(json);
+  factory ImageAsset.fromJson(Map<String, dynamic> json) =>
+      _$ImageAssetFromJson(json);
 }
-

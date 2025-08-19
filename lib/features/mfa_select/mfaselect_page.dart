@@ -61,7 +61,7 @@ class MFASelectPage extends ConsumerWidget {
                 icon: Icons.email_outlined,
                 title: LocalizationService.translate('email'),
                 subtitle:
-                    '${LocalizationService.translate('get_code_send_to')} ${mfaSelectState.email}',
+                    '''${LocalizationService.translate('get_code_send_to')} ${mfaSelectState.email}''',
                 isSelected: mfaSelectState.selectedMethod == 'email',
                 onTap: () => ref.read(provider.notifier).selectMethod('email'),
               ),
@@ -71,7 +71,7 @@ class MFASelectPage extends ConsumerWidget {
                 icon: Icons.smartphone_outlined,
                 title: LocalizationService.translate('sms'),
                 subtitle:
-                    '${LocalizationService.translate('get_code_send_to')} ${mfaSelectState.phone}',
+                    '''${LocalizationService.translate('get_code_send_to')} ${mfaSelectState.phone}''',
                 isSelected: mfaSelectState.selectedMethod == 'sms',
                 onTap: () => ref.read(provider.notifier).selectMethod('sms'),
               ),
@@ -88,8 +88,9 @@ class MFASelectPage extends ConsumerWidget {
               ),
               const SizedBox(height: 32),
               CommonButton(
-                 semanticsLabel:
-                            LocalizationService.translate('send_code_button',),
+                semanticsLabel: LocalizationService.translate(
+                  'send_code_button',
+                ),
                 text: LocalizationService.translate('send_code'),
                 buttonKey: const Key('send_code_button'),
                 backgroundColor: mfaSelectState.selectedMethod.isEmpty

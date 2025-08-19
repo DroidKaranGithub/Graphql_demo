@@ -1,6 +1,5 @@
 import 'dart:io';
-
-import 'package:flutter_avatar_connex/features/creators_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:video_player/video_player.dart';
 
 class CreatorsOnboardingState {

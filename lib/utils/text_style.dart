@@ -62,6 +62,34 @@ TextStyle size14W400({
       height: lineHeight ?? 0,
     );
 
+TextStyle size16W400({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
+    TextStyle size16W600({
+  Color? textColor,
+  double? letterSpacing,
+  double? lineHeight,
+}) =>
+    GoogleFonts.urbanist(
+      textStyle: appTextsyle,
+      color: textColor ?? ColorConst.fontAppColor,
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      letterSpacing: letterSpacing ?? 0,
+      height: lineHeight ?? 0,
+    );
+
 TextStyle size18W700({
   Color? textColor,
   double? letterSpacing,

@@ -32,6 +32,46 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
                 name: 'Brianne Thomas',
                 name1: '@briannethomas',
               ),
+              MockDataList(
+                image: ImageConst.demoImage1Logo,
+                name: 'Jess Williams',
+                name1: '@jesswilliams',
+              ),
+              MockDataList(
+                image: ImageConst.monica,
+                name: 'Monica Green',
+                name1: '@monicareen',
+              ),
+              MockDataList(
+                image: ImageConst.kylie,
+                name: 'Kylie Ross',
+                name1: '@kylieross',
+              ),
+              MockDataList(
+                image: ImageConst.brianne,
+                name: 'Brianne Thomas',
+                name1: '@briannethomas',
+              ),
+              MockDataList(
+                image: ImageConst.demoImage1Logo,
+                name: 'Jess Williams',
+                name1: '@jesswilliams',
+              ),
+              MockDataList(
+                image: ImageConst.monica,
+                name: 'Monica Green',
+                name1: '@monicareen',
+              ),
+              MockDataList(
+                image: ImageConst.kylie,
+                name: 'Kylie Ross',
+                name1: '@kylieross',
+              ),
+              MockDataList(
+                image: ImageConst.brianne,
+                name: 'Brianne Thomas',
+                name1: '@briannethomas',
+              ),
             ],
           ),
         );
@@ -40,7 +80,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
   Future<void> init() async {
     // Add a small delay to ensure token is fully available
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await Future<void>.delayed(const Duration(milliseconds: 200));
 
     await getCategories();
     await geetInfluencers();
@@ -59,7 +99,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         name: 'ALL',
         description: 'All categories',
         active: true,
-        displayName: '',
+        displayName: 'ALL',
         createdAt: '',
         updatedAt: '',
         cms_category_id: '',

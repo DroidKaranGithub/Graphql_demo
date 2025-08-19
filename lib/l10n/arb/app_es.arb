@@ -3,5 +3,33 @@
     "counterAppBarTitle": "Contador",
     "@counterAppBarTitle": {
         "description": "Texto mostrado en la AppBar de la página del contador"
+    },
+    "session_expired": "Sesión Expirada",
+    "@session_expired": {
+        "description": "Título para el diálogo de sesión expirada"
+    },
+    "your_session_expired_login_again": "Su sesión ha expirado, por favor inicie sesión de nuevo",
+    "@your_session_expired_login_again": {
+        "description": "Mensaje para el diálogo de sesión expirada"
+    },
+    "ok": "OK",
+    "@ok": {
+        "description": "Texto del botón OK"
+    },
+    "no_internet_connection": "Sin Conexión a Internet",
+    "@no_internet_connection": {
+        "description": "Título para el diálogo de error de red"
+    },
+    "check_internet_connection_try_again": "Por favor verifica tu conexión a internet e inténtalo de nuevo.",
+    "@check_internet_connection_try_again": {
+        "description": "Mensaje para el diálogo de error de red"
+    },
+    "retry": "Reintentar",
+    "@retry": {
+        "description": "Texto del botón Reintentar"
+    },
+    "dismiss": "Descartar",
+    "@dismiss": {
+        "description": "Texto del botón Descartar"
     }
 }

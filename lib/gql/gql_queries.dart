@@ -3,16 +3,14 @@ class GraphQlQueries {
   static const String categoriesFetch = '''
   query GetCategories {
     $categoriesField {
-     id
-    icon
-    displayName
-    description
-    updatedAt
-    name
-    base64Icon
-    createdAt
-    cms_category_id
-    active
+      name
+      id
+      icon
+      displayName
+      description
+      cms_category_id
+      base64Icon
+      active
     }
   }
   ''';
@@ -60,22 +58,59 @@ mutation SubmitAccessibilityFeedback(
 
   static const String allinfluencerListFetch = 'getInfluencers';
   static const String allInfluencersListFetch = '''
-query GetInfluencers {
-  $allinfluencerListFetch {
+query GetInfluencers(\$categories: [String]) {
+  $allinfluencerListFetch(categories: \$categories) {
+    agencyId
+    bio
+    categories {
+      name
+      id
+      icon
+      displayName
+      description
+      cms_category_id
+      base64Icon
+      active
+    }
+    createdAt
+    displayImage
+    displayName
+    firstName
+    id
+    imageAssets {
+      userId
+      updatedAt
+      imageUrl
+      imageType
+      id
+      createdAt
+      alt
+    }
+    isVerified
+    is_liked
+    lastName
+    phoneNumber
+    profilePicture
+    socialMediaLinks {
+      updatedAt
+      platform
+      linkOrHandler
+      influencerId
+      id
+      createdAt
+    }
+    videoAssets {
+      videoUrl
+      videoType
+      userId
+      updatedAt
+      id
+      createdAt
+    }
     username
     userId
     updatedAt
     status
-    profilePicture
-    phoneNumber
-    lastName
-    isVerified
-    id
-    firstName
-    displayName
-    createdAt
-    bio
-    agencyId
   }
 }''';
 
@@ -96,6 +131,17 @@ query ListCreditPlans {
     credits
     createdAt
     active
+  }
+}''';
+
+  static const String stepOneUploadConsentVideoField =
+      'stepOneUploadConsentVideo';
+  static const String stepOneUploadConsentVideoFetch = '''
+mutation StepOneUploadConsentVideo(\$influencerId: String, \$file: Upload) {
+  $stepOneUploadConsentVideoField(influencerId: \$influencerId, file: \$file) {
+    success
+    message
+    fileUrl
   }
 }''';
 }

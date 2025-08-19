@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
 class IssueTypeDropdown extends StatelessWidget {
-
   const IssueTypeDropdown({
+    required this.onChanged,
     super.key,
     this.value,
-    required this.onChanged,
     this.errorText,
   });
   final String? value;
@@ -46,13 +45,16 @@ class IssueTypeDropdown extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: DropdownButtonFormField<String>(
-            value: value?.isEmpty == true ? null : value,
+            value: value?.isEmpty != true ? value : null,
             hint: const Text(
               'Select an issue type...',
               style: TextStyle(color: Color(0xFF9CA3AF)),
             ),
             decoration: const InputDecoration(
-              contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 12,
+              ),
               border: InputBorder.none,
               fillColor: Color(0xFF1F2937),
               filled: true,

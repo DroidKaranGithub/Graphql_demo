@@ -28,10 +28,10 @@ class PopularNowList extends ConsumerWidget {
         childAspectRatio: 0.65,
       ),
       itemCount:
-          viewModel.influencersListResponse?.data?.getInfluencers?.length ?? 0,
+          viewModel.influencersListResponse?.data.getInfluencers.length ?? 0,
       itemBuilder: (context, index) {
         final listData =
-            viewModel.influencersListResponse?.data?.getInfluencers?[index];
+            viewModel.influencersListResponse?.data.getInfluencers[index];
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () {
@@ -96,31 +96,36 @@ class PopularNowList extends ConsumerWidget {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: CachedNetworkImage(
-                        fit: BoxFit.cover,
-                        imageUrl: listData?.profilePicture ?? '',
-                        progressIndicatorBuilder:
-                            (context, url, downloadProgress) => Center(
-                          child: CircularProgressIndicator(
-                            strokeWidth: 1,
-                            value: downloadProgress.progress,
-                          ),
-                        ),
-                        errorWidget: (context, url, error) => const Center(
-                          child: Icon(
-                            Icons.image_not_supported,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                      // Image.asset(
-                      //   semanticLabel: LocalizationService.translate(
-                      //     'popular_now_user_image',
-                      //   ),
-                      //   viewModel.popularList[index].image ?? '',
-                      //   fit: BoxFit.fill,
-                      //   width: double.infinity,
-                      // ),
+                      child: listData!.imageAssets!.isNotEmpty
+                          ? Expanded(
+                              child: CachedNetworkImage(
+                                fit: BoxFit.cover,
+                                imageUrl:
+                                    listData.imageAssets?[0].imageUrl ?? '',
+                                progressIndicatorBuilder:
+                                    (context, url, downloadProgress) => Center(
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 1,
+                                    value: downloadProgress.progress,
+                                  ),
+                                ),
+                                errorWidget: (context, url, error) =>
+                                    const Center(
+                                  child: Icon(
+                                    Icons.image_not_supported,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            )
+                          : Image.asset(
+                              semanticLabel: LocalizationService.translate(
+                                'popular_now_user_image',
+                              ),
+                              viewModel.popularList[index].image ?? '',
+                              fit: BoxFit.fill,
+                              width: double.infinity,
+                            ),
                     ),
                   ],
                 ),
