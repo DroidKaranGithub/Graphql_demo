@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
-
+ 
 class CustomTextField extends StatefulWidget {
   const CustomTextField({
     required this.hintText,
@@ -10,6 +10,7 @@ class CustomTextField extends StatefulWidget {
     required this.maxLines,
     required this.minLines,
     this.onChanged,
+    this.suffixText,
     super.key,
   });
   final String hintText;
@@ -18,20 +19,21 @@ class CustomTextField extends StatefulWidget {
   final void Function(String)? onChanged;
   final int maxLines;
   final int minLines;
-
+  final String? suffixText;
+ 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
 }
-
+ 
 class _CustomTextFieldState extends State<CustomTextField> {
   late FocusNode _focusNode;
   bool isFocused = false;
-
+ 
   @override
   void initState() {
     super.initState();
     _focusNode = FocusNode();
-
+ 
     _focusNode.addListener(() {
       if (mounted) {
         setState(() {
@@ -40,13 +42,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
       }
     });
   }
-
+ 
   @override
   void dispose() {
     _focusNode.dispose();
     super.dispose();
   }
-
+ 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
@@ -89,6 +91,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               horizontal: 12,
             ),
             border: InputBorder.none,
+            suffixText: widget.suffixText,
           ),
           style: size14W400(
             textColor: Colors.white,

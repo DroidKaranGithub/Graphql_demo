@@ -208,7 +208,7 @@ e.g. NVDA, JAWS, VoiceOver, Dragon NaturallySpeaking''',
                               if (state.successMessage != null && mounted) {
                                 // Auto-dismiss after successful submission
                                 Future.delayed(const Duration(seconds: 3), () {
-                                  if (mounted) {
+                                  if (context.mounted) {
                                     viewModel.resetForm();
                                     context.pop();
                                   }

@@ -151,6 +151,7 @@ class ImageConst {
       'assets/images/icons/notifications_read.svg';
   static const dashboardLogo = 'assets/images/icons/dashboard_logo.svg';
   static const photoIdLogo = 'assets/images/icons/photo_id.svg';
+   static const photoIdLogo1 = 'assets/images/icons/photoIdLogo1.svg';
   static const deleteColorLogo = 'assets/images/icons/delete_color.svg';
 
   //Creators Dashboard page
@@ -189,6 +190,12 @@ class ImageConst {
   static const videoCameraWhiteIcon = 'assets/images/icons/video_camera_front_white.svg';
   
   static const frameIcon = 'assets/images/icons/frame.svg';
+  static const videoCameraFrontIcon = 'assets/images/icons/video_camera_front.svg';
+  static const accountTextIcon = 'assets/images/icons/account_text_icon.svg';
+
+  static const fanAccountIcon = 'assets/images/icons/fan_account_icon.svg';
+  static const creatorAccountIcon = 'assets/images/icons/creator_account_icon.svg';
+  static const agnecyTalentAccountIcon = 'assets/images/icons/agency_talent_account_icon.svg';
 
 
 

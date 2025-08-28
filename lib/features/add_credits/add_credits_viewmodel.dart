@@ -1,18 +1,23 @@
-import 'dart:ui';
-
+import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_state.dart';
 import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
+import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
+import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 
 class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
-  AddCreditsViewModel(this._graphQLService) : super(const AddCreditsState());
+  AddCreditsViewModel(
+    this._graphQLService,
+  ) : super(const AddCreditsState());
 
   final GraphQLService _graphQLService;
 
   Future<void> init() async {
     await getCreditListPlans();
+    await fetchListOfPaymentMethods();
   }
 
   void changeIndex(int index) {
@@ -59,6 +64,114 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       );
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+
+  Future<void> initiatePaymentMethod(BuildContext context) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getInitiateAddPaymentMethod();
+
+      final initiateAddPaymentMethodResponse =
+          InitiateAddPaymentMethodResponse.fromJson(
+        response['data'] as Map<String, dynamic>,
+      );
+      state = state.copyWith(
+        initiateAddPaymentMethodResponse: initiateAddPaymentMethodResponse,
+      );
+
+      if (!context.mounted) return;
+      await initPaymentSheet(context);
+    } catch (e) {
+      AppLogger.error('Error fetching initiatePaymentMethod: $e');
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+
+  Future<void> initPaymentSheet(BuildContext context) async {
+    try {
+      final clientSecret = state.initiateAddPaymentMethodResponse
+          ?.initiateAddPaymentMethod?.clientSecret;
+      final customerId = state.initiateAddPaymentMethodResponse
+          ?.initiateAddPaymentMethod?.customer?.stripeCustomerId;
+      debugPrint('Client Secret: $clientSecret');
+      if (clientSecret == null) {
+        throw Exception('Client secret is null');
+      }
+      await Stripe.instance.initPaymentSheet(
+        paymentSheetParameters: SetupPaymentSheetParameters(
+          setupIntentClientSecret: clientSecret,
+          merchantDisplayName: 'IVatar Connex',
+          customerId: customerId,
+          billingDetails: const BillingDetails(
+            address: Address(
+              city: null,
+              country: 'US',
+              line1: null,
+              line2: null,
+              postalCode: null,
+              state: null,
+            ),
+          ),
+          billingDetailsCollectionConfiguration:
+              const BillingDetailsCollectionConfiguration(
+            name: CollectionMode.always,
+            email: CollectionMode.automatic,
+            phone: CollectionMode.automatic,
+            address:
+                AddressCollectionMode.full, // line1, line2, city, state, etc.
+            attachDefaultsToPaymentMethod: true,
+          ),
+          style: ThemeMode.dark,
+        ),
+      );
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Initiate successful!')),
+      );
+      if (!context.mounted) return;
+      await presentPaymentSheet(context);
+    } catch (e) {
+      debugPrint('Error initializing payment sheet: $e');
+    }
+  }
+
+  Future<void> presentPaymentSheet(BuildContext context) async {
+    try {
+      await Stripe.instance.presentPaymentSheet();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Payment successful!')),
+      );
+    } catch (e) {
+      debugPrint('Error presenting payment sheet: $e');
+    }
+  }
+
+  Future<void> fetchListOfPaymentMethods() async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getListPaymentMethods();
+      debugPrint('List Payment Methods Response: $response');
+      final listPaymentMethodsResponse = ListPaymentMethodsResponse.fromJson(
+        response,
+      );
+      state = state.copyWith(
+        listPaymentMethodsResponse: listPaymentMethodsResponse,
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {
       state = state.copyWith(
         isLoading: false,

@@ -6,7 +6,7 @@ part 'influencers_all_list_response.g.dart';
 @freezed
 class GetInfluencersAllListResponse with _$GetInfluencersAllListResponse {
   const factory GetInfluencersAllListResponse({
-    required Data data,
+    GetInfluencersAllListData? data,
   }) = _GetInfluencersAllListResponse;
 
   factory GetInfluencersAllListResponse.fromJson(Map<String, dynamic> json) =>
@@ -14,37 +14,37 @@ class GetInfluencersAllListResponse with _$GetInfluencersAllListResponse {
 }
 
 @freezed
-class Data with _$Data {
-  const factory Data({
-    required List<Influencer> getInfluencers,
-  }) = _Data;
+class GetInfluencersAllListData with _$GetInfluencersAllListData {
+  const factory GetInfluencersAllListData({
+    List<Influencer>? getInfluencers,
+  }) = _GetInfluencersAllListData;
 
-  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+  factory GetInfluencersAllListData.fromJson(Map<String, dynamic> json) =>
+      _$GetInfluencersAllListDataFromJson(json);
 }
 
 @freezed
 class Influencer with _$Influencer {
   const factory Influencer({
-    String? agencyId,
-    String? bio,
-    List<String>? categories,
-    String? createdAt,
-    String? displayImage,
-    String? displayName,
-    String? firstName,
     String? id,
-    List<ImageAsset>? imageAssets,
-    bool? isVerified,
-    bool? isLiked,
-    String? lastName,
-    String? phoneNumber,
-    String? profilePicture,
-    List<dynamic>? socialMediaLinks,
-    List<dynamic>? videoAssets,
-    String? username,
     String? userId,
-    String? updatedAt,
+    String? firstName,
+    String? lastName,
+    String? username,
+    String? phoneNumber,
+    String? displayName,
+    String? profilePicture,
+    String? bio,
+    bool? isVerified,
     String? status,
+    String? agencyId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    String? displayImage,
+    bool? isLiked,
+    List<ImageAsset>? imageAssets,
+    List<dynamic>? categories,
+    InfluencerUser? user,
   }) = _Influencer;
 
   factory Influencer.fromJson(Map<String, dynamic> json) =>
@@ -54,15 +54,40 @@ class Influencer with _$Influencer {
 @freezed
 class ImageAsset with _$ImageAsset {
   const factory ImageAsset({
+    String? id,
     String? userId,
-    String? updatedAt,
     String? imageUrl,
     String? imageType,
-    String? id,
-    String? createdAt,
     String? alt,
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) = _ImageAsset;
 
   factory ImageAsset.fromJson(Map<String, dynamic> json) =>
       _$ImageAssetFromJson(json);
+}
+
+@freezed
+class InfluencerUser with _$InfluencerUser {
+  const factory InfluencerUser({
+    String? id,
+    String? firstName,
+    String? lastName,
+    String? fullName,
+    String? email,
+    String? phoneNumber,
+    String? userType,
+    String? status,
+    bool? isEmailVerified,
+    bool? isPhoneNumberVerified,
+    bool? isTwoFactorEnabled,
+    String? profileImagePath,
+    String? profileImageTimestamp,
+    String? ciamUserId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) = _InfluencerUser;
+
+  factory InfluencerUser.fromJson(Map<String, dynamic> json) =>
+      _$InfluencerUserFromJson(json);
 }

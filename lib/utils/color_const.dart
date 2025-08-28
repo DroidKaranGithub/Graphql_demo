@@ -18,4 +18,5 @@ class ColorConst {
   static const receiverBubbleColor = Color(0xFF26174D);
   static const appBarBgColor = Color(0xFF191428);
   static const textFieldDenseColr = Color(0xFF150C2C);
+  static const cardGradient = Color(0xFF5C3796);
 }
