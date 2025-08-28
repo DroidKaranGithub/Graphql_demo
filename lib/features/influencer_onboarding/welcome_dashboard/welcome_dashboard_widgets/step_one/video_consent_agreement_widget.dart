@@ -244,40 +244,57 @@ Please press record and read the following consent agreement statement:''',
                 ),
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
-                  onTap: () async {
-                    if (!state.isRecording && !state.isRecordingStop) {
-                      await vm.startRecording();
-                    } else if (!state.isRecording && state.isRecordingStop) {
-                      await vm.stopPalying();
-                      vm.nextSubStep(2);
-                    } else {
-                      await vm.stopRecording();
-                    }
-                  },
+                  onTap: state.isLoading
+                      ? null
+                      : () async {
+                          if (!state.isRecording && !state.isRecordingStop) {
+                            await vm.startRecording();
+                          } else if (!state.isRecording &&
+                              state.isRecordingStop) {
+                            await vm.stopPalying();
+                            // vm.nextSubStep(2);
+                            await vm.uploadVideo();
+                          } else {
+                            await vm.stopRecording();
+                          }
+                        },
                   child: Container(
                     width: double.infinity,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: ColorConst.btnBgColor,
+                      color: state.isLoading
+                          ? Colors.grey
+                          : ColorConst.btnBgColor,
                       borderRadius: BorderRadius.circular(8),
-                      gradient: const LinearGradient(
-                        colors: [
-                          ColorConst.gradientColor1,
-                          ColorConst.gradientColor2,
-                        ],
-                      ),
+                      gradient: state.isLoading
+                          ? null
+                          : const LinearGradient(
+                              colors: [
+                                ColorConst.gradientColor1,
+                                ColorConst.gradientColor2,
+                              ],
+                            ),
                     ),
                     child: Center(
-                      child: Text(
-                        state.isRecording
-                            ? 'Finish Recording'
-                            : state.isRecordingStop
-                                ? 'Save & Continue'
-                                : 'Start Recording',
-                        style: size18W700(
-                          textColor: Colors.white,
-                        ),
-                      ),
+                      child: state.isLoading
+                          ? const SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : Text(
+                              state.isRecording
+                                  ? 'Finish Recording'
+                                  : state.isRecordingStop
+                                      ? 'Save & Continue'
+                                      : 'Start Recording',
+                              style: size18W700(
+                                textColor: Colors.white,
+                              ),
+                            ),
                     ),
                   ),
                 ),

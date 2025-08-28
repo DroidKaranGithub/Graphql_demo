@@ -6,8 +6,10 @@ import 'package:bloc/bloc.dart';
 import 'package:descope/descope.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_avatar_connex/config/app_config.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/firebase_messaging_service.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_windowmanager_plus/flutter_windowmanager_plus.dart';
 import 'package:screen_protector/screen_protector.dart';
 
@@ -32,6 +34,8 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // Prevent screenshots/recordings globally
   await ScreenProtector.preventScreenshotOn();
   await FlutterWindowManagerPlus.addFlags(FlutterWindowManagerPlus.FLAG_SECURE);
+  Stripe.publishableKey = RoutePath.stripePublishableKey;
+  await Stripe.instance.applySettings();
 
   FlutterError.onError = (details) {
     log(details.exceptionAsString(), stackTrace: details.stack);

@@ -94,7 +94,8 @@ class IntroductoryInterviewWidget extends ConsumerWidget {
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
-                    context.push(RoutePath.introductoryInterviewchatPage);
+                    // context.push(RoutePath.introductoryInterviewchatPage);
+                    context.push(RoutePath.interviewSuccess);
                     // Mark step 4 as completed
                     vm.markStepAsCompleted(4);
 

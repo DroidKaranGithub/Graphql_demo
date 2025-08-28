@@ -277,12 +277,28 @@ Do you have any pet peeves? Could you give me at least one example?''',
                 ),
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
-                  onTap: () {
+                  onTap: () async {
                     // Mark step 3 as completed
                     vm
                       ..markStepAsCompleted(3)
                       ..goToMainStep(0)
                       ..previousSubStep(0);
+
+                    try {
+                      final res =
+                          await vm.submitPersonalityQuestionnaireStep3();
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(res.message)),
+                        );
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('$e')),
+                        );
+                      }
+                    }
                   },
                   child: Container(
                     width: double.infinity,
