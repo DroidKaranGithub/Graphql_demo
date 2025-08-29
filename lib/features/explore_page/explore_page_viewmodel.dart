@@ -81,9 +81,11 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
   Future<void> init() async {
     // Add a small delay to ensure token is fully available
-    await Future<void>.delayed(const Duration(milliseconds: 500), () async {
-      await getCategories();
-      await geetInfluencers();
+    await Future<void>.delayed(const Duration(milliseconds: 800), () async {
+      await Future.any([
+        getCategories(),
+        geetInfluencers(),
+      ]);
     });
   }
 
