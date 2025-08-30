@@ -7,7 +7,7 @@ part of 'create_subscription.dart';
 // **************************************************************************
 
 _$CreateSubscriptionImpl _$$CreateSubscriptionImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$CreateSubscriptionImpl(
       message: json['message'] as String?,
       subscription: json['subscription'] == null
@@ -17,7 +17,7 @@ _$CreateSubscriptionImpl _$$CreateSubscriptionImplFromJson(
     );
 
 Map<String, dynamic> _$$CreateSubscriptionImplToJson(
-        _$CreateSubscriptionImpl instance) =>
+        _$CreateSubscriptionImpl instance,) =>
     <String, dynamic>{
       'message': instance.message,
       'subscription': instance.subscription,

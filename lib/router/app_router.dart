@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_pa
 import 'package:flutter_avatar_connex/features/account_menu_page/account_menu_page.dart';
 import 'package:flutter_avatar_connex/features/account_role_page/select_account_role_page.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_page.dart';
+import 'package:flutter_avatar_connex/features/add_credits/selected_credit_plan_with_payment_page.dart';
 import 'package:flutter_avatar_connex/features/add_credits/success_animation_page.dart';
 import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
@@ -313,6 +314,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.interviewSuccess,
         builder: (context, state) => const InterviewCompletedWidget(),
+      ),
+      GoRoute(
+        path: RoutePath.selectedCreditPlanWithPaymentMethodPage,
+        builder: (context, state) =>
+            const SelectedCreditPlanWithPaymentMethodPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

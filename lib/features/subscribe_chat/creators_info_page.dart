@@ -9,6 +9,7 @@ import 'package:flutter_avatar_connex/models/influencers_list_response/influence
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/utils/url_validator.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class CreatorsInfoPage extends ConsumerWidget {
@@ -30,7 +31,10 @@ class CreatorsInfoPage extends ConsumerWidget {
             color: ColorConst.cardBgColor,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: listData.profilePicture != null
+              child: listData.profilePicture != null &&
+                      isValidImageUrl(
+                        listData.profilePicture,
+                      )
                   ? CachedNetworkImage(
                       fit: BoxFit.cover,
                       imageUrl: listData.profilePicture ?? '',

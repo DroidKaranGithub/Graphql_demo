@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/credits_list.dart';
-import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/payment_methods_list.dart';
-import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/slider_confirm_button.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/shimmer_effect/credit_list_shimmer.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -16,18 +15,14 @@ class AddCreditsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(addCreditsViewModelProvider);
+    final isCreditsLoading = vm.isLoading == true ||
+        (vm.creditPlansResponse.listCreditPlans == null) ||
+        (vm.creditPlansResponse.listCreditPlans?.isEmpty ?? true);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
         automaticallyImplyLeading: false,
-        // leading: IconButton(
-        //   icon: SvgPicture.asset(ImageConst.arrowBack),
-        //   onPressed: () {
-
-        //   },
-        // ),
-        // title: SvgPicture.asset(ImageConst.addCreditsLogo),
         title: Text(
           LocalizationService.translate('add_credits'),
           semanticsLabel: LocalizationService.translate('add_credits'),
@@ -62,7 +57,7 @@ class AddCreditsPage extends ConsumerWidget {
             height: 10,
           ),
           Text(
-             semanticsLabel: LocalizationService.translate(
+            semanticsLabel: LocalizationService.translate(
               'what_you_can_do_with_credit',
             ),
             LocalizationService.translate('what_you_can_do_with_credit'),
@@ -180,34 +175,10 @@ class AddCreditsPage extends ConsumerWidget {
           const SizedBox(
             height: 10,
           ),
-          if (vm.isPaymentMethodPage == false)
-            const CreditsList()
+          if (isCreditsLoading)
+            const CreditsListShimmer()
           else
-            const PaymentMethodsList(),
-          // if (vm.isPaymentMethodPage == false)
-          //   CustomButtonWithGradient(
-          //     text: vm.selectedIndex == -1 ? 'Buy Credits' :
-          //'Payment Method',
-          //     onPressed: () {
-          //       ref
-          //           .read(addCreditsViewModelProvider.notifier)
-          //           .changePage(isChanged: true);
-          //     },
-          //     useGradient: vm.selectedIndex != -1,
-          //   )
-          // else
-          if (vm.isPaymentMethodPage == true)
-            SlideConfirmButton(
-              confirmedText: 'Continue',
-              initialText: r'$19.99',
-              onConfirm: () {},
-              semanticLable: LocalizationService.translate(
-                'confirm_payment_slider_button',
-              ),
-            ),
-          const SizedBox(
-            height: 25,
-          ),
+            const CreditsList(),
         ],
       ),
     );

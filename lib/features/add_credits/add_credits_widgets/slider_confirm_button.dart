@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
-import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SlideConfirmButton extends ConsumerWidget {
@@ -35,9 +32,7 @@ class SlideConfirmButton extends ConsumerWidget {
         width: maxWidth,
         height: 60,
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Color(0xFF8B5CF6), Color(0xFF9333EA)],
-          ),
+          color: Colors.white.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Stack(
@@ -61,26 +56,43 @@ class SlideConfirmButton extends ConsumerWidget {
               left: state.dragPosition,
               child: GestureDetector(
                 onHorizontalDragUpdate: (details) {
-                  if (details.delta.dx > 0) {
-                    viewModel.updateDrag(details.delta.dx, maxDrag);
+                  if (state.paymentMethodId != null) {
+                    if (details.delta.dx > 0.88) {
+                      viewModel.updateDrag(details.delta.dx, maxDrag);
+                    }
+                  } else {
+                    // ScaffoldMessenger.of(context).showSnackBar(
+                    //   SnackBar(
+                    //     behavior: SnackBarBehavior.floating,
+                    //     content: Text(
+                    //       'Please select the payment method',
+                    //       style: size16W600(
+                    //         textColor: Colors.white,
+                    //       ),
+                    //     ),
+                    //     backgroundColor: ColorConst.fontAppColor,
+                    //   ),
+                    // );
                   }
                 },
                 onHorizontalDragEnd: (details) {
-                  viewModel.confirmDrag(maxDrag, onConfirm);
-                  context.go(RoutePath.paymentSuccess);
+                  viewModel.confirmDrag(maxDrag, onConfirm, context);
                 },
                 child: Container(
                   width: sliderSize,
                   height: sliderSize,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    // color: Colors.white,
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF8B5CF6), Color(0xFF9333EA)],
+                    ),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
                     state.isConfirmed
                         ? Icons.check_circle_outline_rounded
                         : Icons.arrow_circle_right_outlined,
-                    color: ColorConst.gradientColor2,
+                    color: Colors.white,
                     size: 28,
                   ),
                 ),

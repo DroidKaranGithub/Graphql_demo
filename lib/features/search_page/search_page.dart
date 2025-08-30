@@ -102,13 +102,11 @@ class SearchPage extends ConsumerWidget {
                         viewModel.changePageIndex(0);
                       }
                     },
-                    child: SvgPicture.asset(
-                      semanticsLabel:
-                          LocalizationService.translate('back_arrow'),
-                      ImageConst.arrowBack,
-                      height: 24,
-                      width: 24,
-                    ),
+                    child: Icon(
+            semanticLabel: LocalizationService.translate('back_arrow'),
+            Icons.arrow_back,
+            color: Colors.white,
+          ),
                   ),
                 if (state.isSubmitted && !state.searchFieldFocus)
                   const SizedBox(
