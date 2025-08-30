@@ -19,7 +19,7 @@ class CategoriesListShimmer extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: EdgeInsets.zero,
         itemCount: itemCount,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        separatorBuilder: (_, __) => const SizedBox(width: 4),
         itemBuilder: (context, index) {
           return const _ChipSkeleton();
         },
@@ -33,7 +33,7 @@ class _ChipSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 5),
+      margin: const EdgeInsets.symmetric(horizontal: 3),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
@@ -50,7 +50,7 @@ class _ChipSkeleton extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8),
-        child: Container(width: 76, height: 45, color: Colors.white),
+        child: Container(width: 75, height: 42, color: Colors.white),
       ),
     );
   }
