@@ -1,7 +1,8 @@
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
-import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart'
+    as cat;
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -80,21 +81,23 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
   Future<void> init() async {
     // Add a small delay to ensure token is fully available
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-
-    await getCategories();
-    await geetInfluencers();
-  }
-
-  Future<void> getCategories() async {
     state = state.copyWith(
       isCategoryListLoading: true,
     );
+    await Future<void>.delayed(const Duration(milliseconds: 800), () async {
+      await Future.any([
+        getCategories(),
+        geetInfluencers(),
+      ]);
+    });
+  }
+
+  Future<void> getCategories() async {
     try {
       final response = await _graphQLService.getCategoryList();
 
       // Add a dummy "ALL" category at the beginning
-      const allCategory = Category(
+      const allCategory = cat.Category(
         id: '0',
         name: 'ALL',
         description: 'All categories',
@@ -129,7 +132,9 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         'Viewmodel fetching inluencers list: $response',
       );
       final getInfluencersAllListResponse =
-          GetInfluencersAllListResponse.fromJson(response);
+          GetInfluencersAllListResponse.fromJson(
+        response,
+      );
       AppLogger.info(
         'Viewmodel fetching inluencers list: $getInfluencersAllListResponse',
       );

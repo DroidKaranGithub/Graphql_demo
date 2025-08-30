@@ -1,20 +1,28 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_state.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:video_compress/video_compress.dart';
 import 'package:video_player/video_player.dart';
+import 'package:video_thumbnail/video_thumbnail.dart' as vt;
 
 class CreatorsOnboardingViewmodel
     extends StateNotifier<CreatorsOnboardingState> {
   CreatorsOnboardingViewmodel(this._graphQLService)
-      : super(const CreatorsOnboardingState());
+      : super(const CreatorsOnboardingState()) {
+    _init();
+  }
   final ImagePicker picker = ImagePicker();
   // 🧠 Controllers & FocusNodes for each TextField
   final controller1 = TextEditingController();
@@ -23,12 +31,14 @@ class CreatorsOnboardingViewmodel
   final controller4 = TextEditingController();
   final controller5 = TextEditingController();
   final chatController = TextEditingController();
+  final subscriberController = TextEditingController();
 
   final focusNode1 = FocusNode();
   final focusNode2 = FocusNode();
   final focusNode3 = FocusNode();
   final focusNode4 = FocusNode();
   final focusNode5 = FocusNode();
+  final subscriberFocusNode = FocusNode();
 
   final GraphQLService _graphQLService;
 
@@ -39,37 +49,36 @@ class CreatorsOnboardingViewmodel
   CameraController? controller;
   bool isCameraInitialized = false;
   late VideoPlayerController videoPlayerController;
+  void _init() {
+    initVideoPlayer();
+  }
 
-  void disposeFields() {
-    controller1.dispose();
-    controller2.dispose();
-    controller3.dispose();
-    controller4.dispose();
-    controller5.dispose();
-    chatController.dispose();
+  void selectFileClick() {
+    state = state.copyWith(isFileSelectClick: !state.isFileSelectClick);
+  }
 
-    focusNode1.dispose();
-    focusNode2.dispose();
-    focusNode3.dispose();
-    focusNode4.dispose();
-    focusNode5.dispose();
+  // Step 1
+  Future<void> initVideoPlayer() async {
+    videoPlayerController =
+        VideoPlayerController.asset(ImageConst.videoCallDemo);
+    await videoPlayerController.initialize();
+    await videoPlayerController.setLooping(true);
 
-    // Clean up camera controller
-    if (controller != null) {
-      controller!.dispose();
+    state = state.copyWith(isVideoInitialized: true);
+  }
+
+  Future<void> startVideo() async {
+    if (videoPlayerController.value.isPlaying) {
+      await videoPlayerController.pause();
+    } else {
+      await videoPlayerController.play();
     }
+    state = state.copyWith(isPlaying: videoPlayerController.value.isPlaying);
+  }
 
-    // Secure cleanup of video files
-    if (state.videoFile != null) {
-      SecureFileHandler.secureDelete(state.videoFile!).catchError((Object e) {
-        AppLogger.error('Error cleaning up video file', 'VIDEO', e);
-      });
-    }
-
-    // Clean up old temp files
-    SecureFileHandler.cleanupOldTempFiles().catchError((Object e) {
-      AppLogger.error('Error cleaning up old temp files', 'VIDEO', e);
-    });
+  Future<void> stopVideo() async {
+    await videoPlayerController.pause();
+    state = state.copyWith(isPlaying: videoPlayerController.value.isPlaying);
   }
 
   Future<void> pickPhotoId() async {
@@ -230,7 +239,6 @@ class CreatorsOnboardingViewmodel
         videoFile: File(file.path),
         videoPlayerController: videoPlayerController,
       );
-
       AppLogger.debug('Video recorded and validated successfully', 'VIDEO');
     } catch (e) {
       AppLogger.error('Stop recording error', 'VIDEO', e);
@@ -248,9 +256,9 @@ class CreatorsOnboardingViewmodel
         await videoPlayerController.pause();
       }
 
-      if (videoPlayerController.value.isInitialized) {
-        await videoPlayerController.dispose();
-      }
+      // if (videoPlayerController.value.isInitialized) {
+      //   await videoPlayerController.dispose();
+      // }
     } catch (e) {
       AppLogger.error('Error stopping video playback', 'VIDEO', e);
     }
@@ -291,25 +299,445 @@ class CreatorsOnboardingViewmodel
     state = state.copyWith(chatMessages: updatedList);
   }
 
-  Future<Map<String, dynamic>> uploadVideo() async {
-    if (state.videoFile == null) {
-      throw Exception('No video file to upload');
-    }
-
-    final videoFile = state.videoFile!;
-    final fileName = videoFile.path.split('/').last;
-
-    // Securely upload the video file
-    final response = await _graphQLService.uploadConsentVideo(
-      '56005857-827f-404c-abcf-df3d244e228d',
-      videoFile.path,
+  Future<File?> compressVideo(File file) async {
+    final info = await VideoCompress.compressVideo(
+      file.path,
+      quality:
+          VideoQuality.MediumQuality, // Or try LowQuality if still too large
     );
+    return info?.file;
+  }
 
-    if (response['success'] != true) {
-      throw Exception('Video upload failed: ${response['message']}');
+  Future<Map<String, dynamic>> uploadVideo() async {
+    state = state.copyWith(isLoading: true);
+    try {
+      if (state.videoFile == null) throw Exception('No video file to upload');
+
+      final originalVideo = state.videoFile!;
+
+      // ---- VIDEO COMPRESSION ----
+      AppLogger.info('Compressing video...');
+      final compressedVideo = await compressVideo(originalVideo);
+      if (compressedVideo == null) {
+        throw Exception('Video compression failed.');
+      }
+
+      // Check compressed file size
+      final fileSizeMB = compressedVideo.lengthSync() / (1024 * 1024);
+      AppLogger.info(
+        'Compressed video size: ${fileSizeMB.toStringAsFixed(2)} MB',
+      );
+
+      if (fileSizeMB > 8) {
+        throw Exception(
+          '''
+Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Please choose a shorter video.''',
+        );
+      }
+
+      final response = await _graphQLService.uploadConsentVideo(
+        '8d9a3b17-43d7-4f62-9f6f-b1c19b460fd1',
+        compressedVideo.path,
+      );
+
+      if (response['success'] != true) {
+        throw Exception('Video upload failed: ${response['message']}');
+      } else {
+        await stopPalying();
+        nextSubStep(2);
+        AppLogger.debug('Video uploaded successfully', 'VIDEO');
+      }
+      return response;
+    } catch (e) {
+      // Error handling code (as you wrote)
+      final errorMessage = e.toString();
+      AppLogger.error(errorMessage, 'VIDEO', e);
+      return {'error': errorMessage};
+    } finally {
+      nextSubStep(2);
+      state = state.copyWith(
+        isRecording: false,
+        isRecordingStop: false,
+        isLoading: false,
+      );
+      await VideoCompress.cancelCompression(); // Clean up background tasks
+    }
+  }
+
+  Future<Map<String, dynamic>> uploadPhotoIds(
+    String influencerId,
+    File govtIdFile,
+    File selfieWithGovtIdFile,
+  ) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      // Check if both files are provided
+
+      // Call upload function in your GraphQL service
+      final response = await _graphQLService.uploadPhotoIds(
+        influencerId,
+        govtIdFile.path,
+        selfieWithGovtIdFile.path,
+      );
+
+      if (response['success'] != true) {
+        throw Exception('Photo ID upload failed: ${response['message']}');
+      } else {
+        AppLogger.debug('Photo IDs uploaded successfully', 'PHOTO_IDS');
+      }
+      return response;
+    } catch (e) {
+      final errorMessage = e.toString();
+      AppLogger.error(errorMessage, 'PHOTO_IDS', e);
+      return {'error': errorMessage};
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
+
+  void disposeFields() {
+    controller1.dispose();
+    controller2.dispose();
+    controller3.dispose();
+    controller4.dispose();
+    controller5.dispose();
+    chatController.dispose();
+
+    focusNode1.dispose();
+    focusNode2.dispose();
+    focusNode3.dispose();
+    focusNode4.dispose();
+    focusNode5.dispose();
+
+    // Clean up camera controller
+    if (controller != null) {
+      controller!.dispose();
     }
 
-    return response;
+    // Secure cleanup of video files
+    if (state.videoFile != null) {
+      SecureFileHandler.secureDelete(state.videoFile!).catchError((Object e) {
+        AppLogger.error('Error cleaning up video file', 'VIDEO', e);
+      });
+    }
+
+    // Clean up old temp files
+    SecureFileHandler.cleanupOldTempFiles().catchError((Object e) {
+      AppLogger.error('Error cleaning up old temp files', 'VIDEO', e);
+    });
+  }
+
+  Future<StepThreeUploadPersonalityQuestionnaire>
+      submitPersonalityQuestionnaireStep3() async {
+    final answers = <String>[
+      controller1.text.trim(),
+      controller2.text.trim(),
+      controller3.text.trim(),
+      controller4.text.trim(),
+      controller5.text.trim(),
+    ];
+
+    final firstEmpty = answers.indexWhere((e) => e.isEmpty);
+    if (firstEmpty != -1) {
+      throw Exception('Please answer all questions before continuing.');
+    }
+
+    try {
+      AppLogger.info('Submitting Step 3 questionnaire…', 'STEP3');
+
+      final result = await _graphQLService.uploadPersonalityQuestionnaire(
+        answers: answers,
+      );
+
+      final payload = result.data.stepThreeUploadPersonalityQuestionnaire;
+
+      if (payload.success) {
+        AppLogger.info(
+          'Step 3 submitted: ${payload.message} (code: ${payload.statusCode})',
+          'STEP3',
+        );
+
+        markStepAsCompleted(3);
+        goToMainStep(0);
+        previousSubStep(0);
+        return payload;
+      } else {
+        throw Exception(payload.message);
+      }
+    } catch (e) {
+      AppLogger.error(
+        'Step 3 submit failed',
+        'STEP3',
+        e,
+      );
+      rethrow;
+    }
+  }
+
+  Future<void> submitStepTwoAndGoNext() async {
+    final displayName = controller1.text.trim();
+    final bio = controller2.text.trim();
+
+    if (displayName.isEmpty) {
+      throw Exception('Display name is required.');
+    }
+
+    final input = <String, dynamic>{
+      'displayName': displayName,
+      if (bio.isNotEmpty) 'bio': bio,
+    };
+
+    state = state.copyWith(isLoading: true);
+
+    try {
+      final res = await _graphQLService.stepTwoUpdateInfluencerProfile(
+        input: input,
+        displayImage: state.photoId,
+      );
+
+      if (!res.success) {
+        throw Exception(res.message);
+      }
+
+      final completed = List<int>.from(state.completedSteps);
+      if (!completed.contains(2)) completed.add(2);
+
+      state = state.copyWith(
+        completedSteps: completed,
+        progress: 1,
+      );
+
+      nextSubStep(2);
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
+
+  Future<void> pickVideos() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.video,
+        allowMultiple: true,
+      );
+
+      if (result == null) {
+        return;
+      }
+
+      final picked = <SelectedVideo>[];
+      for (final f in result.files) {
+        Uint8List? thumb;
+        if (f.path != null) {
+          try {
+            thumb = await vt.VideoThumbnail.thumbnailData(
+              video: f.path!,
+              imageFormat: vt.ImageFormat.JPEG,
+              maxHeight: 160,
+              quality: 60,
+            );
+          } catch (e) {
+            AppLogger.debug('Thumb gen failed: $e', 'VIDEO');
+          }
+        }
+        picked.add(SelectedVideo(file: f, thumb: thumb));
+      }
+
+      state = state.copyWith(
+        isFileSelectClick: true,
+        videos: [...state.videos, ...picked],
+      );
+    } catch (e) {
+      AppLogger.error('pickVideos error', 'VIDEO', e);
+    }
+  }
+
+  static const int _kMaxBytes = 10 * 1000 * 1000;
+
+  Future<Map<String, dynamic>> uploadStepTwoVideos() async {
+    final selected = state.videos.where((v) => v.file.path != null).toList();
+    if (selected.isEmpty) throw Exception('Please select at least one video.');
+
+    state = state.copyWith(isLoading: true);
+    try {
+      final files = <File>[];
+      for (final v in selected) {
+        final f = File(v.file.path!);
+       if (!f.existsSync()) {
+          continue;
+        }
+
+        final ready = await _compressToUnderLimit(f);
+
+        final bytes = await ready.length();
+        if (bytes >= _kMaxBytes) {
+          throw Exception(
+              '“${v.file.name}” is $bytes bytes and exceeds the 100 MB limit. '
+              'Please choose a smaller video.');
+        }
+        files.add(ready);
+      }
+
+      if (files.isEmpty) throw Exception('No valid files to upload.');
+      final resp =
+          await _graphQLService.stepTwoUploadAvatarVideos(files: files);
+
+      state = state.copyWith(
+        isLoading: false,
+        isFileSelectClick: false,
+        videos: const [],
+      );
+      nextSubStep(4);
+
+      return resp;
+    } catch (e) {
+      state = state.copyWith(isLoading: false);
+      rethrow;
+    } finally {}
+  }
+
+  Future<File> _compressToUnderLimit(File file) async {
+    if (await file.length() < _kMaxBytes) return file;
+
+    const ladder = <VideoQuality>[
+      VideoQuality.Res640x480Quality,
+      VideoQuality.LowQuality,
+      VideoQuality.MediumQuality,
+    ];
+
+    var current = file;
+    for (final q in ladder) {
+      final info = await VideoCompress.compressVideo(
+        current.path,
+        quality: q,
+      );
+      if (info == null || info.file == null) continue;
+
+      final out = info.file!;
+      final len = await out.length();
+      AppLogger.debug('Compressed with $q → $len bytes', 'VIDEO');
+
+      if (len < _kMaxBytes) {
+        return out;
+      }
+      if (len < await current.length()) {
+        current = out;
+      }
+    }
+
+    return current;
+  }
+
+  void removePickedVideoAt(int index) {
+    final list = [...state.videos];
+    if (index < 0 || index >= list.length) return;
+    list.removeAt(index);
+    state = state.copyWith(
+      videos: list,
+      isFileSelectClick: list.isNotEmpty,
+    );
+  }
+
+  void clearPickedVideos() {
+    state = state.copyWith(videos: const [], isFileSelectClick: false);
+  }
+
+  Future<Map<String, dynamic>> createSubscriptionPlan() async {
+    final rawText = subscriberController.text.trim();
+    if (rawText.isEmpty) {
+      throw Exception('Please enter a subscription price.');
+    }
+
+    double? parseAmount(String s) {
+      final cleaned = s.replaceAll(RegExp(r'[^0-9\.\-]'), '');
+      return double.tryParse(cleaned);
+    }
+
+    final amount = parseAmount(rawText);
+    if (amount == null) {
+      throw Exception('Please enter a valid numeric price.');
+    }
+    if (amount <= 0) {
+      throw Exception('Price must be greater than zero.');
+    }
+
+    state = state.copyWith(isLoading: true);
+    try {
+      final result = await _graphQLService.createInfluencerSubscriptionPlanRaw(
+        planAmount: amount,
+      );
+
+      final success = result['success'] == true;
+      if (!success) {
+        throw Exception(
+          result['message']?.toString() ?? 'Failed to create plan.',
+        );
+      }
+
+      return result;
+    } catch (e) {
+      AppLogger.error('createSubscriptionPlan error', 'SUB_PLAN', e);
+      rethrow;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
+
+  Future<void> fetchOnboardingProgress({required String userId}) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      final resp = await _graphQLService.getOnboardingProgress(userId: userId);
+      final payload = resp.getOnboardingProgress;
+
+      if (payload == null) {
+        throw Exception('Empty payload.');
+      }
+      if (payload.success != true) {
+        throw Exception(
+          payload.message ?? 'Failed to get onboarding progress.',
+        );
+      }
+
+      final completed = payload.progress?.completedSteps ?? <int>[];
+
+      state = state.copyWith(
+        completedSteps: completed,
+      );
+    } catch (e) {
+      AppLogger.error('fetchOnboardingProgress error', 'ONBOARD', e);
+      rethrow;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
+
+  Future<Map<String, dynamic>> submitIntroductoryInterviewStep4({
+    required String chatId,
+  }) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      AppLogger.info('Submitting Step 4 (chatId=$chatId)…', 'STEP4');
+
+      final result = await _graphQLService.stepFourUploadIntroductoryInterview(
+        chatId: chatId,
+      );
+
+      final success = result['success'] == true;
+      final message = result['message']?.toString() ?? '';
+
+      if (!success) {
+        throw Exception(message.isEmpty ? 'Step 4 failed' : message);
+      }
+
+      markStepAsCompleted(4);
+
+      AppLogger.info('Step 4 submitted successfully: $message', 'STEP4');
+      return result;
+    } catch (e) {
+      AppLogger.error('submitIntroductoryInterviewStep4 error', 'STEP4', e);
+      rethrow;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
   }
 }
 
@@ -321,3 +749,9 @@ final creatorsOnboardingViewmodelProvider =
   ref.onDispose(vm.disposeFields);
   return vm;
 });
+
+class SelectedVideo {
+  SelectedVideo({required this.file, this.thumb});
+  final PlatformFile file;
+  final Uint8List? thumb;
+}

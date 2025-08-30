@@ -1,12 +1,17 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/credit_purchase/credit_purchase.dart';
+import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
+import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
+import 'package:flutter_avatar_connex/models/step_two_update_influencer_profile/step_two_update_influencer_profile.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:http/http.dart' as http; // << use http.MultipartFile
-import 'package:http_parser/http_parser.dart'; // MediaType
+import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p; // basename
 
 class GraphQLService {
@@ -90,6 +95,7 @@ class GraphQLService {
       AppLogger.info('RESPONSE: $response');
       AppLogger.info('RESPONSE: ${response.statusCode}');
       if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info('RESPONSE DATA: $response');
         return response.data ?? {};
       } else {
         throw Exception('No all influencer data received');
@@ -239,23 +245,709 @@ class GraphQLService {
 
   Future<Map<String, dynamic>> uploadConsentVideo(
     String influencerId,
-    String videoFile,
+    String videoFilePath,
   ) async {
     try {
       final token = await _tokenStorage.getAccessToken();
-      final file = await http.MultipartFile.fromPath(
-        'file', // field name is ignored by GraphQL; can be any
-        videoFile,
-        contentType: MediaType('video', _inferSubtype(videoFile)),
-        filename: p.basename(videoFile),
-      );
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
+      final formData = FormData.fromMap({
+        'operations': jsonEncode({
           'query': GraphQlQueries.stepOneUploadConsentVideoFetch,
           'variables': {
             'influencerId': influencerId,
-            'file': videoFile,
+            'file': null,
+          },
+        }),
+        'map': jsonEncode({
+          '0': ['variables.file'],
+        }),
+        '0': await MultipartFile.fromFile(
+          videoFilePath,
+          filename: videoFilePath.split('/').last,
+        ),
+      });
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: formData,
+        options: Options(
+          headers: {
+            // 'Authorization': 'Bearer $token',
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'multipart/form-data',
+          },
+        ),
+      );
+
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!['data'] as Map<String, dynamic>;
+      } else {
+        throw Exception('No Credits List Plans data received');
+      }
+    } catch (e) {
+      // Error handling as before
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> uploadPhotoIds(
+    String influencerId,
+    String govtIdPath,
+    String selfieWithGovtIdPath,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      final formData = FormData.fromMap({
+        'operations': jsonEncode({
+          'query': GraphQlQueries.stepOneUploadPhotoIdsFetch,
+          'variables': {
+            'influencerId': influencerId,
+            'govtId': null,
+            'selfieWithGovtId': null,
+          },
+        }),
+        'map': jsonEncode({
+          '0': ['variables.govtId'],
+          '1': ['variables.selfieWithGovtId'],
+        }),
+        '0': await MultipartFile.fromFile(
+          govtIdPath,
+          filename: govtIdPath.split('/').last,
+        ),
+        '1': await MultipartFile.fromFile(
+          selfieWithGovtIdPath,
+          filename: selfieWithGovtIdPath.split('/').last,
+        ),
+      });
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '', // Your endpoint here
+        data: formData,
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'multipart/form-data',
+          },
+        ),
+      );
+
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!['data'] as Map<String, dynamic>;
+      } else {
+        throw Exception('No data received');
+      }
+    } catch (e) {
+      throw Exception('Exception caught: $e');
+    }
+  }
+
+  Future<Map<String, dynamic>> getInitiateAddPaymentMethod() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getInitiateAddPaymentMethod:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning('No token available for getAllInfluencersList');
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.initiateAddPaymentMethodFetch,
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info('RESPONSE DATA: $response');
+        return response.data ?? {};
+      } else {
+        throw Exception('No all InitiateAddPaymentMethod data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> getListPaymentMethods() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getListPaymentMethods:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning('No token available for getListPaymentMethods');
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.listPaymentMethodFetch,
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data ?? {};
+      } else {
+        throw Exception('No all getListPaymentMethods data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> getInfluencerSubscriptionPlans(
+    String influencerId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getInfluencerSubscriptionPlans:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for getInfluencerSubscriptionPlans',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.influencerSubscriptionPlansFetch,
+          'variables': {'influencerId': influencerId},
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!;
+      } else {
+        throw Exception('No all getInfluencerSubscriptionPlans data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<StepThreePersonalityQuestionnaire> uploadPersonalityQuestionnaire({
+    required List<String> answers,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final payload = <String, dynamic>{
+        'query': GraphQlQueries.stepThreeUploadPersonalityQuestionnaireFetch,
+        'variables': <String, dynamic>{
+          'input': <String, dynamic>{
+            'answers': answers,
+          },
+        },
+      };
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: payload,
+        options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      AppLogger.info('Step3 RESPONSE status: ${response.statusCode}');
+      AppLogger.info('Step3 RESPONSE data: ${response.data}');
+
+      final root = response.data;
+
+      if (root?['errors'] != null) {
+        throw Exception('GraphQL errors: ${root?['errors']}');
+      }
+
+      if (root != null && root['data'] != null) {
+        return StepThreePersonalityQuestionnaire.fromJson(root);
+      }
+
+      throw Exception(
+        'Empty GraphQL response for stepThreeUploadPersonalityQuestionnaire',
+      );
+    } on DioException catch (e) {
+      AppLogger.error(
+        '''
+DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('uploadPersonalityQuestionnaire error: $e');
+      rethrow;
+    }
+  }
+
+  Future<StepTwoUpdateInfluencerProfile> stepTwoUpdateInfluencerProfile({
+    required Map<String, dynamic> input,
+    File? displayImage,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      if (displayImage == null) {
+        final payload = <String, dynamic>{
+          'query': GraphQlQueries.stepTwoUpdateInfluencerProfileFetch,
+          'variables': <String, dynamic>{
+            'displayImage': null,
+            'input': input,
+          },
+        };
+
+        final response = await _dio.post<Map<String, dynamic>>(
+          '',
+          data: payload,
+          options: Options(
+            headers: {
+              'Content-Type': 'application/json',
+              if (token != null) 'Authorization': 'Bearer $token',
+            },
+          ),
+        );
+
+        final root = response.data;
+        if (root?['errors'] != null) {
+          throw Exception('GraphQL errors: ${root?['errors']}');
+        }
+        if (root != null && root['data'] != null) {
+          return StepTwoUpdateInfluencerProfile.fromGraphql(root);
+        }
+        throw Exception(
+          'Empty GraphQL response for stepTwoUpdateInfluencerProfile',
+        );
+      }
+
+      final fileName = displayImage.path.split(Platform.pathSeparator).last;
+
+      final operations = {
+        'query': GraphQlQueries.stepTwoUpdateInfluencerProfileFetch,
+        'variables': {
+          'displayImage': null,
+          'input': input,
+        },
+      };
+
+      final fileMap = {
+        '0': ['variables.displayImage'],
+      };
+
+      final form = FormData.fromMap({
+        'operations': jsonEncode(operations),
+        'map': jsonEncode(fileMap),
+        '0': await MultipartFile.fromFile(
+          displayImage.path,
+          filename: fileName,
+        ),
+      });
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: form,
+        options: Options(
+          headers: {
+            'Content-Type': 'multipart/form-data',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      final root = response.data;
+      if (root?['errors'] != null) {
+        throw Exception('GraphQL errors: ${root?['errors']}');
+      }
+      if (root != null && root['data'] != null) {
+        return StepTwoUpdateInfluencerProfile.fromGraphql(root);
+      }
+      throw Exception(
+        'Empty GraphQL response for stepTwoUpdateInfluencerProfile',
+      );
+    } on DioException {
+      rethrow;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> stepTwoUploadAvatarVideos({
+    required List<File> files,
+  }) async {
+    try {
+      if (files.isEmpty) {
+        return {
+          'fileUrl': <String>[],
+          'message': 'No files provided',
+          'success': false,
+        };
+      }
+
+      for (final f in files) {
+        final bytes = await f.length();
+        if (bytes >= 100000000) {
+          throw Exception(
+            'File "${p.basename(f.path)}" exceeds 100000000 bytes ($bytes).',
+          );
+        }
+      }
+
+      final token = await _tokenStorage.getAccessToken();
+
+      final operations = {
+        'query': GraphQlQueries.stepTwoUploadAvatarVideosFetch,
+        'variables': {
+          'files': List.filled(files.length, null),
+        },
+      };
+
+      final fileMap = <String, List<String>>{};
+      for (var i = 0; i < files.length; i++) {
+        fileMap['$i'] = ['variables.files.$i'];
+      }
+
+      final formFields = <String, dynamic>{
+        'operations': jsonEncode(operations),
+        'map': jsonEncode(fileMap),
+      };
+
+      for (var i = 0; i < files.length; i++) {
+        final f = files[i];
+        formFields['$i'] = await MultipartFile.fromFile(
+          f.path,
+          filename: p.basename(f.path),
+          contentType: MediaType('video', _inferSubtype(f.path)),
+        );
+      }
+
+      final form = FormData.fromMap(formFields);
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: form,
+        options: Options(
+          headers: {
+            'Content-Type': 'multipart/form-data',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      final root = response.data;
+      if (root?['errors'] != null) {
+        throw Exception('GraphQL errors: ${root?['errors']}');
+      }
+
+      final data = root?['data'] as Map<String, dynamic>?;
+      if (data == null) {
+        throw Exception('Empty GraphQL response for stepTwoUploadAvatarVideos');
+      }
+
+      return data['stepTwoUploadAvatarVideos'] as Map<String, dynamic>;
+    } on DioException catch (e) {
+      AppLogger.error(
+        '''
+DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('stepTwoUploadAvatarVideos error: $e');
+      rethrow;
+    }
+  }
+
+// subscription Plan
+
+  Future<Map<String, dynamic>> createInfluencerSubscriptionPlanRaw({
+    required double planAmount,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final payload = <String, dynamic>{
+        'query': GraphQlQueries.createInfluencerSubscriptionPlanFetch,
+        'variables': <String, dynamic>{
+          'input': <String, dynamic>{
+            'active': true,
+            'planAmount': planAmount,
+            'planCurrency': 'USD',
+            'planFrequency': 'monthly',
+            'subscriptionPlanId': 2,
+          },
+        },
+      };
+
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: payload,
+        options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      AppLogger.info(
+        'createInfluencerSubscriptionPlanRaw status: ${response.statusCode}',
+      );
+      AppLogger.info(
+        'createInfluencerSubscriptionPlanRaw data: ${response.data}',
+      );
+
+      final root = response.data;
+
+      if (root?['errors'] != null) {
+        throw Exception('GraphQL errors: ${root?['errors']}');
+      }
+
+      final data = root?['data'] as Map<String, dynamic>?;
+      if (data == null) {
+        throw Exception(
+          'Empty GraphQL response for createInfluencerSubscriptionPlan',
+        );
+      }
+
+      const field = GraphQlQueries.createInfluencerSubscriptionPlanField;
+      final result = data[field] as Map<String, dynamic>?;
+
+      if (result == null) {
+        throw Exception('Missing "$field" in GraphQL response');
+      }
+
+      return result;
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (createInfluencerSubscriptionPlanRaw): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('createInfluencerSubscriptionPlanRaw error: $e');
+      rethrow;
+    }
+  }
+
+  // In GraphQLService
+
+  Future<GetOnboardingProgressResponse> getOnboardingProgress({
+    required String userId,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final payload = <String, dynamic>{
+        'query': GraphQlQueries.getOnboardingProgressFetch,
+        'variables': <String, dynamic>{'userId': userId},
+      };
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: payload,
+        options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      AppLogger.info('getOnboardingProgress status: ${response.statusCode}');
+      AppLogger.info('getOnboardingProgress data: ${response.data}');
+
+      final root = response.data;
+
+      if (root?['errors'] != null) {
+        throw Exception('GraphQL errors: ${root?['errors']}');
+      }
+      final data = root?['data'] as Map<String, dynamic>?;
+      if (data == null) {
+        throw Exception('Empty GraphQL response for getOnboardingProgress');
+      }
+
+      return GetOnboardingProgressResponse.fromJson(data);
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (getOnboardingProgress): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('getOnboardingProgress error: $e');
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> stepFourUploadIntroductoryInterview({
+    required String chatId,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final payload = <String, dynamic>{
+        'query': GraphQlQueries.stepFourUploadIntroductoryInterviewFetch,
+        'variables': <String, dynamic>{
+          'input': <String, dynamic>{'chatId': chatId},
+        },
+      };
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: payload,
+        options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      AppLogger.info('Step4 RESPONSE status: ${response.statusCode}');
+      AppLogger.info('Step4 RESPONSE data: ${response.data}');
+
+      final root = response.data;
+
+      if (root?['errors'] != null) {
+        throw Exception('GraphQL errors: ${root?['errors']}');
+      }
+
+      final data = root?['data'] as Map<String, dynamic>?;
+      if (data == null) {
+        throw Exception(
+          'Empty GraphQL response for stepFourUploadIntroductoryInterview',
+        );
+      }
+
+      const field = GraphQlQueries.stepFourUploadIntroductoryInterviewField;
+      final result = data[field] as Map<String, dynamic>?;
+
+      if (result == null) {
+        throw Exception('Missing "$field" in GraphQL response');
+      }
+
+      return result;
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (stepFourUploadIntroductoryInterview): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('stepFourUploadIntroductoryInterview error: $e');
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> fetchDefaultPaymentMethod() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'fetchDefaultPaymentMethod:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for fetchDefaultPaymentMethod',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.getDefaultPaymentMethodFetch,
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!;
+      } else {
+        throw Exception('No all fetchDefaultPaymentMethod data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> createSubscriptionApiCall(
+    String influencerSubPlanId,
+    String paymentMethodId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'fetchDefaultPaymentMethod:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for fetchDefaultPaymentMethod',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.createSubscriptionFetch,
+          'variables': <String, dynamic>{
+            'input': <String, dynamic>{
+              'influencerSubPlanId': influencerSubPlanId,
+              'paymentMethodId': paymentMethodId,
+              'autoRenew': false,
+            },
           },
         },
         options: Options(
@@ -267,11 +959,71 @@ class GraphQLService {
       );
       AppLogger.info('RESPONSE: $response');
       AppLogger.info('RESPONSE: ${response.statusCode}');
-
       if (response.data != null && response.data!['data'] != null) {
-        return response.data!['data'] as Map<String, dynamic>;
+        return response.data!;
       } else {
-        throw Exception('No Credits List Plans data received');
+        throw Exception('No all fetchDefaultPaymentMethod data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<CreditPurchaseResponse> createPurchaseApiCall(
+    String paymentMethodId,
+    String creditPlanId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'createPurchaseApiCall:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for createPurchaseApiCall',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.creditPurchaseFetch,
+          'variables': <String, dynamic>{
+            'input': <String, dynamic>{
+              'creditPlanId': creditPlanId,
+              'paymentMethodId': paymentMethodId,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info(
+          'RESPONSE DATAAA: ${response.data!['data']}',
+        );
+        final creditPurchaseResponse = CreditPurchaseResponse.fromJson(
+          response.data!,
+        );
+        AppLogger.info(
+          'RESPONSE CreditPurchaseResponse: $creditPurchaseResponse',
+        );
+        return creditPurchaseResponse;
+      } else {
+        throw Exception('No all createPurchaseApiCall data received');
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
@@ -300,5 +1052,10 @@ final graphqlServiceProvider = Provider<GraphQLService>((ref) {
   final notificationDio = ref.watch(graphqlNotificationDioProvider);
   final financeDio = ref.watch(graphqlFinanceDioProvider);
   final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
-  return GraphQLService(userDio, notificationDio, financeDio, tokenStorage);
+  return GraphQLService(
+    userDio,
+    notificationDio,
+    financeDio,
+    tokenStorage,
+  );
 });

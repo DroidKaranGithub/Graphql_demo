@@ -15,9 +15,10 @@ class CategoriesList extends ConsumerWidget {
     final vm = ref.watch(explorePageViewModelProvider);
 
     return ListView.builder(
+      padding: EdgeInsets.zero,
       clipBehavior: Clip.none,
       scrollDirection: Axis.horizontal,
-      itemCount: vm.categoryList?.getCategories?.length ?? 1,
+      itemCount: vm.categoryList?.getCategories?.length ?? 0,
       itemBuilder: (context, index) {
         final listData = vm.categoryList?.getCategories?[index];
         return Semantics(

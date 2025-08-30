@@ -1,4 +1,6 @@
 import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
+import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
+import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
 
 class AddCreditsState {
   const AddCreditsState({
@@ -10,6 +12,10 @@ class AddCreditsState {
     this.isLoading = false,
     this.creditPlansResponse =
         const ListCreditPlansResponse(listCreditPlans: []),
+    this.initiateAddPaymentMethodResponse,
+    this.listPaymentMethodsResponse,
+    this.creditPlan,
+    this.paymentMethodId,
   });
 
   final int selectedIndex;
@@ -19,6 +25,10 @@ class AddCreditsState {
   final int selectedPaymentCardIndex;
   final ListCreditPlansResponse creditPlansResponse;
   final bool isLoading;
+  final InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse;
+  final ListPaymentMethodsResponse? listPaymentMethodsResponse;
+  final CreditPlan? creditPlan;
+  final String? paymentMethodId;
 
   AddCreditsState copyWith({
     int? selectedIndex,
@@ -28,6 +38,10 @@ class AddCreditsState {
     int? selectedPaymentCardIndex,
     ListCreditPlansResponse? creditPlansResponse,
     bool? isLoading,
+    InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse,
+    ListPaymentMethodsResponse? listPaymentMethodsResponse,
+    CreditPlan? creditPlan,
+    String? paymentMethodId,
   }) {
     return AddCreditsState(
       selectedIndex: selectedIndex ?? this.selectedIndex,
@@ -38,6 +52,12 @@ class AddCreditsState {
           selectedPaymentCardIndex ?? this.selectedPaymentCardIndex,
       creditPlansResponse: creditPlansResponse ?? this.creditPlansResponse,
       isLoading: isLoading ?? this.isLoading,
+      initiateAddPaymentMethodResponse: initiateAddPaymentMethodResponse ??
+          this.initiateAddPaymentMethodResponse,
+      listPaymentMethodsResponse:
+          listPaymentMethodsResponse ?? this.listPaymentMethodsResponse,
+      creditPlan: creditPlan ?? this.creditPlan,
+      paymentMethodId: paymentMethodId ?? this.paymentMethodId,
     );
   }
 }

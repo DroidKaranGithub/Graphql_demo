@@ -78,18 +78,6 @@ class TopicsList extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child:
-                    // index == 0
-                    //     ? Center(
-                    //         child: Text(
-                    //           'All',
-                    //           style: size12W900(
-                    //             textColor: Colors.white,
-                    //             lineHeight: 1.33,
-                    //             letterSpacing: 1.2,
-                    //           ),
-                    //         ),
-                    //       )
-                    //     :
                     Row(
                   children: [
                     if (index != 0)

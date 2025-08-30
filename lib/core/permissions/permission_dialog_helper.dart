@@ -124,7 +124,7 @@ class PermissionDialogHelper {
     final shouldShowRationale = await _shouldShowRationale(
       Permission.microphone,
     );
-
+    if (!context.mounted) return false;
     if (shouldShowRationale) {
       final userConsent = await showPermissionRationale(
         context,
@@ -144,6 +144,7 @@ This app needs microphone access to record voice messages and enable voice chat 
     if (result.isGranted) {
       return true;
     } else if (result.isPermanentlyDenied) {
+      if (!context.mounted) return false;
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Microphone Permission Denied',
@@ -156,6 +157,7 @@ This app needs microphone access to record voice messages and enable voice chat 
       }
       return false;
     } else if (result.isError) {
+      if (!context.mounted) return false;
       await showErrorDialog(
         context,
         title: 'Permission Error',
@@ -174,11 +176,12 @@ This app needs microphone access to record voice messages and enable voice chat 
     final shouldShowRationale = await _shouldShowRationale(Permission.camera);
 
     if (shouldShowRationale) {
+      if (!context.mounted) return false;
       final userConsent = await showPermissionRationale(
         context,
         title: 'Camera Permission Required',
-        message:
-            'This app needs camera access to record videos and capture photos for avatar creation.',
+        message: '''
+This app needs camera access to record videos and capture photos for avatar creation.''',
       );
 
       if (!userConsent) return false;
@@ -189,6 +192,7 @@ This app needs microphone access to record voice messages and enable voice chat 
     if (result.isGranted) {
       return true;
     } else if (result.isPermanentlyDenied) {
+      if (!context.mounted) return false;
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Camera Permission Denied',
@@ -201,6 +205,7 @@ This app needs microphone access to record voice messages and enable voice chat 
       }
       return false;
     } else if (result.isError) {
+      if (!context.mounted) return false;
       await showErrorDialog(
         context,
         title: 'Permission Error',
@@ -219,11 +224,12 @@ This app needs microphone access to record voice messages and enable voice chat 
     final shouldShowRationale = await _shouldShowRationale(Permission.photos);
 
     if (shouldShowRationale) {
+      if (!context.mounted) return false;
       final userConsent = await showPermissionRationale(
         context,
         title: 'Photo Library Permission Required',
-        message:
-            'This app needs access to your photo library to select images and videos.',
+        message: '''
+This app needs access to your photo library to select images and videos.''',
       );
 
       if (!userConsent) return false;
@@ -234,6 +240,7 @@ This app needs microphone access to record voice messages and enable voice chat 
     if (result.isGranted) {
       return true;
     } else if (result.isPermanentlyDenied) {
+      if (!context.mounted) return false;
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Photo Library Permission Denied',
@@ -245,6 +252,7 @@ This app needs microphone access to record voice messages and enable voice chat 
       }
       return false;
     } else if (result.isError) {
+      if (!context.mounted) return false;
       await showErrorDialog(
         context,
         title: 'Permission Error',
@@ -267,8 +275,8 @@ This app needs microphone access to record voice messages and enable voice chat 
     final userConsent = await showPermissionRationale(
       context,
       title: 'Permissions Required',
-      message:
-          'This app needs several permissions to provide the full chat experience:\n\n'
+      message: '''
+This app needs several permissions to provide the full chat experience:\n\n'''
           '• Microphone: For voice messages\n'
           '• Camera: For video recording\n'
           '• Photo Library: For sharing media\n'
@@ -291,6 +299,7 @@ This app needs microphone access to record voice messages and enable voice chat 
     // Handle denied permissions
     if (result.hasAnyPermanentlyDenied) {
       final messages = result.deniedPermissionMessages;
+
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Permissions Required',

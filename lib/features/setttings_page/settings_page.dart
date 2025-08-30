@@ -23,11 +23,10 @@ class SettingsPage extends ConsumerWidget {
           onPressed: () {
             context.pop();
           },
-          icon: SvgPicture.asset(
-            semanticsLabel: LocalizationService.translate('back_arrow'),
-            ImageConst.arrowBack,
-            height: 22,
-            width: 22,
+          icon: Icon(
+            semanticLabel: LocalizationService.translate('back_arrow'),
+            Icons.arrow_back,
+            color: Colors.white,
           ),
         ),
         centerTitle: true,

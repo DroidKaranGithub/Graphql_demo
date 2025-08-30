@@ -60,57 +60,70 @@ mutation SubmitAccessibilityFeedback(
   static const String allInfluencersListFetch = '''
 query GetInfluencers(\$categories: [String]) {
   $allinfluencerListFetch(categories: \$categories) {
-    agencyId
-    bio
-    categories {
-      name
-      id
-      icon
-      displayName
-      description
-      cms_category_id
-      base64Icon
-      active
-    }
-    createdAt
-    displayImage
-    displayName
-    firstName
     id
+    userId
+    firstName
+    lastName
+    username
+    phoneNumber
+    displayName
+    profilePicture
+    bio
+    isVerified
+    status
+    agencyId
+    createdAt
+    updatedAt
+    displayImage
+    is_liked
     imageAssets {
+      id
       userId
-      updatedAt
       imageUrl
       imageType
-      id
-      createdAt
       alt
-    }
-    isVerified
-    is_liked
-    lastName
-    phoneNumber
-    profilePicture
-    socialMediaLinks {
+      createdAt
       updatedAt
+    }
+    categories {
+      categoryId
+      createdAt
+      updatedAt
+    }
+    user {
+      id
+      firstName
+      lastName
+      fullName
+      email
+      phoneNumber
+      userType
+      status
+      isEmailVerified
+      isPhoneNumberVerified
+      isTwoFactorEnabled
+      profileImagePath
+      profileImageTimestamp
+      ciamUserId
+      createdAt
+      updatedAt
+    }
+    socialMediaLinks {
+      id
+      influencerId
       platform
       linkOrHandler
-      influencerId
-      id
       createdAt
+      updatedAt
     }
     videoAssets {
+      id
+      userId
       videoUrl
       videoType
-      userId
-      updatedAt
-      id
       createdAt
+      updatedAt
     }
-    username
-    userId
-    updatedAt
-    status
   }
 }''';
 
@@ -137,11 +150,235 @@ query ListCreditPlans {
   static const String stepOneUploadConsentVideoField =
       'stepOneUploadConsentVideo';
   static const String stepOneUploadConsentVideoFetch = '''
-mutation StepOneUploadConsentVideo(\$influencerId: String, \$file: Upload) {
+  mutation StepOneUploadConsentVideo(\$influencerId: String, \$file: Upload) {
   $stepOneUploadConsentVideoField(influencerId: \$influencerId, file: \$file) {
     success
     message
     fileUrl
+  }
+}''';
+
+  static const String stepOneUploadPhotoIdsField = 'stepOneUploadPhotoIds';
+  static const String stepOneUploadPhotoIdsFetch = '''
+mutation StepOneUploadPhotoIds(\$influencerId: String, \$govtId: Upload, \$selfieWithGovtId: Upload) {
+  $stepOneUploadPhotoIdsField(influencerId: \$influencerId, govtId: \$govtId, selfieWithGovtId: \$selfieWithGovtId) {
+    success
+    message
+  }
+  }''';
+
+  static const String initiateAddPaymentMethodField =
+      'initiateAddPaymentMethod';
+  static const String initiateAddPaymentMethodFetch = '''
+mutation InitiateAddPaymentMethod {
+  $initiateAddPaymentMethodField {
+    clientSecret
+    customer {
+      createdAt
+      id
+      stripeCustomerId
+      updatedAt
+      userId
+    }
+    message
+    success
+  }
+}''';
+
+  static const String listPaymentMethodField = 'ListPaymentMethods';
+  static const String listPaymentMethodFetch = '''
+query $listPaymentMethodField {
+  listPaymentMethods {
+    billingAddressCity
+    billingAddressCountry
+    billingAddressLine1
+    billingAddressLine2
+    billingAddressPostalCode
+    billingAddressState
+    billingEmail
+    billingName
+    billingPhone
+    cardBrand
+    cardCountry
+    cardExpMonth
+    cardExpYear
+    cardLast4
+    createdAt
+    customerId
+    displayName
+    id
+    isActive
+    isDefault
+    stripePaymentMethodId
+    updatedAt
+    userId
+  }
+}''';
+  static const String influencerSubscriptionPlansField =
+      'getInfluencerSubscriptionPlans';
+  static const String influencerSubscriptionPlansFetch = '''
+query Query(\$influencerId: String!) {
+  $influencerSubscriptionPlansField(influencerId: \$influencerId) {
+    active
+    createdAt
+    id
+    influencerId
+    planAmount
+    planCurrency
+    planFrequency
+    planName
+    stripePriceId
+    subscriptionPlanId
+    updatedAt
+  }
+}''';
+
+  static const String stepThreeUploadPersonalityQuestionnaireField =
+      'stepThreeUploadPersonalityQuestionnaire';
+  static const String stepThreeUploadPersonalityQuestionnaireFetch = '''
+mutation StepThreeUploadPersonalityQuestionnaire(\$input: StepThreeInput!) {
+  $stepThreeUploadPersonalityQuestionnaireField(input:\$input) {
+    success
+    message
+    statusCode
+  }
+}''';
+
+  static const String stepTwoUpdateInfluencerProfileField =
+      'stepTwoUpdateInfluencerProfile';
+  static const String stepTwoUpdateInfluencerProfileFetch = '''
+mutation StepTwoUpdateInfluencerProfile(\$displayImage: Upload, \$input: UpdateInfluencerInput!,) {
+  $stepTwoUpdateInfluencerProfileField(displayImage: \$displayImage, input: \$input) {
+    message
+    success
+   
+  }
+}''';
+
+  static const String stepTwoUploadAvatarVideosField =
+      'stepTwoUploadAvatarVideos';
+  static const String stepTwoUploadAvatarVideosFetch = '''
+mutation StepTwoUploadAvatarVideos(\$files: [Upload]) {
+  $stepTwoUploadAvatarVideosField(files: \$files) {
+    fileUrl
+    message
+    success
+  }
+}''';
+
+  static const String createInfluencerSubscriptionPlanField =
+      'createInfluencerSubscriptionPlan';
+  static const String createInfluencerSubscriptionPlanFetch = '''
+mutation CreateInfluencerSubscriptionPlan(\$input: CreateInfluencerSubscriptionPlanInput!) {
+  $createInfluencerSubscriptionPlanField(input: \$input) {
+    message
+    plan {
+      active
+      createdAt
+      id
+      influencerId
+      planAmount
+      planCurrency
+      planFrequency
+      planName
+      
+      stripePriceId
+      subscriptionPlanId
+      updatedAt
+    }
+    success
+  }
+}''';
+
+  static const String getOnboardingProgressField =
+      'createInfluencerSubscriptionPlan';
+  static const String getOnboardingProgressFetch = '''
+query GetOnboardingProgress(\$userId: ID!) {
+  $getOnboardingProgressField(userId: \$userId) {
+    success
+    message
+    progress {
+      interviewSessions {
+        id
+        influencerId
+        interviewChatId
+        createdAt
+        updatedAt
+      }
+    }
+  }
+}''';
+
+  static const String stepFourUploadIntroductoryInterviewField =
+      'stepFourUploadIntroductoryInterview';
+  static const String stepFourUploadIntroductoryInterviewFetch = '''
+mutation Mutation(\$input: StepFourInput!) {
+  $stepFourUploadIntroductoryInterviewField(input: \$input) {
+    message
+    message
+    statusCode
+    success
+  }
+}''';
+
+  static const String getDefaultPaymentMethodField = 'getDefaultPaymentMethod';
+  static const String getDefaultPaymentMethodFetch = '''
+query GetDefaultPaymentMethod {
+  $getDefaultPaymentMethodField {
+    billingAddressCity
+    billingAddressCountry
+    billingAddressLine1
+    billingAddressLine2
+    billingAddressPostalCode
+    billingAddressState
+    billingEmail
+    billingName
+    billingPhone
+    cardBrand
+    cardCountry
+    cardExpMonth
+    cardExpYear
+    cardLast4
+    createdAt
+    customerId
+    displayName
+    id
+    isActive
+    isDefault
+    stripePaymentMethodId
+    updatedAt
+    userId
+  }
+}''';
+
+  static const String createSubscriptionField = 'createSubscription';
+  static const String createSubscriptionFetch = '''
+mutation CreateSubscription(\$input: CreateSubscriptionDto!) {
+  $createSubscriptionField(input: \$input) {
+    message
+    subscription {
+      autoRenew
+      createdAt
+      endDate
+      id
+      influencerSubPlanId
+      isActive
+      remainingDays
+      startDate
+      stripeSubscriptionId
+      subscriberUserId
+      subscriptionStatus
+      updatedAt
+    }
+    success
+  }
+}''';
+  static const String creditPurchaseField = 'creditPurchase';
+  static const String creditPurchaseFetch = '''
+mutation CreditPurchase(\$input: CreditPurchaseInput!) {
+  $creditPurchaseField(input: \$input) {
+    status
+    transactionId
   }
 }''';
 }

@@ -3,7 +3,9 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/accessibility_feedback/accessibility_feedback_page.dart';
 import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_page.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/account_menu_page.dart';
+import 'package:flutter_avatar_connex/features/account_role_page/select_account_role_page.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_page.dart';
+import 'package:flutter_avatar_connex/features/add_credits/selected_credit_plan_with_payment_page.dart';
 import 'package:flutter_avatar_connex/features/add_credits/success_animation_page.dart';
 import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
@@ -25,6 +27,7 @@ import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list
 import 'package:flutter_avatar_connex/features/favorites_page/favorites_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/creators_onboarding_welcome_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/inroductory_interview_chat_page.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/interview_completed_widget.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_page.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
@@ -40,6 +43,7 @@ import 'package:flutter_avatar_connex/features/select_interests/select_interests
 import 'package:flutter_avatar_connex/features/setttings_page/settings_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/creators_info_page.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_page.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_success_page.dart';
 import 'package:flutter_avatar_connex/features/success/success_page.dart';
@@ -63,9 +67,9 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: navigatorKey,
-    // initialLocation: RoutePath.onboarding,
+    initialLocation: RoutePath.onboarding,
     // initialLocation: RoutePath.dashBoard,
-    initialLocation: RoutePath.influencerOnBoardingWelcomePage,
+    // initialLocation: RoutePath.influencerOnBoardingWelcomePage,
     // initialLocation: RoutePath.creatorsOnDashboardPage,
     redirect: (context, state) {
       final descopeService = ref.read(descopeServiceProvider);
@@ -73,8 +77,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       final currentPath = state.uri.toString();
 
       if (isLoggedIn && currentPath == RoutePath.onboarding) {
-        // return RoutePath.dashBoard; // valid
-        return RoutePath.influencerOnBoardingWelcomePage;
+        return RoutePath.dashBoard; // valid
+        // return RoutePath.influencerOnBoardingWelcomePage;
       }
       return null;
     },
@@ -158,8 +162,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.subscribeChat,
         builder: (context, state) => SubscribeChatPage(
-          listData: state.extra!
-              as Influencer, // Ensure the extra is of type Influencer
+          listData: state.extra! as Influencer,
+          // Ensure the extra is of type Influencer
         ),
       ),
       GoRoute(
@@ -291,6 +295,30 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.favoritesPage,
         builder: (context, state) => const FavoritesPage(),
+      ),
+      GoRoute(
+        path: RoutePath.interviewCompletedPage,
+        builder: (context, state) => const InterviewCompletedWidget(),
+      ),
+      GoRoute(
+        path: RoutePath.selectAccountRolePage,
+        builder: (context, state) => const SelectAccountRolePage(),
+      ),
+      GoRoute(
+        path: RoutePath.creatorsInfoPage,
+        builder: (context, state) => CreatorsInfoPage(
+          listData: state.extra!
+              as Influencer, // Ensure the extra is of type Influencer
+        ),
+      ),
+      GoRoute(
+        path: RoutePath.interviewSuccess,
+        builder: (context, state) => const InterviewCompletedWidget(),
+      ),
+      GoRoute(
+        path: RoutePath.selectedCreditPlanWithPaymentMethodPage,
+        builder: (context, state) =>
+            const SelectedCreditPlanWithPaymentMethodPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

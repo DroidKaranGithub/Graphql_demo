@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:video_player/video_player.dart';
 
@@ -15,6 +16,11 @@ class CreatorsOnboardingState {
     this.videoPlayerController,
     this.chatMessages = const [],
     this.completedSteps = const [],
+    this.isLoading = false,
+    this.isVideoInitialized = false,
+    this.isPlaying = false,
+    this.isFileSelectClick = false,
+    this.videos = const [],
   });
 
   final File? photoId;
@@ -28,6 +34,11 @@ class CreatorsOnboardingState {
   final VideoPlayerController? videoPlayerController;
   final List<ChatMessage> chatMessages;
   final List<int> completedSteps;
+  final bool isLoading;
+  final bool isVideoInitialized;
+  final bool isPlaying;
+  final bool isFileSelectClick;
+  final List<SelectedVideo> videos;
 
   CreatorsOnboardingState copyWith({
     File? photoId,
@@ -43,6 +54,11 @@ class CreatorsOnboardingState {
     VideoPlayerController? videoPlayerController,
     List<ChatMessage>? chatMessages,
     List<int>? completedSteps,
+    bool? isLoading,
+    bool? isVideoInitialized,
+    bool? isPlaying,
+    bool? isFileSelectClick,
+    List<SelectedVideo>? videos,
   }) {
     return CreatorsOnboardingState(
       photoId: clearPhotoId ? null : (photoId ?? this.photoId),
@@ -58,6 +74,11 @@ class CreatorsOnboardingState {
           videoPlayerController ?? this.videoPlayerController,
       chatMessages: chatMessages ?? this.chatMessages,
       completedSteps: completedSteps ?? this.completedSteps,
+      isLoading: isLoading ?? this.isLoading,
+      isVideoInitialized: isVideoInitialized ?? this.isVideoInitialized,
+      isPlaying: isPlaying ?? this.isPlaying,
+      isFileSelectClick: isFileSelectClick ?? this.isFileSelectClick,
+      videos: videos ?? this.videos,
     );
   }
 }

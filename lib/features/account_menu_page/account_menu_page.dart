@@ -123,6 +123,22 @@ class AccountMenuPage extends ConsumerWidget {
           ),
           GestureDetector(
             behavior: HitTestBehavior.translucent,
+            onTap: () {
+              context.push(RoutePath.selectAccountRolePage);
+            },
+            child: AccountMenuItemCard(
+              semanticLabel:
+                  LocalizationService.translate('become_creator_menu_option'),
+              title: 'Become a Creator',
+              imageIcon: ImageConst.videoCameraFrontIcon,
+              showArrowIcon: true,
+              iconLable: LocalizationService.translate(
+                'become_creator_video_camera_front_icon',
+              ),
+            ),
+          ),
+          GestureDetector(
+            behavior: HitTestBehavior.translucent,
             onTap: () async {
               await ref
                   .read(accountMenuViewModelProvider.notifier)

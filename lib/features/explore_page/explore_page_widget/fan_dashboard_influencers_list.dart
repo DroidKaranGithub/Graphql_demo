@@ -6,6 +6,7 @@ import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmod
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/utils/url_validator.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -28,15 +29,15 @@ class FanDashboardInfluencersList extends ConsumerWidget {
         childAspectRatio: 0.65,
       ),
       itemCount:
-          viewModel.influencersListResponse?.data.getInfluencers.length ?? 0,
+          viewModel.influencersListResponse?.data?.getInfluencers?.length ?? 0,
       itemBuilder: (context, index) {
         final listData =
-            viewModel.influencersListResponse?.data.getInfluencers[index];
+            viewModel.influencersListResponse?.data?.getInfluencers?[index];
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () {
             context.push(
-              RoutePath.subscribeChat,
+              RoutePath.creatorsInfoPage,
               extra: listData,
             );
           },
@@ -99,7 +100,10 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                     Positioned.fill(
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child: listData!.imageAssets!.isNotEmpty
+                        child: listData!.imageAssets!.isNotEmpty &&
+                                isValidImageUrl(
+                                  listData.imageAssets?[0].imageUrl,
+                                )
                             ? CachedNetworkImage(
                                 fit: BoxFit.cover,
                                 imageUrl:
@@ -123,7 +127,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                 semanticLabel: LocalizationService.translate(
                                   'popular_now_user_image',
                                 ),
-                                viewModel.popularList[index].image ?? '',
+                                ImageConst.demoImage1Logo,
                                 fit: BoxFit.fill,
                                 width: double.infinity,
                               ),

@@ -11,8 +11,9 @@ final graphqlUserDioProvider = Provider<Dio>((ref) {
   final dio = Dio(
     BaseOptions(
       baseUrl: '${AppConfig.instance.apiBaseUrl}/user/graphql',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
+      connectTimeout: const Duration(seconds: 120),
+      receiveTimeout: const Duration(seconds: 240),
+      sendTimeout: const Duration(seconds: 240),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -36,8 +37,9 @@ final graphqlNotificationDioProvider = Provider<Dio>((ref) {
   final dio = Dio(
     BaseOptions(
       baseUrl: '${AppConfig.instance.apiBaseUrl}/notification/graphql',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 60),
+      sendTimeout: const Duration(seconds: 60),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -61,8 +63,9 @@ final graphqlFinanceDioProvider = Provider<Dio>((ref) {
   final dio = Dio(
     BaseOptions(
       baseUrl: '${AppConfig.instance.apiBaseUrl}/finance/graphql',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 60),
+      sendTimeout: const Duration(seconds: 60),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -72,6 +75,33 @@ final graphqlFinanceDioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(
     LogInterceptor(
       requestBody: true,
+      responseBody: true,
+    ),
+  );
+  dio.interceptors.add(AppInterceptor(ref));
+  return dio;
+});
+
+final graphqlUploadDioProvider = Provider<Dio>((ref) {
+  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: '${AppConfig.instance.apiBaseUrl}/user/graphql',
+      connectTimeout: const Duration(seconds: 120),
+      receiveTimeout: const Duration(seconds: 300),
+      sendTimeout: const Duration(seconds: 300),
+      headers: {
+        'Connection': 'keep-alive',
+        'Accept': 'application/json',
+      },
+      maxRedirects: 5,
+      followRedirects: true,
+    ),
+  );
+
+  dio.interceptors.add(
+    LogInterceptor(
       responseBody: true,
     ),
   );
