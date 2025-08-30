@@ -6,6 +6,7 @@ import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmod
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/utils/url_validator.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -94,11 +95,14 @@ class PopularNowList extends ConsumerWidget {
               Expanded(
                 child: Stack(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: listData!.imageAssets!.isNotEmpty
-                          ? Expanded(
-                              child: CachedNetworkImage(
+                    Positioned.fill(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: listData!.imageAssets!.isNotEmpty &&
+                                isValidImageUrl(
+                                  listData.imageAssets?[0].imageUrl,
+                                )
+                            ? CachedNetworkImage(
                                 fit: BoxFit.cover,
                                 imageUrl:
                                     listData.imageAssets?[0].imageUrl ?? '',
@@ -116,16 +120,16 @@ class PopularNowList extends ConsumerWidget {
                                     color: Colors.white,
                                   ),
                                 ),
+                              )
+                            : Image.asset(
+                                semanticLabel: LocalizationService.translate(
+                                  'popular_now_user_image',
+                                ),
+                                ImageConst.demoImage1Logo,
+                                fit: BoxFit.fill,
+                                width: double.infinity,
                               ),
-                            )
-                          : Image.asset(
-                              semanticLabel: LocalizationService.translate(
-                                'popular_now_user_image',
-                              ),
-                              viewModel.popularList[index].image ?? '',
-                              fit: BoxFit.fill,
-                              width: double.infinity,
-                            ),
+                      ),
                     ),
                   ],
                 ),

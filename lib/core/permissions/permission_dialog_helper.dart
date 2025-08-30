@@ -180,8 +180,7 @@ This app needs microphone access to record voice messages and enable voice chat 
       final userConsent = await showPermissionRationale(
         context,
         title: 'Camera Permission Required',
-        message:
-            '''
+        message: '''
 This app needs camera access to record videos and capture photos for avatar creation.''',
       );
 
@@ -229,8 +228,7 @@ This app needs camera access to record videos and capture photos for avatar crea
       final userConsent = await showPermissionRationale(
         context,
         title: 'Photo Library Permission Required',
-        message:
-            '''
+        message: '''
 This app needs access to your photo library to select images and videos.''',
       );
 
@@ -301,7 +299,7 @@ This app needs several permissions to provide the full chat experience:\n\n'''
     // Handle denied permissions
     if (result.hasAnyPermanentlyDenied) {
       final messages = result.deniedPermissionMessages;
-     
+
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Permissions Required',

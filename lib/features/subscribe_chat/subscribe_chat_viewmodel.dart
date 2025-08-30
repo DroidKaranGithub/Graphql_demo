@@ -148,9 +148,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       state = state.copyWith(
         isLoading: false,
       );
-      debugPrint('createSubscription Response: $creatSubscription');
-      debugPrint(
-          'createSubscription Response: ${response['data']['createSubscription']['success']}');
+
       if (creatSubscription.success == false) {
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(

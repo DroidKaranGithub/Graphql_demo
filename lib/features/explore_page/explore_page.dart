@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/categories_list.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/fan_dashboard_influencers_list.dart';
+import 'package:flutter_avatar_connex/shimmer_effect/categories_list_shimmer.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,16 +27,12 @@ class ExplorePage extends ConsumerWidget {
               SizedBox(
                 height: 45,
                 child: vm.isCategoryListLoading == true
-                    ? const Center(
-                        child: SizedBox(
-                          height: 24,
-                          width: 24,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
-                        ),
-                      )
+                    ? const CategoriesListShimmer()
                     : const CategoriesList(),
+                    // (vm.categoryList?.getCategories == null ||
+                    //         vm.categoryList!.getCategories!.isEmpty)
+                    //     ? const CategoriesListShimmer() 
+                    //     : const CategoriesList(),
               ),
               const SizedBox(
                 height: 30,

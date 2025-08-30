@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/credit_purchase/credit_purchase.dart';
 import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/models/step_two_update_influencer_profile/step_two_update_influencer_profile.dart';
@@ -942,12 +943,12 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         data: {
           'query': GraphQlQueries.createSubscriptionFetch,
           'variables': <String, dynamic>{
-          'input': <String, dynamic>{
-            'influencerSubPlanId': influencerSubPlanId,
-            'paymentMethodId': paymentMethodId,
-            'autoRenew': false,
+            'input': <String, dynamic>{
+              'influencerSubPlanId': influencerSubPlanId,
+              'paymentMethodId': paymentMethodId,
+              'autoRenew': false,
+            },
           },
-        },
         },
         options: Options(
           headers: {
@@ -962,6 +963,67 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         return response.data!;
       } else {
         throw Exception('No all fetchDefaultPaymentMethod data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<CreditPurchaseResponse> createPurchaseApiCall(
+    String paymentMethodId,
+    String creditPlanId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'createPurchaseApiCall:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for createPurchaseApiCall',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.creditPurchaseFetch,
+          'variables': <String, dynamic>{
+            'input': <String, dynamic>{
+              'creditPlanId': creditPlanId,
+              'paymentMethodId': paymentMethodId,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info(
+          'RESPONSE DATAAA: ${response.data!['data']}',
+        );
+        final creditPurchaseResponse = CreditPurchaseResponse.fromJson(
+          response.data!,
+        );
+        AppLogger.info(
+          'RESPONSE CreditPurchaseResponse: $creditPurchaseResponse',
+        );
+        return creditPurchaseResponse;
+      } else {
+        throw Exception('No all createPurchaseApiCall data received');
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');

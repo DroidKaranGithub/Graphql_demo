@@ -35,11 +35,10 @@ class AccountEditPage extends ConsumerWidget {
           onPressed: () {
             context.pop();
           },
-          icon: SvgPicture.asset(
-            ImageConst.arrowBack,
-            semanticsLabel: LocalizationService.translate('back_arrow'),
-            height: 22,
-            width: 22,
+          icon: Icon(
+            semanticLabel: LocalizationService.translate('back_arrow'),
+            Icons.arrow_back,
+            color: Colors.white,
           ),
         ),
         centerTitle: true,

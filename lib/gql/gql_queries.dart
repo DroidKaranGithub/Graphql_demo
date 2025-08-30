@@ -373,4 +373,12 @@ mutation CreateSubscription(\$input: CreateSubscriptionDto!) {
     success
   }
 }''';
+  static const String creditPurchaseField = 'creditPurchase';
+  static const String creditPurchaseFetch = '''
+mutation CreditPurchase(\$input: CreditPurchaseInput!) {
+  $creditPurchaseField(input: \$input) {
+    status
+    transactionId
+  }
+}''';
 }

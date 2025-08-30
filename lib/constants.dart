@@ -57,7 +57,9 @@ class RoutePath {
   static const String interviewCompletedPage = '/interview-completed-page';
   static const String selectAccountRolePage = '/select-account-role-page';
   static const String creatorsInfoPage = '/creators-info-page';
-  static const String interviewSuccess = '/interview_success';
+  static const String interviewSuccess = '/interview-success';
+  static const String selectedCreditPlanWithPaymentMethodPage =
+      '/selected-credit-plan-with-payment-method-page';
 
   static const String stripePublishableKey = '''
 pk_test_51Rv3FyQlfQBSNHxLYjhIGcom90unjBwGbE2BycV8boAYD3rMDRIA7T0Gn05Sgs1F3jkpJYHmBvapqmkRECjdXDqQ00Jlp5o9mX''';

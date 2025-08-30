@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 class CreditsList extends ConsumerWidget {
   const CreditsList({super.key});
@@ -28,9 +30,13 @@ class CreditsList extends ConsumerWidget {
             behavior: HitTestBehavior.translucent,
             onTap: () {
               ref.read(addCreditsViewModelProvider.notifier).changeIndex(index);
+              context.push(RoutePath.selectedCreditPlanWithPaymentMethodPage);
               ref
                   .read(addCreditsViewModelProvider.notifier)
                   .changePage(isChanged: true);
+              ref
+                  .read(addCreditsViewModelProvider.notifier)
+                  .selectedCreditPlan(planData!);
             },
             child: Container(
               decoration: BoxDecoration(

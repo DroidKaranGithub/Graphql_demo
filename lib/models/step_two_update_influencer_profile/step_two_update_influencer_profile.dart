@@ -16,10 +16,12 @@ class StepTwoUpdateInfluencerProfile with _$StepTwoUpdateInfluencerProfile {
 
   /// Convenience helper to parse the full GraphQL response:
   /// {
-  ///   "data": { "stepTwoUpdateInfluencerProfile": { "message": "...", "success": true } }
+  ///   "data": { "stepTwoUpdateInfluencerProfile":
+  /// { "message": "...", "success": true } }
   /// }
   factory StepTwoUpdateInfluencerProfile.fromGraphql(
-      Map<String, dynamic> json,) {
+    Map<String, dynamic> json,
+  ) {
     final inner = (json['data']?['stepTwoUpdateInfluencerProfile']
             as Map<String, dynamic>?) ??
         <String, dynamic>{};

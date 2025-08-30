@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/password_update_page/password_update_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
-import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class PasswordUpdatePage extends ConsumerWidget {
@@ -23,11 +21,10 @@ class PasswordUpdatePage extends ConsumerWidget {
           onPressed: () {
             context.pop();
           },
-          icon: SvgPicture.asset(
-            semanticsLabel: LocalizationService.translate('back_arrow'),
-            ImageConst.arrowBack,
-            height: 22,
-            width: 22,
+          icon: Icon(
+            semanticLabel: LocalizationService.translate('back_arrow'),
+            Icons.arrow_back,
+            color: Colors.white,
           ),
         ),
         centerTitle: true,

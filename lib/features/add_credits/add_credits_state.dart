@@ -14,6 +14,8 @@ class AddCreditsState {
         const ListCreditPlansResponse(listCreditPlans: []),
     this.initiateAddPaymentMethodResponse,
     this.listPaymentMethodsResponse,
+    this.creditPlan,
+    this.paymentMethodId,
   });
 
   final int selectedIndex;
@@ -25,6 +27,8 @@ class AddCreditsState {
   final bool isLoading;
   final InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse;
   final ListPaymentMethodsResponse? listPaymentMethodsResponse;
+  final CreditPlan? creditPlan;
+  final String? paymentMethodId;
 
   AddCreditsState copyWith({
     int? selectedIndex,
@@ -36,6 +40,8 @@ class AddCreditsState {
     bool? isLoading,
     InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse,
     ListPaymentMethodsResponse? listPaymentMethodsResponse,
+    CreditPlan? creditPlan,
+    String? paymentMethodId,
   }) {
     return AddCreditsState(
       selectedIndex: selectedIndex ?? this.selectedIndex,
@@ -50,6 +56,8 @@ class AddCreditsState {
           this.initiateAddPaymentMethodResponse,
       listPaymentMethodsResponse:
           listPaymentMethodsResponse ?? this.listPaymentMethodsResponse,
+      creditPlan: creditPlan ?? this.creditPlan,
+      paymentMethodId: paymentMethodId ?? this.paymentMethodId,
     );
   }
 }

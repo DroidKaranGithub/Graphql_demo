@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_state.dart';
 import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:go_router/go_router.dart';
 
 class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   AddCreditsViewModel(
@@ -24,6 +26,14 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     state = state.copyWith(selectedIndex: index);
   }
 
+  void selectedCreditPaymentMethodId(String paymentMethodId) {
+    state = state.copyWith(paymentMethodId: paymentMethodId);
+  }
+
+  void selectedCreditPlan(CreditPlan selectedCreditPlan) {
+    state = state.copyWith(creditPlan: selectedCreditPlan);
+  }
+
   void changePage({required bool isChanged}) {
     state = state.copyWith(isPaymentMethodPage: isChanged);
   }
@@ -33,13 +43,18 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     state = state.copyWith(dragPosition: newDrag);
   }
 
-  void confirmDrag(double maxDrag, VoidCallback onConfirm) {
+  void confirmDrag(
+    double maxDrag,
+    VoidCallback onConfirm,
+    BuildContext context,
+  ) {
     if (state.dragPosition >= maxDrag * 0.9) {
       state = state.copyWith(
         dragPosition: maxDrag,
         isConfirmed: true,
       );
       onConfirm();
+      createCreditPurchase(context);
     } else {
       state = state.copyWith(
         dragPosition: 0,
@@ -152,6 +167,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Payment successful!')),
       );
+      await fetchListOfPaymentMethods();
     } catch (e) {
       debugPrint('Error presenting payment sheet: $e');
     }
@@ -170,6 +186,36 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       state = state.copyWith(
         listPaymentMethodsResponse: listPaymentMethodsResponse,
       );
+       state = state.copyWith(
+        isLoading: false,
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching initiatePaymentMethod: $e');
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+
+  Future<void> createCreditPurchase(BuildContext context) async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+    final paymentMethodId = state.paymentMethodId;
+    final creditPlanId = state.creditPlan?.id;
+    try {
+      final response = await _graphQLService.createPurchaseApiCall(
+        paymentMethodId!,
+        creditPlanId!,
+      );
+       state = state.copyWith(
+        isLoading: false,
+      );
+      if (response.data!.creditPurchase!.status == 'succeeded') {
+        if (context.mounted) context.go(RoutePath.paymentSuccess);
+      }
+      debugPrint('List Payment Methods Response: $response');
     } catch (e) {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {
