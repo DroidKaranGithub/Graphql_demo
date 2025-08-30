@@ -369,9 +369,21 @@ Upload a photo holding an ID next to your face, making sure the document is read
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
-                    vm
-                      ..goToMainStep(0)
-                      ..previousSubStep(0);
+                    // vm
+                    //   ..goToMainStep(0)
+                    //   ..previousSubStep(0);
+                    if(state.selfieWithId != null &&
+                        state.photoId != null) {
+                      vm.uploadPhotoIds(
+                        'a7d25e2f-178b-4900-a623-cda5c28f3ca0',
+                        state.photoId!,
+                        state.selfieWithId!,
+                      );
+                    } else {
+                      // vm.showErrorMessage(
+                      //   'Please upload both images before proceeding.',
+                      // );
+                    }
                   },
                   child: Container(
                     width: double.infinity,

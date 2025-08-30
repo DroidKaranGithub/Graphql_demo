@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/getting_start_card_widget.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class WelcomeWidget extends ConsumerWidget {
   const WelcomeWidget({super.key});
@@ -121,9 +123,10 @@ There are a just a few more additional steps to create your first avatar. ''',
                 isCompleted: state.completedSteps.contains(4),
                 stepIndex: 4,
                 onTap: () {
-                  vm
-                    ..goToMainStep(4)
-                    ..nextSubStep(1);
+                  context.go(RoutePath.interviewCompletedPage);
+                  // vm
+                  //   ..goToMainStep(4)
+                  //   ..nextSubStep(1);
                 },
               ),
               const SizedBox(

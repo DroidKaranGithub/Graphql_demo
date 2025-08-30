@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/payment_methods_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -13,6 +14,7 @@ class PaymentInfoPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.watch(addCreditsViewModelProvider);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -53,25 +55,38 @@ class PaymentInfoPage extends ConsumerWidget {
         //   ),
         // ],
       ),
-      body: const Padding(
-        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // const SizedBox(
-            //   height: 10,
-            // ),
-            // SvgPicture.asset(ImageConst.paymentInfoLogo),
-            // const SizedBox(
-            //   height: 20,
-            // ),
-            PaymentMethodsList(
-              hSize: 0,
-              color: ColorConst.gradientColor1,
-              onTap: true,
+      body: Stack(
+        children: [
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // const SizedBox(
+                //   height: 10,
+                // ),
+                // SvgPicture.asset(ImageConst.paymentInfoLogo),
+                // const SizedBox(
+                //   height: 20,
+                // ),
+                PaymentMethodsList(
+                  hSize: 0,
+                  color: ColorConst.gradientColor1,
+                  onTap: true,
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+          if (vm.isLoading)
+            Container(
+              color: Colors.transparent,
+              height: MediaQuery.sizeOf(context).height,
+              width: MediaQuery.sizeOf(context).width,
+              child: const Center(
+                child: CircularProgressIndicator(),
+              ),
+            ),
+        ],
       ),
     );
   }

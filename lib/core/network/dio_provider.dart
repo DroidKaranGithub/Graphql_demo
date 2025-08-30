@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final dioProvider = Provider<Dio>((ref) {
@@ -8,7 +9,7 @@ final dioProvider = Provider<Dio>((ref) {
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 10),
       headers: {
-        'Authorization': 'Bearer P2uwMzPpOM1sK2VTPyaTPeWg3vom',
+        'Authorization': 'Bearer ${AppConfig.instance.descopeProjectId}',
       },
     ),
   );

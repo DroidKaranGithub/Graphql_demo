@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/bottom_part_widget.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/inroductory_interview_chat_page.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/introductory_interview_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/interview_completed_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/id_verification_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/video_consent_agreement_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_three/personality_questionnaire_widget.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/video_upload_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/set_up_my_first_avatar_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/train_your_avatar_onboarding.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/video_upload_onboarding_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/welcome_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -101,13 +102,19 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
                     if (state.mainStepIndex == 1 && state.subStepIndex == 2)
                       const IdVerificationWidget(),
                     if (state.mainStepIndex == 2 && state.subStepIndex == 1)
-                      const VideoUploadWidget(),
+                      const SetUpMyFirstAvatarWidget(),
+                    if (state.mainStepIndex == 2 && state.subStepIndex == 2)
+                      const TrainYourAvatarOnboarding(),
+                    if (state.mainStepIndex == 2 && state.subStepIndex == 3)
+                      const VideoUploadWidgetOnBoarding(),
                     if (state.mainStepIndex == 3)
                       const PersonalityQuestionnairedWidget(),
                     if (state.mainStepIndex == 4 && state.subStepIndex == 1)
-                      const IntroductoryInterviewWidget(),
-                    if (state.mainStepIndex == 4 && state.subStepIndex == 2)
-                      const Expanded(child: IntroductoryInterviewChatPage()),
+                      const InterviewCompletedWidget(),
+                    // if (state.mainStepIndex == 4 && state.subStepIndex == 2)
+                    //   const Expanded(
+                    //     child: IntroductoryInterviewChatPage(),
+                    //   ),
                     const BottomPartWidget(),
                   ],
                 ),

@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SlideSubscribeButton extends ConsumerWidget {
@@ -42,28 +40,34 @@ class SlideSubscribeButton extends ConsumerWidget {
           Center(
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
-              child: Text(
-                state.isConfirmed ? confirmedText : initialText,
-                key: ValueKey<bool>(state.isConfirmed),
-                style: GoogleFonts.urbanist(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 18,
-                ),
-              ),
+              child: state.isLoading
+                  ? const Center(
+                      child: CircularProgressIndicator(
+                        color: ColorConst.gradientColor1,
+                      ),
+                    )
+                  : Text(
+                      state.isConfirmed ? confirmedText : initialText,
+                      key: ValueKey<bool>(state.isConfirmed),
+                      style: GoogleFonts.urbanist(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 18,
+                      ),
+                    ),
             ),
           ),
           Positioned(
             left: state.dragPosition,
             child: GestureDetector(
               onHorizontalDragUpdate: (details) {
-                if (details.delta.dx > 0) {
+                if (details.delta.dx > 0.88) {
                   viewModel.updateDrag(details.delta.dx, maxDrag);
                 }
               },
               onHorizontalDragEnd: (details) {
-                viewModel.confirmDrag(maxDrag, onConfirm);
-                context.go(RoutePath.subscribeChatSuccess);
+                viewModel.confirmDrag(maxDrag, onConfirm, context);
+                
               },
               child: Container(
                 width: sliderSize,
