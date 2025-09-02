@@ -379,7 +379,7 @@
     "your_session_expired_login_again": "Your session has expired. Please log in again.",
     "session_expired": "Session Expired",
     "username_or_email_required": "Username or email is required",
-    "please_enter_valid_email": "Please enter a valid email address", 
+    "please_enter_valid_email": "Please enter a valid email address",
     "email_required": "Email is required",
     "password_required": "Password is required",
     "confirm_password_required": "Confirm Password is required",
@@ -391,6 +391,9 @@
     "new_password_required": "New Password is required",
     "new_password_must_be_different": "New Password must be different from Current Password",
     "password_updated_successfully": "Password updated successfully",
-    "500_error" : "500 Error",
-    "500_system_error" : "System error, please try again later"
+    "500_error": "500 Error",
+    "500_system_error": "System error, please try again later",
+    "purchases": "Purchases",
+    "usage": "Usage",
+    "view_transaction_history_my_account": "View your transactions and billing history in My Credits."
 }

@@ -23,5 +23,5 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
 final dashboardViewModelProvider =
     StateNotifierProvider<DashBoardViewModel, DashBoardState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  return DashBoardViewModel(graphQLService)..init();
+  return DashBoardViewModel(graphQLService);
 });

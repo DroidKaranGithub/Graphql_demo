@@ -942,12 +942,12 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         data: {
           'query': GraphQlQueries.createSubscriptionFetch,
           'variables': <String, dynamic>{
-          'input': <String, dynamic>{
-            'influencerSubPlanId': influencerSubPlanId,
-            'paymentMethodId': paymentMethodId,
-            'autoRenew': false,
+            'input': <String, dynamic>{
+              'influencerSubPlanId': influencerSubPlanId,
+              'paymentMethodId': paymentMethodId,
+              'autoRenew': false,
+            },
           },
-        },
         },
         options: Options(
           headers: {
@@ -962,6 +962,58 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         return response.data!;
       } else {
         throw Exception('No all fetchDefaultPaymentMethod data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> creditPurchaseApiCall(
+    String creditPlanId,
+    String paymentMethodId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'creditPurchaseApiCall:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for creditPurchaseApiCall',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.creditPurchaseFetch,
+          'variables': <String, dynamic>{
+            'input': <String, dynamic>{
+              'creditPlanId': creditPlanId,
+              'paymentMethodId': paymentMethodId,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!;
+      } else {
+        throw Exception('No all creditPurchaseApiCall data received');
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');

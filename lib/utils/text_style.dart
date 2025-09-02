@@ -198,6 +198,7 @@ TextStyle size48W500({
       letterSpacing: letterSpacing ?? 0,
       height: lineHeight ?? 0,
     );
+    
 
 TextStyle size20W500({
   Color? textColor,
