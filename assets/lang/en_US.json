@@ -395,5 +395,7 @@
     "500_system_error": "System error, please try again later",
     "purchases": "Purchases",
     "usage": "Usage",
-    "view_transaction_history_my_account": "View your transactions and billing history in My Credits."
+    "view_transaction_history_my_account": "View your transactions and billing history in My Credits.",
+    "logout_message": "Are you sure you want to logout?",
+    "cancel" : "CANCEL"
 }

@@ -152,8 +152,8 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                           FilteringTextInputFormatter.allow(
                             RegExp('[a-zA-Z0-9 ]'),
                           ),
-                          // limit to 10 characters
-                          LengthLimitingTextInputFormatter(10),
+                          // limit to 50 characters
+                          LengthLimitingTextInputFormatter(50),
                         ],
                       ),
                       const SizedBox(
@@ -184,6 +184,11 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                         maxLines: 5,
                         minLines: 3,
                         onChanged: (text) {},
+                         inputFormatters: [
+                        
+                          // limit to 50000 characters
+                          LengthLimitingTextInputFormatter(50000),
+                        ],
                       ),
                       const SizedBox(
                         height: 20,

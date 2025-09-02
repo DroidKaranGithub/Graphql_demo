@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/date_formate.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/utils/time_formate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class PurchasesCreditsList extends ConsumerWidget {
@@ -8,6 +11,7 @@ class PurchasesCreditsList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.watch(myCreditPageViewmodelProvider);
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(8),
@@ -25,11 +29,12 @@ class PurchasesCreditsList extends ConsumerWidget {
               height: 10,
             ),
             ListView.builder(
-                padding: const EdgeInsets.only(bottom: 70),
+              padding: const EdgeInsets.only(bottom: 70),
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: 15,
+              itemCount: vm.getCreditLogHistory?.logs?.length ?? 0,
               itemBuilder: (context, index) {
+                final creditsLogData = vm.getCreditLogHistory?.logs?[index];
                 return Container(
                   margin: const EdgeInsets.symmetric(
                     vertical: 5,
@@ -46,7 +51,10 @@ class PurchasesCreditsList extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Dec 20, 2024',
+                            formattedDate(
+                              creditsLogData!.createdAt.toString(),
+                              'MMM dd, yyyy',
+                            ),
                             style: size14W400(
                               textColor: Colors.white,
                               lineHeight: 1.29,
@@ -54,7 +62,10 @@ class PurchasesCreditsList extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            '8:55PM',
+                            formateTime(
+                              creditsLogData.createdAt.toString(),
+                              'h:mm a',
+                            ),
                             style: size10W400(
                               textColor: Colors.white.withValues(
                                 alpha: 0.5,
@@ -69,21 +80,11 @@ class PurchasesCreditsList extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'David Jones',
+                            '${creditsLogData.creditsChanged} Credits',
                             style: size14W400(
                               textColor: Colors.white,
                               lineHeight: 1.29,
                               letterSpacing: 0.28,
-                            ),
-                          ),
-                          Text(
-                            '**** **** **** 0123',
-                            style: size10W400(
-                              textColor: Colors.white.withValues(
-                                alpha: 0.5,
-                              ),
-                              lineHeight: 1.6,
-                              letterSpacing: 0.2,
                             ),
                           ),
                         ],
@@ -92,7 +93,7 @@ class PurchasesCreditsList extends ConsumerWidget {
                         width: 20,
                       ),
                       Text(
-                        r'+$5.99',
+                        '-\$${creditsLogData.amount}',
                         style: size14W700(
                           textColor: ColorConst.greenColor,
                           lineHeight: 1.286,

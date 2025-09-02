@@ -3,14 +3,12 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_state.dart';
 import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
-import 'package:flutter_avatar_connex/models/credit_purchase/credit_purchase.dart';
 import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
 import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:go_router/go_router.dart';
-import 'package:path/path.dart';
 
 class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   AddCreditsViewModel(

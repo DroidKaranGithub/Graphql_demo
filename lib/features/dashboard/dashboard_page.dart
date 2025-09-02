@@ -16,11 +16,14 @@ class DashBoardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dashBoardState = ref.watch(dashboardViewModelProvider);
+    
+    debugPrint('Dashboard State called 1');
     const screens = [
       ExplorePage(),
       ChatListPage(),
       SearchPage(),
     ];
+     debugPrint('Dashboard State called 2');
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: const CustomAppBar(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credits_widgets/purchases_credits_list.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credits_widgets/usage_credits_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
@@ -17,6 +18,7 @@ class MyCreditsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.watch(myCreditPageViewmodelProvider);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -64,7 +66,7 @@ class MyCreditsPage extends ConsumerWidget {
                   ],
                 ),
                 Text(
-                  '500',
+                  vm.getCreditLogHistory?.remainingCredits.toString() ?? '0',
                   style: GoogleFonts.urbanist(
                     color: ColorConst.fontAppColor,
                     fontWeight: FontWeight.w400,
@@ -133,11 +135,17 @@ class MyCreditsPage extends ConsumerWidget {
                   'add_credits',
                 ),
                 onPressed: () {
-                  context.go(RoutePath.addCredits);
+                  context.push(RoutePath.addCredits);
                 },
                 useGradient: true,
               ),
             ),
+            if (vm.isLoading)
+              const Center(
+                child: CircularProgressIndicator(
+                  color: ColorConst.gradientColor1,
+                ),
+              ),
           ],
         ),
       ),

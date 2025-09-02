@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
+class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
   const CustomAppBar({
     this.canNavigate,
     super.key,
@@ -18,7 +20,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final dashBoardState = ref.watch(dashboardViewModelProvider);
     return AppBar(
       backgroundColor: ColorConst.appBgColor, // Dark background
       elevation: 0,
@@ -30,9 +33,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             context.push(RoutePath.accountMenuPage);
           }
         },
-        child: const Padding(
-          padding: EdgeInsets.all(8),
-          child: GradientBorderAvatar(), // Custom avatar widget
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: GradientBorderAvatar(
+            imageUrl: dashBoardState.loginUserData?.profileImagePath,
+          ), // Custom avatar widget
         ),
       ),
       centerTitle: true,

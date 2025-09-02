@@ -745,26 +745,31 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     }
   }
 
-  Future<void> fetchOnboardingProgress({required String userId}) async {
+  Future<List<int>> fetchOnboardingProgress({required String userId}) async {
     state = state.copyWith(isLoading: true);
     try {
       final resp = await _graphQLService.getOnboardingProgress(userId: userId);
-      final payload = resp.getOnboardingProgress;
 
-      if (payload == null) {
-        throw Exception('Empty payload.');
+      if (resp.success != true) {
+        throw Exception(resp.message ?? 'Failed to get onboarding progress.');
       }
-      if (payload.success != true) {
-        throw Exception(
-          payload.message ?? 'Failed to get onboarding progress.',
-        );
-      }
+      final prog =
+          resp.progress ?? (throw Exception('Missing progress payload.'));
 
-      final completed = payload.progress?.completedSteps ?? <int>[];
+      final completed = prog.completedSteps ?? const <int>[];
+      final pct = (prog.completionPercentage ?? 0).clamp(0, 100) / 100.0;
 
       state = state.copyWith(
         completedSteps: completed,
+        progress: pct,
       );
+
+      AppLogger.info(
+        'Progress loaded: steps=${completed.join(", ")} '
+            'pct=${(pct * 100).toStringAsFixed(0)}%',
+        'ONBOARD',
+      );
+      return completed;
     } catch (e) {
       AppLogger.error('fetchOnboardingProgress error', 'ONBOARD', e);
       rethrow;
