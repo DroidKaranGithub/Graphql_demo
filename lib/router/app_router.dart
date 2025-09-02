@@ -33,6 +33,7 @@ import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_s
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
 import 'package:flutter_avatar_connex/features/my_activity_page/my_activity_page.dart';
+import 'package:flutter_avatar_connex/features/my_credits/my_credits_page.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_page.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_page.dart';
 import 'package:flutter_avatar_connex/features/otp/otp_page.dart';
@@ -320,6 +321,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             const SelectedCreditPlanWithPaymentMethodPage(),
       ),
+      GoRoute(
+        path: RoutePath.selectedCreditPlanWithPaymentMethodPage,
+        builder: (context, state) =>
+            const MyCreditsPage(),
+      ),
+      
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(

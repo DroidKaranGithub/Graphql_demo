@@ -38,20 +38,21 @@ class PaymentMethodsList extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 10),
-          if (vm.listPaymentMethodsResponse?.data.listPaymentMethods == null ||
-              vm.listPaymentMethodsResponse!.data.listPaymentMethods.isEmpty)
-            Visibility(
-              visible: !vm.isLoading,
-              child: Align(
-                child: Text(
-                  'No payment methods found.',
-                  style: size16W400(
-                    textColor: Colors.white,
-                  ),
-                ),
-              ),
-            )
-          else
+          // if (vm.listPaymentMethodsResponse?.data.listPaymentMethods
+          // == null ||
+          //     vm.listPaymentMethodsResponse!.data.listPaymentMethods.isEmpty)
+          //   Visibility(
+          //     visible: !vm.isLoading,
+          //     child: Align(
+          //       child: Text(
+          //         'No payment methods found.',
+          //         style: size16W400(
+          //           textColor: Colors.white,
+          //         ),
+          //       ),
+          //     ),
+          //   )
+          // else
             ListView.builder(
               padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),

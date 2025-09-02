@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:camera/camera.dart';
 import 'package:file_picker/file_picker.dart';
@@ -13,6 +15,7 @@ import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path/path.dart' as p;
 import 'package:video_compress/video_compress.dart';
 import 'package:video_player/video_player.dart';
 import 'package:video_thumbnail/video_thumbnail.dart' as vt;
@@ -39,6 +42,12 @@ class CreatorsOnboardingViewmodel
   final focusNode4 = FocusNode();
   final focusNode5 = FocusNode();
   final subscriberFocusNode = FocusNode();
+
+  final displayNameController = TextEditingController();
+  final descriptionController = TextEditingController();
+
+  final displayNameFocusNode = FocusNode();
+  final descriptionFocusNode = FocusNode();
 
   final GraphQLService _graphQLService;
 
@@ -81,16 +90,70 @@ class CreatorsOnboardingViewmodel
     state = state.copyWith(isPlaying: videoPlayerController.value.isPlaying);
   }
 
-  Future<void> pickPhotoId() async {
-    final photoIdfile = await picker.pickImage(
-      source: ImageSource.gallery,
-    );
-    if (photoIdfile != null) {
+  Future<void> pickPhotoId(BuildContext context) async {
+    try {
+      final picked = await picker.pickImage(source: ImageSource.gallery);
+      if (picked == null) return;
+
+      final ext = p.extension(picked.path).toLowerCase();
+      debugPrint('Picked file: ${picked.path}');
+      debugPrint('File extension: $ext');
+      const allowed = {'.jpg', '.jpeg', '.png'};
+
+      if (!allowed.contains(ext)) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Unsupported file type. Please select a .jpg or .png image.',
+              ),
+            ),
+          );
+        }
+        return;
+      }
+
+      //  Read file into memory
+      final bytes = await File(picked.path).readAsBytes();
+      try {
+        // If the file really is a PNG/JPG/etc., this succeeds.
+        // If the file is corrupted or not really an image, it throws.
+        await decodeImage(bytes);
+      } catch (_) {
+        // If decoding fails, it means the user picked something that looks
+        // like an image file but isn’t valid.
+        // In that case, a SnackBar is shown to warn the user.
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Selected file is not a valid image.'),
+            ),
+          );
+        }
+        return;
+      }
+
       state = state.copyWith(
-        photoId: File(photoIdfile.path),
+        photoId: File(picked.path),
         progress: 0.5,
       );
+    } catch (e) {
+      AppLogger.error('pickImageFromGallery error', 'IMAGE', e);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to pick image: $e')),
+        );
+      }
     }
+  }
+
+  Future<ui.Image> decodeImage(List<int> bytes) {
+    final completer = Completer<ui.Image>();
+    ui.decodeImageFromList(
+      bytes as Uint8List,
+      completer.complete,
+    );
+    return completer.future;
   }
 
   Future<void> pickSelfieWithId() async {
@@ -562,7 +625,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       final files = <File>[];
       for (final v in selected) {
         final f = File(v.file.path!);
-       if (!f.existsSync()) {
+        if (!f.existsSync()) {
           continue;
         }
 

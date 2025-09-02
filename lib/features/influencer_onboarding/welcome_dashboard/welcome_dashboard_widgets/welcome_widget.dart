@@ -1,17 +1,38 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/getting_start_card_widget.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-class WelcomeWidget extends ConsumerWidget {
+class WelcomeWidget extends ConsumerStatefulWidget {
   const WelcomeWidget({super.key});
+  @override
+  ConsumerState<WelcomeWidget> createState() => _WelcomeWidgetState();
+}
+
+class _WelcomeWidgetState extends ConsumerState<WelcomeWidget> {
+  @override
+  void initState() {
+    super.initState();
+    // WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //   final vm = ref.read(creatorsOnboardingViewmodelProvider.notifier);
+    //   try {
+    //     await vm.fetchOnboardingProgress(
+    //       userId: 'e712b0c3-b6a0-4ade-be56-f916ddc15a9e',
+    //     );
+    //   } catch (e) {
+    //     if (mounted) {
+    //       ScaffoldMessenger.of(context).showSnackBar(
+    //         SnackBar(content: Text(e.toString())),
+    //       );
+    //     }
+    //   }
+    // });
+  }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
 
@@ -123,10 +144,9 @@ There are a just a few more additional steps to create your first avatar. ''',
                 isCompleted: state.completedSteps.contains(4),
                 stepIndex: 4,
                 onTap: () {
-                  context.go(RoutePath.interviewCompletedPage);
-                  // vm
-                  //   ..goToMainStep(4)
-                  //   ..nextSubStep(1);
+                  vm
+                    ..goToMainStep(4)
+                    ..nextSubStep(1);
                 },
               ),
               const SizedBox(

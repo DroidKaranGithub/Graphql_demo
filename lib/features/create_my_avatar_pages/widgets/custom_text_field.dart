@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
  
@@ -11,6 +12,7 @@ class CustomTextField extends StatefulWidget {
     required this.minLines,
     this.onChanged,
     this.suffixText,
+    this.inputFormatters,
     super.key,
   });
   final String hintText;
@@ -20,6 +22,7 @@ class CustomTextField extends StatefulWidget {
   final int maxLines;
   final int minLines;
   final String? suffixText;
+  final List<TextInputFormatter>? inputFormatters;
  
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -79,6 +82,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           maxLines: widget.maxLines,
           minLines: widget.minLines,
           onChanged: widget.onChanged,
+          inputFormatters: widget.inputFormatters,
           decoration: InputDecoration(
             hintText: widget.hintText,
             hintStyle: size14W400(

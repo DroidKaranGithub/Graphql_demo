@@ -31,6 +31,8 @@ class AppBlocObserver extends BlocObserver {
 
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Initialize Firebase Messaging
+  await FirebaseMessagingService.initialize();
   // Prevent screenshots/recordings globally
   await ScreenProtector.preventScreenshotOn();
   await FlutterWindowManagerPlus.addFlags(FlutterWindowManagerPlus.FLAG_SECURE);
@@ -49,9 +51,6 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // Add cross-flavor configuration here
   Descope.setup(AppConfig.instance.descopeProjectId);
   await Descope.sessionManager.loadSession();
-
-  // Initialize Firebase Messaging
-  await FirebaseMessagingService.initialize();
 
   runApp(await builder());
 }
