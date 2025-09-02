@@ -45,7 +45,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           children: [
             GestureDetector(
               onTap: () {
-                context.push(RoutePath.addCredits);
+                context.push(RoutePath.myCreditPage);
               },
               behavior: HitTestBehavior.translucent,
               child: Row(

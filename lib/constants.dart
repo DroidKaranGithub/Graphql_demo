@@ -60,6 +60,7 @@ class RoutePath {
   static const String interviewSuccess = '/interview-success';
   static const String selectedCreditPlanWithPaymentMethodPage =
       '/selected-credit-plan-with-payment-method-page';
+  static const String myCreditPage = '/my-credit-page';
 
   static const String stripePublishableKey = '''
 pk_test_51Rv3FyQlfQBSNHxLYjhIGcom90unjBwGbE2BycV8boAYD3rMDRIA7T0Gn05Sgs1F3jkpJYHmBvapqmkRECjdXDqQ00Jlp5o9mX''';

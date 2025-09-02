@@ -97,13 +97,19 @@ class AccountMenuPage extends ConsumerWidget {
               iconLable: LocalizationService.translate('favorite_icon'),
             ),
           ),
-          AccountMenuItemCard(
-            semanticLabel:
-                LocalizationService.translate('my_credits_menu_option'),
-            title: 'My Credits',
-            imageIcon: ImageConst.starsWhiteIcon,
-            showArrowIcon: true,
-            iconLable: LocalizationService.translate('credits_icon'),
+          GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () {
+              context.push(RoutePath.myCreditPage);
+            },
+            child: AccountMenuItemCard(
+              semanticLabel:
+                  LocalizationService.translate('my_credits_menu_option'),
+              title: 'My Credits',
+              imageIcon: ImageConst.starsWhiteIcon,
+              showArrowIcon: true,
+              iconLable: LocalizationService.translate('credits_icon'),
+            ),
           ),
           GestureDetector(
             behavior: HitTestBehavior.translucent,
