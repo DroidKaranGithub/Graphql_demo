@@ -75,6 +75,53 @@ class AppInterceptor extends Interceptor {
           ],
         ),
       );
+    } else if (err.response?.statusCode == 500) {
+      AppLogger.error('🔥 500 DETECTED -');
+      showDialog<void>(
+        context: navigatorKey.currentContext!,
+        barrierDismissible: false,
+        builder: (_) => AlertDialog.adaptive(
+          backgroundColor: ColorConst.appBarBgColor,
+          title: Text(
+            LocalizationService.translate('500_error'),
+            style: size20W700(
+              textColor: Colors.black,
+              lineHeight: 1.28,
+              letterSpacing: 0.27,
+            ),
+          ),
+          content: Text(
+            LocalizationService.translate('500_system_error'),
+            style: size18W700(
+              textColor: Colors.black,
+              lineHeight: 1.28,
+              letterSpacing: 0.27,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                // _ref
+                //     .read(descopeServiceProvider)
+                //     .logout(navigatorKey.currentContext!);
+                // Use a detached container to break circular link
+                navigatorKey.currentContext!.pop(); // Close the dialog
+                // navigatorKey.currentContext!.push(RoutePath.onboarding);
+                // Optionally, you can navigate to the login page
+                // context.go(AppRouter.loginRoute);
+              },
+              child: Text(
+                LocalizationService.translate('ok'),
+                style: size18W700(
+                  textColor: Colors.black,
+                  lineHeight: 1.28,
+                  letterSpacing: 0.27,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
     }
 
     super.onError(err, handler);

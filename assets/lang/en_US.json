@@ -390,5 +390,7 @@
     "current_password_required": "Current Password is required",
     "new_password_required": "New Password is required",
     "new_password_must_be_different": "New Password must be different from Current Password",
-    "password_updated_successfully": "Password updated successfully"
+    "password_updated_successfully": "Password updated successfully",
+    "500_error" : "500 Error",
+    "500_system_error" : "System error, please try again later"
 }

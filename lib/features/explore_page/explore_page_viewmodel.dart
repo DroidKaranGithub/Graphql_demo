@@ -83,6 +83,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     // Add a small delay to ensure token is fully available
     state = state.copyWith(
       isCategoryListLoading: true,
+      isInfluencersListLoading: true,
     );
     await Future<void>.delayed(const Duration(milliseconds: 800), () async {
       await Future.any([

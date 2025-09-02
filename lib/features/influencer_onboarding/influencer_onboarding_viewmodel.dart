@@ -40,6 +40,12 @@ class CreatorsOnboardingViewmodel
   final focusNode5 = FocusNode();
   final subscriberFocusNode = FocusNode();
 
+  final displayNameController = TextEditingController();
+  final descriptionController = TextEditingController();
+
+  final displayNameFocusNode = FocusNode();
+  final descriptionFocusNode = FocusNode();
+
   final GraphQLService _graphQLService;
 
   // No need for additional methods, directly check if text is empty in the UI
@@ -562,7 +568,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       final files = <File>[];
       for (final v in selected) {
         final f = File(v.file.path!);
-       if (!f.existsSync()) {
+        if (!f.existsSync()) {
           continue;
         }
 

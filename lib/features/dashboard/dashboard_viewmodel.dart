@@ -7,10 +7,8 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
   DashBoardViewModel(this._graphQLService) : super(const DashBoardState());
 
   final GraphQLService _graphQLService;
-  
-  
+
   void init() {
-    getCategoryList();
   }
 
   void changeIndex(int index) {
@@ -25,5 +23,5 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
 final dashboardViewModelProvider =
     StateNotifierProvider<DashBoardViewModel, DashBoardState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  return DashBoardViewModel(graphQLService);
+  return DashBoardViewModel(graphQLService)..init();
 });
