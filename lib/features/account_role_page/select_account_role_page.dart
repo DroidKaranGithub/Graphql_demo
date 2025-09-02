@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/account_role_page/select_account_role_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/account_role_page/widget/select_account_role_card_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -16,6 +18,7 @@ class SelectAccountRolePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(selectAccountTypeViewModelProvider);
+    final viewmodel = ref.watch(secureTokenStorageServiceProvider);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -125,9 +128,41 @@ class SelectAccountRolePage extends ConsumerWidget {
             ),
             GestureDetector(
               behavior: HitTestBehavior.translucent,
-              onTap: () {
+              onTap: () async {
                 if (vm.title == 'Creator') {
-                  context.push(RoutePath.influencerOnBoardingWelcomePage);
+                  final userdata = await viewmodel.getUserData();
+                  final ciamUserId = (userdata?['ciamUserId'] ??
+                          userdata?['data']?['me']?['ciamUserId'])
+                      ?.toString();
+                  debugPrint('UserData--->$userdata');
+                  debugPrint('USERIDD--->$ciamUserId');
+
+                  //   await ref
+                  //       .read(creatorsOnboardingViewmodelProvider.notifier)
+                  //       .fetchOnboardingProgress(userId: ciamUserId.toString(
+                  // )
+                  //       .catchError((e) {
+                  //     AppLogger.error('onTap fetch progress error', 'ONBOARD'
+                  // );
+                  //   });
+                  //   await context.push
+                  // (RoutePath.influencerOnBoardingWelcomePage);
+                  // }
+                  final steps = await ref
+                      .read(creatorsOnboardingViewmodelProvider.notifier)
+                      .fetchOnboardingProgress(userId: ciamUserId.toString());
+
+                  final allDone =
+                      const {1, 2, 3, 4}.difference(steps.toSet()).isEmpty;
+
+                  if (!context.mounted) return;
+                  if (allDone) {
+                    context.go(RoutePath.creatorsOnDashboardPage);
+                  } else {
+                    await context.push(
+                      RoutePath.influencerOnBoardingWelcomePage,
+                    );
+                  }
                 }
               },
               child: Container(

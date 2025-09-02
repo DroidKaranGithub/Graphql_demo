@@ -21,8 +21,9 @@ GetOnboardingProgressResponse _$GetOnboardingProgressResponseFromJson(
 
 /// @nodoc
 mixin _$GetOnboardingProgressResponse {
-  GetOnboardingProgress? get getOnboardingProgress =>
-      throw _privateConstructorUsedError;
+  bool? get success => throw _privateConstructorUsedError;
+  String? get message => throw _privateConstructorUsedError;
+  Progress? get progress => throw _privateConstructorUsedError;
 
   /// Serializes this GetOnboardingProgressResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -42,9 +43,9 @@ abstract class $GetOnboardingProgressResponseCopyWith<$Res> {
       _$GetOnboardingProgressResponseCopyWithImpl<$Res,
           GetOnboardingProgressResponse>;
   @useResult
-  $Res call({GetOnboardingProgress? getOnboardingProgress});
+  $Res call({bool? success, String? message, Progress? progress});
 
-  $GetOnboardingProgressCopyWith<$Res>? get getOnboardingProgress;
+  $ProgressCopyWith<$Res>? get progress;
 }
 
 /// @nodoc
@@ -63,13 +64,23 @@ class _$GetOnboardingProgressResponseCopyWithImpl<$Res,
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? getOnboardingProgress = freezed,
+    Object? success = freezed,
+    Object? message = freezed,
+    Object? progress = freezed,
   }) {
     return _then(_value.copyWith(
-      getOnboardingProgress: freezed == getOnboardingProgress
-          ? _value.getOnboardingProgress
-          : getOnboardingProgress // ignore: cast_nullable_to_non_nullable
-              as GetOnboardingProgress?,
+      success: freezed == success
+          ? _value.success
+          : success // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      progress: freezed == progress
+          ? _value.progress
+          : progress // ignore: cast_nullable_to_non_nullable
+              as Progress?,
     ) as $Val);
   }
 
@@ -77,14 +88,13 @@ class _$GetOnboardingProgressResponseCopyWithImpl<$Res,
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $GetOnboardingProgressCopyWith<$Res>? get getOnboardingProgress {
-    if (_value.getOnboardingProgress == null) {
+  $ProgressCopyWith<$Res>? get progress {
+    if (_value.progress == null) {
       return null;
     }
 
-    return $GetOnboardingProgressCopyWith<$Res>(_value.getOnboardingProgress!,
-        (value) {
-      return _then(_value.copyWith(getOnboardingProgress: value) as $Val);
+    return $ProgressCopyWith<$Res>(_value.progress!, (value) {
+      return _then(_value.copyWith(progress: value) as $Val);
     });
   }
 }
@@ -98,10 +108,10 @@ abstract class _$$GetOnboardingProgressResponseImplCopyWith<$Res>
       __$$GetOnboardingProgressResponseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({GetOnboardingProgress? getOnboardingProgress});
+  $Res call({bool? success, String? message, Progress? progress});
 
   @override
-  $GetOnboardingProgressCopyWith<$Res>? get getOnboardingProgress;
+  $ProgressCopyWith<$Res>? get progress;
 }
 
 /// @nodoc
@@ -119,13 +129,23 @@ class __$$GetOnboardingProgressResponseImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? getOnboardingProgress = freezed,
+    Object? success = freezed,
+    Object? message = freezed,
+    Object? progress = freezed,
   }) {
     return _then(_$GetOnboardingProgressResponseImpl(
-      getOnboardingProgress: freezed == getOnboardingProgress
-          ? _value.getOnboardingProgress
-          : getOnboardingProgress // ignore: cast_nullable_to_non_nullable
-              as GetOnboardingProgress?,
+      success: freezed == success
+          ? _value.success
+          : success // ignore: cast_nullable_to_non_nullable
+              as bool?,
+      message: freezed == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String?,
+      progress: freezed == progress
+          ? _value.progress
+          : progress // ignore: cast_nullable_to_non_nullable
+              as Progress?,
     ));
   }
 }
@@ -134,18 +154,23 @@ class __$$GetOnboardingProgressResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$GetOnboardingProgressResponseImpl
     implements _GetOnboardingProgressResponse {
-  const _$GetOnboardingProgressResponseImpl({this.getOnboardingProgress});
+  const _$GetOnboardingProgressResponseImpl(
+      {this.success, this.message, this.progress});
 
   factory _$GetOnboardingProgressResponseImpl.fromJson(
           Map<String, dynamic> json) =>
       _$$GetOnboardingProgressResponseImplFromJson(json);
 
   @override
-  final GetOnboardingProgress? getOnboardingProgress;
+  final bool? success;
+  @override
+  final String? message;
+  @override
+  final Progress? progress;
 
   @override
   String toString() {
-    return 'GetOnboardingProgressResponse(getOnboardingProgress: $getOnboardingProgress)';
+    return 'GetOnboardingProgressResponse(success: $success, message: $message, progress: $progress)';
   }
 
   @override
@@ -153,13 +178,15 @@ class _$GetOnboardingProgressResponseImpl
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$GetOnboardingProgressResponseImpl &&
-            (identical(other.getOnboardingProgress, getOnboardingProgress) ||
-                other.getOnboardingProgress == getOnboardingProgress));
+            (identical(other.success, success) || other.success == success) &&
+            (identical(other.message, message) || other.message == message) &&
+            (identical(other.progress, progress) ||
+                other.progress == progress));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, getOnboardingProgress);
+  int get hashCode => Object.hash(runtimeType, success, message, progress);
 
   /// Create a copy of GetOnboardingProgressResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -182,14 +209,19 @@ class _$GetOnboardingProgressResponseImpl
 abstract class _GetOnboardingProgressResponse
     implements GetOnboardingProgressResponse {
   const factory _GetOnboardingProgressResponse(
-          {final GetOnboardingProgress? getOnboardingProgress}) =
-      _$GetOnboardingProgressResponseImpl;
+      {final bool? success,
+      final String? message,
+      final Progress? progress}) = _$GetOnboardingProgressResponseImpl;
 
   factory _GetOnboardingProgressResponse.fromJson(Map<String, dynamic> json) =
       _$GetOnboardingProgressResponseImpl.fromJson;
 
   @override
-  GetOnboardingProgress? get getOnboardingProgress;
+  bool? get success;
+  @override
+  String? get message;
+  @override
+  Progress? get progress;
 
   /// Create a copy of GetOnboardingProgressResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -200,222 +232,12 @@ abstract class _GetOnboardingProgressResponse
       get copyWith => throw _privateConstructorUsedError;
 }
 
-GetOnboardingProgress _$GetOnboardingProgressFromJson(
-    Map<String, dynamic> json) {
-  return _GetOnboardingProgress.fromJson(json);
+Progress _$ProgressFromJson(Map<String, dynamic> json) {
+  return _Progress.fromJson(json);
 }
 
 /// @nodoc
-mixin _$GetOnboardingProgress {
-  bool? get success => throw _privateConstructorUsedError;
-  String? get message => throw _privateConstructorUsedError;
-  OnboardingProgress? get progress => throw _privateConstructorUsedError;
-
-  /// Serializes this GetOnboardingProgress to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of GetOnboardingProgress
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $GetOnboardingProgressCopyWith<GetOnboardingProgress> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $GetOnboardingProgressCopyWith<$Res> {
-  factory $GetOnboardingProgressCopyWith(GetOnboardingProgress value,
-          $Res Function(GetOnboardingProgress) then) =
-      _$GetOnboardingProgressCopyWithImpl<$Res, GetOnboardingProgress>;
-  @useResult
-  $Res call({bool? success, String? message, OnboardingProgress? progress});
-
-  $OnboardingProgressCopyWith<$Res>? get progress;
-}
-
-/// @nodoc
-class _$GetOnboardingProgressCopyWithImpl<$Res,
-        $Val extends GetOnboardingProgress>
-    implements $GetOnboardingProgressCopyWith<$Res> {
-  _$GetOnboardingProgressCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of GetOnboardingProgress
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? success = freezed,
-    Object? message = freezed,
-    Object? progress = freezed,
-  }) {
-    return _then(_value.copyWith(
-      success: freezed == success
-          ? _value.success
-          : success // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      message: freezed == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String?,
-      progress: freezed == progress
-          ? _value.progress
-          : progress // ignore: cast_nullable_to_non_nullable
-              as OnboardingProgress?,
-    ) as $Val);
-  }
-
-  /// Create a copy of GetOnboardingProgress
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $OnboardingProgressCopyWith<$Res>? get progress {
-    if (_value.progress == null) {
-      return null;
-    }
-
-    return $OnboardingProgressCopyWith<$Res>(_value.progress!, (value) {
-      return _then(_value.copyWith(progress: value) as $Val);
-    });
-  }
-}
-
-/// @nodoc
-abstract class _$$GetOnboardingProgressImplCopyWith<$Res>
-    implements $GetOnboardingProgressCopyWith<$Res> {
-  factory _$$GetOnboardingProgressImplCopyWith(
-          _$GetOnboardingProgressImpl value,
-          $Res Function(_$GetOnboardingProgressImpl) then) =
-      __$$GetOnboardingProgressImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({bool? success, String? message, OnboardingProgress? progress});
-
-  @override
-  $OnboardingProgressCopyWith<$Res>? get progress;
-}
-
-/// @nodoc
-class __$$GetOnboardingProgressImplCopyWithImpl<$Res>
-    extends _$GetOnboardingProgressCopyWithImpl<$Res,
-        _$GetOnboardingProgressImpl>
-    implements _$$GetOnboardingProgressImplCopyWith<$Res> {
-  __$$GetOnboardingProgressImplCopyWithImpl(_$GetOnboardingProgressImpl _value,
-      $Res Function(_$GetOnboardingProgressImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of GetOnboardingProgress
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? success = freezed,
-    Object? message = freezed,
-    Object? progress = freezed,
-  }) {
-    return _then(_$GetOnboardingProgressImpl(
-      success: freezed == success
-          ? _value.success
-          : success // ignore: cast_nullable_to_non_nullable
-              as bool?,
-      message: freezed == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String?,
-      progress: freezed == progress
-          ? _value.progress
-          : progress // ignore: cast_nullable_to_non_nullable
-              as OnboardingProgress?,
-    ));
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$GetOnboardingProgressImpl implements _GetOnboardingProgress {
-  const _$GetOnboardingProgressImpl(
-      {this.success, this.message, this.progress});
-
-  factory _$GetOnboardingProgressImpl.fromJson(Map<String, dynamic> json) =>
-      _$$GetOnboardingProgressImplFromJson(json);
-
-  @override
-  final bool? success;
-  @override
-  final String? message;
-  @override
-  final OnboardingProgress? progress;
-
-  @override
-  String toString() {
-    return 'GetOnboardingProgress(success: $success, message: $message, progress: $progress)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GetOnboardingProgressImpl &&
-            (identical(other.success, success) || other.success == success) &&
-            (identical(other.message, message) || other.message == message) &&
-            (identical(other.progress, progress) ||
-                other.progress == progress));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, success, message, progress);
-
-  /// Create a copy of GetOnboardingProgress
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GetOnboardingProgressImplCopyWith<_$GetOnboardingProgressImpl>
-      get copyWith => __$$GetOnboardingProgressImplCopyWithImpl<
-          _$GetOnboardingProgressImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$GetOnboardingProgressImplToJson(
-      this,
-    );
-  }
-}
-
-abstract class _GetOnboardingProgress implements GetOnboardingProgress {
-  const factory _GetOnboardingProgress(
-      {final bool? success,
-      final String? message,
-      final OnboardingProgress? progress}) = _$GetOnboardingProgressImpl;
-
-  factory _GetOnboardingProgress.fromJson(Map<String, dynamic> json) =
-      _$GetOnboardingProgressImpl.fromJson;
-
-  @override
-  bool? get success;
-  @override
-  String? get message;
-  @override
-  OnboardingProgress? get progress;
-
-  /// Create a copy of GetOnboardingProgress
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$GetOnboardingProgressImplCopyWith<_$GetOnboardingProgressImpl>
-      get copyWith => throw _privateConstructorUsedError;
-}
-
-OnboardingProgress _$OnboardingProgressFromJson(Map<String, dynamic> json) {
-  return _OnboardingProgress.fromJson(json);
-}
-
-/// @nodoc
-mixin _$OnboardingProgress {
+mixin _$Progress {
   String? get influencerId => throw _privateConstructorUsedError;
   int? get currentStep => throw _privateConstructorUsedError;
   String? get status => throw _privateConstructorUsedError;
@@ -423,22 +245,24 @@ mixin _$OnboardingProgress {
   int? get totalSteps => throw _privateConstructorUsedError;
   int? get completionPercentage => throw _privateConstructorUsedError;
   DateTime? get lastCompletedAt => throw _privateConstructorUsedError;
+  List<QuestionnaireAnswer>? get questionnaireAnswers =>
+      throw _privateConstructorUsedError;
+  List<dynamic>? get interviewSessions => throw _privateConstructorUsedError;
 
-  /// Serializes this OnboardingProgress to a JSON map.
+  /// Serializes this Progress to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
-  /// Create a copy of OnboardingProgress
+  /// Create a copy of Progress
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $OnboardingProgressCopyWith<OnboardingProgress> get copyWith =>
+  $ProgressCopyWith<Progress> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $OnboardingProgressCopyWith<$Res> {
-  factory $OnboardingProgressCopyWith(
-          OnboardingProgress value, $Res Function(OnboardingProgress) then) =
-      _$OnboardingProgressCopyWithImpl<$Res, OnboardingProgress>;
+abstract class $ProgressCopyWith<$Res> {
+  factory $ProgressCopyWith(Progress value, $Res Function(Progress) then) =
+      _$ProgressCopyWithImpl<$Res, Progress>;
   @useResult
   $Res call(
       {String? influencerId,
@@ -447,20 +271,22 @@ abstract class $OnboardingProgressCopyWith<$Res> {
       List<int>? completedSteps,
       int? totalSteps,
       int? completionPercentage,
-      DateTime? lastCompletedAt});
+      DateTime? lastCompletedAt,
+      List<QuestionnaireAnswer>? questionnaireAnswers,
+      List<dynamic>? interviewSessions});
 }
 
 /// @nodoc
-class _$OnboardingProgressCopyWithImpl<$Res, $Val extends OnboardingProgress>
-    implements $OnboardingProgressCopyWith<$Res> {
-  _$OnboardingProgressCopyWithImpl(this._value, this._then);
+class _$ProgressCopyWithImpl<$Res, $Val extends Progress>
+    implements $ProgressCopyWith<$Res> {
+  _$ProgressCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of OnboardingProgress
+  /// Create a copy of Progress
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -472,6 +298,8 @@ class _$OnboardingProgressCopyWithImpl<$Res, $Val extends OnboardingProgress>
     Object? totalSteps = freezed,
     Object? completionPercentage = freezed,
     Object? lastCompletedAt = freezed,
+    Object? questionnaireAnswers = freezed,
+    Object? interviewSessions = freezed,
   }) {
     return _then(_value.copyWith(
       influencerId: freezed == influencerId
@@ -502,16 +330,24 @@ class _$OnboardingProgressCopyWithImpl<$Res, $Val extends OnboardingProgress>
           ? _value.lastCompletedAt
           : lastCompletedAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      questionnaireAnswers: freezed == questionnaireAnswers
+          ? _value.questionnaireAnswers
+          : questionnaireAnswers // ignore: cast_nullable_to_non_nullable
+              as List<QuestionnaireAnswer>?,
+      interviewSessions: freezed == interviewSessions
+          ? _value.interviewSessions
+          : interviewSessions // ignore: cast_nullable_to_non_nullable
+              as List<dynamic>?,
     ) as $Val);
   }
 }
 
 /// @nodoc
-abstract class _$$OnboardingProgressImplCopyWith<$Res>
-    implements $OnboardingProgressCopyWith<$Res> {
-  factory _$$OnboardingProgressImplCopyWith(_$OnboardingProgressImpl value,
-          $Res Function(_$OnboardingProgressImpl) then) =
-      __$$OnboardingProgressImplCopyWithImpl<$Res>;
+abstract class _$$ProgressImplCopyWith<$Res>
+    implements $ProgressCopyWith<$Res> {
+  factory _$$ProgressImplCopyWith(
+          _$ProgressImpl value, $Res Function(_$ProgressImpl) then) =
+      __$$ProgressImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call(
@@ -521,18 +357,20 @@ abstract class _$$OnboardingProgressImplCopyWith<$Res>
       List<int>? completedSteps,
       int? totalSteps,
       int? completionPercentage,
-      DateTime? lastCompletedAt});
+      DateTime? lastCompletedAt,
+      List<QuestionnaireAnswer>? questionnaireAnswers,
+      List<dynamic>? interviewSessions});
 }
 
 /// @nodoc
-class __$$OnboardingProgressImplCopyWithImpl<$Res>
-    extends _$OnboardingProgressCopyWithImpl<$Res, _$OnboardingProgressImpl>
-    implements _$$OnboardingProgressImplCopyWith<$Res> {
-  __$$OnboardingProgressImplCopyWithImpl(_$OnboardingProgressImpl _value,
-      $Res Function(_$OnboardingProgressImpl) _then)
+class __$$ProgressImplCopyWithImpl<$Res>
+    extends _$ProgressCopyWithImpl<$Res, _$ProgressImpl>
+    implements _$$ProgressImplCopyWith<$Res> {
+  __$$ProgressImplCopyWithImpl(
+      _$ProgressImpl _value, $Res Function(_$ProgressImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of OnboardingProgress
+  /// Create a copy of Progress
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -544,8 +382,10 @@ class __$$OnboardingProgressImplCopyWithImpl<$Res>
     Object? totalSteps = freezed,
     Object? completionPercentage = freezed,
     Object? lastCompletedAt = freezed,
+    Object? questionnaireAnswers = freezed,
+    Object? interviewSessions = freezed,
   }) {
-    return _then(_$OnboardingProgressImpl(
+    return _then(_$ProgressImpl(
       influencerId: freezed == influencerId
           ? _value.influencerId
           : influencerId // ignore: cast_nullable_to_non_nullable
@@ -574,25 +414,37 @@ class __$$OnboardingProgressImplCopyWithImpl<$Res>
           ? _value.lastCompletedAt
           : lastCompletedAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      questionnaireAnswers: freezed == questionnaireAnswers
+          ? _value._questionnaireAnswers
+          : questionnaireAnswers // ignore: cast_nullable_to_non_nullable
+              as List<QuestionnaireAnswer>?,
+      interviewSessions: freezed == interviewSessions
+          ? _value._interviewSessions
+          : interviewSessions // ignore: cast_nullable_to_non_nullable
+              as List<dynamic>?,
     ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$OnboardingProgressImpl implements _OnboardingProgress {
-  const _$OnboardingProgressImpl(
+class _$ProgressImpl implements _Progress {
+  const _$ProgressImpl(
       {this.influencerId,
       this.currentStep,
       this.status,
       final List<int>? completedSteps,
       this.totalSteps,
       this.completionPercentage,
-      this.lastCompletedAt})
-      : _completedSteps = completedSteps;
+      this.lastCompletedAt,
+      final List<QuestionnaireAnswer>? questionnaireAnswers,
+      final List<dynamic>? interviewSessions})
+      : _completedSteps = completedSteps,
+        _questionnaireAnswers = questionnaireAnswers,
+        _interviewSessions = interviewSessions;
 
-  factory _$OnboardingProgressImpl.fromJson(Map<String, dynamic> json) =>
-      _$$OnboardingProgressImplFromJson(json);
+  factory _$ProgressImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProgressImplFromJson(json);
 
   @override
   final String? influencerId;
@@ -616,17 +468,38 @@ class _$OnboardingProgressImpl implements _OnboardingProgress {
   final int? completionPercentage;
   @override
   final DateTime? lastCompletedAt;
+  final List<QuestionnaireAnswer>? _questionnaireAnswers;
+  @override
+  List<QuestionnaireAnswer>? get questionnaireAnswers {
+    final value = _questionnaireAnswers;
+    if (value == null) return null;
+    if (_questionnaireAnswers is EqualUnmodifiableListView)
+      return _questionnaireAnswers;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<dynamic>? _interviewSessions;
+  @override
+  List<dynamic>? get interviewSessions {
+    final value = _interviewSessions;
+    if (value == null) return null;
+    if (_interviewSessions is EqualUnmodifiableListView)
+      return _interviewSessions;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   String toString() {
-    return 'OnboardingProgress(influencerId: $influencerId, currentStep: $currentStep, status: $status, completedSteps: $completedSteps, totalSteps: $totalSteps, completionPercentage: $completionPercentage, lastCompletedAt: $lastCompletedAt)';
+    return 'Progress(influencerId: $influencerId, currentStep: $currentStep, status: $status, completedSteps: $completedSteps, totalSteps: $totalSteps, completionPercentage: $completionPercentage, lastCompletedAt: $lastCompletedAt, questionnaireAnswers: $questionnaireAnswers, interviewSessions: $interviewSessions)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$OnboardingProgressImpl &&
+            other is _$ProgressImpl &&
             (identical(other.influencerId, influencerId) ||
                 other.influencerId == influencerId) &&
             (identical(other.currentStep, currentStep) ||
@@ -639,7 +512,11 @@ class _$OnboardingProgressImpl implements _OnboardingProgress {
             (identical(other.completionPercentage, completionPercentage) ||
                 other.completionPercentage == completionPercentage) &&
             (identical(other.lastCompletedAt, lastCompletedAt) ||
-                other.lastCompletedAt == lastCompletedAt));
+                other.lastCompletedAt == lastCompletedAt) &&
+            const DeepCollectionEquality()
+                .equals(other._questionnaireAnswers, _questionnaireAnswers) &&
+            const DeepCollectionEquality()
+                .equals(other._interviewSessions, _interviewSessions));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -652,37 +529,40 @@ class _$OnboardingProgressImpl implements _OnboardingProgress {
       const DeepCollectionEquality().hash(_completedSteps),
       totalSteps,
       completionPercentage,
-      lastCompletedAt);
+      lastCompletedAt,
+      const DeepCollectionEquality().hash(_questionnaireAnswers),
+      const DeepCollectionEquality().hash(_interviewSessions));
 
-  /// Create a copy of OnboardingProgress
+  /// Create a copy of Progress
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$OnboardingProgressImplCopyWith<_$OnboardingProgressImpl> get copyWith =>
-      __$$OnboardingProgressImplCopyWithImpl<_$OnboardingProgressImpl>(
-          this, _$identity);
+  _$$ProgressImplCopyWith<_$ProgressImpl> get copyWith =>
+      __$$ProgressImplCopyWithImpl<_$ProgressImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$OnboardingProgressImplToJson(
+    return _$$ProgressImplToJson(
       this,
     );
   }
 }
 
-abstract class _OnboardingProgress implements OnboardingProgress {
-  const factory _OnboardingProgress(
+abstract class _Progress implements Progress {
+  const factory _Progress(
       {final String? influencerId,
       final int? currentStep,
       final String? status,
       final List<int>? completedSteps,
       final int? totalSteps,
       final int? completionPercentage,
-      final DateTime? lastCompletedAt}) = _$OnboardingProgressImpl;
+      final DateTime? lastCompletedAt,
+      final List<QuestionnaireAnswer>? questionnaireAnswers,
+      final List<dynamic>? interviewSessions}) = _$ProgressImpl;
 
-  factory _OnboardingProgress.fromJson(Map<String, dynamic> json) =
-      _$OnboardingProgressImpl.fromJson;
+  factory _Progress.fromJson(Map<String, dynamic> json) =
+      _$ProgressImpl.fromJson;
 
   @override
   String? get influencerId;
@@ -698,11 +578,274 @@ abstract class _OnboardingProgress implements OnboardingProgress {
   int? get completionPercentage;
   @override
   DateTime? get lastCompletedAt;
+  @override
+  List<QuestionnaireAnswer>? get questionnaireAnswers;
+  @override
+  List<dynamic>? get interviewSessions;
 
-  /// Create a copy of OnboardingProgress
+  /// Create a copy of Progress
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$OnboardingProgressImplCopyWith<_$OnboardingProgressImpl> get copyWith =>
+  _$$ProgressImplCopyWith<_$ProgressImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+QuestionnaireAnswer _$QuestionnaireAnswerFromJson(Map<String, dynamic> json) {
+  return _QuestionnaireAnswer.fromJson(json);
+}
+
+/// @nodoc
+mixin _$QuestionnaireAnswer {
+  String? get id => throw _privateConstructorUsedError;
+  String? get influencerId => throw _privateConstructorUsedError;
+  String? get questionId => throw _privateConstructorUsedError;
+  String? get answer => throw _privateConstructorUsedError;
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this QuestionnaireAnswer to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of QuestionnaireAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $QuestionnaireAnswerCopyWith<QuestionnaireAnswer> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $QuestionnaireAnswerCopyWith<$Res> {
+  factory $QuestionnaireAnswerCopyWith(
+          QuestionnaireAnswer value, $Res Function(QuestionnaireAnswer) then) =
+      _$QuestionnaireAnswerCopyWithImpl<$Res, QuestionnaireAnswer>;
+  @useResult
+  $Res call(
+      {String? id,
+      String? influencerId,
+      String? questionId,
+      String? answer,
+      DateTime? createdAt,
+      DateTime? updatedAt});
+}
+
+/// @nodoc
+class _$QuestionnaireAnswerCopyWithImpl<$Res, $Val extends QuestionnaireAnswer>
+    implements $QuestionnaireAnswerCopyWith<$Res> {
+  _$QuestionnaireAnswerCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of QuestionnaireAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? influencerId = freezed,
+    Object? questionId = freezed,
+    Object? answer = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      influencerId: freezed == influencerId
+          ? _value.influencerId
+          : influencerId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      questionId: freezed == questionId
+          ? _value.questionId
+          : questionId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      answer: freezed == answer
+          ? _value.answer
+          : answer // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$QuestionnaireAnswerImplCopyWith<$Res>
+    implements $QuestionnaireAnswerCopyWith<$Res> {
+  factory _$$QuestionnaireAnswerImplCopyWith(_$QuestionnaireAnswerImpl value,
+          $Res Function(_$QuestionnaireAnswerImpl) then) =
+      __$$QuestionnaireAnswerImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String? id,
+      String? influencerId,
+      String? questionId,
+      String? answer,
+      DateTime? createdAt,
+      DateTime? updatedAt});
+}
+
+/// @nodoc
+class __$$QuestionnaireAnswerImplCopyWithImpl<$Res>
+    extends _$QuestionnaireAnswerCopyWithImpl<$Res, _$QuestionnaireAnswerImpl>
+    implements _$$QuestionnaireAnswerImplCopyWith<$Res> {
+  __$$QuestionnaireAnswerImplCopyWithImpl(_$QuestionnaireAnswerImpl _value,
+      $Res Function(_$QuestionnaireAnswerImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of QuestionnaireAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? influencerId = freezed,
+    Object? questionId = freezed,
+    Object? answer = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(_$QuestionnaireAnswerImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      influencerId: freezed == influencerId
+          ? _value.influencerId
+          : influencerId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      questionId: freezed == questionId
+          ? _value.questionId
+          : questionId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      answer: freezed == answer
+          ? _value.answer
+          : answer // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$QuestionnaireAnswerImpl implements _QuestionnaireAnswer {
+  const _$QuestionnaireAnswerImpl(
+      {this.id,
+      this.influencerId,
+      this.questionId,
+      this.answer,
+      this.createdAt,
+      this.updatedAt});
+
+  factory _$QuestionnaireAnswerImpl.fromJson(Map<String, dynamic> json) =>
+      _$$QuestionnaireAnswerImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String? influencerId;
+  @override
+  final String? questionId;
+  @override
+  final String? answer;
+  @override
+  final DateTime? createdAt;
+  @override
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'QuestionnaireAnswer(id: $id, influencerId: $influencerId, questionId: $questionId, answer: $answer, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$QuestionnaireAnswerImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.influencerId, influencerId) ||
+                other.influencerId == influencerId) &&
+            (identical(other.questionId, questionId) ||
+                other.questionId == questionId) &&
+            (identical(other.answer, answer) || other.answer == answer) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+      runtimeType, id, influencerId, questionId, answer, createdAt, updatedAt);
+
+  /// Create a copy of QuestionnaireAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$QuestionnaireAnswerImplCopyWith<_$QuestionnaireAnswerImpl> get copyWith =>
+      __$$QuestionnaireAnswerImplCopyWithImpl<_$QuestionnaireAnswerImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$QuestionnaireAnswerImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _QuestionnaireAnswer implements QuestionnaireAnswer {
+  const factory _QuestionnaireAnswer(
+      {final String? id,
+      final String? influencerId,
+      final String? questionId,
+      final String? answer,
+      final DateTime? createdAt,
+      final DateTime? updatedAt}) = _$QuestionnaireAnswerImpl;
+
+  factory _QuestionnaireAnswer.fromJson(Map<String, dynamic> json) =
+      _$QuestionnaireAnswerImpl.fromJson;
+
+  @override
+  String? get id;
+  @override
+  String? get influencerId;
+  @override
+  String? get questionId;
+  @override
+  String? get answer;
+  @override
+  DateTime? get createdAt;
+  @override
+  DateTime? get updatedAt;
+
+  /// Create a copy of QuestionnaireAnswer
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$QuestionnaireAnswerImplCopyWith<_$QuestionnaireAnswerImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

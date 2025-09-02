@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
-import 'package:flutter_avatar_connex/features/account_menu_page/account_menu_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/widgets/account_menu_item_card.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -16,6 +17,7 @@ class AccountMenuPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final dashBoardState = ref.watch(dashboardViewModelProvider);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -71,7 +73,7 @@ class AccountMenuPage extends ConsumerWidget {
             height: 5,
           ),
           Text(
-            '@DaveyJ',
+            "@${dashBoardState.loginUserData?.firstName ?? ''}",
             style: size32W700(
               textColor: ColorConst.gradientColor1,
             ),
@@ -82,10 +84,6 @@ class AccountMenuPage extends ConsumerWidget {
           GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
-              // ref.read(dashboardViewModelProvider.notifier).changeIndex(0);
-              // ref
-              //     .read(explorePageViewModelProvider.notifier)
-              //     .changeCategoryIndex(1);
               context.pop();
             },
             child: AccountMenuItemCard(
@@ -97,13 +95,19 @@ class AccountMenuPage extends ConsumerWidget {
               iconLable: LocalizationService.translate('favorite_icon'),
             ),
           ),
-          AccountMenuItemCard(
-            semanticLabel:
-                LocalizationService.translate('my_credits_menu_option'),
-            title: 'My Credits',
-            imageIcon: ImageConst.starsWhiteIcon,
-            showArrowIcon: true,
-            iconLable: LocalizationService.translate('credits_icon'),
+          GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () {
+              context.push(RoutePath.myCreditPage);
+            },
+            child: AccountMenuItemCard(
+              semanticLabel:
+                  LocalizationService.translate('my_credits_menu_option'),
+              title: 'My Credits',
+              imageIcon: ImageConst.starsWhiteIcon,
+              showArrowIcon: true,
+              iconLable: LocalizationService.translate('credits_icon'),
+            ),
           ),
           GestureDetector(
             behavior: HitTestBehavior.translucent,
@@ -137,10 +141,11 @@ class AccountMenuPage extends ConsumerWidget {
           ),
           GestureDetector(
             behavior: HitTestBehavior.translucent,
-            onTap: () async {
-              await ref
-                  .read(accountMenuViewModelProvider.notifier)
-                  .logout(context);
+            onTap: () {
+              // await ref
+              //     .read(accountMenuViewModelProvider.notifier)
+              //     .logout(context);
+              logoutDialog(context, ref);
             },
             child: AccountMenuItemCard(
               semanticLabel:
@@ -148,6 +153,60 @@ class AccountMenuPage extends ConsumerWidget {
               title: 'Log Out',
               showArrowIcon: false,
               iconLable: LocalizationService.translate('logout_icon'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void logoutDialog(BuildContext context, WidgetRef ref) {
+    showDialog<void>(
+      context: context,
+      builder: (_) => AlertDialog.adaptive(
+        backgroundColor: ColorConst.appBarBgColor,
+        title: Text(
+          LocalizationService.translate('logout'),
+          style: size20W700(
+            textColor: Colors.black,
+            lineHeight: 1.28,
+            letterSpacing: 0.27,
+          ),
+        ),
+        content: Text(
+          LocalizationService.translate('logout_message'),
+          style: size18W700(
+            textColor: Colors.black,
+            lineHeight: 1.28,
+            letterSpacing: 0.27,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              ref.read(descopeServiceProvider).logout(context);
+              context.pop(); // Close the dialog
+            },
+            child: Text(
+              LocalizationService.translate('ok'),
+              style: size18W700(
+                textColor: Colors.black,
+                lineHeight: 1.28,
+                letterSpacing: 0.27,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              context.pop(); // Close the dialog
+            },
+            child: Text(
+              LocalizationService.translate('cancel'),
+              style: size18W700(
+                textColor: Colors.black,
+                lineHeight: 1.28,
+                letterSpacing: 0.27,
+              ),
             ),
           ),
         ],

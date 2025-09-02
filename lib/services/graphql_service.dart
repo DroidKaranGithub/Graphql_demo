@@ -6,6 +6,7 @@ import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
 import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/models/step_two_update_influencer_profile/step_two_update_influencer_profile.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
@@ -777,36 +778,37 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
     try {
       final token = await _tokenStorage.getAccessToken();
 
-      final payload = <String, dynamic>{
-        'query': GraphQlQueries.getOnboardingProgressFetch,
-        'variables': <String, dynamic>{'userId': userId},
-      };
-
-      final response = await _dio.post<Map<String, dynamic>>(
+      final res = await _dio.post<Map<String, dynamic>>(
         '',
-        data: payload,
-        options: Options(
-          headers: <String, String>{
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
-        ),
+        data: {
+          'query': GraphQlQueries.getOnboardingProgressFetch,
+          'variables': {'userId': userId},
+        },
+        options: Options(headers: {
+          'Content-Type': 'application/json',
+          if (token != null) 'Authorization': 'Bearer $token',
+        },),
       );
 
-      AppLogger.info('getOnboardingProgress status: ${response.statusCode}');
-      AppLogger.info('getOnboardingProgress data: ${response.data}');
+      AppLogger.info('getOnboardingProgress status=${res.statusCode}');
 
-      final root = response.data;
-
-      if (root?['errors'] != null) {
-        throw Exception('GraphQL errors: ${root?['errors']}');
-      }
-      final data = root?['data'] as Map<String, dynamic>?;
-      if (data == null) {
-        throw Exception('Empty GraphQL response for getOnboardingProgress');
+      final root = res.data ?? (throw Exception('Empty GraphQL response'));
+      if (root['errors'] != null) {
+        throw Exception('GraphQL errors: ${root['errors']}');
       }
 
-      return GetOnboardingProgressResponse.fromJson(data);
+      final payload = (root['data'] as Map<String, dynamic>? ??
+                  const {})[GraphQlQueries.getOnboardingProgressField]
+              as Map<String, dynamic>? ??
+          (
+            throw Exception(
+              'Missing"${GraphQlQueries.getOnboardingProgressField}"in response',
+            ),
+          );
+
+      return GetOnboardingProgressResponse.fromJson(
+        payload as Map<String, dynamic>,
+      );
     } on DioException catch (e) {
       AppLogger.error(
         'DioException (getOnboardingProgress): '
@@ -942,12 +944,12 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         data: {
           'query': GraphQlQueries.createSubscriptionFetch,
           'variables': <String, dynamic>{
-          'input': <String, dynamic>{
-            'influencerSubPlanId': influencerSubPlanId,
-            'paymentMethodId': paymentMethodId,
-            'autoRenew': false,
+            'input': <String, dynamic>{
+              'influencerSubPlanId': influencerSubPlanId,
+              'paymentMethodId': paymentMethodId,
+              'autoRenew': false,
+            },
           },
-        },
         },
         options: Options(
           headers: {
@@ -972,6 +974,158 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         );
       }
       rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> creditPurchaseApiCall(
+    String creditPlanId,
+    String paymentMethodId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'creditPurchaseApiCall:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for creditPurchaseApiCall',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.creditPurchaseFetch,
+          'variables': <String, dynamic>{
+            'input': <String, dynamic>{
+              'creditPlanId': creditPlanId,
+              'paymentMethodId': paymentMethodId,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!;
+      } else {
+        throw Exception('No all creditPurchaseApiCall data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> getCreditLogHistoryApiCall() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getCreditLogHistoryApiCall:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for getCreditLogHistoryApiCall',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.getCreditLogHistoryFetch,
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!['data'] as Map<String, dynamic>;
+      } else {
+        throw Exception('No all getCreditLogHistoryApiCall data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<LoginUserData> fetchLoginUserData() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final payload = <String, dynamic>{
+        'query': GraphQlQueries.loginUserDetailFetch,
+      };
+
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: payload,
+        options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      AppLogger.info('fetchLoginUserData status: ${response.statusCode}');
+      AppLogger.info('fetchLoginUserData data: ${response.data}');
+
+      final root = response.data;
+
+      final graphQLErrors = root?['errors'];
+      if (graphQLErrors != null) {
+        throw Exception('GraphQL errors: $graphQLErrors');
+      }
+
+      final data = root?['data'] as Map<String, dynamic>?;
+      if (data == null) {
+        throw Exception('Empty GraphQL response for fetchLoginUserData');
+      }
+
+      const fieldName = GraphQlQueries.loginUserDetailField;
+      final meJson = data[fieldName] as Map<String, dynamic>?;
+      if (meJson == null) {
+        throw Exception('Missing "$fieldName" in GraphQL response');
+      }
+
+      final normalized = Map<String, dynamic>.from(meJson);
+      await _tokenStorage.storeUserData(normalized);
+
+      final user = LoginUserData.fromJson(normalized);
+      return user;
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (fetchLoginUserData): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('fetchLoginUserData error: $e');
+      rethrow;
     }
   }
 

@@ -132,9 +132,13 @@ class SelectedCreditPlanWithPaymentMethodPage extends ConsumerWidget {
                 const PaymentMethodsList(),
                 if (vm.isPaymentMethodPage == true)
                   SlideConfirmButton(
-                    confirmedText: 'Continue',
+                    confirmedText: 'Loading...',
                     initialText: 'Slide to Pay \$${vm.creditPlan?.price}',
-                    onConfirm: () {},
+                    onConfirm: () {
+                      ref
+                          .read(addCreditsViewModelProvider.notifier)
+                          .creditPurchase(context);
+                    },
                     semanticLable: LocalizationService.translate(
                       'confirm_payment_slider_button',
                     ),

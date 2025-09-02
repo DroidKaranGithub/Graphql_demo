@@ -61,76 +61,71 @@ class _SuccessAnimationPageState extends State<SuccessAnimationPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ColorConst.appBgColor,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildCheckmark(),
-              const SizedBox(height: 32),
-              Text(
-                 semanticsLabel: LocalizationService.translate(
-              'thanks_for_your_purchase',
-            ),
-               LocalizationService.translate(
-              'thanks_for_your_purchase',
-            ),
-                style: size20W500(
-                  textColor: Colors.white,
-                  lineHeight: 1.6,
-                ),
-              ),
-              const SizedBox(height: 12),
-              RichText(
-                text: TextSpan(
-                  style: size14W400(
-                    textColor: ColorConst.fontAppColor,
-                    lineHeight: 1.6,
-                    letterSpacing: 0.2,
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: ColorConst.appBgColor,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildCheckmark(),
+                const SizedBox(height: 32),
+                Text(
+                  semanticsLabel: LocalizationService.translate(
+                    'thanks_for_your_purchase',
                   ),
-                  children: [
-                    TextSpan(
-                      text: LocalizationService.translate(
-                        'view_transaction_history_my_account',
-                      ),
-                      style: size14W400(
-                        textColor: ColorConst.fontAppColor,
-                        lineHeight: 1.6,
-                        letterSpacing: 0.2,
-                      ),
-                    ),
-                    // TextSpan(
-                    //   text: 'My Account',
-                    //   style: size14W400(
-                    //     textColor: ColorConst.fontAppColor,
-                    //     lineHeight: 1.6,
-                    //     letterSpacing: 0.2,
-                    //   ),
-                    // ),
-                  ],
+                  LocalizationService.translate(
+                    'thanks_for_your_purchase',
+                  ),
+                  style: size20W500(
+                    textColor: Colors.white,
+                    lineHeight: 1.6,
+                  ),
                 ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-          Positioned(
-            bottom: 30,
-            left: 0,
-            right: 0,
-            child: CustomButtonWithGradient(
-              text: LocalizationService.translate(
-                'continue',
-              ),
-              onPressed: () {
-                context.go(RoutePath.dashBoard);
-              },
-              useGradient: true,
+                const SizedBox(height: 12),
+                RichText(
+                  text: TextSpan(
+                    style: size14W400(
+                      textColor: ColorConst.fontAppColor,
+                      lineHeight: 1.6,
+                      letterSpacing: 0.2,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: LocalizationService.translate(
+                          'view_transaction_history_my_account',
+                        ),
+                        style: size14W400(
+                          textColor: ColorConst.fontAppColor,
+                          lineHeight: 1.6,
+                          letterSpacing: 0.2,
+                        ),
+                      ),
+                    ],
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
-          ),
-        ],
+            Positioned(
+              bottom: 30,
+              left: 0,
+              right: 0,
+              child: CustomButtonWithGradient(
+                text: LocalizationService.translate(
+                  'continue',
+                ),
+                onPressed: () {
+                  context.go(RoutePath.dashBoard);
+                },
+                useGradient: true,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

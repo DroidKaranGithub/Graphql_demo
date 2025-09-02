@@ -290,25 +290,6 @@ mutation CreateInfluencerSubscriptionPlan(\$input: CreateInfluencerSubscriptionP
   }
 }''';
 
-  static const String getOnboardingProgressField =
-      'createInfluencerSubscriptionPlan';
-  static const String getOnboardingProgressFetch = '''
-query GetOnboardingProgress(\$userId: ID!) {
-  $getOnboardingProgressField(userId: \$userId) {
-    success
-    message
-    progress {
-      interviewSessions {
-        id
-        influencerId
-        interviewChatId
-        createdAt
-        updatedAt
-      }
-    }
-  }
-}''';
-
   static const String stepFourUploadIntroductoryInterviewField =
       'stepFourUploadIntroductoryInterview';
   static const String stepFourUploadIntroductoryInterviewFetch = '''
@@ -379,6 +360,157 @@ mutation CreditPurchase(\$input: CreditPurchaseInput!) {
   $creditPurchaseField(input: \$input) {
     status
     transactionId
+  }
+}''';
+
+  static const String getCreditLogHistoryField = 'getCreditLogHistory';
+  static const String getCreditLogHistoryFetch = '''
+query GetCreditLogHistory {
+  getCreditLogHistory {
+    logs {
+      amount
+      chatSessionId
+      createdAt
+      creditsChanged
+      currency
+      description
+      id
+      logType
+      remainingCredits
+      transactionId
+      userId
+    }
+    remainingCredits
+  }
+}''';
+
+  static const String getOnboardingProgressField = 'getOnboardingProgress';
+  static const String getOnboardingProgressFetch = '''
+query GetOnboardingProgress(\$userId: ID!) {
+  $getOnboardingProgressField(userId: \$userId) {
+    success
+    message
+    progress {
+      influencerId
+      currentStep
+      status
+      completedSteps
+      totalSteps
+      completionPercentage
+      lastCompletedAt
+      questionnaireAnswers {
+        id
+        influencerId
+        questionId
+        answer
+        createdAt
+        updatedAt
+      }
+      interviewSessions {
+        id
+        influencerId
+        interviewChatId
+        createdAt
+        updatedAt
+      }
+    }
+  }
+}''';
+
+  static const String loginUserDetailField = 'me';
+  static const String loginUserDetailFetch = '''
+query Me {
+  $loginUserDetailField {
+    id
+    firstName
+    lastName
+    fullName
+    email
+    phoneNumber
+    userType
+    status
+    isEmailVerified
+    isPhoneNumberVerified
+    isTwoFactorEnabled
+    profileImagePath
+    profileImageTimestamp
+    ciamUserId
+    interests {
+      id
+      name
+      displayName
+      description
+      cms_category_id
+      base64Icon
+      icon
+      active
+    }
+    chatExperience
+    createdAt
+    updatedAt
+    fan {
+      id
+      userId
+      name
+      username
+      status
+      createdAt
+      updatedAt
+    }
+    influencer {
+      id
+      userId
+      firstName
+      lastName
+      username
+      phoneNumber
+      displayName
+      profilePicture
+      bio
+      isVerified
+      status
+      agencyId
+      createdAt
+      updatedAt
+      displayImage
+      is_liked
+      socialMediaLinks {
+        id
+        influencerId
+        platform
+        linkOrHandler
+        createdAt
+        updatedAt
+      }
+      imageAssets {
+        id
+        userId
+        imageUrl
+        imageType
+        alt
+        createdAt
+        updatedAt
+      }
+      videoAssets {
+        id
+        userId
+        videoUrl
+        videoType
+        createdAt
+        updatedAt
+      }
+    }
+    agency {
+      id
+      userId
+      name
+      description
+      logo
+      status
+      contactInfo
+      createdAt
+      updatedAt
+    }
   }
 }''';
 }

@@ -6,7 +6,9 @@ part 'get_onboarding_progress.g.dart';
 @freezed
 class GetOnboardingProgressResponse with _$GetOnboardingProgressResponse {
   const factory GetOnboardingProgressResponse({
-    GetOnboardingProgress? getOnboardingProgress,
+    bool? success,
+    String? message,
+    Progress? progress,
   }) = _GetOnboardingProgressResponse;
 
   factory GetOnboardingProgressResponse.fromJson(Map<String, dynamic> json) =>
@@ -14,20 +16,8 @@ class GetOnboardingProgressResponse with _$GetOnboardingProgressResponse {
 }
 
 @freezed
-class GetOnboardingProgress with _$GetOnboardingProgress {
-  const factory GetOnboardingProgress({
-    bool? success,
-    String? message,
-    OnboardingProgress? progress,
-  }) = _GetOnboardingProgress;
-
-  factory GetOnboardingProgress.fromJson(Map<String, dynamic> json) =>
-      _$GetOnboardingProgressFromJson(json);
-}
-
-@freezed
-class OnboardingProgress with _$OnboardingProgress {
-  const factory OnboardingProgress({
+class Progress with _$Progress {
+  const factory Progress({
     String? influencerId,
     int? currentStep,
     String? status,
@@ -35,8 +25,25 @@ class OnboardingProgress with _$OnboardingProgress {
     int? totalSteps,
     int? completionPercentage,
     DateTime? lastCompletedAt,
-  }) = _OnboardingProgress;
+    List<QuestionnaireAnswer>? questionnaireAnswers,
+    List<dynamic>? interviewSessions, // unknown shape
+  }) = _Progress;
 
-  factory OnboardingProgress.fromJson(Map<String, dynamic> json) =>
-      _$OnboardingProgressFromJson(json);
+  factory Progress.fromJson(Map<String, dynamic> json) =>
+      _$ProgressFromJson(json);
+}
+
+@freezed
+class QuestionnaireAnswer with _$QuestionnaireAnswer {
+  const factory QuestionnaireAnswer({
+    String? id,
+    String? influencerId,
+    String? questionId,
+    String? answer,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) = _QuestionnaireAnswer;
+
+  factory QuestionnaireAnswer.fromJson(Map<String, dynamic> json) =>
+      _$QuestionnaireAnswerFromJson(json);
 }

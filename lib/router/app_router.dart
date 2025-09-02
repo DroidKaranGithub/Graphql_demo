@@ -322,11 +322,9 @@ final routerProvider = Provider<GoRouter>((ref) {
             const SelectedCreditPlanWithPaymentMethodPage(),
       ),
       GoRoute(
-        path: RoutePath.selectedCreditPlanWithPaymentMethodPage,
-        builder: (context, state) =>
-            const MyCreditsPage(),
+        path: RoutePath.myCreditPage,
+        builder: (context, state) => const MyCreditsPage(),
       ),
-      
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(
