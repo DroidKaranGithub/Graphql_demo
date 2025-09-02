@@ -54,7 +54,6 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
         isConfirmed: true,
       );
       onConfirm();
-      createCreditPurchase(context);
     } else {
       state = state.copyWith(
         dragPosition: 0,
@@ -186,36 +185,6 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       state = state.copyWith(
         listPaymentMethodsResponse: listPaymentMethodsResponse,
       );
-       state = state.copyWith(
-        isLoading: false,
-      );
-    } catch (e) {
-      AppLogger.error('Error fetching initiatePaymentMethod: $e');
-    } finally {
-      state = state.copyWith(
-        isLoading: false,
-      );
-    }
-  }
-
-  Future<void> createCreditPurchase(BuildContext context) async {
-    state = state.copyWith(
-      isLoading: true,
-    );
-    final paymentMethodId = state.paymentMethodId;
-    final creditPlanId = state.creditPlan?.id;
-    try {
-      final response = await _graphQLService.createPurchaseApiCall(
-        paymentMethodId!,
-        creditPlanId!,
-      );
-       state = state.copyWith(
-        isLoading: false,
-      );
-      if (response.data!.creditPurchase!.status == 'succeeded') {
-        if (context.mounted) context.go(RoutePath.paymentSuccess);
-      }
-      debugPrint('List Payment Methods Response: $response');
     } catch (e) {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {
