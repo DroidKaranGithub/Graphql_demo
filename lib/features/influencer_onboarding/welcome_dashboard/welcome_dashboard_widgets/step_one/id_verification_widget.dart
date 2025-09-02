@@ -227,7 +227,7 @@ Please upload a government issued ID (Driver’s license, passport, state ID car
                 else
                   GestureDetector(
                     behavior: HitTestBehavior.translucent,
-                    onTap: vm.pickPhotoId,
+                    onTap: () => vm.pickPhotoId(context),
                     child: Center(
                       child: SvgPicture.asset(
                         semanticsLabel: LocalizationService.translate(
@@ -372,8 +372,7 @@ Upload a photo holding an ID next to your face, making sure the document is read
                     // vm
                     //   ..goToMainStep(0)
                     //   ..previousSubStep(0);
-                    if(state.selfieWithId != null &&
-                        state.photoId != null) {
+                    if (state.selfieWithId != null && state.photoId != null) {
                       vm.uploadPhotoIds(
                         'a7d25e2f-178b-4900-a623-cda5c28f3ca0',
                         state.photoId!,

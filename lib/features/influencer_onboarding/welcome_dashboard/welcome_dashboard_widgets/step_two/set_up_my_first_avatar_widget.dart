@@ -218,7 +218,7 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                       // ),
                       GestureDetector(
                         behavior: HitTestBehavior.translucent,
-                        onTap: vm.pickPhotoId,
+                        onTap: () => vm.pickPhotoId(context),
                         child: Center(
                           child: state.photoId == null
                               ? SvgPicture.asset(
@@ -261,7 +261,8 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
-                                                content: Text(e.toString()),),
+                                              content: Text(e.toString()),
+                                            ),
                                           );
                                         }
                                       }
@@ -284,22 +285,24 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                                   color: enabled
                                       ? null
                                       : ColorConst.btnBgColor.withValues(
-                                        alpha: 0.35,
+                                          alpha: 0.35,
                                         ),
                                 ),
                                 child: Center(
                                   child: Text(
                                     LocalizationService.translate(
-                                        'save_continue',),
+                                      'save_continue',
+                                    ),
                                     semanticsLabel:
                                         LocalizationService.translate(
-                                            'save_continue',),
+                                      'save_continue',
+                                    ),
                                     style: size18W700(
                                       textColor: enabled
                                           ? Colors.white
                                           : Colors.white.withValues(
-                                           alpha:  0.5,
-                                           ),
+                                              alpha: 0.5,
+                                            ),
                                     ),
                                   ),
                                 ),
