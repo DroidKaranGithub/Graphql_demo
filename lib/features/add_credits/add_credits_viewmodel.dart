@@ -24,6 +24,14 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     state = state.copyWith(selectedIndex: index);
   }
 
+  void selectedCreditPaymentMethodId(String paymentMethodId) {
+    state = state.copyWith(paymentMethodId: paymentMethodId);
+  }
+
+  void selectedCreditPlan(CreditPlan selectedCreditPlan) {
+    state = state.copyWith(creditPlan: selectedCreditPlan);
+  }
+
   void changePage({required bool isChanged}) {
     state = state.copyWith(isPaymentMethodPage: isChanged);
   }
@@ -33,7 +41,11 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     state = state.copyWith(dragPosition: newDrag);
   }
 
-  void confirmDrag(double maxDrag, VoidCallback onConfirm) {
+  void confirmDrag(
+    double maxDrag,
+    VoidCallback onConfirm,
+    BuildContext context,
+  ) {
     if (state.dragPosition >= maxDrag * 0.9) {
       state = state.copyWith(
         dragPosition: maxDrag,
@@ -152,6 +164,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Payment successful!')),
       );
+      await fetchListOfPaymentMethods();
     } catch (e) {
       debugPrint('Error presenting payment sheet: $e');
     }

@@ -7,7 +7,7 @@ part of 'get_default_payment_method.dart';
 // **************************************************************************
 
 _$GetDefaultPaymentMethodImpl _$$GetDefaultPaymentMethodImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$GetDefaultPaymentMethodImpl(
       billingAddressCity: json['billingAddressCity'] as String?,
       billingAddressCountry: json['billingAddressCountry'] as String?,
@@ -39,7 +39,7 @@ _$GetDefaultPaymentMethodImpl _$$GetDefaultPaymentMethodImplFromJson(
     );
 
 Map<String, dynamic> _$$GetDefaultPaymentMethodImplToJson(
-        _$GetDefaultPaymentMethodImpl instance) =>
+        _$GetDefaultPaymentMethodImpl instance,) =>
     <String, dynamic>{
       'billingAddressCity': instance.billingAddressCity,
       'billingAddressCountry': instance.billingAddressCountry,

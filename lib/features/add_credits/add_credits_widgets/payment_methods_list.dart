@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -8,16 +7,14 @@ import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 class PaymentMethodsList extends ConsumerWidget {
   const PaymentMethodsList({
-    this.hSize = 20,
     this.onTap = false,
     this.color,
     super.key,
   });
-  final double? hSize;
+
   final bool? onTap;
   final Color? color;
 
@@ -29,18 +26,15 @@ class PaymentMethodsList extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 10),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: hSize!),
-            child: Text(
-              semanticsLabel: LocalizationService.translate(
-                'payment_methods',
-              ),
-              LocalizationService.translate(
-                'payment_methods',
-              ),
-              style: size14W700(
-                textColor: color ?? Colors.white,
-              ),
+          Text(
+            semanticsLabel: LocalizationService.translate(
+              'payment_methods',
+            ),
+            LocalizationService.translate(
+              'payment_methods',
+            ),
+            style: size14W700(
+              textColor: color ?? Colors.white,
             ),
           ),
           const SizedBox(height: 10),
@@ -59,7 +53,7 @@ class PaymentMethodsList extends ConsumerWidget {
             )
           else
             ListView.builder(
-              padding: EdgeInsets.symmetric(horizontal: hSize!),
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
               itemCount:
@@ -69,7 +63,7 @@ class PaymentMethodsList extends ConsumerWidget {
                     .listPaymentMethodsResponse?.data.listPaymentMethods[index];
                 return Container(
                   margin: const EdgeInsets.symmetric(
-                    vertical: 10,
+                    vertical: 6,
                     horizontal: 5,
                   ),
                   decoration: BoxDecoration(
@@ -91,13 +85,18 @@ class PaymentMethodsList extends ConsumerWidget {
                   child: GestureDetector(
                     behavior: HitTestBehavior.translucent,
                     onTap: () {
-                      ref
-                          .read(addCreditsViewModelProvider.notifier)
-                          .changePaymentCardIndex(index);
-                      debugPrint('ON TAP -> $onTap');
-                      if (onTap! && index == 2) {
-                        context.push(RoutePath.addCardPage);
-                      }
+                      ref.read(addCreditsViewModelProvider.notifier)
+                        ..changePaymentCardIndex(index)
+                        ..selectedCreditPaymentMethodId(
+                          listData!.stripePaymentMethodId!,
+                        );
+
+                      debugPrint(
+                        'ON TAP -> ${listData.stripePaymentMethodId!}',
+                      );
+                      // if (onTap! && index == 2) {
+                      //   context.push(RoutePath.addCardPage);
+                      // }
                     },
                     child: Container(
                       margin: const EdgeInsets.all(0.5),
@@ -192,7 +191,10 @@ class PaymentMethodsList extends ConsumerWidget {
                   .initiatePaymentMethod(context);
             },
             child: Container(
-              margin: const EdgeInsets.all(4),
+              margin: const EdgeInsets.symmetric(
+                vertical: 6,
+                horizontal: 5,
+              ),
               padding: const EdgeInsets.all(15),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),

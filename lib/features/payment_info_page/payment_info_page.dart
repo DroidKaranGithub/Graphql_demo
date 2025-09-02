@@ -3,10 +3,8 @@ import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_widgets/payment_methods_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
-import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class PaymentInfoPage extends ConsumerWidget {
@@ -24,11 +22,10 @@ class PaymentInfoPage extends ConsumerWidget {
           onPressed: () {
             context.pop();
           },
-          icon: SvgPicture.asset(
-            semanticsLabel: LocalizationService.translate('back_arrow'),
-            ImageConst.arrowBack,
-            height: 22,
-            width: 22,
+          icon: Icon(
+            semanticLabel: LocalizationService.translate('back_arrow'),
+            Icons.arrow_back,
+            color: Colors.white,
           ),
         ),
         title: Text(
@@ -39,21 +36,7 @@ class PaymentInfoPage extends ConsumerWidget {
           ),
         ),
         centerTitle: true,
-        // title: SvgPicture.asset(
-        //   ImageConst.appBarLogo,
-        // ),
-        // actions: [
-        //   Padding(
-        //     padding: const EdgeInsets.all(8),
-        //     child: Text(
-        //       'Done',
-        //       style: size14W700(
-        //         textColor: ColorConst.lineBgColor,
-        //         letterSpacing: 0.2,
-        //       ),
-        //     ),
-        //   ),
-        // ],
+
       ),
       body: Stack(
         children: [
@@ -62,15 +45,7 @@ class PaymentInfoPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // const SizedBox(
-                //   height: 10,
-                // ),
-                // SvgPicture.asset(ImageConst.paymentInfoLogo),
-                // const SizedBox(
-                //   height: 20,
-                // ),
                 PaymentMethodsList(
-                  hSize: 0,
                   color: ColorConst.gradientColor1,
                   onTap: true,
                 ),

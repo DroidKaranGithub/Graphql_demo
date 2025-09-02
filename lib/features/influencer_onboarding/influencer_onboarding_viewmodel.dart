@@ -562,7 +562,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       final files = <File>[];
       for (final v in selected) {
         final f = File(v.file.path!);
-        if (!await f.exists()) {
+       if (!f.existsSync()) {
           continue;
         }
 
@@ -604,12 +604,11 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       VideoQuality.MediumQuality,
     ];
 
-    File current = file;
+    var current = file;
     for (final q in ladder) {
       final info = await VideoCompress.compressVideo(
         current.path,
         quality: q,
-        deleteOrigin: false,
       );
       if (info == null || info.file == null) continue;
 
@@ -648,12 +647,12 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       throw Exception('Please enter a subscription price.');
     }
 
-    double? _parseAmount(String s) {
+    double? parseAmount(String s) {
       final cleaned = s.replaceAll(RegExp(r'[^0-9\.\-]'), '');
       return double.tryParse(cleaned);
     }
 
-    final amount = _parseAmount(rawText);
+    final amount = parseAmount(rawText);
     if (amount == null) {
       throw Exception('Please enter a valid numeric price.');
     }

@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
+import 'package:flutter_avatar_connex/utils/url_validator.dart';
 
 class GradientBorderAvatar extends StatelessWidget {
   const GradientBorderAvatar({
@@ -19,7 +19,6 @@ class GradientBorderAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLogger.info('IMAGE LOGO ${imageUrl!.isEmpty}  ');
     return Center(
       child: Semantics(
         label: LocalizationService.translate('circle_avatar'),
@@ -51,9 +50,9 @@ class GradientBorderAvatar extends StatelessWidget {
                 color: ColorConst.cardBgColor,
               ),
               child: ClipOval(
-                child: !imageUrl!.contains('.png')
+                child: isValidImageUrl(imageUrl)
                     ? CachedNetworkImage(
-                      fit: BoxFit.cover,
+                        fit: BoxFit.cover,
                         imageUrl: imageUrl ?? '',
                         progressIndicatorBuilder:
                             (context, url, downloadProgress) => Center(

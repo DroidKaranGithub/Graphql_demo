@@ -81,6 +81,10 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
   Future<void> init() async {
     // Add a small delay to ensure token is fully available
+    state = state.copyWith(
+      isCategoryListLoading: true,
+      isInfluencersListLoading: true,
+    );
     await Future<void>.delayed(const Duration(milliseconds: 800), () async {
       await Future.any([
         getCategories(),
@@ -90,9 +94,6 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
   }
 
   Future<void> getCategories() async {
-    state = state.copyWith(
-      isCategoryListLoading: true,
-    );
     try {
       final response = await _graphQLService.getCategoryList();
 
