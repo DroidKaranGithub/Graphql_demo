@@ -148,7 +148,6 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       state = state.copyWith(
         isLoading: false,
       );
-
       if (creatSubscription.success == false) {
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
