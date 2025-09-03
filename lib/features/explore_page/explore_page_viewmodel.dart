@@ -142,6 +142,9 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       state = state.copyWith(
         influencersListResponse: getInfluencersAllListResponse,
       );
+       state = state.copyWith(
+        isInfluencersListLoading: false,
+      );
     } catch (e) {
       AppLogger.error('Error fetching inluencers list: $e');
     } finally {

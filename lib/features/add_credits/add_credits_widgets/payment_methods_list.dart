@@ -53,137 +53,140 @@ class PaymentMethodsList extends ConsumerWidget {
           //     ),
           //   )
           // else
-          ListView.builder(
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount:
-                vm.listPaymentMethodsResponse?.data.listPaymentMethods.length,
-            itemBuilder: (context, index) {
-              final listData =
-                  vm.listPaymentMethodsResponse?.data.listPaymentMethods[index];
-              return Container(
-                margin: const EdgeInsets.symmetric(
-                  vertical: 6,
-                  horizontal: 5,
-                ),
-                decoration: BoxDecoration(
-                  gradient: vm.selectedPaymentCardIndex == index
-                      ? const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0xFF9557F1),
-                            Color(0xFFFFFFFF),
-                          ],
-                        )
-                      : null,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.1),
+          if (vm.isLoading)
+            const Center()
+          else
+            ListView.builder(
+              padding: EdgeInsets.zero,
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount:
+                  vm.listPaymentMethodsResponse?.data.listPaymentMethods.length,
+              itemBuilder: (context, index) {
+                final listData = vm
+                    .listPaymentMethodsResponse?.data.listPaymentMethods[index];
+                return Container(
+                  margin: const EdgeInsets.symmetric(
+                    vertical: 6,
+                    horizontal: 5,
                   ),
-                ),
-                child: GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onTap: () {
-                    ref.read(addCreditsViewModelProvider.notifier)
-                      ..changePaymentCardIndex(index)
-                      ..selectedCreditPaymentMethodId(
-                        listData.stripePaymentMethodId!,
-                      );
+                  decoration: BoxDecoration(
+                    gradient: vm.selectedPaymentCardIndex == index
+                        ? const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Color(0xFF9557F1),
+                              Color(0xFFFFFFFF),
+                            ],
+                          )
+                        : null,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.1),
+                    ),
+                  ),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: () {
+                      ref.read(addCreditsViewModelProvider.notifier)
+                        ..changePaymentCardIndex(index)
+                        ..selectedCreditPaymentMethodId(
+                          listData!.stripePaymentMethodId!,
+                        );
 
-                    debugPrint(
-                      'ON TAP -> ${listData.stripePaymentMethodId!}',
-                    );
-                    // if (onTap! && index == 2) {
-                    //   context.push(RoutePath.addCardPage);
-                    // }
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.all(0.5),
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: vm.selectedPaymentCardIndex != index
-                          ? Colors.white.withValues(alpha: 0.05)
-                          : ColorConst.btnBgColor,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          height: 20,
-                          width: 28,
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 2,
-                            horizontal: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: SvgPicture.asset(
-                            semanticsLabel: LocalizationService.translate(
-                              'payment_card_logo',
+                      debugPrint(
+                        'ON TAP -> ${listData.stripePaymentMethodId!}',
+                      );
+                      // if (onTap! && index == 2) {
+                      //   context.push(RoutePath.addCardPage);
+                      // }
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.all(0.5),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: vm.selectedPaymentCardIndex != index
+                            ? Colors.white.withValues(alpha: 0.05)
+                            : ColorConst.btnBgColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            height: 20,
+                            width: 28,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 2,
+                              horizontal: 6,
                             ),
-                            ImageConst.masterCardLogo,
-                            height: 22,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(height: 2),
-                              Text(
-                                semanticsLabel: LocalizationService.translate(
-                                  'mastercards',
-                                ),
-                                listData?.cardBrand ?? '',
-                                style: size14W700(
-                                  textColor: Colors.white,
-                                  lineHeight: 1.28,
-                                ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: SvgPicture.asset(
+                              semanticsLabel: LocalizationService.translate(
+                                'payment_card_logo',
                               ),
-                              const SizedBox(height: 5),
-                              Text(
-                                listData?.displayName ?? '',
-                                style: size14W400(
-                                  textColor: Colors.white70,
-                                  lineHeight: 1.28,
-                                  letterSpacing: 0.2,
-                                ),
-                              ),
-                            ],
+                              ImageConst.masterCardLogo,
+                              height: 22,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        if (listData!.isDefault!)
-                          Row(
-                            children: [
-                              Text(
-                                semanticsLabel: LocalizationService.translate(
-                                  'default',
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: 2),
+                                Text(
+                                  semanticsLabel: LocalizationService.translate(
+                                    'mastercards',
+                                  ),
+                                  listData?.cardBrand ?? '',
+                                  style: size14W700(
+                                    textColor: Colors.white,
+                                    lineHeight: 1.28,
+                                  ),
                                 ),
-                                LocalizationService.translate(
-                                  'default',
+                                const SizedBox(height: 5),
+                                Text(
+                                  listData?.displayName ?? '',
+                                  style: size14W400(
+                                    textColor: Colors.white70,
+                                    lineHeight: 1.28,
+                                    letterSpacing: 0.2,
+                                  ),
                                 ),
-                                style: size14W700(
-                                  textColor:
-                                      Colors.white.withValues(alpha: 0.5),
-                                  lineHeight: 1.28,
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                      ],
+                          const SizedBox(width: 10),
+                          if (listData?.isDefault ?? false)
+                            Row(
+                              children: [
+                                Text(
+                                  semanticsLabel: LocalizationService.translate(
+                                    'default',
+                                  ),
+                                  LocalizationService.translate(
+                                    'default',
+                                  ),
+                                  style: size14W700(
+                                    textColor:
+                                        Colors.white.withValues(alpha: 0.5),
+                                    lineHeight: 1.28,
+                                  ),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
-          ),
+                );
+              },
+            ),
           GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {

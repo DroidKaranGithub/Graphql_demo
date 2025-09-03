@@ -1,34 +1,37 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
-
+ 
 class GradientBorderTextField extends StatefulWidget {
   const GradientBorderTextField({
     required this.hintText,
     required this.controller,
     required this.focusNode,
     this.onChanged,
+    this.inputFormatters,
     super.key,
   });
   final String hintText;
   final TextEditingController controller;
   final FocusNode focusNode;
   final void Function(String)? onChanged;
-
+  final List<TextInputFormatter>? inputFormatters;
+ 
   @override
   State<GradientBorderTextField> createState() =>
       _GradientBorderTextFieldState();
 }
-
+ 
 class _GradientBorderTextFieldState extends State<GradientBorderTextField> {
   late FocusNode _focusNode;
   bool isFocused = false;
-
+ 
   @override
   void initState() {
     super.initState();
     _focusNode = FocusNode();
-
+ 
     _focusNode.addListener(() {
       if (mounted) {
         setState(() {
@@ -37,13 +40,13 @@ class _GradientBorderTextFieldState extends State<GradientBorderTextField> {
       }
     });
   }
-
+ 
   @override
   void dispose() {
     _focusNode.dispose();
     super.dispose();
   }
-
+ 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
@@ -73,6 +76,7 @@ class _GradientBorderTextFieldState extends State<GradientBorderTextField> {
           focusNode: _focusNode,
           maxLines: 5,
           minLines: 3,
+          inputFormatters: widget.inputFormatters,
           onChanged: widget.onChanged,
           decoration: InputDecoration(
             hintText: widget.hintText,
