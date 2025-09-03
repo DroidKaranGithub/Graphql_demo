@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_state.dart';
+import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
 import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
 import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
@@ -11,11 +12,11 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:go_router/go_router.dart';
 
 class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
-  AddCreditsViewModel(
-    this._graphQLService,
-  ) : super(const AddCreditsState());
+  AddCreditsViewModel(this._graphQLService, this._ref)
+      : super(const AddCreditsState());
 
   final GraphQLService _graphQLService;
+  final Ref _ref;
 
   Future<void> init() async {
     await fetchListOfPaymentMethods();
@@ -87,7 +88,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
 
   Future<void> initiatePaymentMethod(BuildContext context) async {
     state = state.copyWith(
-      isLoading: true,
+      isAddNewCardLoading: true,
     );
     try {
       final response = await _graphQLService.getInitiateAddPaymentMethod();
@@ -106,7 +107,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {
       state = state.copyWith(
-        isLoading: false,
+        isAddNewCardLoading: false,
       );
     }
   }
@@ -196,7 +197,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
 
   Future<void> creditPurchase(BuildContext context) async {
     state = state.copyWith(
-      isLoading: true,
+      isAddNewCardLoading: true,
     );
     try {
       final response = await _graphQLService.creditPurchaseApiCall(
@@ -204,11 +205,15 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
         state.paymentMethodId!,
       );
       debugPrint('creditPurchase Response: $response');
+      await _ref
+          .read(myCreditPageViewmodelProvider.notifier)
+          .getCreditLogHistory();
       if (response['data']['creditPurchase']['status'] == 'succeeded') {
         if (context.mounted) {
           await context.push(RoutePath.paymentSuccess);
         }
       }
+
       // final creditPurchase = CreditPurchase.fromJson(
       //   response,
       // );
@@ -216,7 +221,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {
       state = state.copyWith(
-        isLoading: false,
+        isAddNewCardLoading: false,
       );
     }
   }
@@ -225,5 +230,5 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
 final addCreditsViewModelProvider =
     StateNotifierProvider<AddCreditsViewModel, AddCreditsState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  return AddCreditsViewModel(graphQLService)..init();
+  return AddCreditsViewModel(graphQLService, ref)..init();
 });

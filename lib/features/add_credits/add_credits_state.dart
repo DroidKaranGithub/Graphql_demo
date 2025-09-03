@@ -10,6 +10,7 @@ class AddCreditsState {
     this.dragPosition = 0.0,
     this.selectedPaymentCardIndex = -1,
     this.isLoading = false,
+    this.isAddNewCardLoading = false,
     this.creditPlansResponse =
         const ListCreditPlansResponse(listCreditPlans: []),
     this.initiateAddPaymentMethodResponse,
@@ -25,6 +26,7 @@ class AddCreditsState {
   final int selectedPaymentCardIndex;
   final ListCreditPlansResponse creditPlansResponse;
   final bool isLoading;
+  final bool isAddNewCardLoading;
   final InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse;
   final ListPaymentMethodsResponse? listPaymentMethodsResponse;
   final CreditPlan? creditPlan;
@@ -38,6 +40,7 @@ class AddCreditsState {
     int? selectedPaymentCardIndex,
     ListCreditPlansResponse? creditPlansResponse,
     bool? isLoading,
+    bool? isAddNewCardLoading,
     InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse,
     ListPaymentMethodsResponse? listPaymentMethodsResponse,
     CreditPlan? creditPlan,
@@ -58,6 +61,7 @@ class AddCreditsState {
           listPaymentMethodsResponse ?? this.listPaymentMethodsResponse,
       creditPlan: creditPlan ?? this.creditPlan,
       paymentMethodId: paymentMethodId ?? this.paymentMethodId,
+      isAddNewCardLoading: isAddNewCardLoading ?? this.isAddNewCardLoading,
     );
   }
 }

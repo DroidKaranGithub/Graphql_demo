@@ -397,5 +397,9 @@
     "usage": "Usage",
     "view_transaction_history_my_account": "View your transactions and billing history in My Credits.",
     "logout_message": "Are you sure you want to logout?",
-    "cancel" : "CANCEL"
+    "cancel" : "CANCEL",
+    "no_influencers_found": "Influencers not found",
+    "no_purchases_found": "No purchases found",
+    "no_usage_found": "No Usage found",
+    "done" : "Done"
 }

@@ -140,12 +140,12 @@ class MyCreditsPage extends ConsumerWidget {
                 useGradient: true,
               ),
             ),
-            if (vm.isLoading)
-              const Center(
-                child: CircularProgressIndicator(
-                  color: ColorConst.gradientColor1,
-                ),
-              ),
+            // if (vm.isLoading)
+            //   const Center(
+            //     child: CircularProgressIndicator(
+            //       color: ColorConst.gradientColor1,
+            //     ),
+            //   ),
           ],
         ),
       ),

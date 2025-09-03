@@ -69,7 +69,10 @@ class GraphQLService {
     }
   }
 
-  Future<Map<String, dynamic>> getAllInfluencersList() async {
+  Future<Map<String, dynamic>> getAllInfluencersList(
+    int pageNo,
+    List<String> categories,
+  ) async {
     try {
       final token = await _tokenStorage.getAccessToken();
       AppLogger.info(
@@ -83,7 +86,10 @@ class GraphQLService {
         '',
         data: {
           'query': GraphQlQueries.allInfluencersListFetch,
-          'variables': {'categories': <void>[]},
+          'variables': {
+            'pagination': {'page': pageNo, 'limit': 20},
+            'categories': categories as List<String>?,
+          },
         },
         options: Options(
           headers: {
@@ -784,10 +790,12 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
           'query': GraphQlQueries.getOnboardingProgressFetch,
           'variables': {'userId': userId},
         },
-        options: Options(headers: {
-          'Content-Type': 'application/json',
-          if (token != null) 'Authorization': 'Bearer $token',
-        },),
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
       );
 
       AppLogger.info('getOnboardingProgress status=${res.statusCode}');
@@ -802,7 +810,7 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
               as Map<String, dynamic>? ??
           (
             throw Exception(
-              'Missing"${GraphQlQueries.getOnboardingProgressField}"in response',
+              'Missing"${GraphQlQueries.getOnboardingProgressField}"in res',
             ),
           );
 
