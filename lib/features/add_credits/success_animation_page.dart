@@ -116,7 +116,7 @@ class _SuccessAnimationPageState extends State<SuccessAnimationPage>
               right: 0,
               child: CustomButtonWithGradient(
                 text: LocalizationService.translate(
-                  'continue',
+                  'done',
                 ),
                 onPressed: () {
                   context.go(RoutePath.dashBoard);

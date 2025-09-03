@@ -132,7 +132,7 @@ class SelectedCreditPlanWithPaymentMethodPage extends ConsumerWidget {
                 const PaymentMethodsList(),
                 if (vm.isPaymentMethodPage == true)
                   SlideConfirmButton(
-                    confirmedText: 'Loading...',
+                    confirmedText: 'Purchase in progress',
                     initialText: 'Slide to Pay \$${vm.creditPlan?.price}',
                     onConfirm: () {
                       ref
@@ -150,7 +150,7 @@ class SelectedCreditPlanWithPaymentMethodPage extends ConsumerWidget {
             ),
           ),
         ),
-        if (vm.isLoading)
+        if (vm.isAddNewCardLoading)
           const SizedBox.expand(
             child: Center(
               child: CircularProgressIndicator(

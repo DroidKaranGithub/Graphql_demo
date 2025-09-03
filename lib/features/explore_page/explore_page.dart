@@ -33,7 +33,7 @@ class ExplorePage extends ConsumerWidget {
               
               ),
               const SizedBox(
-                height: 30,
+                height: 15,
               ),
               if (vm.isInfluencersListLoading == true)
                 const InfluencersListShimmer()

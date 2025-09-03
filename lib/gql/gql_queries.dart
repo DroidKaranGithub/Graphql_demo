@@ -58,8 +58,8 @@ mutation SubmitAccessibilityFeedback(
 
   static const String allinfluencerListFetch = 'getInfluencers';
   static const String allInfluencersListFetch = '''
-query GetInfluencers(\$categories: [String]) {
-  $allinfluencerListFetch(categories: \$categories) {
+query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
+  $allinfluencerListFetch(pagination: \$pagination, categories: \$categories) {
     id
     userId
     firstName

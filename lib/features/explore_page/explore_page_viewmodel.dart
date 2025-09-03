@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
@@ -128,7 +129,10 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       isInfluencersListLoading: true,
     );
     try {
-      final response = await _graphQLService.getAllInfluencersList();
+      final response = await _graphQLService.getAllInfluencersList(
+        1,
+        state.selectedCategories,
+      );
       AppLogger.info(
         'Viewmodel fetching inluencers list: $response',
       );
@@ -142,7 +146,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       state = state.copyWith(
         influencersListResponse: getInfluencersAllListResponse,
       );
-       state = state.copyWith(
+      state = state.copyWith(
         isInfluencersListLoading: false,
       );
     } catch (e) {
@@ -161,11 +165,19 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     state = state.copyWith(popularList: updatedList);
   }
 
-  void changeCategoryIndex(int index) {
+  void changeCategoryIndex(
+    int index,
+    String selectedCategory,
+    String selectedCategoryName,
+  ) {
+    debugPrint('SELECTED CAT -> $selectedCategory');
     state = state.copyWith(
       popularList: state.popularList,
       selectedCategoryIndex: index,
+      selectedCategories: index == 0 ? [] : [selectedCategory],
+      selectedCategoryName: selectedCategoryName,
     );
+    geetInfluencers();
   }
 }
 

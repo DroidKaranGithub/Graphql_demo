@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/utils/color_const.dart';
 
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/widgets/payment_method_list_shimmer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -54,7 +55,7 @@ class PaymentMethodsList extends ConsumerWidget {
           //   )
           // else
           if (vm.isLoading)
-            const Center()
+            const PaymentMethodListShimmer()
           else
             ListView.builder(
               padding: EdgeInsets.zero,

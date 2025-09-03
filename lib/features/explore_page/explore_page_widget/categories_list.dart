@@ -48,7 +48,7 @@ class CategoriesList extends ConsumerWidget {
               onTap: () {
                 ref
                     .read(explorePageViewModelProvider.notifier)
-                    .changeCategoryIndex(index);
+                    .changeCategoryIndex(index, listData?.name ?? '', listData?.displayName ?? '');
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(
