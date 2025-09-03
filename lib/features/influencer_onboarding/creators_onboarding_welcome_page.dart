@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/interview_completed_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/introductory_interview_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/id_verification_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/video_consent_agreement_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_three/personality_questionnaire_widget.dart';
@@ -110,7 +111,8 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
                     if (state.mainStepIndex == 3)
                       const PersonalityQuestionnairedWidget(),
                     if (state.mainStepIndex == 4 && state.subStepIndex == 1)
-                      const InterviewCompletedWidget(),
+                      const IntroductoryInterviewWidget(),
+
                     // if (state.mainStepIndex == 4 && state.subStepIndex == 2)
                     //   const Expanded(
                     //     child: IntroductoryInterviewChatPage(),

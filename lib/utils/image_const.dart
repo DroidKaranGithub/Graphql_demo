@@ -163,7 +163,7 @@ class ImageConst {
   static const yellowDotLogo = 'assets/images/icons/yellow_dot.svg';
   static const redDotLogo = 'assets/images/icons/red_dot.svg';
   static const micIcon = 'assets/images/icons/mic_icon.svg';
-  static const checkCircleLogo = 'assets/images/icons/check_circle.svg';
+  static const checkCircleLogo = 'assets/images/icons/check_circle1.svg';
 
   //Chat page
   static const videoCamIcon = 'assets/images/icons/videocam.svg';

@@ -18,8 +18,8 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   final GraphQLService _graphQLService;
 
   Future<void> init() async {
-    await getCreditListPlans();
     await fetchListOfPaymentMethods();
+    await getCreditListPlans();
   }
 
   void changeIndex(int index) {

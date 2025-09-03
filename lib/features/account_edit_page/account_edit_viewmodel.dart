@@ -5,6 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class AccountEditViewModel extends StateNotifier<AccountEditState> {
   AccountEditViewModel() : super(const AccountEditState());
 
+  final displayNameController = TextEditingController();
+  final emailNameController = TextEditingController();
+  final phoneNumberNameController = TextEditingController();
+
   void initializeData({
     required String displayName,
     required String email,
@@ -101,8 +105,8 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
     // Remove all non-digit characters for validation
     final digitsOnly = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
 
-    if (digitsOnly.length < 10) {
-      return 'Phone number must be at least 10 digits';
+    if (digitsOnly.length < 7) {
+      return 'Phone number must be at least 7 digits';
     }
 
     if (digitsOnly.length > 15) {

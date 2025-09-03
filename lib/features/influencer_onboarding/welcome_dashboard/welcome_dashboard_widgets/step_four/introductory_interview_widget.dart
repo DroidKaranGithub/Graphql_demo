@@ -24,10 +24,11 @@ class IntroductoryInterviewWidget extends ConsumerWidget {
             behavior: HitTestBehavior.translucent,
             onTap: () {
               // Mark step 4 as completed
-              vm..markStepAsCompleted(4)
-              // Return to onboarding page
-              ..goToMainStep(0)
-              ..previousSubStep(0);
+              vm
+                ..markStepAsCompleted(4)
+                // Return to onboarding page
+                ..goToMainStep(0)
+                ..previousSubStep(0);
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 16),
@@ -95,10 +96,10 @@ class IntroductoryInterviewWidget extends ConsumerWidget {
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     // context.push(RoutePath.introductoryInterviewchatPage);
+                    vm.submitIntroductoryInterviewStep4(chatId: '1');
                     context.push(RoutePath.interviewSuccess);
                     // Mark step 4 as completed
                     vm.markStepAsCompleted(4);
-
                     // // Return to onboarding page
                     // vm.goToMainStep(0);
                     // vm.previousSubStep(0);
@@ -189,8 +190,8 @@ class IntroductoryInterviewWidget extends ConsumerWidget {
           onPressed: () {},
           icon: SvgPicture.asset(
             semanticsLabel: LocalizationService.translate(
-                            'delete_icon',
-                          ),
+              'delete_icon',
+            ),
             ImageConst.deleteColorLogo,
           ),
         ),

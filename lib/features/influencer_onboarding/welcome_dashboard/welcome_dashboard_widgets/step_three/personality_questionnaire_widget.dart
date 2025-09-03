@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -163,6 +164,10 @@ class _PersonalityQuestionnairedWidgetState
                     // Force UI rebuild when text changes
                     setState(() {});
                   },
+                  inputFormatters: [
+                    // limit to 50000 characters
+                    LengthLimitingTextInputFormatter(50000),
+                  ],
                 ),
                 const SizedBox(
                   height: 15,
@@ -183,6 +188,10 @@ class _PersonalityQuestionnairedWidgetState
                   controller: vm.controller2,
                   focusNode: vm.focusNode2,
                   onChanged: (text) => setState(() {}),
+                  inputFormatters: [
+                    // limit to 50000 characters
+                    LengthLimitingTextInputFormatter(50000),
+                  ],
                 ),
                 const SizedBox(
                   height: 15,
@@ -203,6 +212,10 @@ class _PersonalityQuestionnairedWidgetState
                   controller: vm.controller3,
                   focusNode: vm.focusNode3,
                   onChanged: (text) => setState(() {}),
+                  inputFormatters: [
+                    // limit to 50000 characters
+                    LengthLimitingTextInputFormatter(50000),
+                  ],
                 ),
                 const SizedBox(
                   height: 15,
@@ -224,6 +237,10 @@ Do you have any pet peeves? Could you give me at least one example?''',
                   controller: vm.controller4,
                   focusNode: vm.focusNode4,
                   onChanged: (text) => setState(() {}),
+                  inputFormatters: [
+                    // limit to 50000 characters
+                    LengthLimitingTextInputFormatter(50000),
+                  ],
                 ),
                 const SizedBox(
                   height: 15,
@@ -244,6 +261,10 @@ Do you have any pet peeves? Could you give me at least one example?''',
                   controller: vm.controller5,
                   focusNode: vm.focusNode5,
                   onChanged: (text) => setState(() {}),
+                  inputFormatters: [
+                    // limit to 50000 characters
+                    LengthLimitingTextInputFormatter(50000),
+                  ],
                 ),
                 const SizedBox(
                   height: 30,
@@ -277,38 +298,46 @@ Do you have any pet peeves? Could you give me at least one example?''',
                 ),
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
-                  onTap: () async {
-                    // Mark step 3 as completed
-                    vm
-                      ..markStepAsCompleted(3)
-                      ..goToMainStep(0)
-                      ..previousSubStep(0);
+                  onTap: _allQuestionsAnswered
+                      ? () async {
+                          // Mark step 3 as completed
+                          vm
+                            ..markStepAsCompleted(3)
+                            ..goToMainStep(0)
+                            ..previousSubStep(0);
 
-                    try {
-                      final res =
-                          await vm.submitPersonalityQuestionnaireStep3();
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(res.message)),
-                      );
-                    } catch (e) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('$e')),
-                      );
-                    }
-                  },
+                          try {
+                            final res =
+                                await vm.submitPersonalityQuestionnaireStep3();
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(res.message)),
+                            );
+                          } catch (e) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('$e')),
+                            );
+                          }
+                        }
+                      : null,
                   child: Container(
                     width: double.infinity,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: ColorConst.btnBgColor,
+                      color: _allQuestionsAnswered
+                          ? null
+                          : ColorConst.btnBgColor.withValues(
+                              alpha: 0.35,
+                            ),
                       borderRadius: BorderRadius.circular(8),
-                      gradient: const LinearGradient(
-                        colors: [
-                          ColorConst.gradientColor1,
-                          ColorConst.gradientColor2,
-                        ],
-                      ),
+                      gradient: _allQuestionsAnswered
+                          ? const LinearGradient(
+                              colors: [
+                                ColorConst.gradientColor1,
+                                ColorConst.gradientColor2,
+                              ],
+                            )
+                          : null,
                     ),
                     child: Center(
                       child: Text(
@@ -329,5 +358,14 @@ Do you have any pet peeves? Could you give me at least one example?''',
         ],
       ),
     );
+  }
+
+  bool get _allQuestionsAnswered {
+    final vm = ref.read(creatorsOnboardingViewmodelProvider.notifier);
+    return vm.controller1.text.isNotEmpty &&
+        vm.controller2.text.isNotEmpty &&
+        vm.controller3.text.isNotEmpty &&
+        vm.controller4.text.isNotEmpty &&
+        vm.controller5.text.isNotEmpty;
   }
 }

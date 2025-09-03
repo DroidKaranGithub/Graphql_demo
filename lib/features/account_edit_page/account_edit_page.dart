@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/setttings_page/settings_page_widget/account_edit_avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/widgets/min_length_text_input_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -15,14 +18,15 @@ class AccountEditPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final accountEditState = ref.watch(accountEditViewModelProvider);
-    
+    final dashboardState = ref.watch(dashboardViewModelProvider);
     // Initialize data on first build
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (accountEditState.displayName.isEmpty) {
         ref.read(accountEditViewModelProvider.notifier).initializeData(
-          displayName: 'Dave Jones',
-          email: 'david@email.com',
-          phoneNumber: '(123)-555-6789',
+          displayName:
+              '''${dashboardState.loginUserData?.firstName} ${dashboardState.loginUserData?.lastName}''',
+          email: dashboardState.loginUserData?.email ?? '',
+          phoneNumber: dashboardState.loginUserData?.phoneNumber ?? '',
         );
       }
     });
@@ -128,7 +132,7 @@ class AccountEditPage extends ConsumerWidget {
             TextField(
               readOnly: true,
               controller: TextEditingController(
-                text: '@DaveyJ',
+                text: '@${dashboardState.loginUserData?.firstName}',
               ),
               style: size14W400(
                 textColor: ColorConst.labelColor,
@@ -203,6 +207,11 @@ class AccountEditPage extends ConsumerWidget {
                   .updateDisplayName(value),
               hasError: accountEditState.hasDisplayNameValidationError,
               errorText: accountEditState.displayNameError,
+              inputFormatters: [
+                // limit to 0-50 characters
+                MinLengthTextInputFormatter(0),
+                LengthLimitingTextInputFormatter(50),
+              ],
             ),
             const SizedBox(
               height: 20,
@@ -229,6 +238,11 @@ class AccountEditPage extends ConsumerWidget {
                   .updateEmail(value),
               hasError: accountEditState.hasEmailValidationError,
               errorText: accountEditState.emailError,
+              inputFormatters: [
+                // limit to 5-254 characters
+                MinLengthTextInputFormatter(5),
+                LengthLimitingTextInputFormatter(254),
+              ],
             ),
             const SizedBox(
               height: 20,
@@ -255,14 +269,19 @@ class AccountEditPage extends ConsumerWidget {
                   .updatePhoneNumber(value),
               hasError: accountEditState.hasPhoneNumberValidationError,
               errorText: accountEditState.phoneNumberError,
+              inputFormatters: [
+                // limit to 7 - 15 characters
+                MinLengthTextInputFormatter(7),
+                LengthLimitingTextInputFormatter(15),
+              ],
             ),
             const Spacer(),
             GestureDetector(
               onTap: accountEditState.isLoading
                   ? null
                   : () async {
-                      final viewModel = ref
-                          .read(accountEditViewModelProvider.notifier);
+                      final viewModel =
+                          ref.read(accountEditViewModelProvider.notifier);
                       final result = await viewModel.saveAccountInfo(context);
 
                       if (result && context.mounted) {
@@ -337,11 +356,13 @@ class AccountEditPage extends ConsumerWidget {
     required void Function(String) onChanged,
     bool hasError = false,
     String? errorText,
+    List<TextInputFormatter>? inputFormatters,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
+          inputFormatters: inputFormatters,
           controller: TextEditingController(text: value)
             ..selection = TextSelection.fromPosition(
               TextPosition(offset: value.length),
@@ -362,17 +383,14 @@ class AccountEditPage extends ConsumerWidget {
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: hasError 
-                    ? Colors.red.shade400 
-                    : ColorConst.lineBgColor,
+                color: hasError ? Colors.red.shade400 : ColorConst.lineBgColor,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(
-                color: hasError 
-                    ? Colors.red.shade400 
-                    : ColorConst.gradientColor1,
+                color:
+                    hasError ? Colors.red.shade400 : ColorConst.gradientColor1,
               ),
             ),
             suffixIcon: hasError
