@@ -48,7 +48,11 @@ class CategoriesList extends ConsumerWidget {
               onTap: () {
                 ref
                     .read(explorePageViewModelProvider.notifier)
-                    .changeCategoryIndex(index, listData?.name ?? '', listData?.displayName ?? '');
+                    .changeCategoryIndex(
+                      index,
+                      listData?.name ?? '',
+                      listData?.displayName ?? '',
+                    );
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(
@@ -63,9 +67,10 @@ class CategoriesList extends ConsumerWidget {
                 ),
                 child: Row(
                   children: [
-                    if (listData?.base64Icon != null)
+                    if (index != 0 &&
+                        listData?.base64Icon != null )
                       Image.memory(
-                        base64Decode(listData?.base64Icon ?? ''),
+                        base64Decode(listData!.base64Icon!),
                       ),
                     if (index != 0 && listData?.base64Icon != null)
                       const SizedBox(width: 10),

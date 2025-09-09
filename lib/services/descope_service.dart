@@ -5,15 +5,22 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
+import 'package:flutter_avatar_connex/services/firebase_messaging_service.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class DescopeService {
-  DescopeService(this._userRegistrationRepository, this._tokenStorage);
+  DescopeService(
+    this._userRegistrationRepository,
+    this._tokenStorage,
+    this._graphQLService,
+  );
 
   final UserRegistrationRepository _userRegistrationRepository;
   final SecureTokenStorageService _tokenStorage;
+  final GraphQLService _graphQLService;
 
   bool get isLoggedIn =>
       Descope.sessionManager.session?.refreshToken.jwt != null;
@@ -23,12 +30,12 @@ class DescopeService {
   Future<void> startFlow(BuildContext context) async {
     try {
       // Check if Descope is properly configured
-      if (AppConfig.instance.descopeProjectId.isEmpty || 
+      if (AppConfig.instance.descopeProjectId.isEmpty ||
           AppConfig.instance.descopeFlowUrl.isEmpty) {
         debugPrint('Error: Descope configuration is missing');
         debugPrint('Project ID: ${AppConfig.instance.descopeProjectId}');
         debugPrint('Flow URL: ${AppConfig.instance.descopeFlowUrl}');
-        
+
         if (context.mounted) {
           await showDialog<void>(
             context: context,
@@ -59,6 +66,9 @@ class DescopeService {
 
       final authResponse = await Descope.flow.start(options);
       final session = DescopeSession.fromAuthenticationResponse(authResponse);
+      final fcmToken = await FirebaseMessagingService.getCurrentToken();
+      AppLogger.info('FCM TOKEN -> $fcmToken');
+      if (fcmToken != null) {}
       AppLogger.auth('Descope authentication successful');
       AppLogger.debug('User: ${authResponse.user.name}', 'DESCOPE');
       AppLogger.debug(
@@ -74,7 +84,7 @@ class DescopeService {
         refreshToken: session.refreshJwt,
       );
       AppLogger.sensitive('Session JWT received and stored', 'DESCOPE');
-      
+
       // Verify token is stored before proceeding
       final storedToken = await _tokenStorage.getAccessToken();
       if (storedToken == null) {
@@ -82,7 +92,7 @@ class DescopeService {
         throw Exception('Failed to store authentication token');
       }
       AppLogger.debug('Token storage verified successfully', 'DESCOPE');
-      
+
       Descope.sessionManager.manageSession(session);
 
       if (authResponse.isFirstAuthentication &&
@@ -138,5 +148,10 @@ final descopeServiceProvider = Provider<DescopeService>((ref) {
   final userRegistrationRepository =
       ref.watch(userRegistrationRepositoryProvider);
   final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
-  return DescopeService(userRegistrationRepository, tokenStorage);
+  final graphQlService = ref.watch(graphqlServiceProvider);
+  return DescopeService(
+    userRegistrationRepository,
+    tokenStorage,
+    graphQlService,
+  );
 });

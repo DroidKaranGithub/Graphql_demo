@@ -137,6 +137,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Map<String, dynamic>?> getStoredUserData() async {
     return _tokenStorage.getUserData();
   }
+
 }
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {

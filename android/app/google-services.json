@@ -7,6 +7,63 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:972727914079:android:eb2e13dfc2ffea00e6d5ea",
+        "android_client_info": {
+          "package_name": "com.avatarconnex.ivatar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0_eHoWSTGPEfduKTXC-iq3aMiP3VP7o0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:972727914079:android:de7a943b7e679daae6d5ea",
+        "android_client_info": {
+          "package_name": "com.avatarconnex.ivatar.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0_eHoWSTGPEfduKTXC-iq3aMiP3VP7o0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:972727914079:android:e29b546dce07b3bce6d5ea",
+        "android_client_info": {
+          "package_name": "com.avatarconnex.ivatar.stg"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0_eHoWSTGPEfduKTXC-iq3aMiP3VP7o0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:972727914079:android:49c02149ed64f471e6d5ea",
         "android_client_info": {
           "package_name": "com.connex.ivatar.flutter_avatar_connex.dev"

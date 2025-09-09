@@ -87,7 +87,7 @@ class GraphQLService {
         data: {
           'query': GraphQlQueries.allInfluencersListFetch,
           'variables': {
-            'pagination': {'page': pageNo, 'limit': 20},
+            'pagination': {'page': pageNo, 'limit': 10},
             'categories': categories as List<String>?,
           },
         },

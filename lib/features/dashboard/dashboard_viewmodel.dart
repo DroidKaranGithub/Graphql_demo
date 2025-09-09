@@ -11,7 +11,7 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
 
   final GraphQLService _graphQLService;
 
-  void init() async {
+  Future<void> init() async {
     await fetchLoginUserData();
   }
 

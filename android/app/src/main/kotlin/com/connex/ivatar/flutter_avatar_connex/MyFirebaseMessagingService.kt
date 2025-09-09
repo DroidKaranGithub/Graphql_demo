@@ -1,4 +1,4 @@
-package com.connex.ivatar.flutter_avatar_connex
+package com.avatarconnex.ivatar
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

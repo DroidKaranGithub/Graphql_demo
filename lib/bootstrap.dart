@@ -4,9 +4,12 @@ import 'dart:ui';
 
 import 'package:bloc/bloc.dart';
 import 'package:descope/descope.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/firebase_options.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/firebase_messaging_service.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
@@ -32,6 +35,9 @@ class AppBlocObserver extends BlocObserver {
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
   // Initialize Firebase Messaging
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   await FirebaseMessagingService.initialize();
   // Prevent screenshots/recordings globally
   await ScreenProtector.preventScreenshotOn();
@@ -42,6 +48,8 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   FlutterError.onError = (details) {
     log(details.exceptionAsString(), stackTrace: details.stack);
   };
+  final fcmToken = await FirebaseMessagingService.getCurrentToken();
+  AppLogger.info('FCM TOKEN -> $fcmToken');
 
   Bloc.observer = const AppBlocObserver();
   // Load the device locale
