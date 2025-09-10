@@ -3,7 +3,6 @@ import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_page.dar
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/custom_appbar.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page.dart';
-import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -17,41 +16,22 @@ class DashBoardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dashBoardState = ref.watch(dashboardViewModelProvider);
-    // Pre-initialize ExplorePageViewModel when Dashboard loads
-    // This ensures the ViewModel is ready before the user navigates to it
-    ref.watch(explorePageViewModelProvider);
-
     debugPrint('Dashboard State called 1');
-    // const screens = [
-    //   ExplorePage(),
-    //   ChatListPage(),
-    //   SearchPage(),
-    // ];
+    const screens = [
+      ExplorePage(),
+      ChatListPage(),
+      SearchPage(),
+    ];
     debugPrint('Dashboard State called 2');
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: const CustomAppBar(
         canNavigate: true,
       ),
-      body: Builder(
-        builder: (context) {
-          switch (dashBoardState.currentIndex) {
-            case 0:
-              return const ExplorePage();
-            case 1:
-              return const ChatListPage();
-            case 2:
-              return const SearchPage();
-            default:
-              return const ExplorePage();
-          }
-        },
+      body: IndexedStack(
+        index: dashBoardState.currentIndex,
+        children: screens,
       ),
-
-      // IndexedStack(
-      //   index: dashBoardState.currentIndex,
-      //   children: screens,
-      // ),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: ColorConst.appBgColor,
