@@ -141,11 +141,12 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                       ),
                       if (!state.isFileSelectClick)
                         DottedBorder(
-                          color: ColorConst.lineBgColor,
-                          strokeWidth: 1.2,
-                          borderType: BorderType.RRect,
-                          radius: const Radius.circular(8),
-                          dashPattern: const [8, 3],
+                          options: const RoundedRectDottedBorderOptions(
+                            color: ColorConst.lineBgColor,
+                            strokeWidth: 1.2,
+                            radius: Radius.circular(8),
+                            dashPattern: [8, 3],
+                          ),
                           child: Container(
                             height: 160,
                             margin: const EdgeInsets.symmetric(vertical: 30),
@@ -237,7 +238,7 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                       //   onTap: canUpload
                       //       ? () async {
                       //           try {
-                      //             final resp = await 
+                      //             final resp = await
                       // vm.uploadStepTwoVideos();
                       //             final ok = resp['success'] == true;
                       //             final msg = (resp['message'] as String?) ??
@@ -298,13 +299,17 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                                     if (context.mounted) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
-                                              SnackBar(content: Text(msg)),);
+                                        SnackBar(content: Text(msg)),
+                                      );
                                     }
                                   } catch (e) {
                                     if (context.mounted) {
                                       ScaffoldMessenger.of(context)
-                                          .showSnackBar(SnackBar(
-                                              content: Text(e.toString()),),);
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(e.toString()),
+                                        ),
+                                      );
                                     }
                                   }
                                 }
@@ -334,7 +339,8 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                               child: Text(
                                 LocalizationService.translate('save_continue'),
                                 semanticsLabel: LocalizationService.translate(
-                                    'save_continue',),
+                                  'save_continue',
+                                ),
                                 style: size18W700(
                                   textColor: canUpload
                                       ? Colors.white

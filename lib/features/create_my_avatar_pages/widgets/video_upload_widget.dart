@@ -99,11 +99,12 @@ class VideoUploadWidget extends ConsumerWidget {
                 ),
                 if (!state.isFileSelectClick)
                   DottedBorder(
-                    color: ColorConst.lineBgColor, // Your custom color
-                    strokeWidth: 1.2,
-                    borderType: BorderType.RRect,
-                    radius: const Radius.circular(8),
-                    dashPattern: const [8, 3],
+                    options: const RoundedRectDottedBorderOptions(
+                      color: ColorConst.lineBgColor, // Your custom color
+                      strokeWidth: 1.2,
+                      radius: Radius.circular(8),
+                      dashPattern: [8, 3],
+                    ),
                     child: Container(
                       height: 160,
                       margin: const EdgeInsets.symmetric(vertical: 30),

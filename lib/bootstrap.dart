@@ -34,22 +34,14 @@ class AppBlocObserver extends BlocObserver {
 
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Initialize Firebase Messaging
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  await FirebaseMessagingService.initialize();
+
   // Prevent screenshots/recordings globally
   await ScreenProtector.preventScreenshotOn();
   await FlutterWindowManagerPlus.addFlags(FlutterWindowManagerPlus.FLAG_SECURE);
-  Stripe.publishableKey = RoutePath.stripePublishableKey;
-  await Stripe.instance.applySettings();
 
   FlutterError.onError = (details) {
     log(details.exceptionAsString(), stackTrace: details.stack);
   };
-  final fcmToken = await FirebaseMessagingService.getCurrentToken();
-  AppLogger.info('FCM TOKEN -> $fcmToken');
 
   Bloc.observer = const AppBlocObserver();
   // Load the device locale
@@ -59,6 +51,15 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // Add cross-flavor configuration here
   Descope.setup(AppConfig.instance.descopeProjectId);
   await Descope.sessionManager.loadSession();
+    Stripe.publishableKey = RoutePath.stripePublishableKey;
+  await Stripe.instance.applySettings();
+    // Initialize Firebase Messaging
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await FirebaseMessagingService.initialize();
+    final fcmToken = await FirebaseMessagingService.getCurrentToken();
+  AppLogger.info('FCM TOKEN -> $fcmToken');
 
   runApp(await builder());
 }
