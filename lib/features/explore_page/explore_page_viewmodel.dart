@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
+import 'package:flutter_avatar_connex/features/provider/token_version_provider.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart'
     as cat;
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
@@ -181,8 +182,22 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
   }
 }
 
+// final explorePageViewModelProvider =
+//     StateNotifierProvider<ExplorePageViewModel, ExplorePageState>((ref) {
+//   final graphQLService = ref.watch(graphqlServiceProvider);
+//   return ExplorePageViewModel(graphQLService)..init();
+// });
+
 final explorePageViewModelProvider =
-    StateNotifierProvider<ExplorePageViewModel, ExplorePageState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  return ExplorePageViewModel(graphQLService)..init();
+    StateNotifierProvider.autoDispose<ExplorePageViewModel, ExplorePageState>(
+        (ref) {
+  // Rebuild when login/logout/refresh happens
+  ref.watch(tokenVersionProvider);
+
+  final graphQL = ref.watch(graphqlServiceProvider);
+  final vm = ExplorePageViewModel(graphQL);
+
+  // Kick off fetch on creation (use microtask to avoid “setState during build”)
+  Future.microtask(vm.init);
+  return vm;
 });

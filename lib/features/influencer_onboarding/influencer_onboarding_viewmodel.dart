@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_state.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/models/create_consent/create_consent.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -807,6 +808,36 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       state = state.copyWith(isLoading: false);
     }
   }
+
+  Future<CreateConsent> createConsent() async {
+    if (state.isConsentLoading) {
+      return Future.error('Already loading consent');
+    }
+    state = state.copyWith(isConsentLoading: true);
+    try {
+      final result = await _graphQLService.createConsent();
+      final data = result.createConsent;
+ 
+      final name = controller1.text.trim();
+      final templated = data.consentText.contains('[state name]')
+          ? data.consentText
+              .replaceAll('[state name]', name.isEmpty ? '[your name]' : name)
+          : data.consentText;
+ 
+      state = state.copyWith(
+        consentId: data.consentId,
+        consentText: templated,
+        consentMessage: data.message,
+      );
+      return result;
+    } catch (e, st) {
+      AppLogger.error('createConsent failed: $e', 'CONSENT', st);
+      rethrow;
+    } finally {
+      state = state.copyWith(isConsentLoading: false);
+    }
+  }
+ 
 }
 
 final creatorsOnboardingViewmodelProvider =

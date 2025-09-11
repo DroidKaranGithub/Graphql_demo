@@ -513,4 +513,146 @@ query Me {
     }
   }
 }''';
+
+  static const String setDefaultPaymentMethodField = 'setDefaultPaymentMethod';
+  static const String setDefaultPaymentMethodFetch = '''
+mutation SetDefaultPaymentMethod(\$paymentMethodId: Int!) {
+  $setDefaultPaymentMethodField(paymentMethodId: \$paymentMethodId) {
+    message
+    paymentMethod {
+      billingAddressCity
+      billingAddressCountry
+      billingAddressLine1
+      billingAddressLine2
+      billingAddressPostalCode
+      billingAddressState
+      billingEmail
+      billingName
+      billingPhone
+      cardBrand
+      cardCountry
+      cardExpMonth
+      cardExpYear
+      cardLast4
+      createdAt
+      customerId
+      displayName
+      id
+      isActive
+      isDefault
+      stripePaymentMethodId
+      updatedAt
+      userId
+    }
+    success
+  }
+}''';
+
+  static const String createConsentField = 'createConsent';
+  static const String createConsentFetch = r'''
+mutation Mutation($input: CreateConsentInput!) {
+  createConsent(input: $input) {
+    consentId
+    consentText
+    message
+  }
+}''';
+  static const String popularInfluencersField = 'popularInfluencers';
+  static const String popularInfluencersFetch = '''
+query Query(\$page: Int, \$limit: Int, \$categories: [String]) {
+  $popularInfluencersField(page: \$page, limit: \$limit, categories: \$categories) {
+    success
+    message
+    influencers {
+      id
+      userId
+      firstName
+      lastName
+      username
+      phoneNumber
+      displayName
+      bio
+      isVerified
+      status
+      createdAt
+      updatedAt
+      is_liked
+      socialMediaLinks {
+        id
+        influencerId
+        platform
+        linkOrHandler
+        createdAt
+        updatedAt
+      }
+      imageAssets {
+        id
+        userId
+        imageUrl
+        imageType
+        alt
+        originalFilename
+        contentType
+        uploadedAt
+        updatedAt
+      }
+      videoAssets {
+        id
+        userId
+        videoUrl
+        videoType
+        createdAt
+        updatedAt
+      }
+      user {
+        id
+        firstName
+        lastName
+        fullName
+        email
+        phoneNumber
+        userType
+        status
+        isEmailVerified
+        isPhoneNumberVerified
+        isTwoFactorEnabled
+        profileImagePath
+        profileImageTimestamp
+        ciamUserId
+        interests {
+          id
+          name
+          displayName
+          description
+          cms_category_id
+          base64Icon
+          icon
+          active
+        }
+        chatExperience
+        createdAt
+        updatedAt
+        imageAssets {
+          id
+          userId
+          imageUrl
+          imageType
+          alt
+          originalFilename
+          contentType
+          uploadedAt
+          updatedAt
+        }
+      }
+    }
+    pagination {
+      page
+      limit
+      totalItems
+      totalPages
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}''';
 }

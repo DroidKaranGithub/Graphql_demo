@@ -196,7 +196,9 @@ class ImageConst {
   static const fanAccountIcon = 'assets/images/icons/fan_account_icon.svg';
   static const creatorAccountIcon = 'assets/images/icons/creator_account_icon.svg';
   static const agnecyTalentAccountIcon = 'assets/images/icons/agency_talent_account_icon.svg';
-
-
+  static const instagramIcon = 'assets/images/icons/instagram.svg';
+  static const tiktokIcon = 'assets/images/icons/tiktok.svg';
+  static const facebookIcon = 'assets/images/icons/facebook.svg';
+ 
 
 }

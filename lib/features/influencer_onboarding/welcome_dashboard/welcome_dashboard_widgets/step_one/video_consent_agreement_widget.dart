@@ -20,6 +20,19 @@ class VideoConsentAgreementWidget extends ConsumerWidget {
         vm.initCamera();
       });
     }
+    if (!state.isConsentLoading && state.consentText == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        try {
+          await vm.createConsent();
+        } catch (e) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Failed to load consent: $e')),
+            );
+          }
+        }
+      });
+    }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -169,8 +182,12 @@ Please press record and read the following consent agreement statement:''',
                   height: 15,
                 ),
                 Text(
-                  '''
-“I, [state name], hereby consent and allow AvatarConnex and HeyGen to use video footage of me, along with other information about me, to build an avatar for use on the AvatarConnex platform.”''',
+                  '${state.consentText}',
+//                   '''
+// “I, [state name], hereby consent and allow AvatarConnex and HeyGen to use
+// video footage of me, along with other information about me,
+// to build an avatar
+// for use on the AvatarConnex platform.”''',
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.29,
@@ -262,9 +279,8 @@ Please press record and read the following consent agreement statement:''',
                     width: double.infinity,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: state.isLoading
-                          ? Colors.grey
-                          : ColorConst.btnBgColor,
+                      color:
+                          state.isLoading ? Colors.grey : ColorConst.btnBgColor,
                       borderRadius: BorderRadius.circular(8),
                       gradient: state.isLoading
                           ? null

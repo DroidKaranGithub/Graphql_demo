@@ -1,12 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/create_consent/create_consent.dart';
 import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/models/popular_influencer/popular_influencer_response.dart';
+import 'package:flutter_avatar_connex/models/set_default_payment_method/set_default_payment_method.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/models/step_two_update_influencer_profile/step_two_update_influencer_profile.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
@@ -20,11 +24,13 @@ class GraphQLService {
     this._notificationDio,
     this._financeDio,
     this._tokenStorage,
+    this._avatarDio,
   );
 
   final Dio _dio;
   final Dio _notificationDio;
   final Dio _financeDio;
+  final Dio _avatarDio;
   final SecureTokenStorageService _tokenStorage;
 
   Future<CategoryResponseList> getCategoryList() async {
@@ -1137,6 +1143,143 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
     }
   }
 
+  Future<SetDefaultPaymentMethod> setDefaultPaymentMethodApiCall(
+    int paymentMethodId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final payload = <String, dynamic>{
+        'query': GraphQlQueries.setDefaultPaymentMethodFetch,
+        'variables': <String, dynamic>{
+          'paymentMethodId': paymentMethodId,
+        },
+      };
+
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: payload,
+        options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      AppLogger.info(
+        'setDefaultPaymentMethodApiCall status: ${response.statusCode}',
+      );
+      AppLogger.info('setDefaultPaymentMethodApiCall data: ${response.data}');
+
+      if (response.data != null && response.data!['data'] != null) {
+        final setDefaultPaymentMethod = SetDefaultPaymentMethod.fromJson(
+          response.data!['data']['setDefaultPaymentMethod']
+              as Map<String, dynamic>,
+        );
+        AppLogger.info(
+          'ApiCall setDefaultPaymentMethod: $setDefaultPaymentMethod',
+        );
+        return setDefaultPaymentMethod;
+      } else {
+        throw Exception('No all setDefaultPaymentMethodApiCall data received');
+      }
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (setDefaultPaymentMethodApiCall): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('setDefaultPaymentMethodApiCall error: $e');
+      rethrow;
+    }
+  }
+
+  Future<CreateConsent> createConsent() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      final res = await _avatarDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.createConsentFetch,
+          'variables': {
+            'input': {'language': 'english'},
+          },
+        },
+        options: Options(headers: {
+          'Content-Type': 'application/json',
+          if (token != null) 'Authorization': 'Bearer $token',
+        }),
+      );
+
+      final root = res.data ?? (throw Exception('Empty GraphQL response'));
+      if (root['errors'] != null) {
+        throw Exception('GraphQL errors: ${root['errors']}');
+      }
+
+      final data = (root['data'] as Map<String, dynamic>?)?['createConsent']
+          as Map<String, dynamic>?;
+
+      if (data == null) throw Exception('Missing "createConsent" in response');
+
+      return CreateConsent.fromJson({'createConsent': data});
+    } on DioException catch (e) {
+      AppLogger.error('createConsent DioException: ${e.response?.data}');
+      rethrow;
+    }
+  }
+
+  Future<PopularInfluencerResponse> fetchPopularInfluencers({
+    int page = 1,
+    int limit = 20,
+    List<String>? categories,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final res = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.popularInfluencersFetch,
+          'variables': {
+            'page': page,
+            'limit': limit,
+            'categories': categories,
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      debugPrint('DATTAA');
+
+      AppLogger.info('fetchPopularInfluencers status=${res.statusCode}');
+      final root = res.data ?? (throw Exception('Empty GraphQL response'));
+
+      if (root['errors'] != null) {
+        throw Exception('GraphQL errors: ${root['errors']}');
+      }
+
+      final data = root['data'] as Map<String, dynamic>? ??
+          (throw Exception('Missing "data" in GraphQL response'));
+
+      return PopularInfluencerResponse.fromJson({'data': data});
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (fetchPopularInfluencers): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('fetchPopularInfluencers error: $e');
+      rethrow;
+    }
+  }
+
   String _inferSubtype(String path) {
     final lower = path.toLowerCase();
     if (lower.endsWith('.mp4')) return 'mp4';
@@ -1151,11 +1294,13 @@ final graphqlServiceProvider = Provider<GraphQLService>((ref) {
   final userDio = ref.watch(graphqlUserDioProvider);
   final notificationDio = ref.watch(graphqlNotificationDioProvider);
   final financeDio = ref.watch(graphqlFinanceDioProvider);
+  final avatarDio = ref.watch(graphqlAvatarDioProvider);
   final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
   return GraphQLService(
     userDio,
     notificationDio,
     financeDio,
     tokenStorage,
+    avatarDio,
   );
 });
