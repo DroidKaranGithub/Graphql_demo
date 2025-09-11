@@ -21,7 +21,7 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
       isLoading: true,
     );
     try {
-      final response = await _graphQLService.getNotificationList();
+      final response = await _graphQLService.getNotificationList(limit: 20);
       state = state.copyWith(
         notificationList: response,
       );

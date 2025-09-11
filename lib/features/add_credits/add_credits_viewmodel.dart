@@ -7,6 +7,7 @@ import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_p
 import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
 import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:go_router/go_router.dart';
@@ -42,6 +43,10 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   void updateDrag(double dx, double maxDrag) {
     final newDrag = (state.dragPosition + dx).clamp(0.0, maxDrag);
     state = state.copyWith(dragPosition: newDrag);
+  }
+
+  void storeTapPosition(TapDownDetails details) {
+    state = state.copyWith(tapPosition: details.globalPosition);
   }
 
   void confirmDrag(
@@ -176,6 +181,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   Future<void> fetchListOfPaymentMethods() async {
     state = state.copyWith(
       isLoading: true,
+      isAddNewCardLoading: state.isAddNewCardLoading,
     );
     try {
       final response = await _graphQLService.getListPaymentMethods();
@@ -191,6 +197,58 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     } finally {
       state = state.copyWith(
         isLoading: false,
+        isAddNewCardLoading: state.isAddNewCardLoading,
+      );
+    }
+  }
+
+  Future<void> setDefaultPaymentMethodCall(
+    BuildContext context,
+    int paymentMethodId,
+  ) async {
+    state = state.copyWith(
+      isAddNewCardLoading: true,
+    );
+
+    try {
+      final response = await _graphQLService.setDefaultPaymentMethodApiCall(
+        paymentMethodId,
+      );
+      debugPrint('setDefaultPaymentMethod Response: $response');
+      // Manually update the payment methods list instead of refetching
+      final updatedPaymentMethods = state
+          .listPaymentMethodsResponse?.data.listPaymentMethods
+          .map((method) {
+        if (method.id == paymentMethodId.toString()) {
+          return method.copyWith(isDefault: true);
+        } else {
+          return method.copyWith(isDefault: false);
+        }
+      }).toList();
+      state = state.copyWith(
+        listPaymentMethodsResponse: state.listPaymentMethodsResponse?.copyWith(
+          data: state.listPaymentMethodsResponse!.data.copyWith(
+            listPaymentMethods: updatedPaymentMethods!,
+          ),
+        ),
+        isAddNewCardLoading: state.isAddNewCardLoading,
+      );
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          dismissDirection: DismissDirection.down,
+          backgroundColor: ColorConst.appBarBgColor,
+          behavior: SnackBarBehavior.floating,
+          content: Text(
+            response.message ?? '',
+          ),
+        ),
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching setDefaultPaymentMethod: $e');
+    } finally {
+      state = state.copyWith(
+        isAddNewCardLoading: false,
       );
     }
   }

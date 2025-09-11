@@ -52,7 +52,7 @@ class PaymentInfoPage extends ConsumerWidget {
               ],
             ),
           ),
-          if (vm.isLoading)
+          if (vm.isAddNewCardLoading)
             Container(
               color: Colors.transparent,
               height: MediaQuery.sizeOf(context).height,

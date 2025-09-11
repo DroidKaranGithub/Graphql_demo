@@ -7,6 +7,7 @@ import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
 import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/models/set_default_payment_method/set_default_payment_method.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/models/step_two_update_influencer_profile/step_two_update_influencer_profile.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
@@ -1133,6 +1134,59 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
       rethrow;
     } catch (e) {
       AppLogger.error('fetchLoginUserData error: $e');
+      rethrow;
+    }
+  }
+
+  Future<SetDefaultPaymentMethod> setDefaultPaymentMethodApiCall(
+    int paymentMethodId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+
+      final payload = <String, dynamic>{
+        'query': GraphQlQueries.setDefaultPaymentMethodFetch,
+        'variables': <String, dynamic>{
+          'paymentMethodId': paymentMethodId,
+        },
+      };
+
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: payload,
+        options: Options(
+          headers: <String, String>{
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+
+      AppLogger.info(
+        'setDefaultPaymentMethodApiCall status: ${response.statusCode}',
+      );
+      AppLogger.info('setDefaultPaymentMethodApiCall data: ${response.data}');
+
+      if (response.data != null && response.data!['data'] != null) {
+        final setDefaultPaymentMethod = SetDefaultPaymentMethod.fromJson(
+          response.data!['data']['setDefaultPaymentMethod']
+              as Map<String, dynamic>,
+        );
+        AppLogger.info(
+          'ApiCall setDefaultPaymentMethod: $setDefaultPaymentMethod',
+        );
+        return setDefaultPaymentMethod;
+      } else {
+        throw Exception('No all setDefaultPaymentMethodApiCall data received');
+      }
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (setDefaultPaymentMethodApiCall): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('setDefaultPaymentMethodApiCall error: $e');
       rethrow;
     }
   }
