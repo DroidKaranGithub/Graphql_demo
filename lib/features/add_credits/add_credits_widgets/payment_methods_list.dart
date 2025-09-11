@@ -22,6 +22,7 @@ class PaymentMethodsList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(addCreditsViewModelProvider);
+    final state = ref.read(addCreditsViewModelProvider.notifier);
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,23 +40,22 @@ class PaymentMethodsList extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 10),
-          // if (vm.listPaymentMethodsResponse?.data.listPaymentMethods
-          // == null ||
-          //     vm.listPaymentMethodsResponse!.data.listPaymentMethods.isEmpty)
-          //   Visibility(
-          //     visible: !vm.isLoading,
-          //     child: Align(
-          //       child: Text(
-          //         'No payment methods found.',
-          //         style: size16W400(
-          //           textColor: Colors.white,
-          //         ),
-          //       ),
-          //     ),
-          //   )
-          // else
           if (vm.isLoading)
             const PaymentMethodListShimmer()
+          else if (vm.listPaymentMethodsResponse?.data.listPaymentMethods ==
+                  null ||
+              vm.listPaymentMethodsResponse!.data.listPaymentMethods.isEmpty)
+            Visibility(
+              visible: !vm.isLoading,
+              child: Align(
+                child: Text(
+                  'No payment methods found.',
+                  style: size16W400(
+                    textColor: Colors.white,
+                  ),
+                ),
+              ),
+            )
           else
             ListView.builder(
               padding: EdgeInsets.zero,
@@ -89,6 +89,10 @@ class PaymentMethodsList extends ConsumerWidget {
                   ),
                   child: GestureDetector(
                     behavior: HitTestBehavior.translucent,
+                    onTapDown: state.storeTapPosition,
+                    onLongPress: () {
+                      _showContextMenu(context, ref, int.parse(listData!.id!));
+                    },
                     onTap: () {
                       ref.read(addCreditsViewModelProvider.notifier)
                         ..changePaymentCardIndex(index)
@@ -238,5 +242,59 @@ class PaymentMethodsList extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  void _showContextMenu(
+    BuildContext context,
+    WidgetRef ref,
+    int paymentMethodId,
+  ) {
+    final vm = ref.watch(addCreditsViewModelProvider);
+    showMenu<String>(
+      color: ColorConst.lineBgColor,
+      context: context,
+      position: RelativeRect.fromRect(
+        vm.tapPosition! &
+            const Size(40, 40), // Position the menu relative to the tap
+        Offset.zero & MediaQuery.of(context).size,
+      ),
+      items: <PopupMenuEntry<String>>[
+        PopupMenuItem<String>(
+          value: 'default',
+          child: Text(
+            textAlign: TextAlign.center,
+            'Set as default',
+            style: size14W700(
+              textColor: Colors.white,
+            ),
+          ),
+        ),
+        PopupMenuItem<String>(
+          value: 'cancel',
+          child: Text(
+            textAlign: TextAlign.center,
+            'Cancel',
+            style: size14W700(
+              textColor: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    ).then((value) {
+      if (value != null) {
+        // Handle the selected option (e.g., perform an action)
+        debugPrint('Selected: $value');
+        if (value == 'default') {
+          if (context.mounted) {
+            ref
+                .read(addCreditsViewModelProvider.notifier)
+                .setDefaultPaymentMethodCall(
+                  context,
+                  paymentMethodId,
+                );
+          }
+        } else {}
+      }
+    });
   }
 }

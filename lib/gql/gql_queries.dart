@@ -513,4 +513,38 @@ query Me {
     }
   }
 }''';
+
+  static const String setDefaultPaymentMethodField = 'setDefaultPaymentMethod';
+  static const String setDefaultPaymentMethodFetch = '''
+mutation SetDefaultPaymentMethod(\$paymentMethodId: Int!) {
+  $setDefaultPaymentMethodField(paymentMethodId: \$paymentMethodId) {
+    message
+    paymentMethod {
+      billingAddressCity
+      billingAddressCountry
+      billingAddressLine1
+      billingAddressLine2
+      billingAddressPostalCode
+      billingAddressState
+      billingEmail
+      billingName
+      billingPhone
+      cardBrand
+      cardCountry
+      cardExpMonth
+      cardExpYear
+      cardLast4
+      createdAt
+      customerId
+      displayName
+      id
+      isActive
+      isDefault
+      stripePaymentMethodId
+      updatedAt
+      userId
+    }
+    success
+  }
+}''';
 }
