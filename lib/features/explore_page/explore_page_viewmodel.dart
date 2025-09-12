@@ -132,7 +132,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     try {
       final response = await _graphQLService.getAllInfluencersList(
         1,
-        state.selectedCategories,
+        state.selectedCategoryName,
       );
       AppLogger.info(
         'Viewmodel fetching inluencers list: $response',
@@ -146,6 +146,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       );
       state = state.copyWith(
         influencersListResponse: getInfluencersAllListResponse,
+        getInfluencers: getInfluencersAllListResponse.data?.getInfluencers,
       );
       state = state.copyWith(
         isInfluencersListLoading: false,
@@ -175,10 +176,22 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     state = state.copyWith(
       popularList: state.popularList,
       selectedCategoryIndex: index,
-      selectedCategories: index == 0 ? [] : [selectedCategory],
-      selectedCategoryName: selectedCategoryName,
+      selectedCategoryName: selectedCategory,
+      selectedCategoryDisplayName: selectedCategoryName,
     );
     geetInfluencers();
+  }
+
+  void updateInfluencersList(List<Influencer> newList) {
+    final resp = state.influencersListResponse;
+    if (resp == null) return;
+    state = state.copyWith(
+      influencersListResponse: resp.copyWith(
+        data: resp.data?.copyWith(
+          getInfluencers: newList,
+        ),
+      ),
+    );
   }
 }
 

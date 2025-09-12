@@ -271,10 +271,6 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
           await context.push(RoutePath.paymentSuccess);
         }
       }
-
-      // final creditPurchase = CreditPurchase.fromJson(
-      //   response,
-      // );
     } catch (e) {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {

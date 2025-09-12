@@ -26,7 +26,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GradientText(
-          viewModel.selectedCategoryName,
+          viewModel.selectedCategoryDisplayName!,
           gradient: const LinearGradient(
             colors: [
               ColorConst.gradientColor1,
@@ -173,6 +173,15 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                     ),
                             ),
                           ),
+                          if (listData.isLiked!)
+                            const Positioned(
+                              right: 8,
+                              top: 8,
+                              child: Icon(
+                                Icons.favorite,
+                                color: ColorConst.gradientColor1,
+                              ),
+                            ),
                         ],
                       ),
                     ),

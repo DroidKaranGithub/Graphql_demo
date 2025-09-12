@@ -10,17 +10,19 @@ class ExplorePageState {
     this.influencersListResponse,
     this.isCategoryListLoading = false,
     this.isInfluencersListLoading = false,
-    this.selectedCategories = const [],
-    this.selectedCategoryName = 'ALL',
+    this.selectedCategoryName,
+    this.selectedCategoryDisplayName = 'ALL',
+    this.getInfluencers,
   });
   final List<MockDataList> popularList;
+  final List<Influencer>? getInfluencers;
   final int selectedCategoryIndex;
   final CategoryResponseList? categoryList;
   final GetInfluencersAllListResponse? influencersListResponse;
   final bool isCategoryListLoading;
   final bool isInfluencersListLoading;
-  final List<String> selectedCategories;
-  final String selectedCategoryName;
+  final String? selectedCategoryName;
+  final String? selectedCategoryDisplayName;
 
   ExplorePageState copyWith({
     List<MockDataList>? popularList,
@@ -29,8 +31,9 @@ class ExplorePageState {
     GetInfluencersAllListResponse? influencersListResponse,
     bool? isCategoryListLoading,
     bool? isInfluencersListLoading,
-    List<String>? selectedCategories,
     String? selectedCategoryName,
+    String? selectedCategoryDisplayName,
+    List<Influencer>? getInfluencers,
   }) {
     return ExplorePageState(
       popularList: popularList ?? this.popularList,
@@ -43,8 +46,10 @@ class ExplorePageState {
           isCategoryListLoading ?? this.isCategoryListLoading,
       isInfluencersListLoading:
           isInfluencersListLoading ?? this.isInfluencersListLoading,
-      selectedCategories: selectedCategories ?? this.selectedCategories,
       selectedCategoryName: selectedCategoryName ?? this.selectedCategoryName,
+      selectedCategoryDisplayName:
+          selectedCategoryDisplayName ?? this.selectedCategoryDisplayName,
+      getInfluencers: getInfluencers ?? this.getInfluencers,
     );
   }
 }

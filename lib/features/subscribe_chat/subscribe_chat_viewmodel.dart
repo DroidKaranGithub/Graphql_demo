@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscriibe_chat_state.dart';
 import 'package:flutter_avatar_connex/models/create_subscription/create_subscription.dart';
 import 'package:flutter_avatar_connex/models/get_default_payment_method/get_default_payment_method.dart';
@@ -13,10 +14,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
-  SubscribeChatViewModel(this._graphQLService)
+  SubscribeChatViewModel(this._graphQLService, this._ref)
       : super(const SubscribeChatState());
 
   final GraphQLService _graphQLService;
+  final Ref _ref;
   void changePage({required bool isChanged}) {
     state = state.copyWith(isSubscribePage: isChanged);
   }
@@ -179,10 +181,47 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       );
     }
   }
+
+  Future<void> fanFavUnFavApiCall(
+    BuildContext context,
+    String influencerId, {
+    required bool isLiked,
+  }) async {
+    try {
+      final response = await _graphQLService.fanLikeUnLikeApiCall(
+        isLiked: isLiked,
+        influencerId,
+      );
+      debugPrint('fanFavUnFavApiCall Response: $response');
+      // Manually update the payment methods list instead of refetching
+      final current = _ref
+          .read(explorePageViewModelProvider)
+          .influencersListResponse
+          ?.data
+          ?.getInfluencers;
+
+      final updated = current
+          ?.map(
+            (inf) =>
+                inf.id == influencerId ? inf.copyWith(isLiked: !isLiked) : inf,
+          )
+          .whereType<Influencer>() // drop nulls
+          .toList();
+      if (updated != null) {
+        _ref
+            .read(explorePageViewModelProvider.notifier)
+            .updateInfluencersList(updated);
+      }
+
+      if (!context.mounted) return;
+    } catch (e) {
+      AppLogger.error('Error fetching setDefaultPaymentMethod: $e');
+    } finally {}
+  }
 }
 
 final subscribeChatViewModelProvider =
     StateNotifierProvider<SubscribeChatViewModel, SubscribeChatState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  return SubscribeChatViewModel(graphQLService);
+  return SubscribeChatViewModel(graphQLService, ref);
 });

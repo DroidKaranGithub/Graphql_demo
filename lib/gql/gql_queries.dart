@@ -56,10 +56,10 @@ mutation SubmitAccessibilityFeedback(
 }
 ''';
 
-  static const String allinfluencerListFetch = 'getInfluencers';
+  static const String allinfluencerListField = 'getInfluencers';
   static const String allInfluencersListFetch = '''
-query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
-  $allinfluencerListFetch(pagination: \$pagination, categories: \$categories) {
+query GetInfluencers(\$pagination: PaginationInput) {
+  $allinfluencerListField(pagination: \$pagination) {
     id
     userId
     firstName
@@ -85,8 +85,69 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
       createdAt
       updatedAt
     }
-    categories {
-      categoryId
+    user {
+      id
+      firstName
+      lastName
+      fullName
+      email
+      phoneNumber
+      userType
+      status
+      isEmailVerified
+      isPhoneNumberVerified
+      isTwoFactorEnabled
+      profileImagePath
+      profileImageTimestamp
+      ciamUserId
+      createdAt
+      updatedAt
+    }
+    socialMediaLinks {
+      id
+      influencerId
+      platform
+      linkOrHandler
+      createdAt
+      updatedAt
+    }
+    videoAssets {
+      id
+      userId
+      videoUrl
+      videoType
+      createdAt
+      updatedAt
+    }
+  }
+}''';
+
+  static const String influencerListWithCategoryField = 'getInfluencers';
+  static const String influencersListWithCategoryFetch = '''
+query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
+  $influencerListWithCategoryField(pagination: \$pagination, categories: \$categories) {
+    id
+    userId
+    firstName
+    lastName
+    username
+    phoneNumber
+    displayName
+    profilePicture
+    bio
+    isVerified
+    status
+    agencyId
+    createdAt
+    updatedAt
+    displayImage
+    is_liked
+    imageAssets {
+      id
+      userId
+      imageUrl
+      imageType
+      alt
       createdAt
       updatedAt
     }
@@ -546,5 +607,18 @@ mutation SetDefaultPaymentMethod(\$paymentMethodId: Int!) {
     }
     success
   }
+}''';
+
+  static const String fanUnFavouriteInfluencerField =
+      'fanUnFavouriteInfluencer';
+  static const String fanUnFavouriteInfluencerFetch = '''
+mutation FanUnFavouriteInfluencer(\$influencerId: ID!) {
+  $fanUnFavouriteInfluencerField(influencerId: \$influencerId)
+}''';
+
+  static const String fanFavouriteInfluencerField = 'fanFavouriteInfluencer';
+  static const String fanFavouriteInfluencerFetch = '''
+mutation FanFavouriteInfluencer(\$influencerId: ID!) {
+  $fanFavouriteInfluencerField(influencerId: \$influencerId)
 }''';
 }

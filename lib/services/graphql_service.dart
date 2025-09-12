@@ -72,7 +72,7 @@ class GraphQLService {
 
   Future<Map<String, dynamic>> getAllInfluencersList(
     int pageNo,
-    List<String> categories,
+    String? categories,
   ) async {
     try {
       final token = await _tokenStorage.getAccessToken();
@@ -86,11 +86,23 @@ class GraphQLService {
       final response = await _dio.post<Map<String, dynamic>>(
         '',
         data: {
-          'query': GraphQlQueries.allInfluencersListFetch,
-          'variables': {
-            'pagination': {'page': pageNo, 'limit': 10},
-            'categories': categories as List<String>?,
-          },
+          'query': categories == null || categories == 'ALL'
+              ? GraphQlQueries.allInfluencersListFetch
+              : GraphQlQueries.influencersListWithCategoryFetch,
+          'variables': categories == null || categories == 'ALL'
+              ? {
+                  'pagination': {
+                    'limit': 20,
+                    'page': pageNo,
+                  },
+                }
+              : {
+                  'pagination': {
+                    'page': pageNo,
+                    'limit': 20,
+                  },
+                  'categories': categories,
+                },
         },
         options: Options(
           headers: {
@@ -1198,6 +1210,49 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
     if (lower.endsWith('.webm')) return 'webm';
     if (lower.endsWith('.mkv')) return 'x-matroska';
     return 'mp4';
+  }
+
+  Future<Map<String, dynamic>> fanLikeUnLikeApiCall(
+    String influencerId, {
+    required bool isLiked,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': isLiked == true
+              ? GraphQlQueries.fanUnFavouriteInfluencerFetch
+              : GraphQlQueries.fanFavouriteInfluencerFetch,
+          'variables': {
+            'influencerId': influencerId,
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!['data'] as Map<String, dynamic>;
+      } else {
+        throw Exception('No fanLikeUnLikeApiCall data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
   }
 }
 
