@@ -26,6 +26,7 @@ import 'package:flutter_avatar_connex/features/deleted_chat_page/deleted_chats_p
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/favorites_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/creators_onboarding_welcome_page.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/connect_social_network.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/inroductory_interview_chat_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/interview_completed_widget.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
@@ -325,6 +326,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: RoutePath.myCreditPage,
         builder: (context, state) => const MyCreditsPage(),
       ),
+      GoRoute(path: RoutePath.connectSocialNetworkPage,
+      builder: (context, state) => const ConnectSocialNetworkPage(),)
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(

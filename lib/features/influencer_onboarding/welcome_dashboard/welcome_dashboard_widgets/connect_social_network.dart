@@ -1,0 +1,363 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
+import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_svg/svg.dart';
+
+class ConnectSocialNetworkPage extends StatelessWidget {
+  const ConnectSocialNetworkPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF08021E),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: RadialGradient(
+                center: Alignment(0.7, 0),
+                // radius: 1.4,
+                radius: 1.5,
+                colors: [
+                  Color(0xFF9557F1),
+                  Color(0x00000000),
+                ],
+                // stops: [0.0, 1.0],
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      const SizedBox(
+                        width: 20,
+                      ),
+                      Expanded(
+                        child: SvgPicture.asset(
+                          ImageConst.newAppBarIconLogo,
+                          semanticsLabel:
+                              LocalizationService.translate('new_app_bar_icon'),
+                          height: 30,
+                          width: 30,
+                          colorFilter: const ColorFilter.mode(
+                            Colors.white,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                      const Icon(
+                        size: 30,
+                        Icons.close,
+                        color: Colors.white,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 25,
+                  ),
+                  Card(
+                    elevation: 8,
+                    color: Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: const BorderSide(
+                        color: Color.fromARGB(255, 68, 62, 78),
+                      ),
+                    ),
+                    shadowColor: Colors.black.withValues(alpha: 0.15),
+
+                    // child:
+                    // Container(
+                    //   width: double.infinity,
+                    //   margin: const EdgeInsets.symmetric(
+                    //     horizontal: 4,
+                    //   ),
+                    // padding: const EdgeInsets.all(20),
+                    // decoration: BoxDecoration(
+                    //   color: Colors.transparent,
+                    //   borderRadius: BorderRadius.circular(8),
+                    //   border: Border.all(
+                    //     color: const Color.fromARGB(255, 68, 62, 78),
+                    //   ),
+                    // boxShadow: [
+                    //   BoxShadow(
+                    //     color: Colors.black.withValues(alpha: 0.15),
+                    //     blurRadius: 12,
+                    //     offset: const Offset(0, 6),
+                    //   ),
+                    // ],
+                    // ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 20,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Connect a Social Network',
+                            style: size32W700(
+                              textColor: Colors.white,
+                              lineHeight: 1.29,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            '''
+Connected social accounts will be displayed on your ivatar profile, helping visitors find and connect with you more easily. ''',
+                            style: size16W400(
+                              textColor: Colors.white,
+                              lineHeight: 1.29,
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          Card(
+                            color: ColorConst.appBarBgColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 15,
+                                vertical: 12,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      SvgPicture.asset(
+                                        ImageConst.instagramIcon,
+                                      ),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Text(
+                                        'Instagram',
+                                        style: size18W700(
+                                          textColor: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    width: 90,
+                                    height: 35,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          ColorConst.gradientColor1,
+                                          ColorConst.gradientColor2,
+                                        ],
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        'Connect',
+                                        style: size14W700(
+                                          textColor: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Card(
+                            color: ColorConst.appBarBgColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 15,
+                                vertical: 12,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      SvgPicture.asset(ImageConst.tiktokIcon),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Text(
+                                        'Tiktok',
+                                        style:
+                                            size18W700(textColor: Colors.white),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    width: 90,
+                                    height: 35,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          ColorConst.gradientColor1,
+                                          ColorConst.gradientColor2,
+                                        ],
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        'Connect',
+                                        style: size14W700(
+                                          textColor: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Card(
+                            color: ColorConst.appBarBgColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 15,
+                                vertical: 12,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      SvgPicture.asset(ImageConst.facebookIcon),
+                                      const SizedBox(
+                                        width: 10,
+                                      ),
+                                      Text(
+                                        'facebook',
+                                        style:
+                                            size18W700(textColor: Colors.white),
+                                      ),
+                                    ],
+                                  ),
+                                  Container(
+                                    width: 90,
+                                    height: 35,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          ColorConst.gradientColor1,
+                                          ColorConst.gradientColor2,
+                                        ],
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        'Connect',
+                                        style: size14W700(
+                                          textColor: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  Text(
+                    'Manage your connections anytime from Settings > Social Accounts',
+                    style: size14W400(textColor: ColorConst.fontAppColor),
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: () async {},
+                    child: Container(
+                      width: double.infinity,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color:
+                            // _allQuestionsAnswered
+                            // ? null
+                            // :
+                            ColorConst.btnBgColor,
+                        //     .withValues(
+                        //   alpha: 0.35,
+                        // ),
+                        borderRadius: BorderRadius.circular(8),
+                        // gradient: _allQuestionsAnswered
+                        //     ? const LinearGradient(
+                        //         colors: [
+                        //           ColorConst.gradientColor1,
+                        //           ColorConst.gradientColor2,
+                        //         ],
+                        //       )
+                        //     : null,
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Done',
+                          style: size18W700(textColor: ColorConst.cardGradient),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: () async {},
+                    child: Container(
+                      width: double.infinity,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Not now',
+                          style: size18W400(
+                            textColor: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

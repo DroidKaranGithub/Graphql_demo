@@ -20,7 +20,12 @@ class CreatorsOnboardingState {
     this.isVideoInitialized = false,
     this.isPlaying = false,
     this.isFileSelectClick = false,
+    this.isConsentLoading = false,
     this.videos = const [],
+    this.consentId,
+    this.consentText,
+    this.consentMessage,
+ 
   });
 
   final File? photoId;
@@ -38,7 +43,12 @@ class CreatorsOnboardingState {
   final bool isVideoInitialized;
   final bool isPlaying;
   final bool isFileSelectClick;
+  final bool isConsentLoading;
   final List<SelectedVideo> videos;
+  final String? consentId;
+  final String? consentText;
+  final String? consentMessage;
+ 
 
   CreatorsOnboardingState copyWith({
     File? photoId,
@@ -58,7 +68,12 @@ class CreatorsOnboardingState {
     bool? isVideoInitialized,
     bool? isPlaying,
     bool? isFileSelectClick,
+    bool? isConsentLoading,
     List<SelectedVideo>? videos,
+    String? consentId,
+    String? consentText,
+    String? consentMessage,
+ 
   }) {
     return CreatorsOnboardingState(
       photoId: clearPhotoId ? null : (photoId ?? this.photoId),
@@ -79,6 +94,11 @@ class CreatorsOnboardingState {
       isPlaying: isPlaying ?? this.isPlaying,
       isFileSelectClick: isFileSelectClick ?? this.isFileSelectClick,
       videos: videos ?? this.videos,
+      isConsentLoading: isConsentLoading ?? this.isConsentLoading,
+      consentId: consentId ?? this.consentId,
+      consentText: consentText ?? this.consentText,
+      consentMessage: consentMessage ?? this.consentMessage,
+ 
     );
   }
 }

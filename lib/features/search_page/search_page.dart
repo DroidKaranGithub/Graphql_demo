@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
-import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/popular_now_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/categories_list.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/search_page/search_page_widget/popular_influencer_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/see_all_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/top_result.dart';
-import 'package:flutter_avatar_connex/features/search_page/search_page_widget/topic_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -81,6 +81,9 @@ class SearchPage extends ConsumerWidget {
           item.name1?.toLowerCase().contains(lowerQuery) ?? false;
       return nameMatch || name1Match;
     }).toList();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(searchPageViewModelProvider.notifier).initPopularInfluencers();
+    });
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
@@ -103,10 +106,11 @@ class SearchPage extends ConsumerWidget {
                       }
                     },
                     child: Icon(
-            semanticLabel: LocalizationService.translate('back_arrow'),
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
+                      semanticLabel:
+                          LocalizationService.translate('back_arrow'),
+                      Icons.arrow_back,
+                      color: Colors.white,
+                    ),
                   ),
                 if (state.isSubmitted && !state.searchFieldFocus)
                   const SizedBox(
@@ -283,7 +287,7 @@ class SearchPage extends ConsumerWidget {
                       ),
                       const SizedBox(
                         height: 45,
-                        child: TopicsList(),
+                        child: CategoriesList(),
                       ),
                       const SizedBox(
                         height: 40,
@@ -296,7 +300,7 @@ class SearchPage extends ConsumerWidget {
                       const SizedBox(
                         height: 30,
                       ),
-                      const PopularNowList(),
+                      const PopularInfluencerList(),
                       const SizedBox(
                         height: 40,
                       ),
