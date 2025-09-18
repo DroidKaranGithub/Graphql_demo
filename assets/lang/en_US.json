@@ -403,5 +403,6 @@
     "no_usage_found": "No Usage found",
     "done": "Done",
     "502_error": "Database Error",
-    "something_went_wrong_try_after_sometime": "Something went wrong, Please try after sometime"
+    "something_went_wrong_try_after_sometime": "Something went wrong, Please try after sometime",
+    "no_usage_credits_found": "Usage credits not found"
 }

@@ -1,26 +1,27 @@
+// influencers_all_list_response.dart
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'influencers_all_list_response.freezed.dart';
 part 'influencers_all_list_response.g.dart';
 
 @freezed
-class GetInfluencersAllListResponse with _$GetInfluencersAllListResponse {
-  const factory GetInfluencersAllListResponse({
-    GetInfluencersAllListData? data,
-  }) = _GetInfluencersAllListResponse;
+class InfluencersAllListResponse with _$InfluencersAllListResponse {
+  const factory InfluencersAllListResponse({
+    InfluencersData? data,
+  }) = _InfluencersAllListResponse;
 
-  factory GetInfluencersAllListResponse.fromJson(Map<String, dynamic> json) =>
-      _$GetInfluencersAllListResponseFromJson(json);
+  factory InfluencersAllListResponse.fromJson(Map<String, dynamic> json) =>
+      _$InfluencersAllListResponseFromJson(json);
 }
 
 @freezed
-class GetInfluencersAllListData with _$GetInfluencersAllListData {
-  const factory GetInfluencersAllListData({
+class InfluencersData with _$InfluencersData {
+  const factory InfluencersData({
     List<Influencer>? getInfluencers,
-  }) = _GetInfluencersAllListData;
+  }) = _InfluencersData;
 
-  factory GetInfluencersAllListData.fromJson(Map<String, dynamic> json) =>
-      _$GetInfluencersAllListDataFromJson(json);
+  factory InfluencersData.fromJson(Map<String, dynamic> json) =>
+      _$InfluencersDataFromJson(json);
 }
 
 @freezed
@@ -28,27 +29,80 @@ class Influencer with _$Influencer {
   const factory Influencer({
     String? id,
     String? userId,
+    AppUser? user,
+
     String? firstName,
     String? lastName,
     String? username,
     String? phoneNumber,
     String? displayName,
-    String? profilePicture,
     String? bio,
     bool? isVerified,
     String? status,
     String? agencyId,
     DateTime? createdAt,
     DateTime? updatedAt,
-    String? displayImage,
+
     bool? isLiked,
+    List<String>? socialMediaLinks,
     List<ImageAsset>? imageAssets,
-    List<dynamic>? categories,
-    InfluencerUser? user,
+    List<VideoAsset>? videoAssets,
   }) = _Influencer;
 
   factory Influencer.fromJson(Map<String, dynamic> json) =>
       _$InfluencerFromJson(json);
+}
+
+@freezed
+class AppUser with _$AppUser {
+  const factory AppUser({
+    String? id,
+    String? firstName,
+    String? lastName,
+    String? fullName,
+    String? email,
+    String? phoneNumber,
+    String? userType,
+    String? status,
+
+    bool? isEmailVerified,
+    bool? isPhoneNumberVerified,
+    bool? isTwoFactorEnabled,
+
+    String? profileImagePath,
+    DateTime? profileImageTimestamp,
+    String? ciamUserId,
+
+    List<Interest>? interests,
+
+    String? chatExperience,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+
+    dynamic fan,
+    dynamic influencer,
+    dynamic imageAssets,
+  }) = _AppUser;
+
+  factory AppUser.fromJson(Map<String, dynamic> json) =>
+      _$AppUserFromJson(json);
+}
+
+@freezed
+class Interest with _$Interest {
+  const factory Interest({
+    String? id,
+    String? name,
+    String? displayName,
+    String? description,
+    String? cmsCategoryId,
+    String? base64Icon,
+    String? icon,
+    bool? active,
+  }) = _Interest;
+
+  factory Interest.fromJson(Map<String, dynamic> json) =>
+      _$InterestFromJson(json);
 }
 
 @freezed
@@ -59,7 +113,10 @@ class ImageAsset with _$ImageAsset {
     String? imageUrl,
     String? imageType,
     String? alt,
-    DateTime? createdAt,
+    String? originalFilename,
+    String? contentType,
+    List<ImageVariant>? variants,
+    DateTime? uploadedAt,
     DateTime? updatedAt,
   }) = _ImageAsset;
 
@@ -68,26 +125,33 @@ class ImageAsset with _$ImageAsset {
 }
 
 @freezed
-class InfluencerUser with _$InfluencerUser {
-  const factory InfluencerUser({
+class ImageVariant with _$ImageVariant {
+  const factory ImageVariant({
+    String? assetId,
+    String? label,
+    String? format,
+    int? width,
+    int? height,
+    int? quality,
+    int? size,
+    String? blobPath,
+  }) = _ImageVariant;
+
+  factory ImageVariant.fromJson(Map<String, dynamic> json) =>
+      _$ImageVariantFromJson(json);
+}
+
+@freezed
+class VideoAsset with _$VideoAsset {
+  const factory VideoAsset({
     String? id,
-    String? firstName,
-    String? lastName,
-    String? fullName,
-    String? email,
-    String? phoneNumber,
-    String? userType,
-    String? status,
-    bool? isEmailVerified,
-    bool? isPhoneNumberVerified,
-    bool? isTwoFactorEnabled,
-    String? profileImagePath,
-    String? profileImageTimestamp,
-    String? ciamUserId,
+    String? userId,
+    String? videoUrl,
+    String? videoType,
     DateTime? createdAt,
     DateTime? updatedAt,
-  }) = _InfluencerUser;
+  }) = _VideoAsset;
 
-  factory InfluencerUser.fromJson(Map<String, dynamic> json) =>
-      _$InfluencerUserFromJson(json);
+  factory VideoAsset.fromJson(Map<String, dynamic> json) =>
+      _$VideoAssetFromJson(json);
 }

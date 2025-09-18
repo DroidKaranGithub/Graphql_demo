@@ -32,13 +32,14 @@ class CreatorsInfoPage extends ConsumerWidget {
             color: ColorConst.cardBgColor,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: listData.profilePicture != null &&
+              child: listData.imageAssets != null &&
+                      listData.imageAssets!.isNotEmpty &&
                       isValidImageUrl(
-                        listData.profilePicture,
+                        listData.imageAssets![0].imageUrl,
                       )
                   ? CachedNetworkImage(
                       fit: BoxFit.cover,
-                      imageUrl: listData.profilePicture ?? '',
+                      imageUrl: listData.user?.profileImagePath ?? '',
                       progressIndicatorBuilder:
                           (context, url, downloadProgress) => Center(
                         child: SizedBox(
@@ -90,7 +91,7 @@ class CreatorsInfoPage extends ConsumerWidget {
                 Row(
                   children: [
                     GradientBorderAvatar(
-                      imageUrl: listData.profilePicture ?? '',
+                      imageUrl: listData.user?.profileImagePath ?? '',
                       height: 80,
                       width: 80,
                     ),
@@ -136,7 +137,8 @@ class CreatorsInfoPage extends ConsumerWidget {
                               isLiked: listData.isLiked ?? false,
                             );
                         // Optional: call your like/unlike API here
-                        // ref.read(yourViewModelProvider.notifier).toggleLike(listData, isNowLiked);
+                        // ref.read(yourViewModelProvider.notifier)
+                        //.toggleLike(listData, isNowLiked);
                       },
                     ),
                   ],
@@ -151,9 +153,10 @@ class CreatorsInfoPage extends ConsumerWidget {
                   height: 10,
                 ),
                 Text(
-                  listData.bio ??
-                      '''
-Just a Soal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
+                  listData.bio ?? '',
+//                       '''
+// Just a Soal creator trying to show off my life at home in beautiful
+// Los Angeles!🪴✨''',
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.28,

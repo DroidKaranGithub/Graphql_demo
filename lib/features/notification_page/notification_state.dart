@@ -1,15 +1,17 @@
+import 'package:flutter_avatar_connex/models/get_notification/get_notification_response.dart';
+
 class NotificationState {
   const NotificationState({
     this.isLoading = false,
-    this.notificationList = const {},
+    this.notificationList,
     this.errorMessage = '',
   });
   final bool isLoading;
-  final Map<String, dynamic> notificationList; // Adjust type as needed
+  final GetNotificationResponse? notificationList; // Adjust type as needed
   final String errorMessage;
   NotificationState copyWith({
     bool? isLoading,
-    Map<String, dynamic>? notificationList,
+    GetNotificationResponse? notificationList,
     String? errorMessage,
   }) {
     return NotificationState(

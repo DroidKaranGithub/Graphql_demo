@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/get_notification/get_notification_response.dart';
 import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/models/set_default_payment_method/set_default_payment_method.dart';
@@ -131,14 +133,18 @@ class GraphQLService {
     }
   }
 
-  Future<Map<String, dynamic>> getNotificationList({double? limit}) async {
+  Future<GetNotificationResponse> getNotificationList({double? limit}) async {
     try {
       final token = await _tokenStorage.getAccessToken();
       final response = await _notificationDio.post<Map<String, dynamic>>(
         '',
         data: {
           'query': GraphQlQueries.notificationListFetch,
-          'variables': {'limit': limit},
+          'variables': {
+            'notificationType': null,
+            'limit': limit,
+            'offset': null,
+          },
         },
         options: Options(
           headers: {
@@ -147,11 +153,16 @@ class GraphQLService {
           },
         ),
       );
-      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE : $response');
       AppLogger.info('RESPONSE: ${response.statusCode}');
+      AppLogger.info(
+        'RESPONSE getNotificationList: ${response.data}',
+      );
 
       if (response.data != null && response.data!['data'] != null) {
-        return response.data!['data'] as Map<String, dynamic>;
+        return GetNotificationResponse.fromJson(
+          response.data!,
+        );
       } else {
         throw Exception('No notification data received');
       }
@@ -272,7 +283,6 @@ class GraphQLService {
         'operations': jsonEncode({
           'query': GraphQlQueries.stepOneUploadConsentVideoFetch,
           'variables': {
-            'influencerId': influencerId,
             'file': null,
           },
         }),
@@ -290,7 +300,6 @@ class GraphQLService {
         data: formData,
         options: Options(
           headers: {
-            // 'Authorization': 'Bearer $token',
             'Authorization': 'Bearer $token',
             'Content-Type': 'multipart/form-data',
           },
@@ -298,6 +307,7 @@ class GraphQLService {
       );
 
       if (response.data != null && response.data!['data'] != null) {
+        debugPrint('VIDEO UPLOAD -> ${response.data}');
         return response.data!['data'] as Map<String, dynamic>;
       } else {
         throw Exception('No Credits List Plans data received');
@@ -319,7 +329,6 @@ class GraphQLService {
         'operations': jsonEncode({
           'query': GraphQlQueries.stepOneUploadPhotoIdsFetch,
           'variables': {
-            'influencerId': influencerId,
             'govtId': null,
             'selfieWithGovtId': null,
           },
@@ -1133,10 +1142,12 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         throw Exception('Missing "$fieldName" in GraphQL response');
       }
 
-      final normalized = Map<String, dynamic>.from(meJson);
-      await _tokenStorage.storeUserData(normalized);
+      await _tokenStorage.storeUserData(
+        response.data as Map<String, dynamic>,
+      );
 
-      final user = LoginUserData.fromJson(normalized);
+      final user =
+          LoginUserData.fromJson(response.data as Map<String, dynamic>);
       return user;
     } on DioException catch (e) {
       AppLogger.error(
@@ -1242,6 +1253,89 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         return response.data!['data'] as Map<String, dynamic>;
       } else {
         throw Exception('No fanLikeUnLikeApiCall data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> registerUserDeviceApiCall({
+    required String deviceId,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.registerUserDeviceFetch,
+          'variables': {
+            'deviceId': deviceId,
+            'deviceType': 'MOBILE',
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+
+      if (response.data != null && response.data!['data'] != null) {
+        return response.data!['data'] as Map<String, dynamic>;
+      } else {
+        throw Exception('No registerUserDeviceApiCall data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> getDashBoardInfluencersList() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getDashBoardInfluencersList:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning('No token available for getDashBoardInfluencersList');
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.getDashboardFetch,
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info('RESPONSE DATA: $response');
+        return response.data ?? {};
+      } else {
+        throw Exception('No all influencer data received');
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');

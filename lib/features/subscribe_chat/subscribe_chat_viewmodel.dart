@@ -194,11 +194,15 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       );
       debugPrint('fanFavUnFavApiCall Response: $response');
       // Manually update the payment methods list instead of refetching
-      final current = _ref
-          .read(explorePageViewModelProvider)
-          .influencersListResponse
-          ?.data
-          ?.getInfluencers;
+      final current =
+          _ref.read(explorePageViewModelProvider).selectedCategoryDisplayName ==
+                  'ALL'
+              ? _ref.read(explorePageViewModelProvider).popularListData
+              : _ref
+                  .read(explorePageViewModelProvider)
+                  .influencersListResponse
+                  ?.data
+                  ?.getInfluencers;
 
       final updated = current
           ?.map(
@@ -208,9 +212,13 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
           .whereType<Influencer>() // drop nulls
           .toList();
       if (updated != null) {
-        _ref
-            .read(explorePageViewModelProvider.notifier)
-            .updateInfluencersList(updated);
+        _ref.read(explorePageViewModelProvider.notifier).updateInfluencersList(
+              updated,
+              isDashboard: _ref
+                      .read(explorePageViewModelProvider)
+                      .selectedCategoryDisplayName ==
+                  'ALL',
+            );
       }
 
       if (!context.mounted) return;

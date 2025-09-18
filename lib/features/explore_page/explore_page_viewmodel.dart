@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list
 import 'package:flutter_avatar_connex/features/provider/token_version_provider.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart'
     as cat;
+import 'package:flutter_avatar_connex/models/dashboard_influencer_list/dashboard_influencer_list.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -88,10 +89,13 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       isInfluencersListLoading: true,
     );
     await Future<void>.delayed(const Duration(milliseconds: 800), () async {
-      await Future.any([
-        getCategories(),
-        geetInfluencers(),
-      ]);
+      await Future.any(
+        [
+          getCategories(),
+          geetInfluencers(),
+          geetDashboardInfluencers(),
+        ],
+      );
     });
   }
 
@@ -137,8 +141,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       AppLogger.info(
         'Viewmodel fetching inluencers list: $response',
       );
-      final getInfluencersAllListResponse =
-          GetInfluencersAllListResponse.fromJson(
+      final getInfluencersAllListResponse = InfluencersAllListResponse.fromJson(
         response,
       );
       AppLogger.info(
@@ -147,6 +150,44 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       state = state.copyWith(
         influencersListResponse: getInfluencersAllListResponse,
         getInfluencers: getInfluencersAllListResponse.data?.getInfluencers,
+      );
+      state = state.copyWith(
+        isInfluencersListLoading: false,
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching inluencers list: $e');
+    } finally {
+      state = state.copyWith(
+        isInfluencersListLoading: false,
+      );
+    }
+  }
+
+  Future<void> geetDashboardInfluencers() async {
+    state = state.copyWith(
+      isInfluencersListLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getDashBoardInfluencersList();
+      AppLogger.info(
+        'Viewmodel fetching Dashboard inluencers list: $response',
+      );
+      final getDashboardListResponse = GetDashboard.fromJson(
+        response['data']['getDashboard'] as Map<String, dynamic>,
+      );
+      AppLogger.info(
+        'Viewmodel Dashboard inluencers list: $getDashboardListResponse',
+      );
+      state = state.copyWith(
+        popularListData:
+            getDashboardListResponse.influencerCategoryWise?.popular ?? [],
+        technology:
+            getDashboardListResponse.influencerCategoryWise?.technology ?? [],
+        travel: getDashboardListResponse.influencerCategoryWise?.travel ?? [],
+        lifestyle:
+            getDashboardListResponse.influencerCategoryWise?.lifestyle ?? [],
+        food: getDashboardListResponse.influencerCategoryWise?.food ?? [],
+        fitness: getDashboardListResponse.influencerCategoryWise?.fitness ?? [],
       );
       state = state.copyWith(
         isInfluencersListLoading: false,
@@ -173,25 +214,36 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     String selectedCategoryName,
   ) {
     debugPrint('SELECTED CAT -> $selectedCategory');
+
     state = state.copyWith(
       popularList: state.popularList,
       selectedCategoryIndex: index,
       selectedCategoryName: selectedCategory,
       selectedCategoryDisplayName: selectedCategoryName,
     );
+
     geetInfluencers();
   }
 
-  void updateInfluencersList(List<Influencer> newList) {
-    final resp = state.influencersListResponse;
-    if (resp == null) return;
-    state = state.copyWith(
-      influencersListResponse: resp.copyWith(
-        data: resp.data?.copyWith(
-          getInfluencers: newList,
+  void updateInfluencersList(
+    List<Influencer> newList, {
+    required bool isDashboard,
+  }) {
+    if (isDashboard) {
+      state = state.copyWith(
+        popularListData: newList,
+      );
+    } else {
+      final resp = state.influencersListResponse;
+      if (resp == null) return;
+      state = state.copyWith(
+        influencersListResponse: resp.copyWith(
+          data: resp.data?.copyWith(
+            getInfluencers: newList,
+          ),
         ),
-      ),
-    );
+      );
+    }
   }
 }
 
