@@ -50,7 +50,7 @@ class PopularNowList extends ConsumerWidget {
                     child: Row(
                       children: [
                         GradientBorderAvatar(
-                          imageUrl: listData?.profilePicture ?? '',
+                          imageUrl: listData?.user?.profileImagePath ?? '',
                         ), // Custom avatar widget
                         const SizedBox(
                           width: 5,

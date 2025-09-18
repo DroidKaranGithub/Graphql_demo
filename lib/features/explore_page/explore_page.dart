@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/categories_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/fan_dashboard_category_influencers_list.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/fan_dashboard_influencers_list.dart';
 import 'package:flutter_avatar_connex/shimmer_effect/categories_list_shimmer.dart';
 import 'package:flutter_avatar_connex/shimmer_effect/influencers_list_shimmer.dart';
@@ -30,7 +31,6 @@ class ExplorePage extends ConsumerWidget {
                 child: vm.isCategoryListLoading == true
                     ? const CategoriesListShimmer()
                     : const CategoriesList(),
-              
               ),
               const SizedBox(
                 height: 15,
@@ -38,7 +38,10 @@ class ExplorePage extends ConsumerWidget {
               if (vm.isInfluencersListLoading == true)
                 const InfluencersListShimmer()
               else
-                const FanDashboardInfluencersList(),
+                vm.selectedCategoryDisplayName == 'ALL'
+                    ? const FanDashboardInfluencersList()
+                    : const FanDashboardCategoryWiseInfluencersList(),
+
               // if (vm.isInfluencersListLoading == true)
               //   const SizedBox(
               //     height: 24,

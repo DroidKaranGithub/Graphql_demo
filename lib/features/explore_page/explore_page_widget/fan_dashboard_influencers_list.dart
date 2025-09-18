@@ -22,11 +22,13 @@ class FanDashboardInfluencersList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final viewModel = ref.watch(explorePageViewModelProvider);
+    debugPrint('POPULAR DEBUG LIST DATA-> ${viewModel.popularListData}');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GradientText(
-          viewModel.selectedCategoryName,
+          // viewModel.selectedCategoryDisplayName!,
+          'Popular',
           gradient: const LinearGradient(
             colors: [
               ColorConst.gradientColor1,
@@ -42,8 +44,8 @@ class FanDashboardInfluencersList extends ConsumerWidget {
         const SizedBox(
           height: 10,
         ),
-        if (viewModel.influencersListResponse == null ||
-            viewModel.influencersListResponse!.data!.getInfluencers!.isEmpty)
+        if (viewModel.popularListData == null ||
+            viewModel.popularListData!.isEmpty)
           Center(
             child: Text(
               LocalizationService.translate(
@@ -64,12 +66,13 @@ class FanDashboardInfluencersList extends ConsumerWidget {
               mainAxisSpacing: 12,
               childAspectRatio: 0.65,
             ),
-            itemCount: viewModel
-                    .influencersListResponse?.data?.getInfluencers?.length ??
-                0,
+            itemCount: viewModel.popularListData != null &&
+                    viewModel.popularListData!.length > 4
+                ? 4
+                : viewModel.popularListData?.length ?? 0,
             itemBuilder: (context, index) {
-              final listData = viewModel
-                  .influencersListResponse?.data?.getInfluencers?[index];
+              final listData = viewModel.popularListData![index];
+
               return GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () {
@@ -88,8 +91,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                           child: Row(
                             children: [
                               GradientBorderAvatar(
-                                imageUrl: listData?.profilePicture ??
-                                    viewModel.popularList[0].image,
+                                imageUrl: listData.user?.profileImagePath ?? '',
                               ), // Custom avatar widget
                               const SizedBox(
                                 width: 5,
@@ -99,7 +101,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      listData?.displayName ?? '',
+                                      listData.displayName ?? '',
                                       style: size14W700(
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
@@ -109,7 +111,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                       height: 4,
                                     ),
                                     Text(
-                                      listData?.username ?? '',
+                                      listData.username ?? '',
                                       style: size14W500(
                                         lineHeight: 1.28,
                                       ),
@@ -137,7 +139,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                           Positioned.fill(
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12),
-                              child: listData!.imageAssets!.isNotEmpty &&
+                              child: listData.imageAssets!.isNotEmpty &&
                                       isValidImageUrl(
                                         listData.imageAssets?[0].imageUrl,
                                       )
@@ -173,6 +175,15 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                     ),
                             ),
                           ),
+                          if (listData.isLiked!)
+                            const Positioned(
+                              right: 8,
+                              top: 8,
+                              child: Icon(
+                                Icons.favorite,
+                                color: ColorConst.gradientColor1,
+                              ),
+                            ),
                         ],
                       ),
                     ),

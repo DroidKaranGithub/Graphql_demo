@@ -12,6 +12,7 @@ class SecureTokenStorageService {
 
   // Storage keys
   static const String _accessTokenKey = 'jwt_access_token';
+  static const String _firebaseTokenKey = '_firebaseTokenKey';
   static const String _refreshTokenKey = 'jwt_refresh_token';
   static const String _tokenExpiryKey = 'jwt_token_expiry';
   static const String _userDataKey = 'user_data';
@@ -24,18 +25,18 @@ class SecureTokenStorageService {
   }) async {
     try {
       await _secureStorage.write(key: _accessTokenKey, value: accessToken);
-      
+
       if (refreshToken != null) {
         await _secureStorage.write(key: _refreshTokenKey, value: refreshToken);
       }
-      
+
       if (expiresAt != null) {
         await _secureStorage.write(
           key: _tokenExpiryKey,
           value: expiresAt.millisecondsSinceEpoch.toString(),
         );
       }
-      
+
       log('JWT token stored securely');
     } catch (e) {
       log('Error storing token: $e');
@@ -43,20 +44,44 @@ class SecureTokenStorageService {
     }
   }
 
+  /// Store FCM token securely with expiration
+  Future<void> storeFcmToken({required String fcmToken}) async {
+    try {
+      await _secureStorage.write(key: _firebaseTokenKey, value: fcmToken);
+      log('FCM token stored securely');
+    } catch (e) {
+      log('Error storing token: $e');
+      rethrow;
+    }
+  }
+
+  /// Retrieve FCM token if valid and not expired
+  Future<String?> getFcmToken() async {
+    try {
+      final token = await _secureStorage.read(key: _firebaseTokenKey);
+
+      if (token == null) return null;
+      return token;
+    } catch (e) {
+      log('Error retrieving access token: $e');
+      return null;
+    }
+  }
+
   /// Retrieve access token if valid and not expired
   Future<String?> getAccessToken() async {
     try {
       final token = await _secureStorage.read(key: _accessTokenKey);
-      
+
       if (token == null) return null;
-      
+
       // Check if token is expired
       if (await isTokenExpired()) {
         log('Access token expired, clearing storage');
         await clearTokens();
         return null;
       }
-      
+
       return token;
     } catch (e) {
       log('Error retrieving access token: $e');
@@ -78,20 +103,20 @@ class SecureTokenStorageService {
   Future<bool> isTokenExpired() async {
     try {
       final expiryString = await _secureStorage.read(key: _tokenExpiryKey);
-      
+
       if (expiryString == null) return false; // No expiry set
-      
+
       final expiryTimestamp = int.tryParse(expiryString);
       if (expiryTimestamp == null) return false;
-      
+
       final expiryDate = DateTime.fromMillisecondsSinceEpoch(expiryTimestamp);
       final now = DateTime.now();
-      
+
       // Consider expired if within 5 minutes of expiry (buffer time)
       final isExpired = now.isAfter(
         expiryDate.subtract(const Duration(minutes: 5)),
       );
-      
+
       return isExpired;
     } catch (e) {
       log('Error checking token expiry: $e');
@@ -115,9 +140,9 @@ class SecureTokenStorageService {
   Future<Map<String, dynamic>?> getUserData() async {
     try {
       final jsonString = await _secureStorage.read(key: _userDataKey);
-      
+
       if (jsonString == null) return null;
-      
+
       return jsonDecode(jsonString) as Map<String, dynamic>;
     } catch (e) {
       log('Error retrieving user data: $e');
@@ -144,6 +169,7 @@ class SecureTokenStorageService {
         _secureStorage.delete(key: _refreshTokenKey),
         _secureStorage.delete(key: _tokenExpiryKey),
         _secureStorage.delete(key: _userDataKey),
+        _secureStorage.delete(key: _firebaseTokenKey),
       ]);
       log('All tokens and user data cleared');
     } catch (e) {
@@ -159,14 +185,14 @@ class SecureTokenStorageService {
   }) async {
     try {
       await _secureStorage.write(key: _accessTokenKey, value: accessToken);
-      
+
       if (expiresAt != null) {
         await _secureStorage.write(
           key: _tokenExpiryKey,
           value: expiresAt.millisecondsSinceEpoch.toString(),
         );
       }
-      
+
       log('Access token updated');
     } catch (e) {
       log('Error updating access token: $e');
@@ -186,6 +212,6 @@ final secureTokenStorageServiceProvider =
       accessibility: KeychainAccessibility.first_unlock_this_device,
     ),
   );
-  
+
   return SecureTokenStorageService(secureStorage);
 });

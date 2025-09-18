@@ -1,5 +1,6 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -13,6 +14,7 @@ class VideoConsentAgreementWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
+    final dashBoardState = ref.watch(dashboardViewModelProvider);
 
     // Trigger camera init if needed
     if (vm.controller == null || !vm.controller!.value.isInitialized) {
@@ -270,7 +272,9 @@ Please press record and read the following consent agreement statement:''',
                               state.isRecordingStop) {
                             await vm.stopPalying();
                             // vm.nextSubStep(2);
-                            await vm.uploadVideo();
+                            final userId =
+                                dashBoardState.loginUserData?.data?.me?.id;
+                            await vm.uploadVideo(userId: userId!);
                           } else {
                             await vm.stopRecording();
                           }

@@ -45,7 +45,7 @@ class IssueTypeDropdown extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: DropdownButtonFormField<String>(
-            value: value?.isEmpty != true ? value : null,
+            initialValue: value?.isEmpty != true ? value : null,
             hint: const Text(
               'Select an issue type...',
               style: TextStyle(color: Color(0xFF9CA3AF)),

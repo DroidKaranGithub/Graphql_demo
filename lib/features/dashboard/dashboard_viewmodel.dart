@@ -27,16 +27,17 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
     try {
       AppLogger.info('Fetching login user data…', 'USER');
 
-      final user = await _graphQLService.fetchLoginUserData();
+      final response = await _graphQLService.fetchLoginUserData();
 
       AppLogger.info(
-        'Login user loaded (id=${user.ciamUserId ?? 'null'})',
+        'Login user loaded (id=${response.data?.me?.ciamUserId ?? 'null'})',
         'USER',
       );
-      state = state.copyWith(loginUserData: user);
-      debugPrint('USERDATA---->$user');
 
-      return user;
+      state = state.copyWith(loginUserData: response);
+      debugPrint('USERDATA----> $response');
+
+      return response;
     } catch (e) {
       AppLogger.error('fetchLoginUserDataVM error', 'USER', e);
       rethrow;

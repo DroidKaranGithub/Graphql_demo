@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/like_heart_button.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/subscribe_chat_app_bar.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
@@ -31,13 +32,14 @@ class CreatorsInfoPage extends ConsumerWidget {
             color: ColorConst.cardBgColor,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: listData.profilePicture != null &&
+              child: listData.imageAssets != null &&
+                      listData.imageAssets!.isNotEmpty &&
                       isValidImageUrl(
-                        listData.profilePicture,
+                        listData.imageAssets![0].imageUrl,
                       )
                   ? CachedNetworkImage(
                       fit: BoxFit.cover,
-                      imageUrl: listData.profilePicture ?? '',
+                      imageUrl: listData.user?.profileImagePath ?? '',
                       progressIndicatorBuilder:
                           (context, url, downloadProgress) => Center(
                         child: SizedBox(
@@ -89,7 +91,7 @@ class CreatorsInfoPage extends ConsumerWidget {
                 Row(
                   children: [
                     GradientBorderAvatar(
-                      imageUrl: listData.profilePicture ?? '',
+                      imageUrl: listData.user?.profileImagePath ?? '',
                       height: 80,
                       width: 80,
                     ),
@@ -104,19 +106,40 @@ class CreatorsInfoPage extends ConsumerWidget {
                         textColor: Colors.white,
                       ),
                     ),
-                    CircleAvatar(
-                      backgroundColor: Colors.white12,
-                      child: IconButton(
-                        highlightColor: Colors.white38,
-                        tooltip: LocalizationService.translate(
-                          'favorite_heart_icon',
-                        ),
-                        onPressed: () {},
-                        icon: const Icon(
-                          Icons.favorite_outline_rounded,
-                          color: ColorConst.gradientColor1,
-                        ),
-                      ),
+                    // CircleAvatar(
+                    //   backgroundColor: Colors.white12,
+                    //   child: IconButton(
+                    //     highlightColor: Colors.white24,
+                    //     tooltip: LocalizationService.translate(
+                    //       'favorite_heart_icon',
+                    //     ),
+                    //     onPressed: () {},
+                    //     icon: Icon(
+                    //       listData.isLiked ?? false
+                    //           ? Icons.favorite
+                    //           : Icons.favorite_border_outlined,
+                    //       color: ColorConst.gradientColor1,
+                    //     ),
+                    //   ),
+                    // ),
+                    LikeHeartButton(
+                      id: listData.id.toString(), // or userId / ciamUserId
+                      initialIsLiked: listData.isLiked ?? false,
+                      iconColor: ColorConst.gradientColor1,
+                      tooltip:
+                          LocalizationService.translate('favorite_heart_icon'),
+                      onToggle: (isNowLiked) {
+                        ref
+                            .read(subscribeChatViewModelProvider.notifier)
+                            .fanFavUnFavApiCall(
+                              context,
+                              listData.id.toString(),
+                              isLiked: listData.isLiked ?? false,
+                            );
+                        // Optional: call your like/unlike API here
+                        // ref.read(yourViewModelProvider.notifier)
+                        //.toggleLike(listData, isNowLiked);
+                      },
                     ),
                   ],
                 ),
@@ -130,9 +153,10 @@ class CreatorsInfoPage extends ConsumerWidget {
                   height: 10,
                 ),
                 Text(
-                  listData.bio ??
-                      '''
-Just a Soal creator trying to show off my life at home in beautiful Los Angeles!🪴✨''',
+                  listData.bio ?? '',
+//                       '''
+// Just a Soal creator trying to show off my life at home in beautiful
+// Los Angeles!🪴✨''',
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.28,

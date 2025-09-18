@@ -5,7 +5,6 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
-import 'package:flutter_avatar_connex/services/firebase_messaging_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,9 +65,6 @@ class DescopeService {
 
       final authResponse = await Descope.flow.start(options);
       final session = DescopeSession.fromAuthenticationResponse(authResponse);
-      final fcmToken = await FirebaseMessagingService.getCurrentToken();
-      AppLogger.info('FCM TOKEN -> $fcmToken');
-      if (fcmToken != null) {}
       AppLogger.auth('Descope authentication successful');
       AppLogger.debug('User: ${authResponse.user.name}', 'DESCOPE');
       AppLogger.debug(
@@ -112,6 +108,13 @@ class DescopeService {
           AppLogger.error('Registration failed', 'DESCOPE');
         }
       }
+      final fcmToken = await _tokenStorage.getFcmToken();
+
+      if (fcmToken != null) {
+        await _graphQLService.registerUserDeviceApiCall(
+          deviceId: fcmToken,
+        );
+      }
 
       // (auth): Handle registration API failure
       if (context.mounted) {
@@ -148,7 +151,9 @@ final descopeServiceProvider = Provider<DescopeService>((ref) {
   final userRegistrationRepository =
       ref.watch(userRegistrationRepositoryProvider);
   final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
-  final graphQlService = ref.watch(graphqlServiceProvider);
+  final graphQlService = ref.watch(
+    graphqlServiceProvider,
+  );
   return DescopeService(
     userRegistrationRepository,
     tokenStorage,

@@ -10,27 +10,48 @@ class ExplorePageState {
     this.influencersListResponse,
     this.isCategoryListLoading = false,
     this.isInfluencersListLoading = false,
-    this.selectedCategories = const [],
-    this.selectedCategoryName = 'ALL',
+    this.selectedCategoryName,
+    this.selectedCategoryDisplayName = 'ALL',
+    this.getInfluencers,
+    this.popularListData,
+    this.technology,
+    this.travel,
+    this.lifestyle,
+    this.food,
+    this.fitness,
   });
   final List<MockDataList> popularList;
+  final List<Influencer>? getInfluencers;
   final int selectedCategoryIndex;
   final CategoryResponseList? categoryList;
-  final GetInfluencersAllListResponse? influencersListResponse;
+  final InfluencersAllListResponse? influencersListResponse;
   final bool isCategoryListLoading;
   final bool isInfluencersListLoading;
-  final List<String> selectedCategories;
-  final String selectedCategoryName;
+  final String? selectedCategoryName;
+  final String? selectedCategoryDisplayName;
+  final List<Influencer>? popularListData;
+  final List<Influencer>? technology;
+  final List<Influencer>? travel;
+  final List<Influencer>? lifestyle;
+  final List<Influencer>? food;
+  final List<Influencer>? fitness;
 
   ExplorePageState copyWith({
     List<MockDataList>? popularList,
     int? selectedCategoryIndex,
     CategoryResponseList? categoryList,
-    GetInfluencersAllListResponse? influencersListResponse,
+    InfluencersAllListResponse? influencersListResponse,
     bool? isCategoryListLoading,
     bool? isInfluencersListLoading,
-    List<String>? selectedCategories,
     String? selectedCategoryName,
+    String? selectedCategoryDisplayName,
+    List<Influencer>? getInfluencers,
+    List<Influencer>? popularListData,
+    List<Influencer>? technology,
+    List<Influencer>? travel,
+    List<Influencer>? lifestyle,
+    List<Influencer>? food,
+    List<Influencer>? fitness,
   }) {
     return ExplorePageState(
       popularList: popularList ?? this.popularList,
@@ -43,8 +64,16 @@ class ExplorePageState {
           isCategoryListLoading ?? this.isCategoryListLoading,
       isInfluencersListLoading:
           isInfluencersListLoading ?? this.isInfluencersListLoading,
-      selectedCategories: selectedCategories ?? this.selectedCategories,
       selectedCategoryName: selectedCategoryName ?? this.selectedCategoryName,
+      selectedCategoryDisplayName:
+          selectedCategoryDisplayName ?? this.selectedCategoryDisplayName,
+      getInfluencers: getInfluencers ?? this.getInfluencers,
+      popularListData: popularListData ?? this.popularListData,
+      technology: technology ?? this.technology,
+      travel: travel ?? this.travel,
+      lifestyle: lifestyle ?? this.lifestyle,
+      food: food ?? this.food,
+      fitness: fitness ?? this.fitness,
     );
   }
 }

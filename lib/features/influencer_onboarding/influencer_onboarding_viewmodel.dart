@@ -372,7 +372,7 @@ class CreatorsOnboardingViewmodel
     return info?.file;
   }
 
-  Future<Map<String, dynamic>> uploadVideo() async {
+  Future<Map<String, dynamic>> uploadVideo({required String userId}) async {
     state = state.copyWith(isLoading: true);
     try {
       if (state.videoFile == null) throw Exception('No video file to upload');
@@ -400,11 +400,10 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       }
 
       final response = await _graphQLService.uploadConsentVideo(
-        '8d9a3b17-43d7-4f62-9f6f-b1c19b460fd1',
+        userId,
         compressedVideo.path,
       );
-
-      if (response['success'] != true) {
+      if (response['stepOneUploadConsentVideo']['success'] != true) {
         throw Exception('Video upload failed: ${response['message']}');
       } else {
         await stopPalying();
@@ -444,7 +443,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         selfieWithGovtIdFile.path,
       );
 
-      if (response['success'] != true) {
+      if (response['stepOneUploadPhotoIds']['success'] != true) {
         throw Exception('Photo ID upload failed: ${response['message']}');
       } else {
         AppLogger.debug('Photo IDs uploaded successfully', 'PHOTO_IDS');
@@ -763,6 +762,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       state = state.copyWith(
         completedSteps: completed,
         progress: pct,
+        isLoading: false,
       );
 
       AppLogger.info(

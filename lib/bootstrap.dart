@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:ui';
-
 import 'package:bloc/bloc.dart';
 import 'package:descope/descope.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -12,6 +11,8 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/firebase_options.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/firebase_messaging_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_windowmanager_plus/flutter_windowmanager_plus.dart';
 import 'package:screen_protector/screen_protector.dart';
@@ -51,15 +52,28 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // Add cross-flavor configuration here
   Descope.setup(AppConfig.instance.descopeProjectId);
   await Descope.sessionManager.loadSession();
-    Stripe.publishableKey = RoutePath.stripePublishableKey;
+  Stripe.publishableKey = RoutePath.stripePublishableKey;
   await Stripe.instance.applySettings();
-    // Initialize Firebase Messaging
+  // Initialize Firebase Messaging
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await FirebaseMessagingService.initialize();
-    final fcmToken = await FirebaseMessagingService.getCurrentToken();
+  final fcmToken = await FirebaseMessagingService.getCurrentToken();
   AppLogger.info('FCM TOKEN -> $fcmToken');
+  // Store FCM token securely
+  if (fcmToken != null) {
+    const secureStorage = FlutterSecureStorage(
+      aOptions: AndroidOptions(
+        encryptedSharedPreferences: true,
+      ),
+      iOptions: IOSOptions(
+        accessibility: KeychainAccessibility.first_unlock_this_device,
+      ),
+    );
+    final tokenStorage = SecureTokenStorageService(secureStorage);
 
+    await tokenStorage.storeFcmToken(fcmToken: fcmToken);
+  }
   runApp(await builder());
 }
