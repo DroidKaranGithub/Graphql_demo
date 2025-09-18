@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_state.dart';
+import 'package:flutter_avatar_connex/models/get_notification/get_notification_response.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/error_alertdialog_box.dart';
@@ -22,11 +23,13 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
     );
     try {
       final response = await _graphQLService.getNotificationList(limit: 20);
+      AppLogger.info('ViewModellll RESPONSE getNotificationList: $response');
       state = state.copyWith(
-        notificationList: response,
+        notificationList:
+            response,
       );
     } catch (e) {
-      AppLogger.error('Error fetching categories: $e');
+      AppLogger.error('Error fetching NotificationList: $e');
       await showDialog<void>(
         context: navigatorKey.currentContext!,
         builder: (context) => ErrorAlertDialog(

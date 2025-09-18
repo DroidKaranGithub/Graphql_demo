@@ -36,7 +36,7 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: GradientBorderAvatar(
-            imageUrl: dashBoardState.loginUserData?.profileImagePath,
+            imageUrl: dashBoardState.loginUserData?.data?.me?.profileImagePath,
           ), // Custom avatar widget
         ),
       ),

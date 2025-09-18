@@ -266,15 +266,15 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       await _ref
           .read(myCreditPageViewmodelProvider.notifier)
           .getCreditLogHistory();
+      state = state.copyWith(
+        isAddNewCardLoading: false,
+        selectedPaymentCardIndex: -1,
+      );
       if (response['data']['creditPurchase']['status'] == 'succeeded') {
         if (context.mounted) {
           await context.push(RoutePath.paymentSuccess);
         }
       }
-
-      // final creditPurchase = CreditPurchase.fromJson(
-      //   response,
-      // );
     } catch (e) {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -14,6 +15,7 @@ class IdVerificationWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
+    final dashBoardState = ref.watch(dashboardViewModelProvider);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -373,8 +375,9 @@ Upload a photo holding an ID next to your face, making sure the document is read
                     //   ..goToMainStep(0)
                     //   ..previousSubStep(0);
                     if (state.selfieWithId != null && state.photoId != null) {
+                      final userId = dashBoardState.loginUserData?.data?.me?.id;
                       vm.uploadPhotoIds(
-                        'a7d25e2f-178b-4900-a623-cda5c28f3ca0',
+                        userId!,
                         state.photoId!,
                         state.selfieWithId!,
                       );

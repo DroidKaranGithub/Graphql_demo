@@ -73,7 +73,7 @@ class AccountMenuPage extends ConsumerWidget {
             height: 5,
           ),
           Text(
-            "@${dashBoardState.loginUserData?.firstName ?? ''}",
+            "@${dashBoardState.loginUserData?.data?.me?.firstName ?? ''}",
             style: size32W700(
               textColor: ColorConst.gradientColor1,
             ),
