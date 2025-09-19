@@ -39,7 +39,8 @@ class CreatorsInfoPage extends ConsumerWidget {
                       )
                   ? CachedNetworkImage(
                       fit: BoxFit.cover,
-                      imageUrl: listData.user?.profileImagePath ?? '',
+                      imageUrl: listData.imageAssets![0].imageUrl ??
+                          ImageConst.demoImage1Logo,
                       progressIndicatorBuilder:
                           (context, url, downloadProgress) => Center(
                         child: SizedBox(
@@ -91,7 +92,8 @@ class CreatorsInfoPage extends ConsumerWidget {
                 Row(
                   children: [
                     GradientBorderAvatar(
-                      imageUrl: listData.user?.profileImagePath ?? '',
+                      imageUrl: listData.user?.profileImagePath ??
+                          ImageConst.demoImage1Logo,
                       height: 80,
                       width: 80,
                     ),

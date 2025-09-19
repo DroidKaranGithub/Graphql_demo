@@ -185,13 +185,34 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     );
     try {
       final response = await _graphQLService.getListPaymentMethods();
-      debugPrint('List Payment Methods Response: $response');
+      debugPrint('List Payment Methods Response : $response');
       final listPaymentMethodsResponse = ListPaymentMethodsResponse.fromJson(
         response,
       );
       state = state.copyWith(
         listPaymentMethodsResponse: listPaymentMethodsResponse,
+        paymentMethodId: listPaymentMethodsResponse.data.listPaymentMethods
+        
+                .firstWhere(
+                  (method) => method.isDefault ?? false,
+                  orElse: () =>
+                      listPaymentMethodsResponse.data.listPaymentMethods.first,
+                )
+                .stripePaymentMethodId ??
+            state.paymentMethodId,
       );
+      debugPrint(
+          'List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodId}');
+
+      //     listPaymentMethodsResponse.data.listPaymentMethods.map((method) {
+      //       debugPrint('List Payment Methods Response isDefault: ${method.isDefault}, id: ${method.stripePaymentMethodId}');
+      //   if (method.isDefault ?? false) {
+      //     state = state.copyWith(
+      //       paymentMethodId: method.stripePaymentMethodId,
+      //     );
+
+      //   }
+      // });
     } catch (e) {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {

@@ -66,10 +66,11 @@ class FanDashboardInfluencersList extends ConsumerWidget {
               mainAxisSpacing: 12,
               childAspectRatio: 0.65,
             ),
-            itemCount: viewModel.popularListData != null &&
-                    viewModel.popularListData!.length > 4
-                ? 4
-                : viewModel.popularListData?.length ?? 0,
+            itemCount: viewModel.popularListData?.length ?? 0,
+            // viewModel.popularListData != null &&
+            //         viewModel.popularListData!.length > 4
+            //     ? 4
+            //     : viewModel.popularListData?.length ?? 0,
             itemBuilder: (context, index) {
               final listData = viewModel.popularListData![index];
 
@@ -91,7 +92,8 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                           child: Row(
                             children: [
                               GradientBorderAvatar(
-                                imageUrl: listData.user?.profileImagePath ?? '',
+                                imageUrl: listData.user?.profileImagePath ??
+                                    ImageConst.demoImage1Logo,
                               ), // Custom avatar widget
                               const SizedBox(
                                 width: 5,
@@ -111,7 +113,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                       height: 4,
                                     ),
                                     Text(
-                                      listData.username ?? '',
+                                      "@${listData.username ?? ''}",
                                       style: size14W500(
                                         lineHeight: 1.28,
                                       ),

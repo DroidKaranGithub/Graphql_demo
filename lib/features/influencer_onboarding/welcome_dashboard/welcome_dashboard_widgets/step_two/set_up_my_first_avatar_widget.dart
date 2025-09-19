@@ -33,6 +33,7 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     vm
+                      ..resetStepTwo()
                       ..goToMainStep(0)
                       ..previousSubStep(0);
                   },
@@ -148,7 +149,6 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                         minLines: 1,
                         onChanged: (text) {},
                         inputFormatters: [
-                          // allow only letters, numbers, and spaces
                           FilteringTextInputFormatter.allow(
                             RegExp('[a-zA-Z0-9 ]'),
                           ),
@@ -176,6 +176,7 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                         height: 10,
                       ),
                       CustomTextField(
+                        textInputAction: TextInputAction.done,
                         hintText: LocalizationService.translate(
                           'description',
                         ),
@@ -184,8 +185,7 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                         maxLines: 5,
                         minLines: 3,
                         onChanged: (text) {},
-                         inputFormatters: [
-                        
+                        inputFormatters: [
                           // limit to 50000 characters
                           LengthLimitingTextInputFormatter(50000),
                         ],
@@ -322,7 +322,12 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                       ),
                       GestureDetector(
                         behavior: HitTestBehavior.translucent,
-                        onTap: () {},
+                        onTap: () {
+                          vm
+                            ..resetStepTwo()
+                            ..goToMainStep(0);
+                          // context.pop();
+                        },
                         child: Container(
                           width: double.infinity,
                           height: 50,

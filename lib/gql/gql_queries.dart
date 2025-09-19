@@ -1733,7 +1733,7 @@ query GetDashboard {
   }
 }''';
 
-static const String popularInfluencersField = 'popularInfluencers';
+  static const String popularInfluencersField = 'popularInfluencers';
   static const String popularInfluencersFetch = '''
 query Query(\$page: Int, \$limit: Int, \$categories: [String]) {
   $popularInfluencersField(page: \$page, limit: \$limit, categories: \$categories) {
@@ -1831,8 +1831,8 @@ query Query(\$page: Int, \$limit: Int, \$categories: [String]) {
     }
   }
 }''';
- 
- static const String createConsentField = 'createConsent';
+
+  static const String createConsentField = 'createConsent';
   static const String createConsentFetch = r'''
 mutation Mutation($input: CreateConsentInput!) {
   createConsent(input: $input) {
@@ -1841,6 +1841,29 @@ mutation Mutation($input: CreateConsentInput!) {
     message
   }
 }''';
- 
- 
+
+  static const String fanFavouriteInfluencersListField = 'fanFavouriteInfluencers';
+  static const String fanFavouriteInfluencersListFetch = '''
+query FanFavouriteInfluencers(\$pagination: PaginationInput) {
+  $fanFavouriteInfluencersListField(pagination: \$pagination) {
+    success
+    message
+    influencers {
+      id
+      firstName
+      lastName
+      username
+      bio
+      displayImage
+    }
+    pagination {
+      page
+      limit
+      totalItems
+      totalPages
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}''';
 }

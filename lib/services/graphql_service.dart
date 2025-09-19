@@ -7,6 +7,7 @@ import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
 import 'package:flutter_avatar_connex/models/create_consent/create_consent.dart';
+import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart';
 import 'package:flutter_avatar_connex/models/get_notification/get_notification_response.dart';
 import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
@@ -1229,10 +1230,12 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
             'input': {'language': 'english'},
           },
         },
-        options: Options(headers: {
-          'Content-Type': 'application/json',
-          if (token != null) 'Authorization': 'Bearer $token',
-        }),
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
       );
 
       final root = res.data ?? (throw Exception('Empty GraphQL response'));
@@ -1255,7 +1258,7 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
   Future<PopularInfluencerResponse> fetchPopularInfluencers({
     int page = 1,
     int limit = 20,
-    List<String>? categories,
+    String? categories,
   }) async {
     try {
       final token = await _tokenStorage.getAccessToken();
@@ -1424,6 +1427,56 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         return response.data ?? {};
       } else {
         throw Exception('No all influencer data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<FanFavouriteInfluencersResponse> getFanFavouriteInfluencers() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getFanFavouriteInfluencers:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning('No token available for getFanFavouriteInfluencers');
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.fanFavouriteInfluencersListFetch,
+          'variables': {
+            'pagination': {
+              'limit': 20,
+              'page': 1,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info('RESPONSE DATA: $response');
+        // final responseData =
+        return FanFavouriteInfluencersResponse.fromJson(response.data!);
+        // return response.data ?? {};
+      } else {
+        throw Exception('No all geFanFavouriteInfluencers data received');
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');

@@ -89,7 +89,8 @@ class SelectAccountRolePage extends ConsumerWidget {
                         icon: ImageConst.fanAccountIcon,
                         title: 'Fan',
                         subtitle:
-                            'You are a fan of influencers, artists, and talents.',
+                            '''
+You are a fan of influencers, artists, and talents.''',
                         label: 'Fan select account icon',
                         isCardSlected: vm.title == 'Fan',
                       ),
@@ -140,11 +141,14 @@ class SelectAccountRolePage extends ConsumerWidget {
                       debugPrint('USERIDD--->$ciamUserId');
 
                       //   await ref
-                      //       .read(creatorsOnboardingViewmodelProvider.notifier)
-                      //       .fetchOnboardingProgress(userId: ciamUserId.toString(
+                      //       .read(creatorsOnboardingViewmodelProvider
+                      // .notifier)
+                      //       .fetchOnboardingProgress(userId:
+                      // ciamUserId.toString(
                       // )
                       //       .catchError((e) {
-                      //     AppLogger.error('onTap fetch progress error', 'ONBOARD'
+                      //     AppLogger.error('onTap fetch progress error',
+                      // 'ONBOARD'
                       // );
                       //   });
                       //   await context.push

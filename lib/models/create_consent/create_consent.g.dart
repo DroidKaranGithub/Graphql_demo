@@ -9,7 +9,7 @@ part of 'create_consent.dart';
 _$CreateConsentImpl _$$CreateConsentImplFromJson(Map<String, dynamic> json) =>
     _$CreateConsentImpl(
       createConsent: CreateConsentData.fromJson(
-          json['createConsent'] as Map<String, dynamic>),
+          json['createConsent'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$CreateConsentImplToJson(_$CreateConsentImpl instance) =>
@@ -18,7 +18,7 @@ Map<String, dynamic> _$$CreateConsentImplToJson(_$CreateConsentImpl instance) =>
     };
 
 _$CreateConsentDataImpl _$$CreateConsentDataImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$CreateConsentDataImpl(
       consentId: json['consentId'] as String,
       consentText: json['consentText'] as String,
@@ -26,7 +26,7 @@ _$CreateConsentDataImpl _$$CreateConsentDataImplFromJson(
     );
 
 Map<String, dynamic> _$$CreateConsentDataImplToJson(
-        _$CreateConsentDataImpl instance) =>
+        _$CreateConsentDataImpl instance,) =>
     <String, dynamic>{
       'consentId': instance.consentId,
       'consentText': instance.consentText,

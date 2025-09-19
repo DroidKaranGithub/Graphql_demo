@@ -34,7 +34,7 @@ class GetNotificationList with _$GetNotificationList {
       _$GetNotificationListFromJson(json);
 }
 
-/// Use AppNotification to avoid conflict with Flutter's [Notification] class.
+/// Use AppNotification to avoid conflict with Flutter's Notification class.
 @freezed
 class AppNotification with _$AppNotification {
   const factory AppNotification({

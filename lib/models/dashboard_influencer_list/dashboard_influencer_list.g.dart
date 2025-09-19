@@ -7,7 +7,7 @@ part of 'dashboard_influencer_list.dart';
 // **************************************************************************
 
 _$DashboardInfluencerListImpl _$$DashboardInfluencerListImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$DashboardInfluencerListImpl(
       data: json['data'] == null
           ? null
@@ -15,7 +15,7 @@ _$DashboardInfluencerListImpl _$$DashboardInfluencerListImplFromJson(
     );
 
 Map<String, dynamic> _$$DashboardInfluencerListImplToJson(
-        _$DashboardInfluencerListImpl instance) =>
+        _$DashboardInfluencerListImpl instance,) =>
     <String, dynamic>{
       'data': instance.data,
     };
@@ -39,7 +39,7 @@ _$GetDashboardImpl _$$GetDashboardImplFromJson(Map<String, dynamic> json) =>
       influencerCategoryWise: json['influencerCategoryWise'] == null
           ? null
           : InfluencerCategoryWise.fromJson(
-              json['influencerCategoryWise'] as Map<String, dynamic>),
+              json['influencerCategoryWise'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$GetDashboardImplToJson(_$GetDashboardImpl instance) =>
@@ -50,7 +50,7 @@ Map<String, dynamic> _$$GetDashboardImplToJson(_$GetDashboardImpl instance) =>
     };
 
 _$InfluencerCategoryWiseImpl _$$InfluencerCategoryWiseImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$InfluencerCategoryWiseImpl(
       popular: (json['popular'] as List<dynamic>?)
           ?.map((e) => Influencer.fromJson(e as Map<String, dynamic>))
@@ -73,7 +73,7 @@ _$InfluencerCategoryWiseImpl _$$InfluencerCategoryWiseImplFromJson(
     );
 
 Map<String, dynamic> _$$InfluencerCategoryWiseImplToJson(
-        _$InfluencerCategoryWiseImpl instance) =>
+        _$InfluencerCategoryWiseImpl instance,) =>
     <String, dynamic>{
       'popular': instance.popular,
       'technology': instance.technology,

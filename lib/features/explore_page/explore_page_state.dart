@@ -1,5 +1,6 @@
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 
 class ExplorePageState {
@@ -19,6 +20,7 @@ class ExplorePageState {
     this.lifestyle,
     this.food,
     this.fitness,
+    this.favoriteInfluencers,
   });
   final List<MockDataList> popularList;
   final List<Influencer>? getInfluencers;
@@ -35,6 +37,7 @@ class ExplorePageState {
   final List<Influencer>? lifestyle;
   final List<Influencer>? food;
   final List<Influencer>? fitness;
+  final List<MyFavoritesInfluencer>? favoriteInfluencers;
 
   ExplorePageState copyWith({
     List<MockDataList>? popularList,
@@ -52,6 +55,7 @@ class ExplorePageState {
     List<Influencer>? lifestyle,
     List<Influencer>? food,
     List<Influencer>? fitness,
+    List<MyFavoritesInfluencer>? favoriteInfluencers,
   }) {
     return ExplorePageState(
       popularList: popularList ?? this.popularList,
@@ -74,6 +78,7 @@ class ExplorePageState {
       lifestyle: lifestyle ?? this.lifestyle,
       food: food ?? this.food,
       fitness: fitness ?? this.fitness,
+      favoriteInfluencers: favoriteInfluencers ?? this.favoriteInfluencers,
     );
   }
 }
