@@ -490,6 +490,14 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     });
   }
 
+  void resetStepThree() {
+    controller1.clear();
+    controller2.clear();
+    controller3.clear();
+    controller4.clear();
+    controller5.clear();
+  }
+
   Future<StepThreeUploadPersonalityQuestionnaire>
       submitPersonalityQuestionnaireStep3() async {
     final answers = <String>[
@@ -504,7 +512,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     if (firstEmpty != -1) {
       throw Exception('Please answer all questions before continuing.');
     }
-
+    state = state.copyWith(isLoading: true);
     try {
       AppLogger.info('Submitting Step 3 questionnaire…', 'STEP3');
 
@@ -534,16 +542,18 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         e,
       );
       rethrow;
+    } finally {
+      state = state.copyWith(isLoading: false);
     }
   }
 
   Future<void> submitStepTwoAndGoNext() async {
-    final displayName = controller1.text.trim();
-    final bio = controller2.text.trim();
+    final displayName = displayNameController.text.trim();
+    final bio = descriptionController.text.trim();
 
-    if (displayName.isEmpty) {
-      throw Exception('Display name is required.');
-    }
+    // if (displayName.isEmpty) {
+    //   throw Exception('Display name is required.');
+    // }
 
     final input = <String, dynamic>{
       'displayName': displayName,
@@ -574,6 +584,16 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     } finally {
       state = state.copyWith(isLoading: false);
     }
+  }
+
+  void resetStepTwo() {
+    displayNameController.clear();
+    descriptionController.clear();
+
+    state = state.copyWith(
+      clearPhotoId: true,
+      isFileSelectClick: false,
+    );
   }
 
   Future<void> pickVideos() async {
@@ -817,13 +837,13 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     try {
       final result = await _graphQLService.createConsent();
       final data = result.createConsent;
- 
+
       final name = controller1.text.trim();
       final templated = data.consentText.contains('[state name]')
           ? data.consentText
               .replaceAll('[state name]', name.isEmpty ? '[your name]' : name)
           : data.consentText;
- 
+
       state = state.copyWith(
         consentId: data.consentId,
         consentText: templated,
@@ -837,7 +857,6 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       state = state.copyWith(isConsentLoading: false);
     }
   }
- 
 }
 
 final creatorsOnboardingViewmodelProvider =

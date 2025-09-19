@@ -92,7 +92,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       await Future.any(
         [
           getCategories(),
-          geetInfluencers(),
+          // geetInfluencers(),
           geetDashboardInfluencers(),
         ],
       );
@@ -115,7 +115,21 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         cms_category_id: '',
       );
 
-      final updatedList = [allCategory, ...?response.getCategories];
+      const favoritesCategory = cat.Category(
+        id: '1', // pick an id that won't collide with backend ids
+        name: 'My Favorites',
+        description: 'My Favorites',
+        active: true,
+        displayName: 'My Favorites',
+        createdAt: '',
+        updatedAt: '',
+        cms_category_id: '',
+      );
+      final updatedList = [
+        allCategory,
+        favoritesCategory,
+        ...?response.getCategories,
+      ];
       //
       state = state.copyWith(
         categoryList: response.copyWith(getCategories: updatedList),
@@ -201,6 +215,34 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     }
   }
 
+  Future<void> geetFanFavouriteInfluencersApiCall() async {
+    state = state.copyWith(
+      isInfluencersListLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getFanFavouriteInfluencers();
+      AppLogger.info(
+        'Viewmodel fetching FanFavouriteInfluencers  list: $response',
+      );
+      // final getDashboardListResponse = GetDashboard.fromJson(
+      //   response['data']['getDashboard'] as Map<String, dynamic>,
+      // );
+      state = state.copyWith(
+        favoriteInfluencers:
+            response.data?.fanFavouriteInfluencers?.influencers ?? [],
+      );
+      AppLogger.info(
+        'Viewmodel FanFavouriteInfluencers  list: $response',
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching inluencers list: $e');
+    } finally {
+      state = state.copyWith(
+        isInfluencersListLoading: false,
+      );
+    }
+  }
+
   void toggleFavorite(int index) {
     final updatedList = List<MockDataList>.from(state.popularList);
     final item = updatedList[index];
@@ -221,8 +263,11 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       selectedCategoryName: selectedCategory,
       selectedCategoryDisplayName: selectedCategoryName,
     );
-
-    geetInfluencers();
+    if (index == 1) {
+      geetFanFavouriteInfluencersApiCall();
+    } else {
+      geetInfluencers();
+    }
   }
 
   void updateInfluencersList(

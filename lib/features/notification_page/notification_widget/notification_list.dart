@@ -61,17 +61,16 @@ class NotificationListWidget extends ConsumerWidget {
                   //     itemBuilder: (context, index) {
                   //       final items = vm.notificationList?[index];
                   //       return
-                  Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Today',
-                          style: size14W700(
-                            lineHeight: 1.28,
-                          ),
-                        ),
+                  // Column(
+                  //     crossAxisAlignment: CrossAxisAlignment.start,
+                  //     children: [
+                        // Text(
+                        //   'Today',
+                        //   style: size14W700(
+                        //     lineHeight: 1.28,
+                        //   ),
+                        // ),
                         ListView.builder(
-                          physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
                           itemCount: vm
                                   .notificationList
@@ -93,7 +92,8 @@ class NotificationListWidget extends ConsumerWidget {
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  // if (items[index]['image'] == ImageConst.stars)
+                                  // if (items[index]['image'] 
+                                  //== ImageConst.stars)
                                   SvgPicture.asset(
                                     ImageConst.stars,
                                     height: 25,
@@ -102,7 +102,8 @@ class NotificationListWidget extends ConsumerWidget {
                                   //   GradientBorderAvatar(
                                   //     height: 25,
                                   //     width: 25,
-                                  //     imageUrl: items[index]['image'] as String,
+                                  //     imageUrl: items[index]['image'] 
+                                  //as String,
                                   //   ),
                                   const SizedBox(width: 10),
                                   Expanded(
@@ -146,9 +147,9 @@ class NotificationListWidget extends ConsumerWidget {
                             );
                           },
                         ),
-                        const SizedBox(height: 20),
-                      ],
-                    ),
+                        // const SizedBox(height: 20),
+                    //   ],
+                    // ),
               //   },
               // ),
             ),

@@ -15,6 +15,10 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
   final FocusNode searchFocusNode = FocusNode();
   final TextEditingController searchController = TextEditingController();
 
+  Future<void> init() async {
+    await fetchPopularInfluencersAndStore();
+  }
+
   void _handleFocusChange() {
     state = state.copyWith(searchFieldFocus: searchFocusNode.hasFocus);
   }
@@ -66,19 +70,18 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
     super.dispose();
   }
 
-  Future<void> initPopularInfluencers({List<String>? categories}) async {
-    await fetchPopularInfluencersAndStore(
-      page: 1,
-      limit: 20,
-      categories: categories,
-      forceRefresh: true,
-    );
-  }
+  // Future<void> initPopularInfluencers({List<String>? categories}) async {
+  //   await fetchPopularInfluencersAndStore(
+  //     page: 1,
+  //     limit: 20,
+  //     categories: categories,
+  //     forceRefresh: true,
+  //   );
+  // }
 
   Future<void> fetchPopularInfluencersAndStore({
     int page = 1,
     int limit = 20,
-    List<String>? categories,
     bool forceRefresh = false,
   }) async {
     final hasData = state.popularInfluencersListResponse?.data
@@ -86,13 +89,15 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
         false;
     if (hasData && !forceRefresh) return;
 
-    state = state.copyWith(isPopularLoading: true, popularError: null);
+    state = state.copyWith(
+      isPopularLoading: true,
+    );
 
     try {
       final res = await _graphQLService.fetchPopularInfluencers(
         page: page,
         limit: limit,
-        categories: categories,
+        categories: state.selectedCategoryName,
       );
 
       final pagination = res.data?.popularInfluencers?.pagination;
@@ -101,7 +106,6 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
         isPopularLoading: false,
         popularInfluencersListResponse: res,
         popularPagination: pagination,
-        popularError: null,
       );
     } catch (e, st) {
       AppLogger.error('fetchPopularInfluencersAndStore error: $e\n$st');
@@ -111,10 +115,27 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
       );
     }
   }
+
+  void changeCategoryIndex(
+    int index,
+    String selectedCategory,
+    String selectedCategoryName,
+  ) {
+    debugPrint('SELECTED CAT -> $selectedCategory');
+
+    state = state.copyWith(
+      popularList: state.popularList,
+      selectedCategoryIndex: index,
+      selectedCategoryName: selectedCategory,
+      selectedCategoryDisplayName: selectedCategoryName,
+    );
+
+    fetchPopularInfluencersAndStore();
+  }
 }
 
 final searchPageViewModelProvider =
     StateNotifierProvider<SearchPageViewModel, SearchPageState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  return SearchPageViewModel(graphQLService);
+  return SearchPageViewModel(graphQLService)..init();
 });

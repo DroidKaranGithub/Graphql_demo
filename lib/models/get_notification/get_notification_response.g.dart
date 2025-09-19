@@ -7,7 +7,7 @@ part of 'get_notification_response.dart';
 // **************************************************************************
 
 _$GetNotificationResponseImpl _$$GetNotificationResponseImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$GetNotificationResponseImpl(
       data: json['data'] == null
           ? null
@@ -15,28 +15,28 @@ _$GetNotificationResponseImpl _$$GetNotificationResponseImplFromJson(
     );
 
 Map<String, dynamic> _$$GetNotificationResponseImplToJson(
-        _$GetNotificationResponseImpl instance) =>
+        _$GetNotificationResponseImpl instance,) =>
     <String, dynamic>{
       'data': instance.data,
     };
 
 _$NotificationDataImpl _$$NotificationDataImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$NotificationDataImpl(
       getNotificationList: json['getNotificationList'] == null
           ? null
           : GetNotificationList.fromJson(
-              json['getNotificationList'] as Map<String, dynamic>),
+              json['getNotificationList'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$NotificationDataImplToJson(
-        _$NotificationDataImpl instance) =>
+        _$NotificationDataImpl instance,) =>
     <String, dynamic>{
       'getNotificationList': instance.getNotificationList,
     };
 
 _$GetNotificationListImpl _$$GetNotificationListImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$GetNotificationListImpl(
       notifications: (json['notifications'] as List<dynamic>?)
           ?.map((e) => AppNotification.fromJson(e as Map<String, dynamic>))
@@ -44,13 +44,13 @@ _$GetNotificationListImpl _$$GetNotificationListImplFromJson(
     );
 
 Map<String, dynamic> _$$GetNotificationListImplToJson(
-        _$GetNotificationListImpl instance) =>
+        _$GetNotificationListImpl instance,) =>
     <String, dynamic>{
       'notifications': instance.notifications,
     };
 
 _$AppNotificationImpl _$$AppNotificationImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$AppNotificationImpl(
       id: json['id'] as String?,
       title: json['title'] as String?,
@@ -66,7 +66,7 @@ _$AppNotificationImpl _$$AppNotificationImplFromJson(
     );
 
 Map<String, dynamic> _$$AppNotificationImplToJson(
-        _$AppNotificationImpl instance) =>
+        _$AppNotificationImpl instance,) =>
     <String, dynamic>{
       'id': instance.id,
       'title': instance.title,

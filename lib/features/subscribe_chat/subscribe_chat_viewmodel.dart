@@ -57,7 +57,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
     );
     try {
       final response = await _graphQLService
-          .getInfluencerSubscriptionPlans(listData.user?.ciamUserId ?? '');
+          .getInfluencerSubscriptionPlans(listData.id ?? '');
       debugPrint('getInfluencerSubscriptionPlans Response: $response');
       final getInfluencerSubscriptionPlans =
           GetInfluencerSubscriptionPlans.fromJson(

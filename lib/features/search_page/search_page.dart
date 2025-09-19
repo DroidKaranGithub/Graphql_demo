@@ -81,9 +81,10 @@ class SearchPage extends ConsumerWidget {
           item.name1?.toLowerCase().contains(lowerQuery) ?? false;
       return nameMatch || name1Match;
     }).toList();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(searchPageViewModelProvider.notifier).initPopularInfluencers();
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   ref.read(searchPageViewModelProvider.notifier)
+    // .initPopularInfluencers();
+    // });
 
     return Scaffold(
       resizeToAvoidBottomInset: true,

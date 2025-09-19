@@ -1,318 +1,318 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
-import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/utils/color_const.dart';
-import 'package:flutter_avatar_connex/utils/image_const.dart';
-import 'package:flutter_avatar_connex/utils/text_style.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/svg.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
+// import 'package:flutter_avatar_connex/localization_service.dart';
+// import 'package:flutter_avatar_connex/utils/color_const.dart';
+// import 'package:flutter_avatar_connex/utils/image_const.dart';
+// import 'package:flutter_avatar_connex/utils/text_style.dart';
+// import 'package:flutter_riverpod/flutter_riverpod.dart';
+// import 'package:flutter_svg/svg.dart';
 
-class VideoUploadWidget extends ConsumerWidget {
-  const VideoUploadWidget({super.key});
+// class VideoUploadWidget extends ConsumerWidget {
+//   const VideoUploadWidget({super.key});
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
-    final state = ref.watch(creatorsOnboardingViewmodelProvider);
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
+//     final state = ref.watch(creatorsOnboardingViewmodelProvider);
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              vm
-                ..goToMainStep(0)
-                ..previousSubStep(0);
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.arrow_back_rounded,
-                      color: ColorConst.labelColor,
-                    ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Text(
-                      'Back to Setup',
-                      style: size14W400(
-                        textColor: ColorConst.labelColor,
-                        lineHeight: 1.29,
-                        letterSpacing: 0.28,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 2,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    height: 5,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(12),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Expanded(
-                  child: Container(
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(
-                        alpha: 0.5,
-                      ),
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(12),
-                      ),
-                    ),
-                    child: FractionallySizedBox(
-                      alignment: Alignment.centerLeft,
-                      widthFactor: state.progress.clamp(0.0, 1.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          Text(
-            'Video Uploads',
-            style: size14W700(
-              textColor: Colors.white,
-              lineHeight: 1.29,
-            ),
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          Text(
-            '''
-Please upload five videos (each one in a separate look at different locations). Videos should be no longer than 2 minutes.''',
-            style: size14W400(
-              textColor: Colors.white,
-              lineHeight: 1.29,
-              letterSpacing: 0.28,
-            ),
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          Text(
-            '''
-Our recommendation is a high quality selfie video shot vertically''',
-            style: size14W400(
-              textColor: Colors.white,
-              lineHeight: 1.29,
-              letterSpacing: 0.28,
-            ),
-          ),
-          const SizedBox(
-            height: 15,
-          ),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 16,
-            ),
-            decoration: BoxDecoration(
-              color: ColorConst.cardBgColor,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Select Files',
-                  style: size18W700(
-                    textColor: Colors.white,
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                videoListRow(),
-                const SizedBox(
-                  height: 20,
-                ),
-                videoListRow(),
-                const SizedBox(
-                  height: 20,
-                ),
-                videoListRow(),
-                const SizedBox(
-                  height: 20,
-                ),
-                videoListRow(),
-                const SizedBox(
-                  height: 20,
-                ),
-                videoListRow(),
-                const SizedBox(
-                  height: 30,
-                ),
-                GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onTap: () {},
-                  child: Container(
-                    width: double.infinity,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: ColorConst.btnBgColor,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Center(
-                      child: Text(
-                        'Cancel',
-                        style: size18W700(
-                          textColor: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onTap: () {
-                    // Mark step 2 as completed
-                    vm..markStepAsCompleted(2)
+//     return Padding(
+//       padding: const EdgeInsets.symmetric(horizontal: 8),
+//       child: Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: [
+//           GestureDetector(
+//             behavior: HitTestBehavior.translucent,
+//             onTap: () {
+//               vm
+//                 ..goToMainStep(0)
+//                 ..previousSubStep(0);
+//             },
+//             child: Padding(
+//               padding: const EdgeInsets.symmetric(vertical: 16),
+//               child: Align(
+//                 alignment: Alignment.centerLeft,
+//                 child: Row(
+//                   mainAxisSize: MainAxisSize.min,
+//                   children: [
+//                     const Icon(
+//                       Icons.arrow_back_rounded,
+//                       color: ColorConst.labelColor,
+//                     ),
+//                     const SizedBox(
+//                       width: 10,
+//                     ),
+//                     Text(
+//                       'Back to Setup',
+//                       style: size14W400(
+//                         textColor: ColorConst.labelColor,
+//                         lineHeight: 1.29,
+//                         letterSpacing: 0.28,
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//           ),
+//           const SizedBox(
+//             height: 10,
+//           ),
+//           Padding(
+//             padding: const EdgeInsets.symmetric(
+//               horizontal: 2,
+//             ),
+//             child: Row(
+//               children: [
+//                 Expanded(
+//                   child: Container(
+//                     height: 5,
+//                     decoration: const BoxDecoration(
+//                       color: Colors.white,
+//                       borderRadius: BorderRadius.all(
+//                         Radius.circular(12),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//                 const SizedBox(
+//                   width: 10,
+//                 ),
+//                 Expanded(
+//                   child: Container(
+//                     height: 5,
+//                     decoration: BoxDecoration(
+//                       color: Colors.white.withValues(
+//                         alpha: 0.5,
+//                       ),
+//                       borderRadius: const BorderRadius.all(
+//                         Radius.circular(12),
+//                       ),
+//                     ),
+//                     child: FractionallySizedBox(
+//                       alignment: Alignment.centerLeft,
+//                       widthFactor: state.progress.clamp(0.0, 1.0),
+//                       child: Container(
+//                         decoration: BoxDecoration(
+//                           color: Colors.white,
+//                           borderRadius: BorderRadius.circular(12),
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//           const SizedBox(
+//             height: 20,
+//           ),
+//           Text(
+//             'Video Uploads',
+//             style: size14W700(
+//               textColor: Colors.white,
+//               lineHeight: 1.29,
+//             ),
+//           ),
+//           const SizedBox(
+//             height: 15,
+//           ),
+//           Text(
+//             '''
+// Please upload five videos (each one in a separate look at different locations). Videos should be no longer than 2 minutes.''',
+//             style: size14W400(
+//               textColor: Colors.white,
+//               lineHeight: 1.29,
+//               letterSpacing: 0.28,
+//             ),
+//           ),
+//           const SizedBox(
+//             height: 15,
+//           ),
+//           Text(
+//             '''
+// Our recommendation is a high quality selfie video shot vertically''',
+//             style: size14W400(
+//               textColor: Colors.white,
+//               lineHeight: 1.29,
+//               letterSpacing: 0.28,
+//             ),
+//           ),
+//           const SizedBox(
+//             height: 15,
+//           ),
+//           Container(
+//             width: double.infinity,
+//             padding: const EdgeInsets.symmetric(
+//               horizontal: 16,
+//               vertical: 16,
+//             ),
+//             decoration: BoxDecoration(
+//               color: ColorConst.cardBgColor,
+//               borderRadius: BorderRadius.circular(8),
+//             ),
+//             child: Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//                 Text(
+//                   'Select Files',
+//                   style: size18W700(
+//                     textColor: Colors.white,
+//                   ),
+//                 ),
+//                 const SizedBox(
+//                   height: 20,
+//                 ),
+//                 videoListRow(),
+//                 const SizedBox(
+//                   height: 20,
+//                 ),
+//                 videoListRow(),
+//                 const SizedBox(
+//                   height: 20,
+//                 ),
+//                 videoListRow(),
+//                 const SizedBox(
+//                   height: 20,
+//                 ),
+//                 videoListRow(),
+//                 const SizedBox(
+//                   height: 20,
+//                 ),
+//                 videoListRow(),
+//                 const SizedBox(
+//                   height: 30,
+//                 ),
+//                 GestureDetector(
+//                   behavior: HitTestBehavior.translucent,
+//                   onTap: () {},
+//                   child: Container(
+//                     width: double.infinity,
+//                     height: 50,
+//                     decoration: BoxDecoration(
+//                       color: ColorConst.btnBgColor,
+//                       borderRadius: BorderRadius.circular(8),
+//                     ),
+//                     child: Center(
+//                       child: Text(
+//                         'Cancel',
+//                         style: size18W700(
+//                           textColor: Colors.white,
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//                 const SizedBox(
+//                   height: 20,
+//                 ),
+//                 GestureDetector(
+//                   behavior: HitTestBehavior.translucent,
+//                   onTap: () {
+//                     // Mark step 2 as completed
+//                     vm..markStepAsCompleted(2)
 
                     
-                      ..goToMainStep(0)
-                      ..previousSubStep(0);
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: ColorConst.btnBgColor,
-                      borderRadius: BorderRadius.circular(8),
-                      gradient: const LinearGradient(
-                        colors: [
-                          ColorConst.gradientColor1,
-                          ColorConst.gradientColor2,
-                        ],
-                      ),
-                      // state.selfieWithId != null && state.photoId != null
-                      //     ?
-                      //     : null,
-                    ),
-                    child: Center(
-                      child: Text(
-                        'Save & Continue',
-                        style: size18W700(
-                          textColor: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+//                       ..goToMainStep(0)
+//                       ..previousSubStep(0);
+//                   },
+//                   child: Container(
+//                     width: double.infinity,
+//                     height: 50,
+//                     decoration: BoxDecoration(
+//                       color: ColorConst.btnBgColor,
+//                       borderRadius: BorderRadius.circular(8),
+//                       gradient: const LinearGradient(
+//                         colors: [
+//                           ColorConst.gradientColor1,
+//                           ColorConst.gradientColor2,
+//                         ],
+//                       ),
+//                       // state.selfieWithId != null && state.photoId != null
+//                       //     ?
+//                       //     : null,
+//                     ),
+//                     child: Center(
+//                       child: Text(
+//                         'Save & Continue',
+//                         style: size18W700(
+//                           textColor: Colors.white,
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//                 const SizedBox(
+//                   height: 20,
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
 
-  Widget videoListRow() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  ImageConst.ruby,
-                  width: 50,
-                  height: 80,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Ruby_AtHome01.mp4',
-                      style: size14W400(
-                        textColor: Colors.white,
-                        lineHeight: 1.29,
-                        letterSpacing: 0.28,
-                      ),
-                    ),
-                    Text(
-                      '3:05',
-                      style: size14W400(
-                        textColor: Colors.white.withValues(
-                          alpha: 0.5,
-                        ),
-                        lineHeight: 1.29,
-                        letterSpacing: 0.28,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(
-          width: 20,
-        ),
-        IconButton(
-          tooltip: LocalizationService.translate('delete_icon'),
-          onPressed: () {},
-          icon: SvgPicture.asset(
-             semanticsLabel: LocalizationService.translate(
-                                    'delete_icon',
-                                  ),
-            ImageConst.deleteColorLogo,
-          ),
-        ),
-      ],
-    );
-  }
-}
+//   Widget videoListRow() {
+//     return Row(
+//       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//       children: [
+//         Expanded(
+//           child: Row(
+//             children: [
+//               ClipRRect(
+//                 borderRadius: BorderRadius.circular(8),
+//                 child: Image.asset(
+//                   ImageConst.ruby,
+//                   width: 50,
+//                   height: 80,
+//                   fit: BoxFit.cover,
+//                 ),
+//               ),
+//               const SizedBox(
+//                 width: 10,
+//               ),
+//               Expanded(
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     Text(
+//                       'Ruby_AtHome01.mp4',
+//                       style: size14W400(
+//                         textColor: Colors.white,
+//                         lineHeight: 1.29,
+//                         letterSpacing: 0.28,
+//                       ),
+//                     ),
+//                     Text(
+//                       '3:05',
+//                       style: size14W400(
+//                         textColor: Colors.white.withValues(
+//                           alpha: 0.5,
+//                         ),
+//                         lineHeight: 1.29,
+//                         letterSpacing: 0.28,
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//         const SizedBox(
+//           width: 20,
+//         ),
+//         IconButton(
+//           tooltip: LocalizationService.translate('delete_icon'),
+//           onPressed: () {},
+//           icon: SvgPicture.asset(
+//              semanticsLabel: LocalizationService.translate(
+//                                     'delete_icon',
+//                                   ),
+//             ImageConst.deleteColorLogo,
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }

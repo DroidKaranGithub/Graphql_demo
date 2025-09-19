@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_state.dart';
-import 'package:flutter_avatar_connex/models/get_notification/get_notification_response.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/error_alertdialog_box.dart';

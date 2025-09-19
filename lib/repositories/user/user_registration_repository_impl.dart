@@ -1,4 +1,5 @@
 import 'package:descope/descope.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
 import 'package:flutter_avatar_connex/services/user_registration_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,10 +30,12 @@ class UserRegistrationRepositoryImpl implements UserRegistrationRepository {
 
     final randomEmail = 'testuser_$timestamp@example.com';
     final uniqueUsername = '${username}_$timestamp';
-
+    debugPrint('USER REGISTER -> ${descopeUser.email}');
+    debugPrint('USER REGISTER -> ${descopeUser.name}');
+    debugPrint('USER REGISTER -> ${descopeUser.middleName}');
     return _registrationService.registerFanUser(
-      firstName: descopeUser.givenName ?? email.split(' ').first,
-      lastName: descopeUser.familyName ?? '',
+      firstName: descopeUser.name ?? email.split(' ').first,
+      lastName: descopeUser.name ?? '',
       email: randomEmail,
       username: uniqueUsername,
       sessionJwt: sessionJwt,

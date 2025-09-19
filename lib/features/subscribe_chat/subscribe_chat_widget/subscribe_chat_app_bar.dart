@@ -32,7 +32,7 @@ class SubscribeChatAppBar extends ConsumerWidget
         GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () {
-            debugPrint('Subscribe tapped ${listData.user?.ciamUserId ?? ''}');
+            debugPrint('Subscribe tapped ${listData.user?.id ?? ''}');
             ref
                 .read(subscribeChatViewModelProvider.notifier)
                 .fetchInfluencerSubscriptionPlans(

@@ -10,6 +10,7 @@ class GradientBorderTextField extends StatefulWidget {
     required this.focusNode,
     this.onChanged,
     this.inputFormatters,
+    this.textInputAction,
     super.key,
   });
   final String hintText;
@@ -17,6 +18,7 @@ class GradientBorderTextField extends StatefulWidget {
   final FocusNode focusNode;
   final void Function(String)? onChanged;
   final List<TextInputFormatter>? inputFormatters;
+  final TextInputAction? textInputAction;
  
   @override
   State<GradientBorderTextField> createState() =>
@@ -72,6 +74,7 @@ class _GradientBorderTextFieldState extends State<GradientBorderTextField> {
           color: ColorConst.cardBgColor,
         ),
         child: TextField(
+          textInputAction: widget.textInputAction,
           controller: widget.controller,
           focusNode: _focusNode,
           maxLines: 5,

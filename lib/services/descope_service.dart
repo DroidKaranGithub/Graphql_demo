@@ -93,7 +93,9 @@ class DescopeService {
 
       if (authResponse.isFirstAuthentication &&
           authResponse.user.email != null) {
-        AppLogger.auth('New user detected, starting registration');
+        AppLogger.auth(
+          'New user detected, starting registration $authResponse',
+        );
 
         final registrationResult =
             await _userRegistrationRepository.registerDescopeUser(

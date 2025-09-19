@@ -7,37 +7,37 @@ part of 'popular_influencer_response.dart';
 // **************************************************************************
 
 _$PopularInfluencerResponseImpl _$$PopularInfluencerResponseImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$PopularInfluencerResponseImpl(
       data: json['data'] == null
           ? null
           : PopularInfluencerData.fromJson(
-              json['data'] as Map<String, dynamic>),
+              json['data'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$PopularInfluencerResponseImplToJson(
-        _$PopularInfluencerResponseImpl instance) =>
+        _$PopularInfluencerResponseImpl instance,) =>
     <String, dynamic>{
       'data': instance.data,
     };
 
 _$PopularInfluencerDataImpl _$$PopularInfluencerDataImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$PopularInfluencerDataImpl(
       popularInfluencers: json['popularInfluencers'] == null
           ? null
           : PopularInfluencers.fromJson(
-              json['popularInfluencers'] as Map<String, dynamic>),
+              json['popularInfluencers'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$PopularInfluencerDataImplToJson(
-        _$PopularInfluencerDataImpl instance) =>
+        _$PopularInfluencerDataImpl instance,) =>
     <String, dynamic>{
       'popularInfluencers': instance.popularInfluencers,
     };
 
 _$PopularInfluencersImpl _$$PopularInfluencersImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$PopularInfluencersImpl(
       success: json['success'] as bool?,
       message: json['message'] as String?,
@@ -50,7 +50,7 @@ _$PopularInfluencersImpl _$$PopularInfluencersImplFromJson(
     );
 
 Map<String, dynamic> _$$PopularInfluencersImplToJson(
-        _$PopularInfluencersImpl instance) =>
+        _$PopularInfluencersImpl instance,) =>
     <String, dynamic>{
       'success': instance.success,
       'message': instance.message,

@@ -327,7 +327,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const MyCreditsPage(),
       ),
       GoRoute(path: RoutePath.connectSocialNetworkPage,
-      builder: (context, state) => const ConnectSocialNetworkPage(),)
+      builder: (context, state) => const ConnectSocialNetworkPage(),),
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(

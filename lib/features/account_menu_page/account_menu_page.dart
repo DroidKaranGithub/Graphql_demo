@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/widgets/account_menu_item_card.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -84,6 +85,13 @@ class AccountMenuPage extends ConsumerWidget {
           GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
+               ref
+                    .read(explorePageViewModelProvider.notifier)
+                    .changeCategoryIndex(
+                      1,
+                      'My Favorites',
+                      'My Favorites',
+                    );
               context.pop();
             },
             child: AccountMenuItemCard(
