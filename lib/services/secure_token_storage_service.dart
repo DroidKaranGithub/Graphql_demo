@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -125,7 +126,7 @@ class SecureTokenStorageService {
   }
 
   /// Store user data securely
-  Future<void> storeUserData(Map<String, dynamic> userData) async {
+  Future<void> storeUserData(LoginUserData userData) async {
     try {
       final jsonString = jsonEncode(userData);
       await _secureStorage.write(key: _userDataKey, value: jsonString);
@@ -137,16 +138,57 @@ class SecureTokenStorageService {
   }
 
   /// Retrieve user data
-  Future<Map<String, dynamic>?> getUserData() async {
+  // Future<LoginUserData> getUserData() async {
+  //   try {
+  //     final jsonString = await _secureStorage.read(key: _userDataKey);
+
+  //     if (jsonString == null) return null;
+
+  //     return jsonDecode(jsonString) as Map<String, dynamic>;
+  //   } catch (e) {
+  //     log('Error retrieving user data: $e');
+  //     return null;
+  //   }
+  // }
+
+  Future<LoginUserData> getUserData() async {
+    final jsonString = await _secureStorage.read(key: _userDataKey);
+    if (jsonString == null || jsonString.isEmpty) {
+      throw StateError('No user data stored');
+    }
     try {
+      final map = jsonDecode(jsonString) as Map<String, dynamic>;
+      return LoginUserData.fromJson(map);
+    } catch (e) {
+      log('Error parsing user data: $e');
+      throw const FormatException('Corrupt user data');
+    }
+  }
+
+  Future<void> updateUserType(String newUserType) async {
+    try {
+      // Step 1: Read existing JSON
       final jsonString = await _secureStorage.read(key: _userDataKey);
 
-      if (jsonString == null) return null;
+      if (jsonString == null || jsonString.isEmpty) {
+        throw StateError('No user data stored');
+      }
 
-      return jsonDecode(jsonString) as Map<String, dynamic>;
+      // Step 2: Parse into model
+      final map = jsonDecode(jsonString) as Map<String, dynamic>;
+      final currentUser = LoginUserData.fromJson(map);
+
+      // Step 3: Update userType
+      final updatedUser = currentUser.copyWith(userType: newUserType);
+
+      // Step 4: Save updated JSON
+      final updatedJson = jsonEncode(updatedUser.toJson());
+      await _secureStorage.write(key: _userDataKey, value: updatedJson);
+
+      log('User type updated successfully to $newUserType');
     } catch (e) {
-      log('Error retrieving user data: $e');
-      return null;
+      log('Error updating userType: $e');
+      rethrow;
     }
   }
 

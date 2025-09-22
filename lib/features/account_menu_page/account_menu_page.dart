@@ -3,9 +3,9 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/widgets/account_menu_item_card.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
-import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -52,9 +52,10 @@ class AccountMenuPage extends ConsumerWidget {
           const SizedBox(
             height: 30,
           ),
-          const GradientBorderAvatar(
+          GradientBorderAvatar(
             height: 75,
             width: 75,
+            imageUrl: dashBoardState.loginUserData?.profileImagePath,
           ),
           const SizedBox(
             height: 10,
@@ -74,7 +75,7 @@ class AccountMenuPage extends ConsumerWidget {
             height: 5,
           ),
           Text(
-            "@${dashBoardState.loginUserData?.data?.me?.firstName ?? ''}",
+            "@${dashBoardState.loginUserData?.firstName ?? ''}",
             style: size32W700(
               textColor: ColorConst.gradientColor1,
             ),
@@ -85,14 +86,15 @@ class AccountMenuPage extends ConsumerWidget {
           GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
-               ref
-                    .read(explorePageViewModelProvider.notifier)
-                    .changeCategoryIndex(
-                      1,
-                      'My Favorites',
-                      'My Favorites',
-                    );
-              context.pop();
+              //  ref
+              //       .read(explorePageViewModelProvider.notifier)
+              //       .changeCategoryIndex(
+              //         1,
+              //         'My Favorites',
+              //         'My Favorites',
+              //       );
+              // context.pop();
+              context.push(RoutePath.favoritesPage);
             },
             child: AccountMenuItemCard(
               title: 'My Favorites',

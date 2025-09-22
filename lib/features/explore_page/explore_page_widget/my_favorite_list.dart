@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
@@ -11,7 +10,6 @@ import 'package:flutter_avatar_connex/utils/url_validator.dart';
 import 'package:flutter_avatar_connex/widgets/gradient_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class MyFavoriteList extends ConsumerWidget {
@@ -45,9 +43,7 @@ class MyFavoriteList extends ConsumerWidget {
             viewModel.favoriteInfluencers!.isEmpty)
           Center(
             child: Text(
-              LocalizationService.translate(
-                'no_influencers_found',
-              ),
+              'No liked influencers found',
               style: size18W700(
                 textColor: Colors.white,
               ),

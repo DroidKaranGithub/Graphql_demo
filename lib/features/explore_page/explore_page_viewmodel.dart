@@ -93,7 +93,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         [
           getCategories(),
           // geetInfluencers(),
-          geetDashboardInfluencers(),
+          getDashboardInfluencers(),
         ],
       );
     });
@@ -177,7 +177,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     }
   }
 
-  Future<void> geetDashboardInfluencers() async {
+  Future<void> getDashboardInfluencers() async {
     state = state.copyWith(
       isInfluencersListLoading: true,
     );
@@ -215,7 +215,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     }
   }
 
-  Future<void> geetFanFavouriteInfluencersApiCall() async {
+  Future<void> getFanFavouriteInfluencersApiCall() async {
     state = state.copyWith(
       isInfluencersListLoading: true,
     );
@@ -224,9 +224,6 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       AppLogger.info(
         'Viewmodel fetching FanFavouriteInfluencers  list: $response',
       );
-      // final getDashboardListResponse = GetDashboard.fromJson(
-      //   response['data']['getDashboard'] as Map<String, dynamic>,
-      // );
       state = state.copyWith(
         favoriteInfluencers:
             response.data?.fanFavouriteInfluencers?.influencers ?? [],
@@ -264,7 +261,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       selectedCategoryDisplayName: selectedCategoryName,
     );
     if (index == 1) {
-      geetFanFavouriteInfluencersApiCall();
+      getFanFavouriteInfluencersApiCall();
     } else {
       geetInfluencers();
     }

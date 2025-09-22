@@ -33,12 +33,13 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
         onTap: () {
           if (canNavigate != null) {
             context.push(RoutePath.accountMenuPage);
+            // context.push(RoutePath.signUpNewPage);
           }
         },
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: GradientBorderAvatar(
-            imageUrl: dashBoardState.loginUserData?.data?.me?.profileImagePath,
+            imageUrl: dashBoardState.loginUserData?.profileImagePath,
           ), // Custom avatar widget
         ),
       ),

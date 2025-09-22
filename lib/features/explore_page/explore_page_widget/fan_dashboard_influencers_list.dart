@@ -67,13 +67,8 @@ class FanDashboardInfluencersList extends ConsumerWidget {
               childAspectRatio: 0.65,
             ),
             itemCount: viewModel.popularListData?.length ?? 0,
-            // viewModel.popularListData != null &&
-            //         viewModel.popularListData!.length > 4
-            //     ? 4
-            //     : viewModel.popularListData?.length ?? 0,
             itemBuilder: (context, index) {
               final listData = viewModel.popularListData![index];
-
               return GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () {

@@ -89,19 +89,24 @@ class _PersonalityQuestionnairedWidgetState
                 //   child: Row(
                 //     children: [
                 //       // First progress indicator
-                //       _buildProgressIndicator(vm.controller1.text.isNotEmpty),
+                //       _buildProgressIndicator
+                // (vm.controller1.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Second progress indicator
-                //       _buildProgressIndicator(vm.controller2.text.isNotEmpty),
+                //       _buildProgressIndicator
+                // (vm.controller2.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Third progress indicator
-                //       _buildProgressIndicator(vm.controller3.text.isNotEmpty),
+                //       _buildProgressIndicator
+                // (vm.controller3.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Fourth progress indicator
-                //       _buildProgressIndicator(vm.controller4.text.isNotEmpty),
+                //       _buildProgressIndicator
+                // (vm.controller4.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Fifth progress indicator
-                //       _buildProgressIndicator(vm.controller5.text.isNotEmpty),
+                //       _buildProgressIndicator
+                // (vm.controller5.text.isNotEmpty),
                 //     ],
                 //   ),
                 // ),

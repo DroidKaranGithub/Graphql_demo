@@ -1,9 +1,72 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_state.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
+import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
 
 class SignupViewModel extends StateNotifier<SignupState> {
-  SignupViewModel() : super(const SignupState());
+  SignupViewModel(this._graphQLService, this._userRegistrationRepository)
+      : super(const SignupState());
+
+  final GraphQLService _graphQLService;
+  final UserRegistrationRepository _userRegistrationRepository;
+
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
+
+  Future<void> init() async {
+    state = state.copyWith(isLoading: true);
+    await getCategories();
+  }
+
+  // Validation methods
+  String _validateFirstName(String firstName) {
+    if (firstName.trim().isEmpty) {
+      return 'First name is required';
+    }
+    if (firstName.trim().length < 2) {
+      return 'First name must be at least 2 characters';
+    }
+    if (firstName.trim().length > 50) {
+      return 'First name must be less than 50 characters';
+    }
+    return '';
+  }
+
+  String _validateLastName(String lastName) {
+    if (lastName.trim().isEmpty) {
+      return 'Last name is required';
+    }
+    if (lastName.trim().length < 2) {
+      return 'Last name must be at least 2 characters';
+    }
+    if (lastName.trim().length > 50) {
+      return 'Last name must be less than 50 characters';
+    }
+    return '';
+  }
+
+  void updateFirstName(String firstName) {
+    final firstNameError = _validateFirstName(firstName);
+    state = state.copyWith(
+      firstName: firstName,
+      firstNameError: firstNameError,
+    );
+  }
+
+  void updateLastName(String lastName) {
+    final lastNameError = _validateLastName(lastName);
+    state = state.copyWith(
+      lastName: lastName,
+      lastNameError: lastNameError,
+    );
+  }
 
   void updateEmail(String email) {
     final emailError = _validateEmail(email);
@@ -41,6 +104,7 @@ class SignupViewModel extends StateNotifier<SignupState> {
       confirmPasswordError: confirmPasswordError,
     );
   }
+  
 
   Future<bool> signup(BuildContext context) async {
     // Validate all fields before signup
@@ -111,9 +175,86 @@ class SignupViewModel extends StateNotifier<SignupState> {
 
     return '';
   }
+
+  void setProfileImage(String path) {
+    state = state.copyWith(profileImagePath: path);
+  }
+
+  Future<bool> registerUser(BuildContext context) async {
+    // Validate all fields before saving
+    final firstNameError = _validateFirstName(state.firstName);
+    final lastNameError = _validateLastName(state.lastName);
+
+    if (firstNameError.isNotEmpty || lastNameError.isNotEmpty) {
+      state = state.copyWith(
+        firstNameError: firstNameError,
+        lastName: lastNameError,
+      );
+      return false;
+    }
+
+    state = state.copyWith(isLoading: true);
+    final registrationResult =
+        await _userRegistrationRepository.registerDescopeUserApi(
+      firstName: state.firstName,
+      lastName: state.lastName,
+      categories: state.selectedCategories ?? [],
+      profileImagePath: state.profileImagePath ?? '',
+    );
+
+    if (registrationResult['success'] == true) {
+      AppLogger.auth('User registered successfully');
+      if (context.mounted) {
+        await context.push(RoutePath.dashBoard);
+      }
+    } else {
+      AppLogger.error('Registration failed', 'DESCOPE');
+    }
+    state = state.copyWith(isLoading: false);
+    // For now, always return true for demo
+    return true;
+  }
+
+  void selectUnselectCat(String category) {
+    final selectedCategories =
+        List<String>.from(state.selectedCategories ?? []);
+
+    if (selectedCategories.contains(category)) {
+      selectedCategories.remove(category);
+    } else {
+      selectedCategories.add(category);
+    }
+    state = state.copyWith(
+      selectedCategories: selectedCategories,
+    );
+
+    debugPrint('Selected Categories: ${state.selectedCategories}');
+  }
+
+  Future<void> getCategories() async {
+    try {
+      final response = await _graphQLService.getCategoryList();
+      state = state.copyWith(
+        categoryList: response,
+      );
+    } catch (e) {
+      AppLogger.error('Error fetching categories: $e');
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+
+
+
+  
 }
 
 final signupViewModelProvider =
     StateNotifierProvider<SignupViewModel, SignupState>((ref) {
-  return SignupViewModel();
+  final graphQL = ref.watch(graphqlServiceProvider);
+  final userRegistrationRepository =
+      ref.watch(userRegistrationRepositoryProvider);
+  return SignupViewModel(graphQL, userRegistrationRepository)..init();
 });

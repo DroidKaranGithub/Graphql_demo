@@ -1842,7 +1842,8 @@ mutation Mutation($input: CreateConsentInput!) {
   }
 }''';
 
-  static const String fanFavouriteInfluencersListField = 'fanFavouriteInfluencers';
+  static const String fanFavouriteInfluencersListField =
+      'fanFavouriteInfluencers';
   static const String fanFavouriteInfluencersListFetch = '''
 query FanFavouriteInfluencers(\$pagination: PaginationInput) {
   $fanFavouriteInfluencersListField(pagination: \$pagination) {
@@ -1864,6 +1865,15 @@ query FanFavouriteInfluencers(\$pagination: PaginationInput) {
       hasNextPage
       hasPreviousPage
     }
+  }
+}''';
+
+  static const String updateUserTypeField = 'updateUserType';
+  static const String updateUserTypeFetch = '''
+mutation UpdateUserType(\$userType: UserType!) {
+  $updateUserTypeField(userType: \$userType) {
+    success
+    message
   }
 }''';
 }

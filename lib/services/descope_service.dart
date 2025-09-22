@@ -96,19 +96,22 @@ class DescopeService {
         AppLogger.auth(
           'New user detected, starting registration $authResponse',
         );
-
-        final registrationResult =
-            await _userRegistrationRepository.registerDescopeUser(
-          descopeUser: authResponse.user,
-          isFirstAuthentication: authResponse.isFirstAuthentication,
-          sessionJwt: session.sessionJwt,
-        );
-
-        if (registrationResult['success'] == true) {
-          AppLogger.auth('User registered successfully');
-        } else {
-          AppLogger.error('Registration failed', 'DESCOPE');
+        if (context.mounted) {
+          context.go(RoutePath.signUpNewPage);
         }
+        return;
+        // final registrationResult =
+        //     await _userRegistrationRepository.registerDescopeUser(
+        //   descopeUser: authResponse.user,
+        //   isFirstAuthentication: authResponse.isFirstAuthentication,
+        //   sessionJwt: session.sessionJwt,
+        // );
+
+        // if (registrationResult['success'] == true) {
+        //   AppLogger.auth('User registered successfully');
+        // } else {
+        //   AppLogger.error('Registration failed', 'DESCOPE');
+        // }
       }
       final fcmToken = await _tokenStorage.getFcmToken();
 

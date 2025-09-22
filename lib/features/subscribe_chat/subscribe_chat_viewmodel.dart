@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/favorites_page/fan_favrite_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscriibe_chat_state.dart';
 import 'package:flutter_avatar_connex/models/create_subscription/create_subscription.dart';
 import 'package:flutter_avatar_connex/models/get_default_payment_method/get_default_payment_method.dart';
@@ -111,7 +112,9 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       final getDefaultPaymentMethod = GetDefaultPaymentMethod.fromJson(
         response['data']['getDefaultPaymentMethod'] as Map<String, dynamic>,
       );
-
+    AppLogger.info(
+        'Viewmodel fetching getDefaultPaymentMethod: $response',
+      );
       state = state.copyWith(
         stripePaymentMethodId: getDefaultPaymentMethod.stripePaymentMethodId,
       );
@@ -125,6 +128,22 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       );
     } catch (e) {
       AppLogger.error('Error fetching getDefaultPaymentMethodApi: $e');
+      if(e.toString().contains('Null')){
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(
+              'Please add a payment method to proceed',
+              style: size16W600(
+                textColor: Colors.white,
+              ),
+            ),
+            backgroundColor: ColorConst.appBgColor,
+          ),
+        );
+        context.pop();
+      }
     } finally {
       state = state.copyWith(
         isLoading: false,
@@ -151,6 +170,10 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
         isLoading: false,
       );
       if (creatSubscription.success == false) {
+        state = state.copyWith(
+          dragPosition: 0,
+          isConfirmed: false,
+        );
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -166,6 +189,10 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
           ),
         );
       } else {
+        state = state.copyWith(
+          dragPosition: 0,
+          isConfirmed: false,
+        );
         if (!context.mounted) return;
         context.go(RoutePath.subscribeChatSuccess);
       }
@@ -219,6 +246,9 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
                       .selectedCategoryDisplayName ==
                   'ALL',
             );
+        await _ref
+            .read(fanFavriteViewModelProvider.notifier)
+            .getFanFavouriteInfluencersApiCall();
       }
 
       if (!context.mounted) return;

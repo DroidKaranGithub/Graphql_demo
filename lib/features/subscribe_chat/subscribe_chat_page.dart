@@ -17,7 +17,6 @@ class SubscribeChatPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // final vm = ref.watch(subscribeChatViewModelProvider);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(

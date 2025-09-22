@@ -34,11 +34,30 @@ class UserRegistrationRepositoryImpl implements UserRegistrationRepository {
     debugPrint('USER REGISTER -> ${descopeUser.name}');
     debugPrint('USER REGISTER -> ${descopeUser.middleName}');
     return _registrationService.registerFanUser(
+      categories: [],
       firstName: descopeUser.name ?? email.split(' ').first,
       lastName: descopeUser.name ?? '',
       email: randomEmail,
       username: uniqueUsername,
       sessionJwt: sessionJwt,
+    );
+  }
+
+  @override
+  Future<Map<String, dynamic>> registerDescopeUserApi({
+    required String firstName,
+    required String lastName,
+    required List<String> categories,
+     String? profileImagePath,
+  }) {
+    debugPrint('USER REGISTER -> $firstName');
+    debugPrint('USER REGISTER -> $lastName');
+    debugPrint('USER REGISTER -> $categories');
+    return _registrationService.registerFanUser(
+      firstName: firstName,
+      lastName: lastName,
+      categories: categories,
+      profileImagePath: profileImagePath,
     );
   }
 }

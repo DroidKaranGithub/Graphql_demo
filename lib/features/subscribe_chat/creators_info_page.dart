@@ -108,22 +108,6 @@ class CreatorsInfoPage extends ConsumerWidget {
                         textColor: Colors.white,
                       ),
                     ),
-                    // CircleAvatar(
-                    //   backgroundColor: Colors.white12,
-                    //   child: IconButton(
-                    //     highlightColor: Colors.white24,
-                    //     tooltip: LocalizationService.translate(
-                    //       'favorite_heart_icon',
-                    //     ),
-                    //     onPressed: () {},
-                    //     icon: Icon(
-                    //       listData.isLiked ?? false
-                    //           ? Icons.favorite
-                    //           : Icons.favorite_border_outlined,
-                    //       color: ColorConst.gradientColor1,
-                    //     ),
-                    //   ),
-                    // ),
                     LikeHeartButton(
                       id: listData.id.toString(), // or userId / ciamUserId
                       initialIsLiked: listData.isLiked ?? false,
@@ -138,9 +122,6 @@ class CreatorsInfoPage extends ConsumerWidget {
                               listData.id.toString(),
                               isLiked: listData.isLiked ?? false,
                             );
-                        // Optional: call your like/unlike API here
-                        // ref.read(yourViewModelProvider.notifier)
-                        //.toggleLike(listData, isNowLiked);
                       },
                     ),
                   ],
@@ -182,9 +163,14 @@ class CreatorsInfoPage extends ConsumerWidget {
             ),
           ),
           if (vm.isLoading)
-            const Center(
-              child: CircularProgressIndicator(
-                color: ColorConst.gradientColor1,
+            Container(
+              color: Colors.transparent,
+              width: double.infinity,
+              height: double.infinity,
+              child: const Center(
+                child: CircularProgressIndicator(
+                  color: ColorConst.gradientColor1,
+                ),
               ),
             ),
         ],

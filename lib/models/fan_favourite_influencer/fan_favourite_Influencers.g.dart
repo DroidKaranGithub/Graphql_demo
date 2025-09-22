@@ -15,7 +15,7 @@ _$FanFavouriteInfluencersResponseImpl
         );
 
 Map<String, dynamic> _$$FanFavouriteInfluencersResponseImplToJson(
-        _$FanFavouriteInfluencersResponseImpl instance) =>
+        _$FanFavouriteInfluencersResponseImpl instance,) =>
     <String, dynamic>{
       'data': instance.data,
     };
@@ -25,7 +25,7 @@ _$DataWrapperImpl _$$DataWrapperImplFromJson(Map<String, dynamic> json) =>
       fanFavouriteInfluencers: json['fanFavouriteInfluencers'] == null
           ? null
           : FanFavouriteInfluencers.fromJson(
-              json['fanFavouriteInfluencers'] as Map<String, dynamic>),
+              json['fanFavouriteInfluencers'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$DataWrapperImplToJson(_$DataWrapperImpl instance) =>
@@ -34,13 +34,13 @@ Map<String, dynamic> _$$DataWrapperImplToJson(_$DataWrapperImpl instance) =>
     };
 
 _$FanFavouriteInfluencersImpl _$$FanFavouriteInfluencersImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$FanFavouriteInfluencersImpl(
       success: json['success'] as bool?,
       message: json['message'] as String?,
       influencers: (json['influencers'] as List<dynamic>?)
           ?.map(
-              (e) => MyFavoritesInfluencer.fromJson(e as Map<String, dynamic>))
+              (e) => MyFavoritesInfluencer.fromJson(e as Map<String, dynamic>),)
           .toList(),
       pagination: json['pagination'] == null
           ? null
@@ -48,7 +48,7 @@ _$FanFavouriteInfluencersImpl _$$FanFavouriteInfluencersImplFromJson(
     );
 
 Map<String, dynamic> _$$FanFavouriteInfluencersImplToJson(
-        _$FanFavouriteInfluencersImpl instance) =>
+        _$FanFavouriteInfluencersImpl instance,) =>
     <String, dynamic>{
       'success': instance.success,
       'message': instance.message,
@@ -57,7 +57,7 @@ Map<String, dynamic> _$$FanFavouriteInfluencersImplToJson(
     };
 
 _$MyFavoritesInfluencerImpl _$$MyFavoritesInfluencerImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$MyFavoritesInfluencerImpl(
       id: json['id'] as String?,
       firstName: json['firstName'] as String?,
@@ -68,7 +68,7 @@ _$MyFavoritesInfluencerImpl _$$MyFavoritesInfluencerImplFromJson(
     );
 
 Map<String, dynamic> _$$MyFavoritesInfluencerImplToJson(
-        _$MyFavoritesInfluencerImpl instance) =>
+        _$MyFavoritesInfluencerImpl instance,) =>
     <String, dynamic>{
       'id': instance.id,
       'firstName': instance.firstName,

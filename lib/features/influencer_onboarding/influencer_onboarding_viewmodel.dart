@@ -765,7 +765,10 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     }
   }
 
-  Future<List<int>> fetchOnboardingProgress({required String userId}) async {
+  Future<List<int>> fetchOnboardingProgress(
+    BuildContext context, {
+    required String userId,
+  }) async {
     state = state.copyWith(isLoading: true);
     try {
       final resp = await _graphQLService.getOnboardingProgress(userId: userId);
@@ -790,9 +793,11 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
             'pct=${(pct * 100).toStringAsFixed(0)}%',
         'ONBOARD',
       );
+      state = state.copyWith(isLoading: false);
       return completed;
     } catch (e) {
-      AppLogger.error('fetchOnboardingProgress error', 'ONBOARD', e);
+      AppLogger.error('fetchOnboardingProgress error ->', 'ONBOARD', e);
+      state = state.copyWith(isLoading: false);
       rethrow;
     } finally {
       state = state.copyWith(isLoading: false);
