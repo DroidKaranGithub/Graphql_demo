@@ -14,6 +14,7 @@ class CustomTextField extends StatefulWidget {
     this.suffixText,
     this.inputFormatters,
     this.textInputAction,
+    this.textInputType,
     super.key,
   });
   final String hintText;
@@ -25,6 +26,7 @@ class CustomTextField extends StatefulWidget {
   final String? suffixText;
   final List<TextInputFormatter>? inputFormatters;
   final TextInputAction? textInputAction;
+  final TextInputType? textInputType;
  
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -79,6 +81,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           color: ColorConst.textFieldDenseColr,
         ),
         child: TextField(
+          keyboardType: widget.textInputType,
           textInputAction: widget.textInputAction,
           controller: widget.controller,
           focusNode: _focusNode,

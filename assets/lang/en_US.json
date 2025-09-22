@@ -284,6 +284,7 @@
     "username": "Username",
     "username_cannot_change": "Your username cannot be changed.",
     "display_name": "Display Name",
+    "display_name_*": "Display Name*",
     "first_name": "First Name",
     "last_name": "Last Name",
     "email": "Email",

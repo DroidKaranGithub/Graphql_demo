@@ -448,6 +448,9 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       } else {
         AppLogger.debug('Photo IDs uploaded successfully', 'PHOTO_IDS');
       }
+      markStepAsCompleted(1);
+      goToMainStep(0);
+      previousSubStep(0);
       return response;
     } catch (e) {
       final errorMessage = e.toString();
@@ -755,6 +758,9 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
           result['message']?.toString() ?? 'Failed to create plan.',
         );
       }
+      markStepAsCompleted(2);
+      goToMainStep(0);
+      previousSubStep(0);
 
       return result;
     } catch (e) {
