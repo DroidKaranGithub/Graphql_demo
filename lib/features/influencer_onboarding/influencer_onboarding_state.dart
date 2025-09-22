@@ -25,7 +25,7 @@ class CreatorsOnboardingState {
     this.consentId,
     this.consentText,
     this.consentMessage,
- 
+    this.isProgressApiLoading = false,
   });
 
   final File? photoId;
@@ -48,7 +48,7 @@ class CreatorsOnboardingState {
   final String? consentId;
   final String? consentText;
   final String? consentMessage;
- 
+  final bool isProgressApiLoading;
 
   CreatorsOnboardingState copyWith({
     File? photoId,
@@ -73,7 +73,7 @@ class CreatorsOnboardingState {
     String? consentId,
     String? consentText,
     String? consentMessage,
- 
+    bool? isProgressApiLoading,
   }) {
     return CreatorsOnboardingState(
       photoId: clearPhotoId ? null : (photoId ?? this.photoId),
@@ -98,7 +98,7 @@ class CreatorsOnboardingState {
       consentId: consentId ?? this.consentId,
       consentText: consentText ?? this.consentText,
       consentMessage: consentMessage ?? this.consentMessage,
- 
+      isProgressApiLoading: isProgressApiLoading ?? this.isProgressApiLoading,
     );
   }
 }

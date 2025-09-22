@@ -375,7 +375,7 @@ Upload a photo holding an ID next to your face, making sure the document is read
                     //   ..goToMainStep(0)
                     //   ..previousSubStep(0);
                     if (state.selfieWithId != null && state.photoId != null) {
-                      final userId = dashBoardState.loginUserData?.data?.me?.id;
+                      final userId = dashBoardState.loginUserData?.id;
                       vm.uploadPhotoIds(
                         userId!,
                         state.photoId!,

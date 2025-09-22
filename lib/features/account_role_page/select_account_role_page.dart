@@ -18,7 +18,9 @@ class SelectAccountRolePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(selectAccountTypeViewModelProvider);
+    final creatorsVm = ref.watch(creatorsOnboardingViewmodelProvider);
     final viewmodel = ref.watch(secureTokenStorageServiceProvider);
+
     return Stack(
       children: [
         Scaffold(
@@ -88,8 +90,7 @@ class SelectAccountRolePage extends ConsumerWidget {
                       child: AccountTypeCardWidget(
                         icon: ImageConst.fanAccountIcon,
                         title: 'Fan',
-                        subtitle:
-                            '''
+                        subtitle: '''
 You are a fan of influencers, artists, and talents.''',
                         label: 'Fan select account icon',
                         isCardSlected: vm.title == 'Fan',
@@ -100,7 +101,7 @@ You are a fan of influencers, artists, and talents.''',
                       onTap: () {
                         ref
                             .read(selectAccountTypeViewModelProvider.notifier)
-                            .setTitle('Creator');
+                            .setTitle('Influencer');
                       },
                       child: AccountTypeCardWidget(
                         icon: ImageConst.creatorAccountIcon,
@@ -108,7 +109,7 @@ You are a fan of influencers, artists, and talents.''',
                         subtitle:
                             '''You are an influencer, artist, or talent who wants to manage your own account.''',
                         label: 'Creator select account icon',
-                        isCardSlected: vm.title == 'Creator',
+                        isCardSlected: vm.title == 'Influencer',
                       ),
                     ),
                     GestureDetector(
@@ -132,43 +133,40 @@ You are a fan of influencers, artists, and talents.''',
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () async {
-                    if (vm.title == 'Creator') {
-                      final userdata = await viewmodel.getUserData();
-                      final ciamUserId = (userdata?['ciamUserId'] ??
-                              userdata?['data']?['me']?['ciamUserId'])
-                          ?.toString();
-                      debugPrint('UserData--->$userdata');
-                      debugPrint('USERIDD--->$ciamUserId');
+                    final userdata = await viewmodel.getUserData();
+                    debugPrint(
+                      'UserData--->${userdata.userType}',
+                    );
+                    final response = await ref
+                        .read(selectAccountTypeViewModelProvider.notifier)
+                        .updateUserType(vm.title!.toUpperCase());
+                    debugPrint('User type updated response--->$response');
+                    if (response['success'] == true) {
+                      await viewmodel.updateUserType(vm.title!.toUpperCase());
+                      if (vm.title!.toUpperCase() == 'INFLUENCER') {
+                        if (context.mounted) {
+                          final steps = await ref
+                              .read(
+                                creatorsOnboardingViewmodelProvider.notifier,
+                              )
+                              .fetchOnboardingProgress(
+                                userId: userdata.ciamUserId.toString(),
+                                context,
+                              );
 
-                      //   await ref
-                      //       .read(creatorsOnboardingViewmodelProvider
-                      // .notifier)
-                      //       .fetchOnboardingProgress(userId:
-                      // ciamUserId.toString(
-                      // )
-                      //       .catchError((e) {
-                      //     AppLogger.error('onTap fetch progress error',
-                      // 'ONBOARD'
-                      // );
-                      //   });
-                      //   await context.push
-                      // (RoutePath.influencerOnBoardingWelcomePage);
-                      // }
-                      final steps = await ref
-                          .read(creatorsOnboardingViewmodelProvider.notifier)
-                          .fetchOnboardingProgress(
-                              userId: ciamUserId.toString(),);
+                          final allDone = const {1, 2, 3, 4}
+                              .difference(steps.toSet())
+                              .isEmpty;
 
-                      final allDone =
-                          const {1, 2, 3, 4}.difference(steps.toSet()).isEmpty;
-
-                      if (!context.mounted) return;
-                      if (allDone) {
-                        context.go(RoutePath.creatorsOnDashboardPage);
-                      } else {
-                        await context.push(
-                          RoutePath.influencerOnBoardingWelcomePage,
-                        );
+                          if (!context.mounted) return;
+                          if (allDone) {
+                            context.go(RoutePath.creatorsOnDashboardPage);
+                          } else {
+                            await context.push(
+                              RoutePath.influencerOnBoardingWelcomePage,
+                            );
+                          }
+                        }
                       }
                     }
                   },
@@ -203,7 +201,7 @@ You are a fan of influencers, artists, and talents.''',
             ),
           ),
         ),
-        if (ref.read(creatorsOnboardingViewmodelProvider).isLoading)
+        if (creatorsVm.isLoading || vm.isLoading)
           Container(
             color: Colors.transparent,
             height: double.infinity,

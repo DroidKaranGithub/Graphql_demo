@@ -1,71 +1,171 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class UserRegistrationService {
-  UserRegistrationService(this._dio);
+  UserRegistrationService(this._dio, this._tokenStorage);
 
   final Dio _dio;
+
+  final SecureTokenStorageService _tokenStorage;
 
   Future<Map<String, dynamic>> registerFanUser({
     required String firstName,
     required String lastName,
-    required String email,
-    required String username,
-    required String sessionJwt,
+    required List<String> categories,
+    String? email,
+    String? username,
+    String? sessionJwt,
+    String? profileImagePath,
   }) async {
+    final token = await _tokenStorage.getAccessToken();
     const mutation = r'''
-      mutation RegisterUser($input: RegisterUserInput!) {
-        registerUser(input: $input) {
+      mutation RegisterUser($input: RegisterUserInput!, $profileImage: Upload) {
+        registerUser(input: $input, profileImage: $profileImage) {
           success
-          message
-          user {
-            id
-            fullName
-            profileImageTimestamp
-            profileImagePath
-          }
+    message
+    user {
+      ciamUserId
+      createdAt
+      email
+      fan {
+        id
+        userId
+ 
+        name
+        username
+        status
+        profileImage
+        imageAssets {
+          id
+          userId
+          imageUrl
+          imageType
+          alt
+          originalFilename
+          contentType
+          uploadedAt
+          updatedAt
+        }
+        createdAt
+        updatedAt
+      }
+      userType
+      updatedAt
+      status
+      profileImageTimestamp
+      profileImagePath
+      phoneNumber
+      lastName
+      isTwoFactorEnabled
+      isPhoneNumberVerified
+      isEmailVerified
+      interests {
+        id
+        name
+        displayName
+        description
+        cms_category_id
+        base64Icon
+        icon
+        active
+      }
+      fanId
+      firstName
+      fullName
+      id
+      imageAssets {
+        id
+        userId
+        imageUrl
+        imageType
+        alt
+        originalFilename
+        contentType
+        uploadedAt
+        updatedAt
+      }
+    }
         }
       }
     ''';
 
+    final variables = {
+      'input': {
+        'firstName': firstName,
+        'lastName': lastName,
+        'userType': 'FAN',
+        'fanProfile': {'name': '$firstName $lastName'},
+        'categoryIds': categories,
+      },
+      'profileImage': null, // placeholder for Upload
+    };
+
     try {
-      final response = await _dio.post<Map<String, dynamic>>(
-        '',
-        options: Options(
-          headers: {
-            'Authorization': 'Bearer $sessionJwt',
-            'x-auth-email': email,
-            'x-auth-username': username,
-          },
-        ),
-        data: {
+      Response<Map<String, dynamic>> response;
+
+      if (profileImagePath != null && profileImagePath.isNotEmpty) {
+        final operations = {
           'query': mutation,
-          'variables': {
-            'input': {
-              'firstName': firstName,
-              'lastName': lastName,
-              'userType': 'FAN',
+          'variables': variables,
+        };
+
+        final map = {
+          '0': ['variables.profileImage'],
+        };
+
+        final file = await MultipartFile.fromFile(
+          profileImagePath,
+          filename: profileImagePath.split('/').last,
+        );
+
+        final formData = FormData.fromMap({
+          'operations': jsonEncode(operations),
+          'map': jsonEncode(map),
+          '0': file,
+        });
+
+        response = await _dio.post<Map<String, dynamic>>(
+          '',
+          data: formData,
+          options: Options(
+            headers: {
+              'Authorization': 'Bearer $token',
+              'Content-Type': 'multipart/form-data',
             },
+          ),
+        );
+      } else {
+        response = await _dio.post<Map<String, dynamic>>(
+          '',
+          options: Options(
+            headers: {
+              'Authorization': 'Bearer $token',
+            },
+          ),
+          data: {
+            'query': mutation,
+            'variables': variables,
           },
-        },
-      );
+        );
+      }
 
       final data = response.data;
       if (data != null && data['data'] != null) {
-        final innerData = data['data'] as Map<String, dynamic>;
-        final registerUserResponse =
-            innerData['registerUser'] as Map<String, dynamic>;
-        return registerUserResponse;
+        return data['data']!['registerUser'] as Map<String, dynamic>;
       }
 
       if (data != null && data['errors'] != null) {
-        final errors = data['errors'] as List<Map<String, dynamic>>;
+        final errors = data['errors'] as List<dynamic>;
         if (errors.isNotEmpty) {
           return {
             'success': false,
-            'message': errors[0]['message'] ?? 'Registration failed',
+            'message':
+                (errors.first as Map)['message'] ?? 'Registration failed',
           };
         }
       }
@@ -76,10 +176,7 @@ class UserRegistrationService {
       };
     } catch (e) {
       AppLogger.error('Registration service error', 'REGISTRATION', e);
-      return {
-        'success': false,
-        'message': 'Network error during registration',
-      };
+      return {'success': false, 'message': 'Network error during registration'};
     }
   }
 }
@@ -87,5 +184,7 @@ class UserRegistrationService {
 final userRegistrationServiceProvider =
     Provider<UserRegistrationService>((ref) {
   final dio = ref.watch(graphqlUserDioProvider);
-  return UserRegistrationService(dio);
+
+  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  return UserRegistrationService(dio, tokenStorage);
 });

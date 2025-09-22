@@ -37,7 +37,7 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                   onTap: () {
                     vm
                         // ..goToMainStep(3)
-                        .previousSubStep(4);
+                        .previousSubStep(3);
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
@@ -67,12 +67,8 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                   ),
                 ),
                 Text(
-                  semanticsLabel: LocalizationService.translate(
-                    'set_up_subscription_pricing',
-                  ),
-                  LocalizationService.translate(
-                    'set_up_subscription_pricing',
-                  ),
+                  semanticsLabel: 'Set Up Subscription Pricing',
+                  'Set Up Subscription Pricing',
                   style: size14W700(
                     lineHeight: 1.29,
                     textColor: Colors.white,
@@ -82,12 +78,10 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                   height: 10,
                 ),
                 Text(
-                  semanticsLabel: LocalizationService.translate(
-                    'define_the_pricing_your_customers',
-                  ),
-                  LocalizationService.translate(
-                    'define_the_pricing_your_customers',
-                  ),
+                  semanticsLabel: '''
+Define the pricing your customers will pay for their subscription.''',
+                  '''
+Define the pricing your customers will pay for their subscription.''',
                   style: size14W400(
                     lineHeight: 1.29,
                     textColor: Colors.white,
@@ -148,6 +142,7 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                         minLines: 1,
                         suffixText: 'Per Month',
                         onChanged: (text) {},
+                        textInputType: TextInputType.number,
                       ),
                       const SizedBox(
                         height: 30,

@@ -30,12 +30,12 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
       final response = await _graphQLService.fetchLoginUserData();
 
       AppLogger.info(
-        'Login user loaded (id=${response.data?.me?.ciamUserId ?? 'null'})',
+        'Login user loaded (id=${response.ciamUserId ?? 'null'})',
         'USER',
       );
 
       state = state.copyWith(loginUserData: response);
-      debugPrint('USERDATA----> $response');
+      debugPrint('Login user loaded ----> $response');
 
       return response;
     } catch (e) {
@@ -46,7 +46,15 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
 }
 
 final dashboardViewModelProvider =
-    StateNotifierProvider<DashBoardViewModel, DashBoardState>((ref) {
+    StateNotifierProvider.autoDispose<DashBoardViewModel, DashBoardState>(
+        (ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  return DashBoardViewModel(graphQLService)..init();
+  final vm = DashBoardViewModel(graphQLService)..init();
+  return vm;
 });
+
+// final dashboardViewModelProvider =
+//     StateNotifierProvider<DashBoardViewModel, DashBoardState>((ref) {
+//   final graphQLService = ref.watch(graphqlServiceProvider);
+//   return DashBoardViewModel(graphQLService)..init();
+// });

@@ -1125,9 +1125,7 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
           },
         ),
       );
-
-      AppLogger.info('fetchLoginUserData status: ${response.statusCode}');
-      AppLogger.info('fetchLoginUserData data: ${response.data}');
+      AppLogger.info('Login user loaded data: ${response.data}');
 
       final root = response.data;
 
@@ -1147,12 +1145,13 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         throw Exception('Missing "$fieldName" in GraphQL response');
       }
 
-      await _tokenStorage.storeUserData(
-        response.data as Map<String, dynamic>,
-      );
+      final user = LoginUserData.fromJson(
+          response.data!['data']['me'] as Map<String, dynamic>,);
 
-      final user =
-          LoginUserData.fromJson(response.data as Map<String, dynamic>);
+      AppLogger.info('Login user loaded LoginUserData: $user');
+      await _tokenStorage.storeUserData(
+        user,
+      );
       return user;
     } on DioException catch (e) {
       AppLogger.error(
@@ -1477,6 +1476,51 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         // return response.data ?? {};
       } else {
         throw Exception('No all geFanFavouriteInfluencers data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> getUpdateUserType(String userType) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getUpdateUserType:: Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning('No token available for getUpdateUserType');
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.updateUserTypeFetch,
+          'variables': {
+            'userType': userType,
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info('RESPONSE DATA: $response');
+        return response.data as Map<String, dynamic>;
+      } else {
+        throw Exception('No all getUpdateUserType data received');
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');

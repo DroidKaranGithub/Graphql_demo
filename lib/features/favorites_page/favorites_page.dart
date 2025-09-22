@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/favorites_page/fan_favrite_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/widgets/favorites_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -11,6 +12,7 @@ class FavoritesPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final viewModel = ref.watch(fanFavriteViewModelProvider);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -34,28 +36,16 @@ class FavoritesPage extends ConsumerWidget {
           ),
         ),
         centerTitle: true,
-        // title: SvgPicture.asset(
-        //   ImageConst.appBarLogo,
-        // ),
-        // actions: [
-        //   Padding(
-        //     padding: const EdgeInsets.all(8),
-        //     child: Text(
-        //       'Done',
-        //       style: size14W700(
-        //         textColor: ColorConst.lineBgColor,
-        //         letterSpacing: 0.2,
-        //       ),
-        //     ),
-        //   ),
-        // ],
       ),
-      body: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FavoritesList(),
-        ],
-      ),
+      body: viewModel.isLoading
+          ? const SizedBox.expand(
+              child: Center(
+                child: CircularProgressIndicator(),
+              ),
+            )
+          : FavoritesList(
+              favoriteInfluencers: viewModel.favoriteInfluencers!,
+            ),
     );
   }
 }

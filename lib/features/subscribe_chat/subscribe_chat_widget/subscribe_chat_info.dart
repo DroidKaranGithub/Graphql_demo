@@ -111,11 +111,16 @@ class SubScribeChatInfo extends ConsumerWidget {
           ],
         ),
         if (vm.isLoading)
-          const Center(
-            child: CircularProgressIndicator(
-              color: ColorConst.gradientColor1,
+          Container(
+              color: Colors.transparent,
+              width: double.infinity,
+              height: double.infinity,
+              child: const Center(
+                child: CircularProgressIndicator(
+                  color: ColorConst.gradientColor1,
+                ),
+              ),
             ),
-          ),
       ],
     );
   }

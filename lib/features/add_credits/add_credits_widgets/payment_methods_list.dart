@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -49,10 +48,13 @@ class PaymentMethodsList extends ConsumerWidget {
             Visibility(
               visible: !vm.isLoading,
               child: Align(
-                child: Text(
-                  'No payment methods found.',
-                  style: size16W400(
-                    textColor: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 20),
+                  child: Text(
+                    'No payment methods found.',
+                    style: size16W400(
+                      textColor: Colors.white,
+                    ),
                   ),
                 ),
               ),
@@ -71,8 +73,9 @@ class PaymentMethodsList extends ConsumerWidget {
                         .listPaymentMethods[index].isDefault ??
                     false) {
                   debugPrint(
-                      'Default Payment Method Found: ${listData?.stripePaymentMethodId}');
-                  
+                    '''
+Default Payment Method Found: ${listData?.stripePaymentMethodId}''',
+                  );
                 }
                 return Container(
                   margin: const EdgeInsets.symmetric(

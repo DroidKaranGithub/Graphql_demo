@@ -43,6 +43,7 @@ import 'package:flutter_avatar_connex/features/payment_info_page/add_card_page.d
 import 'package:flutter_avatar_connex/features/payment_info_page/payment_info_page.dart';
 import 'package:flutter_avatar_connex/features/select_interests/select_interests_page.dart';
 import 'package:flutter_avatar_connex/features/setttings_page/settings_page.dart';
+import 'package:flutter_avatar_connex/features/signup/sign_up_new_page.dart';
 import 'package:flutter_avatar_connex/features/signup/signup_page.dart';
 import 'package:flutter_avatar_connex/features/signup_success/signup_success_page.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/creators_info_page.dart';
@@ -326,8 +327,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: RoutePath.myCreditPage,
         builder: (context, state) => const MyCreditsPage(),
       ),
-      GoRoute(path: RoutePath.connectSocialNetworkPage,
-      builder: (context, state) => const ConnectSocialNetworkPage(),),
+      GoRoute(
+        path: RoutePath.connectSocialNetworkPage,
+        builder: (context, state) => const ConnectSocialNetworkPage(),
+      ),
+      GoRoute(
+        path: RoutePath.signUpNewPage,
+        builder: (context, state) => const SignUpNewPage(),
+      ),
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(

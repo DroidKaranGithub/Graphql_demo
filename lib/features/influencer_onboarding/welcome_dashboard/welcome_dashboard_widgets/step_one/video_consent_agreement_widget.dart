@@ -272,8 +272,7 @@ Please press record and read the following consent agreement statement:''',
                               state.isRecordingStop) {
                             await vm.stopPalying();
                             // vm.nextSubStep(2);
-                            final userId =
-                                dashBoardState.loginUserData?.data?.me?.id;
+                            final userId = dashBoardState.loginUserData?.id;
                             await vm.uploadVideo(userId: userId!);
                           } else {
                             await vm.stopRecording();

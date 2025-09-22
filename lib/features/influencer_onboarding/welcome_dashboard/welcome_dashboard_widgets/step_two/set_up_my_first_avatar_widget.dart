@@ -197,9 +197,7 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                         semanticsLabel: LocalizationService.translate(
                           'display_image',
                         ),
-                        '${LocalizationService.translate(
-                          'display_image',
-                        )}*',
+                        'Display Image*',
                         style: size14W400(
                           textColor: Colors.white,
                           lineHeight: 1.29,

@@ -7,6 +7,7 @@ import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_das
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/video_consent_agreement_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_three/personality_questionnaire_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/set_up_my_first_avatar_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/subscription_pricing.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/train_your_avatar_onboarding.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_two/video_upload_onboarding_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/welcome_widget.dart';
@@ -107,6 +108,8 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
                       const TrainYourAvatarOnboarding(),
                     if (state.mainStepIndex == 2 && state.subStepIndex == 3)
                       const VideoUploadWidgetOnBoarding(),
+                    if (state.mainStepIndex == 2 && state.subStepIndex == 4)
+                      const SubscriptionPricing(),
                     if (state.mainStepIndex == 3)
                       const PersonalityQuestionnairedWidget(),
                     if (state.mainStepIndex == 4 && state.subStepIndex == 1)

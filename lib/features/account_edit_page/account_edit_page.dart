@@ -24,10 +24,9 @@ class AccountEditPage extends ConsumerWidget {
       if (accountEditState.displayName.isEmpty) {
         ref.read(accountEditViewModelProvider.notifier).initializeData(
           displayName:
-              '''${dashboardState.loginUserData?.data?.me?.firstName} ${dashboardState.loginUserData?.data?.me?.lastName}''',
-          email: dashboardState.loginUserData?.data?.me?.email ?? '',
-          phoneNumber:
-              dashboardState.loginUserData?.data?.me?.phoneNumber ?? '',
+              '''${dashboardState.loginUserData?.firstName} ${dashboardState.loginUserData?.lastName}''',
+          email: dashboardState.loginUserData?.email ?? '',
+          phoneNumber: dashboardState.loginUserData?.phoneNumber ?? '',
         );
       }
     });
@@ -133,7 +132,7 @@ class AccountEditPage extends ConsumerWidget {
             TextField(
               readOnly: true,
               controller: TextEditingController(
-                text: '@${dashboardState.loginUserData?.data?.me?.firstName}',
+                text: '@${dashboardState.loginUserData?.firstName}',
               ),
               style: size14W400(
                 textColor: ColorConst.labelColor,
