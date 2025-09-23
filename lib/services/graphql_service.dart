@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
@@ -1146,7 +1147,8 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
       }
 
       final user = LoginUserData.fromJson(
-          response.data!['data']['me'] as Map<String, dynamic>,);
+        response.data!['data']['me'] as Map<String, dynamic>,
+      );
 
       AppLogger.info('Login user loaded LoginUserData: $user');
       await _tokenStorage.storeUserData(
@@ -1521,6 +1523,62 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         return response.data as Map<String, dynamic>;
       } else {
         throw Exception('No all getUpdateUserType data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> stepFiveAddSocialMediaLinksApiCall(
+    String platform,
+    String linkOrHandler,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'stepFiveAddSocialMediaLinksApiCall::Token available: ${token != null}',
+      );
+
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for stepFiveAddSocialMediaLinksApiCall',
+        );
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.stepFiveAddSocialMediaLinksFetch,
+          'variables': {
+            'input': {
+              'socialMediaLinks': [
+                {'platform': platform, 'linkOrHandler': linkOrHandler},
+              ],
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info('RESPONSE DATA: $response');
+        return response.data as Map<String, dynamic>;
+      } else {
+        throw Exception(
+          'No all stepFiveAddSocialMediaLinksApiCall data received',
+        );
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');

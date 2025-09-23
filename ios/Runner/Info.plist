@@ -92,5 +92,33 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>CFBundleURLTypes</key>
+		<array>
+		<dict>
+		<key>CFBundleURLSchemes</key>
+		<array>
+			<string>fb1891295461727612</string>
+			<string>awx4r37r21wokzzb</string>
+		</array>
+		</dict>
+	</array>
+	<key>TikTokClientKey</key>
+	<string>awx4r37r21wokzzb</string>
+	<key>FacebookAppID</key>
+	<string>1891295461727612</string>
+	<key>FacebookClientToken</key>
+	<string>8549f8bd38fdeb64077475d1345fd4f9</string>
+	<key>FacebookDisplayName</key>
+	<string>iVatar</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+	<string>fbapi</string>
+	<string>fbauth2</string>
+	<string>fb-messenger-share-api</string>
+	<string>tiktokopensdk</string>
+    <string>tiktoksharesdk</string>
+    <string>snssdk1180</string>
+    <string>snssdk1233</string>
+	</array>
 </dict>
 </plist>

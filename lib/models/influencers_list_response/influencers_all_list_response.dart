@@ -44,7 +44,7 @@ class Influencer with _$Influencer {
     DateTime? updatedAt,
 
     bool? isLiked,
-    List<String>? socialMediaLinks,
+    List<SocialMediaLink>? socialMediaLinks,
     List<ImageAsset>? imageAssets,
     List<VideoAsset>? videoAssets,
   }) = _Influencer;
@@ -103,6 +103,22 @@ class Interest with _$Interest {
 
   factory Interest.fromJson(Map<String, dynamic> json) =>
       _$InterestFromJson(json);
+}
+
+
+@freezed
+class SocialMediaLink with _$SocialMediaLink {
+  const factory SocialMediaLink({
+    String? id,
+    String? influencerId,
+    String? platform,
+    String? linkOrHandler,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) = _SocialMediaLink;
+
+  factory SocialMediaLink.fromJson(Map<String, dynamic> json) =>
+      _$SocialMediaLinkFromJson(json);
 }
 
 @freezed

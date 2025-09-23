@@ -373,9 +373,9 @@ mixin _$Influencer {
   String? get agencyId => throw _privateConstructorUsedError;
   DateTime? get createdAt => throw _privateConstructorUsedError;
   DateTime? get updatedAt => throw _privateConstructorUsedError;
-  @JsonKey(name: 'is_liked')
   bool? get isLiked => throw _privateConstructorUsedError;
-  List<String>? get socialMediaLinks => throw _privateConstructorUsedError;
+  List<SocialMediaLink>? get socialMediaLinks =>
+      throw _privateConstructorUsedError;
   List<ImageAsset>? get imageAssets => throw _privateConstructorUsedError;
   List<VideoAsset>? get videoAssets => throw _privateConstructorUsedError;
 
@@ -410,8 +410,8 @@ abstract class $InfluencerCopyWith<$Res> {
       String? agencyId,
       DateTime? createdAt,
       DateTime? updatedAt,
-      @JsonKey(name: 'is_liked') bool? isLiked,
-      List<String>? socialMediaLinks,
+      bool? isLiked,
+      List<SocialMediaLink>? socialMediaLinks,
       List<ImageAsset>? imageAssets,
       List<VideoAsset>? videoAssets});
 
@@ -516,7 +516,7 @@ class _$InfluencerCopyWithImpl<$Res, $Val extends Influencer>
       socialMediaLinks: freezed == socialMediaLinks
           ? _value.socialMediaLinks
           : socialMediaLinks // ignore: cast_nullable_to_non_nullable
-              as List<String>?,
+              as List<SocialMediaLink>?,
       imageAssets: freezed == imageAssets
           ? _value.imageAssets
           : imageAssets // ignore: cast_nullable_to_non_nullable
@@ -566,8 +566,8 @@ abstract class _$$InfluencerImplCopyWith<$Res>
       String? agencyId,
       DateTime? createdAt,
       DateTime? updatedAt,
-      @JsonKey(name: 'is_liked') bool? isLiked,
-      List<String>? socialMediaLinks,
+      bool? isLiked,
+      List<SocialMediaLink>? socialMediaLinks,
       List<ImageAsset>? imageAssets,
       List<VideoAsset>? videoAssets});
 
@@ -671,7 +671,7 @@ class __$$InfluencerImplCopyWithImpl<$Res>
       socialMediaLinks: freezed == socialMediaLinks
           ? _value._socialMediaLinks
           : socialMediaLinks // ignore: cast_nullable_to_non_nullable
-              as List<String>?,
+              as List<SocialMediaLink>?,
       imageAssets: freezed == imageAssets
           ? _value._imageAssets
           : imageAssets // ignore: cast_nullable_to_non_nullable
@@ -702,8 +702,8 @@ class _$InfluencerImpl implements _Influencer {
       this.agencyId,
       this.createdAt,
       this.updatedAt,
-      @JsonKey(name: 'is_liked') this.isLiked,
-      final List<String>? socialMediaLinks,
+      this.isLiked,
+      final List<SocialMediaLink>? socialMediaLinks,
       final List<ImageAsset>? imageAssets,
       final List<VideoAsset>? videoAssets})
       : _socialMediaLinks = socialMediaLinks,
@@ -742,11 +742,10 @@ class _$InfluencerImpl implements _Influencer {
   @override
   final DateTime? updatedAt;
   @override
-  @JsonKey(name: 'is_liked')
   final bool? isLiked;
-  final List<String>? _socialMediaLinks;
+  final List<SocialMediaLink>? _socialMediaLinks;
   @override
-  List<String>? get socialMediaLinks {
+  List<SocialMediaLink>? get socialMediaLinks {
     final value = _socialMediaLinks;
     if (value == null) return null;
     if (_socialMediaLinks is EqualUnmodifiableListView)
@@ -872,8 +871,8 @@ abstract class _Influencer implements Influencer {
       final String? agencyId,
       final DateTime? createdAt,
       final DateTime? updatedAt,
-      @JsonKey(name: 'is_liked') final bool? isLiked,
-      final List<String>? socialMediaLinks,
+      final bool? isLiked,
+      final List<SocialMediaLink>? socialMediaLinks,
       final List<ImageAsset>? imageAssets,
       final List<VideoAsset>? videoAssets}) = _$InfluencerImpl;
 
@@ -909,10 +908,9 @@ abstract class _Influencer implements Influencer {
   @override
   DateTime? get updatedAt;
   @override
-  @JsonKey(name: 'is_liked')
   bool? get isLiked;
   @override
-  List<String>? get socialMediaLinks;
+  List<SocialMediaLink>? get socialMediaLinks;
   @override
   List<ImageAsset>? get imageAssets;
   @override
@@ -1534,7 +1532,6 @@ mixin _$Interest {
   String? get name => throw _privateConstructorUsedError;
   String? get displayName => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
-  @JsonKey(name: 'cms_category_id')
   String? get cmsCategoryId => throw _privateConstructorUsedError;
   String? get base64Icon => throw _privateConstructorUsedError;
   String? get icon => throw _privateConstructorUsedError;
@@ -1560,7 +1557,7 @@ abstract class $InterestCopyWith<$Res> {
       String? name,
       String? displayName,
       String? description,
-      @JsonKey(name: 'cms_category_id') String? cmsCategoryId,
+      String? cmsCategoryId,
       String? base64Icon,
       String? icon,
       bool? active});
@@ -1640,7 +1637,7 @@ abstract class _$$InterestImplCopyWith<$Res>
       String? name,
       String? displayName,
       String? description,
-      @JsonKey(name: 'cms_category_id') String? cmsCategoryId,
+      String? cmsCategoryId,
       String? base64Icon,
       String? icon,
       bool? active});
@@ -1713,7 +1710,7 @@ class _$InterestImpl implements _Interest {
       this.name,
       this.displayName,
       this.description,
-      @JsonKey(name: 'cms_category_id') this.cmsCategoryId,
+      this.cmsCategoryId,
       this.base64Icon,
       this.icon,
       this.active});
@@ -1730,7 +1727,6 @@ class _$InterestImpl implements _Interest {
   @override
   final String? description;
   @override
-  @JsonKey(name: 'cms_category_id')
   final String? cmsCategoryId;
   @override
   final String? base64Icon;
@@ -1790,7 +1786,7 @@ abstract class _Interest implements Interest {
       final String? name,
       final String? displayName,
       final String? description,
-      @JsonKey(name: 'cms_category_id') final String? cmsCategoryId,
+      final String? cmsCategoryId,
       final String? base64Icon,
       final String? icon,
       final bool? active}) = _$InterestImpl;
@@ -1807,7 +1803,6 @@ abstract class _Interest implements Interest {
   @override
   String? get description;
   @override
-  @JsonKey(name: 'cms_category_id')
   String? get cmsCategoryId;
   @override
   String? get base64Icon;
@@ -1821,6 +1816,266 @@ abstract class _Interest implements Interest {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$InterestImplCopyWith<_$InterestImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+SocialMediaLink _$SocialMediaLinkFromJson(Map<String, dynamic> json) {
+  return _SocialMediaLink.fromJson(json);
+}
+
+/// @nodoc
+mixin _$SocialMediaLink {
+  String? get id => throw _privateConstructorUsedError;
+  String? get influencerId => throw _privateConstructorUsedError;
+  String? get platform => throw _privateConstructorUsedError;
+  String? get linkOrHandler => throw _privateConstructorUsedError;
+  DateTime? get createdAt => throw _privateConstructorUsedError;
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this SocialMediaLink to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of SocialMediaLink
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $SocialMediaLinkCopyWith<SocialMediaLink> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $SocialMediaLinkCopyWith<$Res> {
+  factory $SocialMediaLinkCopyWith(
+          SocialMediaLink value, $Res Function(SocialMediaLink) then) =
+      _$SocialMediaLinkCopyWithImpl<$Res, SocialMediaLink>;
+  @useResult
+  $Res call(
+      {String? id,
+      String? influencerId,
+      String? platform,
+      String? linkOrHandler,
+      DateTime? createdAt,
+      DateTime? updatedAt});
+}
+
+/// @nodoc
+class _$SocialMediaLinkCopyWithImpl<$Res, $Val extends SocialMediaLink>
+    implements $SocialMediaLinkCopyWith<$Res> {
+  _$SocialMediaLinkCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of SocialMediaLink
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? influencerId = freezed,
+    Object? platform = freezed,
+    Object? linkOrHandler = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      influencerId: freezed == influencerId
+          ? _value.influencerId
+          : influencerId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      platform: freezed == platform
+          ? _value.platform
+          : platform // ignore: cast_nullable_to_non_nullable
+              as String?,
+      linkOrHandler: freezed == linkOrHandler
+          ? _value.linkOrHandler
+          : linkOrHandler // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$SocialMediaLinkImplCopyWith<$Res>
+    implements $SocialMediaLinkCopyWith<$Res> {
+  factory _$$SocialMediaLinkImplCopyWith(_$SocialMediaLinkImpl value,
+          $Res Function(_$SocialMediaLinkImpl) then) =
+      __$$SocialMediaLinkImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String? id,
+      String? influencerId,
+      String? platform,
+      String? linkOrHandler,
+      DateTime? createdAt,
+      DateTime? updatedAt});
+}
+
+/// @nodoc
+class __$$SocialMediaLinkImplCopyWithImpl<$Res>
+    extends _$SocialMediaLinkCopyWithImpl<$Res, _$SocialMediaLinkImpl>
+    implements _$$SocialMediaLinkImplCopyWith<$Res> {
+  __$$SocialMediaLinkImplCopyWithImpl(
+      _$SocialMediaLinkImpl _value, $Res Function(_$SocialMediaLinkImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of SocialMediaLink
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? influencerId = freezed,
+    Object? platform = freezed,
+    Object? linkOrHandler = freezed,
+    Object? createdAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(_$SocialMediaLinkImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      influencerId: freezed == influencerId
+          ? _value.influencerId
+          : influencerId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      platform: freezed == platform
+          ? _value.platform
+          : platform // ignore: cast_nullable_to_non_nullable
+              as String?,
+      linkOrHandler: freezed == linkOrHandler
+          ? _value.linkOrHandler
+          : linkOrHandler // ignore: cast_nullable_to_non_nullable
+              as String?,
+      createdAt: freezed == createdAt
+          ? _value.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$SocialMediaLinkImpl implements _SocialMediaLink {
+  const _$SocialMediaLinkImpl(
+      {this.id,
+      this.influencerId,
+      this.platform,
+      this.linkOrHandler,
+      this.createdAt,
+      this.updatedAt});
+
+  factory _$SocialMediaLinkImpl.fromJson(Map<String, dynamic> json) =>
+      _$$SocialMediaLinkImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String? influencerId;
+  @override
+  final String? platform;
+  @override
+  final String? linkOrHandler;
+  @override
+  final DateTime? createdAt;
+  @override
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'SocialMediaLink(id: $id, influencerId: $influencerId, platform: $platform, linkOrHandler: $linkOrHandler, createdAt: $createdAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SocialMediaLinkImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.influencerId, influencerId) ||
+                other.influencerId == influencerId) &&
+            (identical(other.platform, platform) ||
+                other.platform == platform) &&
+            (identical(other.linkOrHandler, linkOrHandler) ||
+                other.linkOrHandler == linkOrHandler) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, influencerId, platform,
+      linkOrHandler, createdAt, updatedAt);
+
+  /// Create a copy of SocialMediaLink
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SocialMediaLinkImplCopyWith<_$SocialMediaLinkImpl> get copyWith =>
+      __$$SocialMediaLinkImplCopyWithImpl<_$SocialMediaLinkImpl>(
+          this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$SocialMediaLinkImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _SocialMediaLink implements SocialMediaLink {
+  const factory _SocialMediaLink(
+      {final String? id,
+      final String? influencerId,
+      final String? platform,
+      final String? linkOrHandler,
+      final DateTime? createdAt,
+      final DateTime? updatedAt}) = _$SocialMediaLinkImpl;
+
+  factory _SocialMediaLink.fromJson(Map<String, dynamic> json) =
+      _$SocialMediaLinkImpl.fromJson;
+
+  @override
+  String? get id;
+  @override
+  String? get influencerId;
+  @override
+  String? get platform;
+  @override
+  String? get linkOrHandler;
+  @override
+  DateTime? get createdAt;
+  @override
+  DateTime? get updatedAt;
+
+  /// Create a copy of SocialMediaLink
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SocialMediaLinkImplCopyWith<_$SocialMediaLinkImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
