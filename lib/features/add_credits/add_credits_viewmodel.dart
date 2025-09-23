@@ -192,7 +192,6 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       state = state.copyWith(
         listPaymentMethodsResponse: listPaymentMethodsResponse,
         paymentMethodId: listPaymentMethodsResponse.data.listPaymentMethods
-        
                 .firstWhere(
                   (method) => method.isDefault ?? false,
                   orElse: () =>
@@ -202,7 +201,8 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
             state.paymentMethodId,
       );
       debugPrint(
-          'List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodId}',);
+        'List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodId}',
+      );
 
       //     listPaymentMethodsResponse.data.listPaymentMethods.map((method) {
       //       debugPrint('List Payment Methods Response isDefault: ${method.isDefault}, id: ${method.stripePaymentMethodId}');
@@ -290,6 +290,8 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       state = state.copyWith(
         isAddNewCardLoading: false,
         selectedPaymentCardIndex: -1,
+        selectedIndex: -1,
+        dragPosition: 0,
       );
       if (response['data']['creditPurchase']['status'] == 'succeeded') {
         if (context.mounted) {
