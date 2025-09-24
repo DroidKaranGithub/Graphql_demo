@@ -21,6 +21,7 @@ class CreatorsOnboardingState {
     this.isPlaying = false,
     this.isFileSelectClick = false,
     this.isConsentLoading = false,
+    this.isSocialMediaLinkLoading = false,
     this.videos = const [],
     this.consentId,
     this.consentText,
@@ -44,6 +45,7 @@ class CreatorsOnboardingState {
   final bool isPlaying;
   final bool isFileSelectClick;
   final bool isConsentLoading;
+  final bool isSocialMediaLinkLoading;
   final List<SelectedVideo> videos;
   final String? consentId;
   final String? consentText;
@@ -69,6 +71,7 @@ class CreatorsOnboardingState {
     bool? isPlaying,
     bool? isFileSelectClick,
     bool? isConsentLoading,
+    bool? isSocialMediaLinkLoading,
     List<SelectedVideo>? videos,
     String? consentId,
     String? consentText,
@@ -95,6 +98,8 @@ class CreatorsOnboardingState {
       isFileSelectClick: isFileSelectClick ?? this.isFileSelectClick,
       videos: videos ?? this.videos,
       isConsentLoading: isConsentLoading ?? this.isConsentLoading,
+      isSocialMediaLinkLoading:
+          isSocialMediaLinkLoading ?? this.isSocialMediaLinkLoading,
       consentId: consentId ?? this.consentId,
       consentText: consentText ?? this.consentText,
       consentMessage: consentMessage ?? this.consentMessage,

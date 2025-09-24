@@ -14,9 +14,11 @@ import 'package:flutter_avatar_connex/models/step_three_personality_questionnair
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
+import 'package:tiktok_sdk_login_share/tiktok_sdk_login_share.dart';
 import 'package:video_compress/video_compress.dart';
 import 'package:video_player/video_player.dart';
 import 'package:video_thumbnail/video_thumbnail.dart' as vt;
@@ -866,6 +868,75 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       rethrow;
     } finally {
       state = state.copyWith(isConsentLoading: false);
+    }
+  }
+
+  // Facebook Connection
+  Future<void> connectFacebook() async {
+    try {
+      final result = await FacebookAuth.instance
+          .login(permissions: ['email', 'public_profile']);
+      if (result.status == LoginStatus.success) {
+        final accessToken = result.accessToken!;
+        AppLogger.debug('Facebook access token: ${accessToken.tokenString}');
+        final userData = await FacebookAuth.instance.getUserData();
+        final profileLink = userData['link'] as String?;
+        AppLogger.debug('Facebook access Profile Url: ${userData['link']}');
+        if (profileLink != null && profileLink.isNotEmpty) {
+          await socialMediaLinkConnectApi(
+            'facebook',
+            profileLink,
+          );
+        }
+      } else {
+        throw Exception('Facebook login failed: ${result.message}');
+      }
+    } catch (e) {
+      throw Exception('Error during Facebook login: $e');
+    }
+  }
+
+  Future<Map<String, dynamic>> socialMediaLinkConnectApi(
+    String platform,
+    String linkOrHandler,
+  ) async {
+    state = state.copyWith(isSocialMediaLinkLoading: true);
+    try {
+      final result = await _graphQLService.stepFiveAddSocialMediaLinksApiCall(
+        platform,
+        linkOrHandler,
+      );
+
+      return result;
+    } catch (e, st) {
+      AppLogger.error(
+        'createConsent failed: $e',
+        'socialMediaLinkConnectApi',
+        st,
+      );
+      rethrow;
+    } finally {
+      state = state.copyWith(isSocialMediaLinkLoading: false);
+    }
+  }
+
+  // TikTok Connection
+  Future<void> connectTikTok() async {
+    try {
+      final result = await TikTokSDK.instance.login(
+        permissions: {
+          TikTokPermissionType.userInfoBasic,
+          TikTokPermissionType.videoList,
+        },
+        redirectUri: 'https://webhook.site/7f435ea7-9730-4496-8564-1e409fcce356',
+      );
+      if (result.status == TikTokLoginStatus.success) {
+        AppLogger.debug('Tiktok Details: $result');
+      } else {
+        throw Exception('TikTok login failed: $result');
+      }
+    } catch (e) {
+      throw Exception('Error during TikTok login: $e');
     }
   }
 }

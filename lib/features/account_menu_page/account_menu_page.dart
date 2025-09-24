@@ -36,14 +36,19 @@ class AccountMenuPage extends ConsumerWidget {
             color: Colors.white,
           ),
         ),
-        title: SvgPicture.asset(
-          ImageConst.newAppBarIconLogo,
-          semanticsLabel: LocalizationService.translate('new_app_bar_icon'),
-          height: 30,
-          width: 30,
-          colorFilter: const ColorFilter.mode(
-            Colors.white,
-            BlendMode.srcIn,
+        title: GestureDetector(
+          onTap: () {
+            context.push(RoutePath.connectSocialNetworkPage);
+          },
+          child: SvgPicture.asset(
+            ImageConst.newAppBarIconLogo,
+            semanticsLabel: LocalizationService.translate('new_app_bar_icon'),
+            height: 30,
+            width: 30,
+            colorFilter: const ColorFilter.mode(
+              Colors.white,
+              BlendMode.srcIn,
+            ),
           ),
         ),
       ),

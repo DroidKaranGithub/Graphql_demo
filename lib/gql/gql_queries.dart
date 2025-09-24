@@ -1876,4 +1876,22 @@ mutation UpdateUserType(\$userType: UserType!) {
     message
   }
 }''';
+
+  static const String stepFiveAddSocialMediaLinksField =
+      'stepFiveAddSocialMediaLinks';
+  static const String stepFiveAddSocialMediaLinksFetch = '''
+mutation Mutation(\$input: AddSocialMediaLinksInput!) {
+  $stepFiveAddSocialMediaLinksField(input: \$input) {
+    success
+    message
+    socialMediaLinks {
+      id
+      influencerId
+      platform
+      linkOrHandler
+      createdAt
+      updatedAt
+    }
+  }
+}''';
 }

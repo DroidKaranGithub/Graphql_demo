@@ -1057,10 +1057,10 @@ class _$DashboardInfluencerCopyWithImpl<$Res, $Val extends Influencer>
           ? _value.isLiked
           : isLiked // ignore: cast_nullable_to_non_nullable
               as bool?,
-      socialMediaLinks: freezed == socialMediaLinks
+       socialMediaLinks: freezed == socialMediaLinks
           ? _value.socialMediaLinks
           : socialMediaLinks // ignore: cast_nullable_to_non_nullable
-              as List<String>?,
+              as List<SocialMediaLink>?,
       imageAssets: freezed == imageAssets
           ? _value.imageAssets
           : imageAssets // ignore: cast_nullable_to_non_nullable

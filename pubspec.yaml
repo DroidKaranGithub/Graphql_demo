@@ -22,6 +22,7 @@ dependencies:
     sdk: flutter
   flutter_bloc: ^9.1.1
   flutter_dotenv: ^6.0.0
+  flutter_facebook_auth: ^7.1.2
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
@@ -29,6 +30,7 @@ dependencies:
   flutter_sound: ^9.28.0
   flutter_stripe: ^12.0.2
   flutter_svg: ^2.0.17
+  flutter_web_auth_2: ^4.1.0
   flutter_windowmanager_plus: ^1.0.1
   freezed_annotation: ^3.1.0
   go_router: ^16.1.0
@@ -45,6 +47,7 @@ dependencies:
   permission_handler: ^12.0.0+1
   screen_protector: ^1.4.2+1
   shimmer: ^3.0.0
+  tiktok_sdk_login_share: ^0.0.3
   video_compress: ^3.1.4
   video_player: ^2.10.0
   video_thumbnail: ^0.5.6

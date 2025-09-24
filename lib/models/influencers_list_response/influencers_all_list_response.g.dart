@@ -7,7 +7,7 @@ part of 'influencers_all_list_response.dart';
 // **************************************************************************
 
 _$InfluencersAllListResponseImpl _$$InfluencersAllListResponseImplFromJson(
-        Map<String, dynamic> json,) =>
+        Map<String, dynamic> json) =>
     _$InfluencersAllListResponseImpl(
       data: json['data'] == null
           ? null
@@ -15,13 +15,13 @@ _$InfluencersAllListResponseImpl _$$InfluencersAllListResponseImplFromJson(
     );
 
 Map<String, dynamic> _$$InfluencersAllListResponseImplToJson(
-        _$InfluencersAllListResponseImpl instance,) =>
+        _$InfluencersAllListResponseImpl instance) =>
     <String, dynamic>{
       'data': instance.data,
     };
 
 _$InfluencersDataImpl _$$InfluencersDataImplFromJson(
-        Map<String, dynamic> json,) =>
+        Map<String, dynamic> json) =>
     _$InfluencersDataImpl(
       getInfluencers: (json['getInfluencers'] as List<dynamic>?)
           ?.map((e) => Influencer.fromJson(e as Map<String, dynamic>))
@@ -29,7 +29,7 @@ _$InfluencersDataImpl _$$InfluencersDataImplFromJson(
     );
 
 Map<String, dynamic> _$$InfluencersDataImplToJson(
-        _$InfluencersDataImpl instance,) =>
+        _$InfluencersDataImpl instance) =>
     <String, dynamic>{
       'getInfluencers': instance.getInfluencers,
     };
@@ -56,9 +56,9 @@ _$InfluencerImpl _$$InfluencerImplFromJson(Map<String, dynamic> json) =>
       updatedAt: json['updatedAt'] == null
           ? null
           : DateTime.parse(json['updatedAt'] as String),
-      isLiked: json['is_liked'] as bool?,
+      isLiked: json['isLiked'] as bool?,
       socialMediaLinks: (json['socialMediaLinks'] as List<dynamic>?)
-          ?.map((e) => e as String)
+          ?.map((e) => SocialMediaLink.fromJson(e as Map<String, dynamic>))
           .toList(),
       imageAssets: (json['imageAssets'] as List<dynamic>?)
           ?.map((e) => ImageAsset.fromJson(e as Map<String, dynamic>))
@@ -84,7 +84,7 @@ Map<String, dynamic> _$$InfluencerImplToJson(_$InfluencerImpl instance) =>
       'agencyId': instance.agencyId,
       'createdAt': instance.createdAt?.toIso8601String(),
       'updatedAt': instance.updatedAt?.toIso8601String(),
-      'is_liked': instance.isLiked,
+      'isLiked': instance.isLiked,
       'socialMediaLinks': instance.socialMediaLinks,
       'imageAssets': instance.imageAssets,
       'videoAssets': instance.videoAssets,
@@ -155,7 +155,7 @@ _$InterestImpl _$$InterestImplFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String?,
       displayName: json['displayName'] as String?,
       description: json['description'] as String?,
-      cmsCategoryId: json['cms_category_id'] as String?,
+      cmsCategoryId: json['cmsCategoryId'] as String?,
       base64Icon: json['base64Icon'] as String?,
       icon: json['icon'] as String?,
       active: json['active'] as bool?,
@@ -167,10 +167,36 @@ Map<String, dynamic> _$$InterestImplToJson(_$InterestImpl instance) =>
       'name': instance.name,
       'displayName': instance.displayName,
       'description': instance.description,
-      'cms_category_id': instance.cmsCategoryId,
+      'cmsCategoryId': instance.cmsCategoryId,
       'base64Icon': instance.base64Icon,
       'icon': instance.icon,
       'active': instance.active,
+    };
+
+_$SocialMediaLinkImpl _$$SocialMediaLinkImplFromJson(
+        Map<String, dynamic> json) =>
+    _$SocialMediaLinkImpl(
+      id: json['id'] as String?,
+      influencerId: json['influencerId'] as String?,
+      platform: json['platform'] as String?,
+      linkOrHandler: json['linkOrHandler'] as String?,
+      createdAt: json['createdAt'] == null
+          ? null
+          : DateTime.parse(json['createdAt'] as String),
+      updatedAt: json['updatedAt'] == null
+          ? null
+          : DateTime.parse(json['updatedAt'] as String),
+    );
+
+Map<String, dynamic> _$$SocialMediaLinkImplToJson(
+        _$SocialMediaLinkImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'influencerId': instance.influencerId,
+      'platform': instance.platform,
+      'linkOrHandler': instance.linkOrHandler,
+      'createdAt': instance.createdAt?.toIso8601String(),
+      'updatedAt': instance.updatedAt?.toIso8601String(),
     };
 
 _$ImageAssetImpl _$$ImageAssetImplFromJson(Map<String, dynamic> json) =>

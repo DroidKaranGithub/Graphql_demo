@@ -174,7 +174,7 @@ class FanDashboardCategoryWiseInfluencersList extends ConsumerWidget {
                                     ),
                             ),
                           ),
-                          if (listData.isLiked!)
+                          if (listData.isLiked ?? false)
                             const Positioned(
                               right: 8,
                               top: 8,
