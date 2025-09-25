@@ -43,7 +43,10 @@ class _FirebaseTokenPageState extends State<FirebaseTokenPage> {
       await Clipboard.setData(ClipboardData(text: _token!));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Token copied to clipboard!')),
+          const SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text('Token copied to clipboard!'),
+          ),
         );
       }
     }

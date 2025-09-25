@@ -132,6 +132,7 @@ class SignupPage extends ConsumerWidget {
                             // success
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
+                                behavior: SnackBarBehavior.floating,
                                 content: Text('Signup successful!'),
                                 backgroundColor: Colors.green,
                               ),

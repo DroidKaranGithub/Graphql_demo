@@ -299,7 +299,10 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                                     if (context.mounted) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
-                                        SnackBar(content: Text(msg)),
+                                        SnackBar(
+                                          behavior: SnackBarBehavior.floating,
+                                          content: Text(msg),
+                                        ),
                                       );
                                     }
                                   } catch (e) {
@@ -307,6 +310,7 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
                                         SnackBar(
+                                          behavior: SnackBarBehavior.floating,
                                           content: Text(e.toString()),
                                         ),
                                       );

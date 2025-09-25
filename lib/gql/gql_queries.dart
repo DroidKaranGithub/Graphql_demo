@@ -751,6 +751,9 @@ query Me {
     profileImagePath
     profileImageTimestamp
     ciamUserId
+    influencerId
+    fanId
+    chatExperience
     interests {
       id
       name

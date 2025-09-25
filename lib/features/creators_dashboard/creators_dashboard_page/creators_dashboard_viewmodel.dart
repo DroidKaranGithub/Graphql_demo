@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/creators_dashboard_state.dart';
+import 'package:flutter_avatar_connex/models/get_subscriber_count_across_all_plans/get_subscriber_count_across_all_plans.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class CreatorsDashboardViewmodel extends StateNotifier<CreatorsDashboardState> {
   CreatorsDashboardViewmodel(
     this._graphQLService,
     this._graphQLFinanceService,
+    this._secureStorageService,
   ) : super(const CreatorsDashboardState());
 
   final GraphQLService _graphQLService;
   final GraphQlFinanceService _graphQLFinanceService;
+  final SecureTokenStorageService _secureStorageService;
 
   void toggleUpDown() {
     state = state.copyWith(
@@ -22,7 +26,14 @@ class CreatorsDashboardViewmodel extends StateNotifier<CreatorsDashboardState> {
   }
 
   Future<void> init() async {
-    await fetchLoginUserData();
+    final loginUserData = await _secureStorageService.getUserData();
+    state = state.copyWith(loginUserData: loginUserData);
+    debugPrint('VIEWMODELLLL -> $loginUserData');
+    if (loginUserData.influencerId != null) {
+      await callDashboardApis();
+    } else {
+      await fetchLoginUserData();
+    }
   }
 
   Future<LoginUserData> fetchLoginUserData() async {
@@ -37,8 +48,10 @@ class CreatorsDashboardViewmodel extends StateNotifier<CreatorsDashboardState> {
         'USER',
       );
       state = state.copyWith(loginUserData: response, isLoading: false);
-      debugPrint('Login user loaded ----> $response');
-
+      debugPrint('VIEWMODELLLL Login user loaded ----> $response');
+      if (response.influencerId != null) {
+        await callDashboardApis();
+      }
       return response;
     } catch (e) {
       AppLogger.error('fetchLoginUserDataVM error', 'USER', e);
@@ -66,11 +79,15 @@ class CreatorsDashboardViewmodel extends StateNotifier<CreatorsDashboardState> {
     try {
       final response =
           await _graphQLFinanceService.getSubscriberCountAcrossAllPlans(
-        '1',
+        influencerId,
       );
       AppLogger.info(
         'Total Subscribers Count: $response',
         'FINANCE',
+      );
+      state = state.copyWith(
+        issSubCount: false,
+        totalSubscribers: response.totalSubscribers,
       );
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
@@ -90,8 +107,8 @@ final creatorsDashboardViewmodelProvider =
         (ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
   final financeGraphQlService = ref.watch(graphqlFinanceServiceProvider);
+  final secureStorageService = ref.watch(secureTokenStorageServiceProvider);
   return CreatorsDashboardViewmodel(
-    graphQLService,
-    financeGraphQlService,
-  )..init();
+      graphQLService, financeGraphQlService, secureStorageService)
+    ..init();
 });

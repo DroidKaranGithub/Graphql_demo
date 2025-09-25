@@ -86,7 +86,9 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
         } catch (e) {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Failed to load consent: $e')),
+              SnackBar(
+                behavior: SnackBarBehavior.floating,
+                content: Text('Failed to load consent: $e'),),
             );
           }
         }
@@ -106,6 +108,7 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
       if (userId == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
+            behavior: SnackBarBehavior.floating,
             content: Text('User not loaded. Please sign in again.'),
           ),
         );
@@ -123,7 +126,9 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
       }
       if (resp['error'] != null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(resp['error'].toString())),
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(resp['error'].toString()),),
         );
         return;
       }

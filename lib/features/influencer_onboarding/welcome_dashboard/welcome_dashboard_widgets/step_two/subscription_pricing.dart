@@ -142,7 +142,6 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                       ),
                       CustomTextField(
                         hintText: 'Response',
-                        
                         controller: vm.subscriberController,
                         focusNode: vm.subscriberFocusNode,
                         maxLines: 1,
@@ -219,6 +218,8 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
+                                              behavior:
+                                                  SnackBarBehavior.floating,
                                               content: Text(
                                                 res['message']?.toString() ??
                                                     'Success',
@@ -231,6 +232,8 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
+                                              behavior:
+                                                  SnackBarBehavior.floating,
                                               content: Text(e.toString()),
                                             ),
                                           );

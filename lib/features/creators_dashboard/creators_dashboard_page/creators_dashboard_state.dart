@@ -8,6 +8,7 @@ class CreatorsDashboardState {
     this.isInteraction = false,
     this.isTransaction = false,
     this.loginUserData,
+    this.totalSubscribers = 0,
   });
   final bool isToggleUp;
   final bool isLoading;
@@ -15,6 +16,7 @@ class CreatorsDashboardState {
   final bool isInteraction;
   final bool isTransaction;
   final LoginUserData? loginUserData;
+  final int? totalSubscribers;
 
   CreatorsDashboardState copyWith({
     bool? isToggleUp,
@@ -23,6 +25,7 @@ class CreatorsDashboardState {
     bool? isInteraction,
     bool? isTransaction,
     LoginUserData? loginUserData,
+    int? totalSubscribers,
   }) {
     return CreatorsDashboardState(
       isToggleUp: isToggleUp ?? this.isToggleUp,
@@ -31,6 +34,7 @@ class CreatorsDashboardState {
       isInteraction: isInteraction ?? this.isInteraction,
       isTransaction: isTransaction ?? this.isTransaction,
       loginUserData: loginUserData ?? this.loginUserData,
+      totalSubscribers: totalSubscribers ?? this.totalSubscribers,
     );
   }
 }
