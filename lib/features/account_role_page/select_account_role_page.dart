@@ -137,34 +137,39 @@ You are a fan of influencers, artists, and talents.''',
                     debugPrint(
                       'UserData--->${userdata.userType}',
                     );
-                    final response = await ref
-                        .read(selectAccountTypeViewModelProvider.notifier)
-                        .updateUserType(vm.title!.toUpperCase());
-                    debugPrint('User type updated response--->$response');
-                    if (response['success'] == true) {
-                      await viewmodel.updateUserType(vm.title!.toUpperCase());
-                      if (vm.title!.toUpperCase() == 'INFLUENCER') {
-                        if (context.mounted) {
-                          final steps = await ref
-                              .read(
-                                creatorsOnboardingViewmodelProvider.notifier,
-                              )
-                              .fetchOnboardingProgress(
-                                userId: userdata.ciamUserId.toString(),
-                                context,
+                    debugPrint(
+                      'UserData--->${vm.title}',
+                    );
+                    if (userdata.userType != vm.title!.toUpperCase()) {
+                      final response = await ref
+                          .read(selectAccountTypeViewModelProvider.notifier)
+                          .updateUserType(vm.title!.toUpperCase());
+                      debugPrint('User type updated response--->$response');
+                      if (response['success'] == true) {
+                        await viewmodel.updateUserType(vm.title!.toUpperCase());
+                        if (vm.title!.toUpperCase() == 'INFLUENCER') {
+                          if (context.mounted) {
+                            final steps = await ref
+                                .read(
+                                  creatorsOnboardingViewmodelProvider.notifier,
+                                )
+                                .fetchOnboardingProgress(
+                                  userId: userdata.ciamUserId.toString(),
+                                  context,
+                                );
+
+                            final allDone = const {1, 2, 3, 4}
+                                .difference(steps.toSet())
+                                .isEmpty;
+
+                            if (!context.mounted) return;
+                            if (allDone) {
+                              context.go(RoutePath.creatorsOnDashboardPage);
+                            } else {
+                              await context.push(
+                                RoutePath.influencerOnBoardingWelcomePage,
                               );
-
-                          final allDone = const {1, 2, 3, 4}
-                              .difference(steps.toSet())
-                              .isEmpty;
-
-                          if (!context.mounted) return;
-                          if (allDone) {
-                            context.go(RoutePath.creatorsOnDashboardPage);
-                          } else {
-                            await context.push(
-                              RoutePath.influencerOnBoardingWelcomePage,
-                            );
+                            }
                           }
                         }
                       }

@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/getting_start_card_widget.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class WelcomeWidget extends ConsumerStatefulWidget {
   const WelcomeWidget({super.key});
@@ -35,7 +39,8 @@ class _WelcomeWidgetState extends ConsumerState<WelcomeWidget> {
   Widget build(BuildContext context) {
     final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
-
+    final secureTokenStorageViewModel =
+        ref.read(secureTokenStorageServiceProvider);
     return Column(
       children: [
         const SizedBox(
@@ -155,20 +160,50 @@ There are a just a few more additional steps to create your first avatar. ''',
               const SizedBox(
                 height: 20,
               ),
-              Container(
-                width: double.infinity,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(
-                    alpha: 0.5,
+              GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTap: () async {
+                  final userdata =
+                      await secureTokenStorageViewModel.getUserData();
+                  debugPrint(
+                    'UserData--->${userdata.ciamUserId}',
+                  );
+                  if (context.mounted) {
+                    final steps = await ref
+                        .read(
+                          creatorsOnboardingViewmodelProvider.notifier,
+                        )
+                        .fetchOnboardingProgress(
+                          userId: userdata.ciamUserId.toString(),
+                          context,
+                        );
+
+                    final allDone =
+                        const {1, 2, 3, 4}.difference(steps.toSet()).isEmpty;
+
+                    if (!context.mounted) return;
+                    if (allDone) {
+                      context.go(RoutePath.creatorsOnDashboardPage);
+                    } else {
+                      errorDialog(context);
+                    }
+                  }
+                },
+                child: Container(
+                  width: double.infinity,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(
+                      alpha: 0.5,
+                    ),
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Center(
-                  child: Text(
-                    'Create My Avatar',
-                    style: size18W700(
-                      textColor: ColorConst.labelColor,
+                  child: Center(
+                    child: Text(
+                      'Create My Avatar',
+                      style: size18W700(
+                        textColor: ColorConst.labelColor,
+                      ),
                     ),
                   ),
                 ),
@@ -177,6 +212,47 @@ There are a just a few more additional steps to create your first avatar. ''',
           ),
         ),
       ],
+    );
+  }
+
+  void errorDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AlertDialog.adaptive(
+        backgroundColor: ColorConst.appBarBgColor,
+        title: Text(
+          'iVatar',
+          style: size20W700(
+            textColor: Colors.black,
+            lineHeight: 1.28,
+            letterSpacing: 0.27,
+          ),
+        ),
+        content: Text(
+          'Please complete remaining steps',
+          style: size18W700(
+            textColor: Colors.black,
+            lineHeight: 1.28,
+            letterSpacing: 0.27,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              context.pop();
+            },
+            child: Text(
+              LocalizationService.translate('ok'),
+              style: size18W700(
+                textColor: Colors.black,
+                lineHeight: 1.28,
+                letterSpacing: 0.27,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

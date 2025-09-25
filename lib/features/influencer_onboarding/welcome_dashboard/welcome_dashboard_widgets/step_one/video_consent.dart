@@ -186,411 +186,421 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
       ),
       body: AbsorbPointer(
         absorbing: state.isLoading,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // GestureDetector(
-              //   behavior: HitTestBehavior.translucent,
-              //   onTap: () {
-              //     vm
-              //       ..goToMainStep(0)
-              //       ..previousSubStep(0);
-              //   },
-              //   child: Padding(
-              //     padding: const EdgeInsets.symmetric(vertical: 16),
-              //     child: Align(
-              //       alignment: Alignment.centerLeft,
-              //       child: Row(
-              //         mainAxisSize: MainAxisSize.min,
-              //         children: [
-              //           const Icon(
-              //             Icons.arrow_back_rounded,
-              //             color: ColorConst.labelColor,
-              //           ),
-              //           const SizedBox(
-              //             width: 10,
-              //           ),
-              //           Text(
-              //             'Back to Setup',
-              //             style: size14W400(
-              //               textColor: ColorConst.labelColor,
-              //               lineHeight: 1.29,
-              //               letterSpacing: 0.28,
-              //             ),
-              //           ),
-              //         ],
-              //       ),
-              //     ),
-              //   ),
-              // ),
-              const SizedBox(
-                height: 10,
-              ),
-              const Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 2,
-                ),
-                // child: Row(
-                //   children: [
-                //     Expanded(
-                //       child: Container(
-                //         height: 5,
-                //         decoration: const BoxDecoration(
-                //           color: Colors.white,
-                //           borderRadius: BorderRadius.all(
-                //             Radius.circular(12),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // GestureDetector(
+                //   behavior: HitTestBehavior.translucent,
+                //   onTap: () {
+                //     vm
+                //       ..goToMainStep(0)
+                //       ..previousSubStep(0);
+                //   },
+                //   child: Padding(
+                //     padding: const EdgeInsets.symmetric(vertical: 16),
+                //     child: Align(
+                //       alignment: Alignment.centerLeft,
+                //       child: Row(
+                //         mainAxisSize: MainAxisSize.min,
+                //         children: [
+                //           const Icon(
+                //             Icons.arrow_back_rounded,
+                //             color: ColorConst.labelColor,
                 //           ),
-                //         ),
-                //       ),
-                //     ),
-                //     const SizedBox(
-                //       width: 10,
-                //     ),
-                //     Expanded(
-                //       child: Container(
-                //         height: 5,
-                //         decoration: BoxDecoration(
-                //           color: Colors.white.withValues(
-                //             alpha: 0.5,
+                //           const SizedBox(
+                //             width: 10,
                 //           ),
-                //           borderRadius: const BorderRadius.all(
-                //             Radius.circular(12),
-                //           ),
-                //         ),
-                //         child: FractionallySizedBox(
-                //           alignment: Alignment.centerLeft,
-                //           widthFactor: state.progress.clamp(0.0, 1.0),
-                //           child: Container(
-                //             decoration: BoxDecoration(
-                //               color: Colors.white,
-                //               borderRadius: BorderRadius.circular(12),
+                //           Text(
+                //             'Back to Setup',
+                //             style: size14W400(
+                //               textColor: ColorConst.labelColor,
+                //               lineHeight: 1.29,
+                //               letterSpacing: 0.28,
                 //             ),
                 //           ),
-                //         ),
+                //         ],
                 //       ),
                 //     ),
-                //   ],
+                //   ),
                 // ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
+                const SizedBox(
+                  height: 10,
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 2,
+                  ),
+                  // child: Row(
+                  //   children: [
+                  //     Expanded(
+                  //       child: Container(
+                  //         height: 5,
+                  //         decoration: const BoxDecoration(
+                  //           color: Colors.white,
+                  //           borderRadius: BorderRadius.all(
+                  //             Radius.circular(12),
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //     const SizedBox(
+                  //       width: 10,
+                  //     ),
+                  //     Expanded(
+                  //       child: Container(
+                  //         height: 5,
+                  //         decoration: BoxDecoration(
+                  //           color: Colors.white.withValues(
+                  //             alpha: 0.5,
+                  //           ),
+                  //           borderRadius: const BorderRadius.all(
+                  //             Radius.circular(12),
+                  //           ),
+                  //         ),
+                  //         child: FractionallySizedBox(
+                  //           alignment: Alignment.centerLeft,
+                  //           widthFactor: state.progress.clamp(0.0, 1.0),
+                  //           child: Container(
+                  //             decoration: BoxDecoration(
+                  //               color: Colors.white,
+                  //               borderRadius: BorderRadius.circular(12),
+                  //             ),
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
 
-              Visibility(
-                visible: !state.isRecording && !state.isRecordingStop,
-                child: Text(
-                  '''
+                Visibility(
+                  visible: !state.isRecording && !state.isRecordingStop,
+                  child: Text(
+                    '''
       Press record and read the following consent agreement statement:''',
-                  style: size16W400(
-                    textColor: Colors.white,
+                    style: size16W400(
+                      textColor: Colors.white,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              Text(
-                state.consentText ?? '',
-                //           '''
-                // “I, Ruby, hereby consent and allow AvatarConnex
-                //and HeyGen to use video footage of me, along with
-                //other information about me, to build an avatar for
-                // use on the AvatarConnex platform.”''',
-                style: size18W700(
-                  textColor: Colors.white,
-                  letterSpacing: 0.28,
+                const SizedBox(
+                  height: 15,
                 ),
-              ),
-              const SizedBox(
-                height: 15,
-              ),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 1,
-                  vertical: 10,
+                Text(
+                  state.consentText ?? '',
+                  //           '''
+                  // “I, Ruby, hereby consent and allow AvatarConnex
+                  //and HeyGen to use video footage of me, along with
+                  //other information about me, to build an avatar for
+                  // use on the AvatarConnex platform.”''',
+                  style: size18W700(
+                    textColor: Colors.white,
+                    letterSpacing: 0.28,
+                  ),
                 ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
+                const SizedBox(
+                  height: 15,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      // height: MediaQuery.of(context).size.height/2,
-                      decoration:
-                          BoxDecoration(borderRadius: BorderRadius.circular(8)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Camera / Video preview with controls overlaid
-                          SizedBox(
-                            width: double.infinity,
-                            height: MediaQuery.sizeOf(context).width * 1.19,
-                            // height: MediaQuery.sizeOf(context).width * 0.99,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                // preview
-                                Container(
-                                  width: double.infinity,
-                                  height: double.infinity,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: Colors.black,
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(12),
-                                    child: (state.isRecordingStop &&
-                                            state.videoPlayerController != null)
-                                        ? AspectRatio(
-                                            aspectRatio: state
-                                                .videoPlayerController!
-                                                .value
-                                                .aspectRatio,
-                                            child: VideoPlayer(
-                                              state.videoPlayerController!,
-                                            ),
-                                          )
-                                        : (vm.controller != null &&
-                                                vm.controller!.value
-                                                    .isInitialized)
-                                            ? CameraPreview(vm.controller!)
-                                            : const Center(
-                                                child:
-                                                    CircularProgressIndicator(),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 1,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        // height: MediaQuery.of(context).size.height/2,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Camera / Video preview with controls overlaid
+                            SizedBox(
+                              width: double.infinity,
+                              height: MediaQuery.sizeOf(context).width * 1.19,
+                              // height: MediaQuery.sizeOf(context).width * 0.99,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  // preview
+                                  Container(
+                                    width: double.infinity,
+                                    height: double.infinity,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(12),
+                                      color: Colors.black,
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: (state.isRecordingStop &&
+                                              state.videoPlayerController !=
+                                                  null)
+                                          ? AspectRatio(
+                                              aspectRatio: state
+                                                  .videoPlayerController!
+                                                  .value
+                                                  .aspectRatio,
+                                              child: VideoPlayer(
+                                                state.videoPlayerController!,
                                               ),
-                                  ),
-                                ),
-
-                                // timer chip while recording
-
-                                // round record/stop button (center bottom) during capture/preview
-                                // if (!state
-                                //     .isRecordingStop) // hide when showing upload/retake
-
-                                // Positioned(
-                                //   bottom: 30,
-                                //   child: RecordButton(
-                                //     recording: state.isRecording,
-                                //     recordingInnerInset: 30,
-                                //     disabled: state.isLoading ||
-                                //         !(vm.controller?.value.isInitialized ??
-                                //             false),
-                                //     onTap: _onPrimaryPressed,
-                                //   ),
-                                // ),
-                                Positioned(
-                                  bottom: 30,
-                                  left: 16,
-                                  right: 16,
-                                  child: AnimatedSwitcher(
-                                    duration: const Duration(milliseconds: 220),
-                                    switchInCurve: Curves.easeOut,
-                                    switchOutCurve: Curves.easeIn,
-                                    child: state.isRecordingStop
-                                        // === after recording: show your buttons
-                                        //in same place ===
-                                        ? Column(
-                                            key: const ValueKey('actions'),
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              // Upload
-                                              GestureDetector(
-                                                behavior:
-                                                    HitTestBehavior.translucent,
-                                                onTap: () {
-                                                  state.isLoading
-                                                      ? null
-                                                      : onUpload();
-                                                  debugPrint('click');
-                                                },
-                                                child: Container(
-                                                  width: double.infinity,
-                                                  height: 50,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                    color: state.isLoading
-                                                        ? Colors.grey
-                                                        : ColorConst.btnBgColor,
-                                                    gradient: state.isLoading
-                                                        ? null
-                                                        : const LinearGradient(
-                                                            colors: [
-                                                              ColorConst
-                                                                  .gradientColor1,
-                                                              ColorConst
-                                                                  .gradientColor2,
-                                                            ],
-                                                          ),
-                                                  ),
-                                                  child: Center(
-                                                    child: state.isLoading
-                                                        ? const SizedBox(
-                                                            width: 24,
-                                                            height: 24,
-                                                            child:
-                                                                CircularProgressIndicator(
-                                                              color:
-                                                                  Colors.white,
-                                                              strokeWidth: 2,
-                                                            ),
-                                                          )
-                                                        : Text(
-                                                            'Upload',
-                                                            style: size18W700(
-                                                              textColor:
-                                                                  Colors.white,
-                                                            ),
-                                                          ),
-                                                  ),
+                                            )
+                                          : (vm.controller != null &&
+                                                  vm.controller!.value
+                                                      .isInitialized)
+                                              ? CameraPreview(vm.controller!)
+                                              : const Center(
+                                                  child:
+                                                      CircularProgressIndicator(),
                                                 ),
-                                              ),
-                                              const SizedBox(height: 12),
-                                              // Retake
-                                              GestureDetector(
-                                                behavior:
-                                                    HitTestBehavior.translucent,
-                                                onTap: () async {
-                                                  await vm.cancelAndRetry();
-                                                  _stopTimer(reset: true);
-                                                },
-                                                child: Container(
-                                                  width: double.infinity,
-                                                  height: 50,
-                                                  decoration: BoxDecoration(
-                                                    color: ColorConst.btnBgColor
-                                                        .withOpacity(0.15),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                    border: Border.all(
-                                                      color: Colors.white
-                                                          .withOpacity(0.25),
+                                    ),
+                                  ),
+
+                                  // timer chip while recording
+
+                                  // round record/stop button (center bottom) during capture/preview
+                                  // if (!state
+                                  //     .isRecordingStop) // hide when showing upload/retake
+
+                                  // Positioned(
+                                  //   bottom: 30,
+                                  //   child: RecordButton(
+                                  //     recording: state.isRecording,
+                                  //     recordingInnerInset: 30,
+                                  //     disabled: state.isLoading ||
+                                  //         !(vm.controller?.value.isInitialized ??
+                                  //             false),
+                                  //     onTap: _onPrimaryPressed,
+                                  //   ),
+                                  // ),
+                                  Positioned(
+                                    bottom: 30,
+                                    left: 16,
+                                    right: 16,
+                                    child: AnimatedSwitcher(
+                                      duration:
+                                          const Duration(milliseconds: 220),
+                                      switchInCurve: Curves.easeOut,
+                                      switchOutCurve: Curves.easeIn,
+                                      child: state.isRecordingStop
+                                          // === after recording: show your buttons
+                                          //in same place ===
+                                          ? Column(
+                                              key: const ValueKey('actions'),
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                // Upload
+                                                GestureDetector(
+                                                  behavior: HitTestBehavior
+                                                      .translucent,
+                                                  onTap: () {
+                                                    state.videoPlayerController!
+                                                        .pause();
+                                                    state.isLoading
+                                                        ? null
+                                                        : onUpload();
+                                                    debugPrint('click');
+                                                  },
+                                                  child: Container(
+                                                    width: double.infinity,
+                                                    height: 50,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              8),
+                                                      color: state.isLoading
+                                                          ? Colors.grey
+                                                          : ColorConst
+                                                              .btnBgColor,
+                                                      gradient: state.isLoading
+                                                          ? null
+                                                          : const LinearGradient(
+                                                              colors: [
+                                                                ColorConst
+                                                                    .gradientColor1,
+                                                                ColorConst
+                                                                    .gradientColor2,
+                                                              ],
+                                                            ),
+                                                    ),
+                                                    child: Center(
+                                                      child: state.isLoading
+                                                          ? const SizedBox(
+                                                              width: 24,
+                                                              height: 24,
+                                                              child:
+                                                                  CircularProgressIndicator(
+                                                                color: Colors
+                                                                    .white,
+                                                                strokeWidth: 2,
+                                                              ),
+                                                            )
+                                                          : Text(
+                                                              'Upload',
+                                                              style: size18W700(
+                                                                textColor:
+                                                                    Colors
+                                                                        .white,
+                                                              ),
+                                                            ),
                                                     ),
                                                   ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      'Retake Video',
-                                                      style: size18W700(
-                                                        textColor: Colors.white,
+                                                ),
+                                                const SizedBox(height: 12),
+                                                // Retake
+                                                GestureDetector(
+                                                  behavior: HitTestBehavior
+                                                      .translucent,
+                                                  onTap: () async {
+                                                    await vm.cancelAndRetry();
+                                                    _stopTimer(reset: true);
+                                                  },
+                                                  child: Container(
+                                                    width: double.infinity,
+                                                    height: 50,
+                                                    decoration: BoxDecoration(
+                                                      color: ColorConst
+                                                          .btnBgColor
+                                                          .withOpacity(0.15),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              8),
+                                                      border: Border.all(
+                                                        color: Colors.white
+                                                            .withOpacity(0.25),
+                                                      ),
+                                                    ),
+                                                    child: Center(
+                                                      child: Text(
+                                                        'Retake Video',
+                                                        style: size18W700(
+                                                          textColor:
+                                                              Colors.white,
+                                                        ),
                                                       ),
                                                     ),
                                                   ),
                                                 ),
+                                              ],
+                                            )
+                                          // === while recording / before start: show round button ===
+                                          : Center(
+                                              key: const ValueKey('record'),
+                                              child: RecordButton(
+                                                recording: state.isRecording,
+                                                recordingInnerInset: 30,
+                                                disabled: state.isLoading ||
+                                                    !(vm.controller?.value
+                                                            .isInitialized ??
+                                                        false),
+                                                onTap: onPrimaryPressed,
                                               ),
-                                            ],
-                                          )
-                                        // === while recording / before start: show round button ===
-                                        : Center(
-                                            key: const ValueKey('record'),
-                                            child: RecordButton(
-                                              recording: state.isRecording,
-                                              recordingInnerInset: 30,
-                                              disabled: state.isLoading ||
-                                                  !(vm.controller?.value
-                                                          .isInitialized ??
-                                                      false),
-                                              onTap: onPrimaryPressed,
                                             ),
-                                          ),
-                                  ),
-                                ),
-
-                                if (state.isRecording)
-                                  Positioned(
-                                    bottom: 6,
-                                    // right: 16,
-                                    child: _TimerChip(
-                                      text: _format(_elapsedSeconds),
                                     ),
                                   ),
-                              ],
+
+                                  if (state.isRecording)
+                                    Positioned(
+                                      bottom: 6,
+                                      // right: 16,
+                                      child: _TimerChip(
+                                        text: _format(_elapsedSeconds),
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                          // const SizedBox(height: 10),
-                          // if (!state.isRecording && state.isRecordingStop)
-                          //                                 Column(
-                          //                                   children: [
-                          //                                     // Upload
-                          //                                     GestureDetector(
-                          //                                       behavior: HitTestBehavior.translucent,
-                          //                                       onTap: state.isLoading ? null : _onUpload,
-                          //                                       child: Container(
-                          //                                         width: double.infinity,
-                          //                                         height: 50,
-                          //                                         decoration: BoxDecoration(
-                          //                                           borderRadius:
-                          //                                               BorderRadius.circular(8),
-                          //                                           color: state.isLoading
-                          //                                               ? Colors.grey
-                          //                                               : ColorConst.btnBgColor,
-                          //                                           gradient: state.isLoading
-                          //                                               ? null
-                          //                                               : const LinearGradient(
-                          //                                                   colors: [
-                          //                                                     ColorConst.gradientColor1,
-                          //                                                     ColorConst.gradientColor2
-                          //                                                   ],
-                          //                                                 ),
-                          //                                         ),
-                          //                                         child: Center(
-                          //                                           child: state.isLoading
-                          //                                               ? const SizedBox(
-                          //                                                   width: 24,
-                          //                                                   height: 24,
-                          //                                                   child:
-                          //                                                       CircularProgressIndicator(
-                          //                                                           color: Colors.white,
-                          //                                                           strokeWidth: 2),
-                          //                                                 )
-                          //                                               : Text('Upload',
-                          //                                                   style: size18W700(
-                          //                                                       textColor: Colors.white)),
-                          //                                         ),
-                          //                                       ),
-                          //                                     ),
-                          //                                     const SizedBox(height: 12),
-                          //                                     // Retake
-                          //                                     GestureDetector(
-                          //                                       behavior: HitTestBehavior.translucent,
-                          //                                       onTap: () async {
-                          //                                         await vm.cancelAndRetry();
-                          //                                         _stopTimer(reset: true);
-                          //                                       },
-                          //                                       child: Container(
-                          //                                         width: double.infinity,
-                          //                                         height: 50,
-                          //                                         decoration: BoxDecoration(
-                          //                                           color: ColorConst.btnBgColor
-                          //                                               .withOpacity(0.15),
-                          //                                           borderRadius:
-                          //                                               BorderRadius.circular(8),
-                          //                                           border: Border.all(
-                          //                                               color: Colors.white
-                          //                                                   .withOpacity(0.25)),
-                          //                                         ),
-                          //                                         child: Center(
-                          //                                             child: Text('Retake Video',
-                          //                                                 style: size18W700(
-                          //                                                     textColor: Colors.white))),
-                          //                                       ),
-                          //                                     ),
-                          //                                   ],
-                          //                                 ),
-                          // ACTIONS AFTER RECORDING STOPPED (preview)
-                        ],
+                            // const SizedBox(height: 10),
+                            // if (!state.isRecording && state.isRecordingStop)
+                            //                                 Column(
+                            //                                   children: [
+                            //                                     // Upload
+                            //                                     GestureDetector(
+                            //                                       behavior: HitTestBehavior.translucent,
+                            //                                       onTap: state.isLoading ? null : _onUpload,
+                            //                                       child: Container(
+                            //                                         width: double.infinity,
+                            //                                         height: 50,
+                            //                                         decoration: BoxDecoration(
+                            //                                           borderRadius:
+                            //                                               BorderRadius.circular(8),
+                            //                                           color: state.isLoading
+                            //                                               ? Colors.grey
+                            //                                               : ColorConst.btnBgColor,
+                            //                                           gradient: state.isLoading
+                            //                                               ? null
+                            //                                               : const LinearGradient(
+                            //                                                   colors: [
+                            //                                                     ColorConst.gradientColor1,
+                            //                                                     ColorConst.gradientColor2
+                            //                                                   ],
+                            //                                                 ),
+                            //                                         ),
+                            //                                         child: Center(
+                            //                                           child: state.isLoading
+                            //                                               ? const SizedBox(
+                            //                                                   width: 24,
+                            //                                                   height: 24,
+                            //                                                   child:
+                            //                                                       CircularProgressIndicator(
+                            //                                                           color: Colors.white,
+                            //                                                           strokeWidth: 2),
+                            //                                                 )
+                            //                                               : Text('Upload',
+                            //                                                   style: size18W700(
+                            //                                                       textColor: Colors.white)),
+                            //                                         ),
+                            //                                       ),
+                            //                                     ),
+                            //                                     const SizedBox(height: 12),
+                            //                                     // Retake
+                            //                                     GestureDetector(
+                            //                                       behavior: HitTestBehavior.translucent,
+                            //                                       onTap: () async {
+                            //                                         await vm.cancelAndRetry();
+                            //                                         _stopTimer(reset: true);
+                            //                                       },
+                            //                                       child: Container(
+                            //                                         width: double.infinity,
+                            //                                         height: 50,
+                            //                                         decoration: BoxDecoration(
+                            //                                           color: ColorConst.btnBgColor
+                            //                                               .withOpacity(0.15),
+                            //                                           borderRadius:
+                            //                                               BorderRadius.circular(8),
+                            //                                           border: Border.all(
+                            //                                               color: Colors.white
+                            //                                                   .withOpacity(0.25)),
+                            //                                         ),
+                            //                                         child: Center(
+                            //                                             child: Text('Retake Video',
+                            //                                                 style: size18W700(
+                            //                                                     textColor: Colors.white))),
+                            //                                       ),
+                            //                                     ),
+                            //                                   ],
+                            //                                 ),
+                            // ACTIONS AFTER RECORDING STOPPED (preview)
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

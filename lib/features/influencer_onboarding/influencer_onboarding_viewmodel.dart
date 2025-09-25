@@ -61,10 +61,8 @@ class CreatorsOnboardingViewmodel
   CameraController? controller;
   bool isCameraInitialized = false;
   late VideoPlayerController videoPlayerController;
-  late VideoPlayerController dummyVideoPlayerController;
   void _init() {
     initVideoPlayer();
-    initVideoPlayerForDummyVideo();
   }
 
   void selectFileClick() {
@@ -77,15 +75,6 @@ class CreatorsOnboardingViewmodel
         VideoPlayerController.asset(ImageConst.videoCallDemo);
     await videoPlayerController.initialize();
     await videoPlayerController.setLooping(true);
-
-    state = state.copyWith(isVideoInitialized: true);
-  }
-
-  Future<void> initVideoPlayerForDummyVideo() async {
-    dummyVideoPlayerController =
-        VideoPlayerController.asset(ImageConst.videoCallDemo);
-    await dummyVideoPlayerController.initialize();
-    await dummyVideoPlayerController.setLooping(true);
 
     state = state.copyWith(isVideoInitialized: true);
   }

@@ -17,16 +17,19 @@ class TrainYourAvatarOnboarding extends ConsumerStatefulWidget {
 
 class _TrainYourAvatarState extends ConsumerState<TrainYourAvatarOnboarding> {
   @override
-  void initState() {
-    super.initState();
-    Future.microtask(() {
-      ref.read(createMyAvatarViewmodelProvider.notifier).initVideoPlayer();
-    });
-  }
+  // void initState() {
+  //   super.initState();
+  //   Future.microtask(() {
+  //     ref.read(createMyAvatarViewmodelProvider.notifier).initVideoPlayer();
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
     final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
+    final createMyAvatarState = ref.watch(createMyAvatarViewmodelProvider);
+    final createMyAvatarViewmodel =
+        ref.watch(createMyAvatarViewmodelProvider.notifier);
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -134,12 +137,13 @@ class _TrainYourAvatarState extends ConsumerState<TrainYourAvatarOnboarding> {
                   Stack(
                     children: [
                       SizedBox(
-                        width: vm.dummyVideoPlayerController.value.size.width,
+                        width:
+                            createMyAvatarViewmodel.controller.value.size.width,
                         height: MediaQuery.sizeOf(context).height * 0.58,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
                           child: VideoPlayer(
-                            vm.dummyVideoPlayerController,
+                            createMyAvatarViewmodel.controller,
                           ),
                         ),
                       ),
@@ -153,9 +157,9 @@ class _TrainYourAvatarState extends ConsumerState<TrainYourAvatarOnboarding> {
                             'video_play_puase_icon',
                           ),
                           iconSize: 60,
-                          onPressed: vm.startVideo,
+                          onPressed: createMyAvatarViewmodel.startVideo,
                           icon: Icon(
-                            state.isPlaying
+                            createMyAvatarState.isPlaying
                                 ? Icons.pause_circle
                                 : Icons.play_circle_fill_outlined,
                             color: Colors.white.withValues(
@@ -165,7 +169,6 @@ class _TrainYourAvatarState extends ConsumerState<TrainYourAvatarOnboarding> {
                         ),
                       ),
                     ],
-                    
                   )
                 else
                   const CircularProgressIndicator(),
@@ -175,7 +178,8 @@ class _TrainYourAvatarState extends ConsumerState<TrainYourAvatarOnboarding> {
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
-                  vm.nextSubStep(3);
+                    createMyAvatarViewmodel.controller.pause();
+                    vm.nextSubStep(3);
                   },
                   child: Container(
                     width: double.infinity,

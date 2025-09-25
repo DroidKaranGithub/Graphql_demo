@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/after_login_page/after_login_page_state.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -36,6 +37,16 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
       return response;
     } catch (e) {
       AppLogger.error('fetchLoginUserDataVM error', 'USER', e);
+
+      ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
+        const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: Duration(seconds: 3),
+          content: Text(
+            'Server error, Something went wrong, Restart the app',
+          ),
+        ),
+      );
       rethrow;
     } finally {}
   }
