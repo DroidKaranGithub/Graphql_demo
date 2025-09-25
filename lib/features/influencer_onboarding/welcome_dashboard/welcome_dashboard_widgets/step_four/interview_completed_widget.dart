@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-class InterviewCompletedWidget extends StatefulWidget {
+class InterviewCompletedWidget extends ConsumerStatefulWidget {
   const InterviewCompletedWidget({super.key});
 
   @override
-  State<InterviewCompletedWidget> createState() => _SuccessAnimationPageState();
+  ConsumerState<InterviewCompletedWidget> createState() =>
+      _InterviewCompletedWidgetState();
 }
 
-class _SuccessAnimationPageState extends State<InterviewCompletedWidget>
+class _InterviewCompletedWidgetState
+    extends ConsumerState<InterviewCompletedWidget>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -61,6 +65,7 @@ class _SuccessAnimationPageState extends State<InterviewCompletedWidget>
 
   @override
   Widget build(BuildContext context) {
+    final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       body: Stack(
@@ -105,7 +110,25 @@ class _SuccessAnimationPageState extends State<InterviewCompletedWidget>
                 'continue',
               ),
               onPressed: () {
-                context.go(RoutePath.dashBoard);
+                // vm.goToMainStep(0);
+                // vm.previousSubStep(0);
+
+                // 1) Update onboarding state so the welcome page shows the right step/progress
+                final n =
+                    ref.read(creatorsOnboardingViewmodelProvider.notifier);
+                n
+                  ..markStepAsCompleted(4)
+                  ..goToMainStep(0)
+                  ..previousSubStep(0);
+
+                // 2) Leave the success page and go back to the onboarding welcome page
+                // If you pushed this page: just pop
+                if (Navigator.of(context).canPop()) {
+                  context.pop();
+                  return;
+                }
+                // If you navigated here with `go()` or want to be explicit:
+                context.go(RoutePath.influencerOnBoardingWelcomePage);
               },
               useGradient: true,
             ),

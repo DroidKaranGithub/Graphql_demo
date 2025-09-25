@@ -123,7 +123,7 @@ class DescopeService {
 
       // (auth): Handle registration API failure
       if (context.mounted) {
-        context.go(RoutePath.dashBoard);
+        context.go(RoutePath.afterLoginPage);
       }
     } catch (e) {
       AppLogger.error('Descope flow error', 'DESCOPE', e);

@@ -10,6 +10,12 @@ class OnboardingViewModel extends StateNotifier<OnboardingState> {
   Future<void> startDescopeFlow(BuildContext context) async {
     await _descopeService.startFlow(context);
   }
+
+  void acceptAndContinueClicked({required bool isClicked}) {
+    debugPrint('Accept & Continue clicked $isClicked');
+    state = state.copyWith(isAcceptAndContinueClicked: isClicked);
+    debugPrint('Accept & Continue clicked ${state.isAcceptAndContinueClicked}');
+  }
 }
 
 final onboardingViewModelProvider =

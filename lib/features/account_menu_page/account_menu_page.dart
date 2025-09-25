@@ -5,7 +5,6 @@ import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dar
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
-import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -37,8 +36,9 @@ class AccountMenuPage extends ConsumerWidget {
           ),
         ),
         title: GestureDetector(
+           behavior: HitTestBehavior.translucent,
           onTap: () {
-            context.push(RoutePath.connectSocialNetworkPage);
+            // context.push(RoutePath.connectSocialNetworkPage);
           },
           child: SvgPicture.asset(
             ImageConst.newAppBarIconLogo,

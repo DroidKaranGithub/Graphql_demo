@@ -47,6 +47,7 @@ class ChatListWidget extends ConsumerWidget {
           return Stack(
             children: [
               GestureDetector(
+                 behavior: HitTestBehavior.translucent,
                 onTap: () {
                   debugPrint(
                     'Message tapped: ${msg.message} And Index: $index',

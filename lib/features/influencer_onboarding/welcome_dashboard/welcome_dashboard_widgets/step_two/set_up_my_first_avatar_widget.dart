@@ -9,6 +9,7 @@ import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_avatar_connex/widgets/loading_overlay.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class SetUpMyFirstAvatarWidget extends ConsumerWidget {
   const SetUpMyFirstAvatarWidget({super.key});
@@ -143,6 +144,7 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                       ),
                       CustomTextField(
                         hintText: 'Display Name',
+                        textInputAction: TextInputAction.next,
                         controller: vm.displayNameController,
                         focusNode: vm.displayNameFocusNode,
                         maxLines: 1,
@@ -197,7 +199,9 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                         semanticsLabel: LocalizationService.translate(
                           'display_image',
                         ),
-                        'Display Image*',
+                        '${LocalizationService.translate(
+                          'display_image',
+                        )}*',
                         style: size14W400(
                           textColor: Colors.white,
                           lineHeight: 1.29,

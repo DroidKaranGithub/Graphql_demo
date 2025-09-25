@@ -27,6 +27,7 @@ class CreatorsOnboardingState {
     this.consentText,
     this.consentMessage,
     this.isProgressApiLoading = false,
+    this.photoIdStep1,
   });
 
   final File? photoId;
@@ -51,12 +52,14 @@ class CreatorsOnboardingState {
   final String? consentText;
   final String? consentMessage;
   final bool isProgressApiLoading;
+  final File? photoIdStep1;
 
   CreatorsOnboardingState copyWith({
     File? photoId,
     File? selfieWithId,
     bool clearPhotoId = false,
     bool clearSelfieWithId = false,
+    bool clearPhotoIdStep1 = false,
     double? progress,
     int? mainStepIndex,
     int? subStepIndex,
@@ -77,6 +80,7 @@ class CreatorsOnboardingState {
     String? consentText,
     String? consentMessage,
     bool? isProgressApiLoading,
+    File? photoIdStep1,
   }) {
     return CreatorsOnboardingState(
       photoId: clearPhotoId ? null : (photoId ?? this.photoId),
@@ -104,6 +108,8 @@ class CreatorsOnboardingState {
       consentText: consentText ?? this.consentText,
       consentMessage: consentMessage ?? this.consentMessage,
       isProgressApiLoading: isProgressApiLoading ?? this.isProgressApiLoading,
+      photoIdStep1:
+          clearPhotoIdStep1 ? null : (photoIdStep1 ?? this.photoIdStep1),
     );
   }
 }

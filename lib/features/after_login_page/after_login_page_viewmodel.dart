@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/after_login_page/after_login_page_state.dart';
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
+  AfterLoginPageViewModel(this._graphQLService)
+      : super(
+          const AfterLoginPageState(),
+        );
+
+  final GraphQLService _graphQLService;
+
+  Future<void> init() async {
+    await fetchLoginUserData();
+  }
+
+  Future<LoginUserData> fetchLoginUserData() async {
+    try {
+      AppLogger.info('Fetching login user data…', 'USER');
+
+      final response = await _graphQLService.fetchLoginUserData();
+
+      AppLogger.info(
+        'Login user loaded (id=${response.ciamUserId ?? 'null'})',
+        'USER',
+      );
+
+      state = state.copyWith(loginUserData: response);
+      debugPrint('Login user loaded ----> $response');
+
+      return response;
+    } catch (e) {
+      AppLogger.error('fetchLoginUserDataVM error', 'USER', e);
+      rethrow;
+    } finally {}
+  }
+
+  Future<List<int>> fetchOnboardingProgress(
+    BuildContext context, {
+    required String userId,
+  }) async {
+    state = state.copyWith(isLoading: true);
+    try {
+      final resp = await _graphQLService.getOnboardingProgress(userId: userId);
+      AppLogger.info('fetchOnboardingProgress response -> $resp', 'ONBOARD');
+      if (resp.success != true) {
+        if (context.mounted) {
+          if (resp.message != null &&
+              resp.message!.contains('Influencer not found')) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                behavior: SnackBarBehavior.floating,
+                duration: Duration(seconds: 3),
+                content: Text(
+                  'Influencer not found for this user ID',
+                ),
+              ),
+            );
+            context.go(RoutePath.dashBoard);
+          }
+        }
+        throw Exception(resp.message ?? 'Failed to get onboarding progress.');
+      }
+      final prog =
+          resp.progress ?? (throw Exception('Missing progress payload.'));
+
+      final completed = prog.completedSteps ?? const <int>[];
+      final pct = (prog.completionPercentage ?? 0).clamp(0, 100) / 100.0;
+
+      state = state.copyWith(
+        isLoading: false,
+      );
+
+      AppLogger.info(
+        'Progress loaded: steps=${completed.join(", ")} '
+            'pct=${(pct * 100).toStringAsFixed(0)}%',
+        'ONBOARD',
+      );
+      state = state.copyWith(isLoading: false);
+      final allDone = const {1, 2, 3, 4}.difference(completed.toSet()).isEmpty;
+
+      if (context.mounted) {
+        if (allDone) {
+          context.go(RoutePath.creatorsOnDashboardPage);
+        } else {
+          context.go(
+            RoutePath.influencerOnBoardingWelcomePage,
+          );
+        }
+      }
+      return completed;
+    } catch (e) {
+      AppLogger.error('fetchOnboardingProgress error ->', 'ONBOARD', e);
+      state = state.copyWith(isLoading: false);
+      rethrow;
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
+}
+
+final afterLoginPageViewModelProvider = StateNotifierProvider.autoDispose<
+    AfterLoginPageViewModel, AfterLoginPageState>((ref) {
+  final graphQLService = ref.watch(graphqlServiceProvider);
+  final vm = AfterLoginPageViewModel(graphQLService)..init();
+  return vm;
+});

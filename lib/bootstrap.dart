@@ -15,7 +15,6 @@ import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_windowmanager_plus/flutter_windowmanager_plus.dart';
-import 'package:screen_protector/screen_protector.dart';
 
 class AppBlocObserver extends BlocObserver {
   const AppBlocObserver();

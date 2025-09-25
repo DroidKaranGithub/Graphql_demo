@@ -277,6 +277,7 @@ class AccountEditPage extends ConsumerWidget {
             ),
             const Spacer(),
             GestureDetector(
+               behavior: HitTestBehavior.translucent,
               onTap: accountEditState.isLoading
                   ? null
                   : () async {

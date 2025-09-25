@@ -201,11 +201,14 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
             state.paymentMethodId,
       );
       debugPrint(
-        'List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodId}',
+        '''
+List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodId}''',
       );
 
       //     listPaymentMethodsResponse.data.listPaymentMethods.map((method) {
-      //       debugPrint('List Payment Methods Response isDefault: ${method.isDefault}, id: ${method.stripePaymentMethodId}');
+      //       debugPrint('List Payment Methods Response isDefault: 
+      // ${method.isDefault},
+      // id: ${method.stripePaymentMethodId}');
       //   if (method.isDefault ?? false) {
       //     state = state.copyWith(
       //       paymentMethodId: method.stripePaymentMethodId,

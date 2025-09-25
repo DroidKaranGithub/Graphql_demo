@@ -35,6 +35,7 @@ class TopResultList extends ConsumerWidget {
                       LocalizationService.translate('top_result_text_logo'),
                 ),
                 GestureDetector(
+                  
                   onTap: () {
                     viewModel.changePageIndex(1);
                   },

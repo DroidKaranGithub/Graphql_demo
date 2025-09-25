@@ -20,6 +20,7 @@ class CustomButtonWithGradient extends StatelessWidget {
     final gradientColors = [const Color(0xFF9557F1), const Color(0xFF792CEC)];
 
     return GestureDetector(
+       behavior: HitTestBehavior.translucent,
       onTap: onPressed,
       child: Container(
         width: double.infinity,

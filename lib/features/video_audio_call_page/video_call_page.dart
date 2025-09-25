@@ -229,6 +229,7 @@ class _VideoCallPageState extends ConsumerState<VidoeCallPage> {
                   ),
                 ),
                 GestureDetector(
+                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     viewModel.resetTimer();
                     viewModel.controller.pause();

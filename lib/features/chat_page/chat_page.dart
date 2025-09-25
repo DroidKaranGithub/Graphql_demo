@@ -101,6 +101,7 @@ class ChatPage extends ConsumerWidget {
                     ),
                   ),
                   GestureDetector(
+                     behavior: HitTestBehavior.translucent,
                     onTap: () {
                       context.push(RoutePath.addCredits);
                     },
@@ -343,6 +344,7 @@ class ChatPage extends ConsumerWidget {
         if (state.isSuggestionClick)
           Positioned.fill(
             child: GestureDetector(
+               behavior: HitTestBehavior.translucent,
               onTap: () {
                 vm.isSuggestionClicked(isClicked: false);
                 ref.read(selectedMessageProvider.notifier).state = null;
@@ -407,6 +409,7 @@ class ChatPage extends ConsumerWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: GestureDetector(
+                           behavior: HitTestBehavior.translucent,
                           onTap: () {
                             context
                               ..push(
@@ -453,6 +456,7 @@ class ChatPage extends ConsumerWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: GestureDetector(
+                           behavior: HitTestBehavior.translucent,
                           onTap: () {
                             Navigator.of(context).pop();
                           },
