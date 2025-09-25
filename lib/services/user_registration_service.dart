@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
+import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -176,6 +178,15 @@ class UserRegistrationService {
       };
     } catch (e) {
       AppLogger.error('Registration service error', 'REGISTRATION', e);
+       ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
+        const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: Duration(seconds: 3),
+          content: Text(
+            'Something went wrong, Restart the app',
+          ),
+        ),
+      );
       return {'success': false, 'message': 'Network error during registration'};
     }
   }

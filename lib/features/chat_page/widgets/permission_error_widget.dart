@@ -72,6 +72,7 @@ class PermissionErrorWidget extends StatelessWidget {
                   if (!opened && context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
+                        behavior: SnackBarBehavior.floating,
                         content: Text(
                           'Could not open settings. Please open manually.',
                         ),

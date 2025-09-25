@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_creators_queries.dart';
+import 'package:flutter_avatar_connex/models/get_subscriber_count_across_all_plans/get_subscriber_count_across_all_plans.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,7 +14,7 @@ class GraphQlFinanceService {
   final Dio _financeDio;
   final SecureTokenStorageService _tokenStorage;
 
-  Future<Map<String, dynamic>> getSubscriberCountAcrossAllPlans(
+  Future<GetSubscriberCountAcrossAllPlans> getSubscriberCountAcrossAllPlans(
     String influencerId,
   ) async {
     try {
@@ -43,7 +44,10 @@ class GraphQlFinanceService {
       );
       AppLogger.info('RESPONSE: $response');
       AppLogger.info('RESPONSE: ${response.statusCode}');
-      return response.data ?? {};
+
+      final dataResponse =
+          GetSubscriberCountAcrossAllPlans.fromJson(response.data!);
+      return dataResponse;
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {

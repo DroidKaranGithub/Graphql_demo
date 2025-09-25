@@ -322,11 +322,15 @@ Do you have any pet peeves? Could you give me at least one example?''',
                                       .submitPersonalityQuestionnaireStep3();
                                   if (!context.mounted) return;
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text(res.message)),
+                                    SnackBar(
+                                      behavior: SnackBarBehavior.floating,
+                                      content: Text(res.message),),
                                   );
                                 } catch (e) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('$e')),
+                                    SnackBar(
+                                      behavior: SnackBarBehavior.floating,
+                                      content: Text('$e'),),
                                   );
                                 }
                                 vm

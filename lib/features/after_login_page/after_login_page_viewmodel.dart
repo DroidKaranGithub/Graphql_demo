@@ -1,3 +1,4 @@
+import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
@@ -5,17 +6,20 @@ import 'package:flutter_avatar_connex/features/after_login_page/after_login_page
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
-  AfterLoginPageViewModel(this._graphQLService)
-      : super(
+  AfterLoginPageViewModel(
+    this._graphQLService,
+    this._secureStorage,
+  ) : super(
           const AfterLoginPageState(),
         );
 
   final GraphQLService _graphQLService;
-
+  final SecureTokenStorageService _secureStorage;
   Future<void> init() async {
     await fetchLoginUserData();
   }
@@ -30,25 +34,27 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
         'Login user loaded (id=${response.ciamUserId ?? 'null'})',
         'USER',
       );
-
       state = state.copyWith(loginUserData: response);
       debugPrint('Login user loaded ----> $response');
-
       return response;
     } catch (e) {
       AppLogger.error('fetchLoginUserDataVM error', 'USER', e);
-
       ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
         const SnackBar(
           behavior: SnackBarBehavior.floating,
           duration: Duration(seconds: 3),
           content: Text(
-            'Server error, Something went wrong, Restart the app',
+            'Server error, Something went wrong.',
           ),
         ),
       );
+      Descope.sessionManager.clearSession();
+      await _secureStorage.clearTokens();
+      navigatorKey.currentContext!.go(RoutePath.onboarding);
       rethrow;
-    } finally {}
+    } finally {
+      
+    }
   }
 
   Future<List<int>> fetchOnboardingProgress(
@@ -118,6 +124,7 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
 final afterLoginPageViewModelProvider = StateNotifierProvider.autoDispose<
     AfterLoginPageViewModel, AfterLoginPageState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  final vm = AfterLoginPageViewModel(graphQLService)..init();
+  final secureStorage = ref.watch(secureTokenStorageServiceProvider);
+  final vm = AfterLoginPageViewModel(graphQLService, secureStorage)..init();
   return vm;
 });

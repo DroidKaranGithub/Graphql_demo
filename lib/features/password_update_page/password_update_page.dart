@@ -145,6 +145,7 @@ class PasswordUpdatePage extends ConsumerWidget {
                       if (result && context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
+                            behavior: SnackBarBehavior.floating,
                             content: Text(
                               LocalizationService.translate(
                                 'password_updated_successfully',

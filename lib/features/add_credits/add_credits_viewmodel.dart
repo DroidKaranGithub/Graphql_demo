@@ -156,7 +156,10 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       );
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Initiate successful!')),
+        const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text('Initiate successful!'),
+        ),
       );
       if (!context.mounted) return;
       await presentPaymentSheet(context);
@@ -170,7 +173,9 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       await Stripe.instance.presentPaymentSheet();
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Payment successful!')),
+        const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text('Payment successful!'),),
       );
       await fetchListOfPaymentMethods();
     } catch (e) {
@@ -206,7 +211,7 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
       );
 
       //     listPaymentMethodsResponse.data.listPaymentMethods.map((method) {
-      //       debugPrint('List Payment Methods Response isDefault: 
+      //       debugPrint('List Payment Methods Response isDefault:
       // ${method.isDefault},
       // id: ${method.stripePaymentMethodId}');
       //   if (method.isDefault ?? false) {

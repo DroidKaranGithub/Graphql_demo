@@ -404,7 +404,8 @@ ${state.photoIdStep1!.lengthSync()}kb''',
 
                           if (resp['error'] != null) {
                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                                content: Text(resp['error'].toString())));
+                              behavior: SnackBarBehavior.floating,
+                                content: Text(resp['error'].toString()),),);
                             return;
                           }
 

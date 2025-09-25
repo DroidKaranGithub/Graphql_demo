@@ -112,7 +112,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       final getDefaultPaymentMethod = GetDefaultPaymentMethod.fromJson(
         response['data']['getDefaultPaymentMethod'] as Map<String, dynamic>,
       );
-    AppLogger.info(
+      AppLogger.info(
         'Viewmodel fetching getDefaultPaymentMethod: $response',
       );
       state = state.copyWith(
@@ -128,7 +128,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       );
     } catch (e) {
       AppLogger.error('Error fetching getDefaultPaymentMethodApi: $e');
-      if(e.toString().contains('Null')){
+      if (e.toString().contains('Null')) {
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(

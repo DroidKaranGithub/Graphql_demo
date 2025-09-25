@@ -179,7 +179,8 @@ class SignupViewModel extends StateNotifier<SignupState> {
   }
 
   Future<bool> registerUser(BuildContext context) async {
-    // Validate all fields before saving
+    try {
+      // Validate all fields before saving
     final firstNameError = _validateFirstName(state.firstName);
     final lastNameError = _validateLastName(state.lastName);
 
@@ -211,6 +212,10 @@ class SignupViewModel extends StateNotifier<SignupState> {
     state = state.copyWith(isLoading: false);
     // For now, always return true for demo
     return true;
+    } catch (e) {
+     AppLogger.error('Registration error', 'USER', e);
+    rethrow;
+    }
   }
 
   void selectUnselectCat(String category) {

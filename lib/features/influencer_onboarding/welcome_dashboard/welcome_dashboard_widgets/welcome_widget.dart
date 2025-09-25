@@ -41,176 +41,200 @@ class _WelcomeWidgetState extends ConsumerState<WelcomeWidget> {
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
     final secureTokenStorageViewModel =
         ref.read(secureTokenStorageServiceProvider);
-    return Column(
+    return Stack(
       children: [
-        const SizedBox(
-          height: 20,
-        ),
-        Text(
-          'Welcome back, Ruby!',
-          style: size32W500(
-            textColor: Colors.white,
-            lineHeight: 1.75,
-            letterSpacing: 0.64,
-          ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Container(
-          width: double.infinity,
-          margin: const EdgeInsets.symmetric(
-            horizontal: 8,
-          ),
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            gradient: const LinearGradient(
-              colors: [
-                Color(0xFF9557F1),
-                Color(0xFF792CEC),
-              ],
+        Column(
+          children: [
+            const SizedBox(
+              height: 20,
             ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Getting Started',
-                style: size14W700(
-                  textColor: Colors.white,
-                  lineHeight: 1.29,
+            Text(
+              'Welcome back, ${state.loginUserData?.firstName}!',
+              style: size32W500(
+                textColor: Colors.white,
+                lineHeight: 1.75,
+                letterSpacing: 0.64,
+              ),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.symmetric(
+                horizontal: 8,
+              ),
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                gradient: const LinearGradient(
+                  colors: [
+                    Color(0xFF9557F1),
+                    Color(0xFF792CEC),
+                  ],
                 ),
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              Text(
-                '''
-There are a just a few more additional steps to create your first avatar. ''',
-                style: size14W400(
-                  textColor: Colors.white,
-                  lineHeight: 1.29,
-                  letterSpacing: 0.2,
-                ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              GettingStartCardWidget(
-                title: state.completedSteps.contains(1) ? 'COMPLETE' : 'STEP 1',
-                subtitle: 'Verify your Identity',
-                time: '1-2 Minutes',
-                isCompleted: state.completedSteps.contains(1),
-                stepIndex: 1,
-                onTap: () {
-                  vm
-                    ..goToMainStep(1)
-                    ..nextSubStep(1);
-                },
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              GettingStartCardWidget(
-                title: state.completedSteps.contains(2) ? 'COMPLETE' : 'STEP 2',
-                subtitle: '''Upload a short video of yourself speaking''',
-                time: '1-2 Minutes',
-                isCompleted: state.completedSteps.contains(2),
-                stepIndex: 2,
-                onTap: () {
-                  vm
-                    ..goToMainStep(2)
-                    ..nextSubStep(1);
-                },
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              GettingStartCardWidget(
-                title: state.completedSteps.contains(3) ? 'COMPLETE' : 'STEP 3',
-                subtitle: '''Answer a few questions about yourself''',
-                time: '5-10 Minutes',
-                isCompleted: state.completedSteps.contains(3),
-                stepIndex: 3,
-                onTap: () {
-                  vm
-                    ..goToMainStep(3)
-                    ..nextSubStep(1);
-                },
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              GettingStartCardWidget(
-                title: state.completedSteps.contains(4) ? 'COMPLETE' : 'STEP 4',
-                subtitle: '''Complete an introductory interview''',
-                time: '8-10 Minutes',
-                isCompleted: state.completedSteps.contains(4),
-                stepIndex: 4,
-                onTap: () {
-                  vm
-                    ..goToMainStep(4)
-                    ..nextSubStep(1);
-                },
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onTap: () async {
-                  final userdata =
-                      await secureTokenStorageViewModel.getUserData();
-                  debugPrint(
-                    'UserData--->${userdata.ciamUserId}',
-                  );
-                  if (context.mounted) {
-                    final steps = await ref
-                        .read(
-                          creatorsOnboardingViewmodelProvider.notifier,
-                        )
-                        .fetchOnboardingProgress(
-                          userId: userdata.ciamUserId.toString(),
-                          context,
-                        );
-
-                    final allDone =
-                        const {1, 2, 3, 4}.difference(steps.toSet()).isEmpty;
-
-                    if (!context.mounted) return;
-                    if (allDone) {
-                      context.go(RoutePath.creatorsOnDashboardPage);
-                    } else {
-                      errorDialog(context);
-                    }
-                  }
-                },
-                child: Container(
-                  width: double.infinity,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(
-                      alpha: 0.5,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Getting Started',
+                    style: size14W700(
+                      textColor: Colors.white,
+                      lineHeight: 1.29,
                     ),
-                    borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Center(
-                    child: Text(
-                      'Create My Avatar',
-                      style: size18W700(
-                        textColor: ColorConst.labelColor,
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Text(
+                    '''
+    There are a just a few more additional steps to create your first avatar. ''',
+                    style: size14W400(
+                      textColor: Colors.white,
+                      lineHeight: 1.29,
+                      letterSpacing: 0.2,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  GettingStartCardWidget(
+                    title: state.completedSteps.contains(1)
+                        ? 'COMPLETE'
+                        : 'STEP 1',
+                    subtitle: 'Verify your Identity',
+                    time: '1-2 Minutes',
+                    isCompleted: state.completedSteps.contains(1),
+                    stepIndex: 1,
+                    onTap: () {
+                      vm
+                        ..goToMainStep(1)
+                        ..nextSubStep(1);
+                    },
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  GettingStartCardWidget(
+                    title: state.completedSteps.contains(2)
+                        ? 'COMPLETE'
+                        : 'STEP 2',
+                    subtitle: '''Upload a short video of yourself speaking''',
+                    time: '1-2 Minutes',
+                    isCompleted: state.completedSteps.contains(2),
+                    stepIndex: 2,
+                    onTap: () {
+                      vm
+                        ..goToMainStep(2)
+                        ..nextSubStep(1);
+                    },
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  GettingStartCardWidget(
+                    title: state.completedSteps.contains(3)
+                        ? 'COMPLETE'
+                        : 'STEP 3',
+                    subtitle: '''Answer a few questions about yourself''',
+                    time: '5-10 Minutes',
+                    isCompleted: state.completedSteps.contains(3),
+                    stepIndex: 3,
+                    onTap: () {
+                      vm
+                        ..goToMainStep(3)
+                        ..nextSubStep(1);
+                    },
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  GettingStartCardWidget(
+                    title: state.completedSteps.contains(4)
+                        ? 'COMPLETE'
+                        : 'STEP 4',
+                    subtitle: '''Complete an introductory interview''',
+                    time: '8-10 Minutes',
+                    isCompleted: state.completedSteps.contains(4),
+                    stepIndex: 4,
+                    onTap: () {
+                      vm
+                        ..goToMainStep(4)
+                        ..nextSubStep(1);
+                    },
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onTap: () async {
+                      final userdata =
+                          await secureTokenStorageViewModel.getUserData();
+                      debugPrint(
+                        'UserData--->${userdata.ciamUserId}',
+                      );
+                      if (context.mounted) {
+                        final steps = await ref
+                            .read(
+                              creatorsOnboardingViewmodelProvider.notifier,
+                            )
+                            .fetchOnboardingProgress(
+                              userId: userdata.ciamUserId.toString(),
+                              context,
+                            );
+
+                        final allDone = const {1, 2, 3, 4}
+                            .difference(steps.toSet())
+                            .isEmpty;
+
+                        if (!context.mounted) return;
+                        if (allDone) {
+                          context.go(RoutePath.creatorsOnDashboardPage);
+                        } else {
+                          errorDialog(context);
+                        }
+                      }
+                    },
+                    child: Container(
+                      width: double.infinity,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(
+                          alpha: 0.5,
+                        ),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Create My Avatar',
+                          style: size18W700(
+                            textColor: ColorConst.labelColor,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
+        // if (state.isLoading)
+        //   Container(
+        //     color: Colors.transparent,
+        //     height: double.infinity,
+        //     width: double.infinity,
+        //     child: const Center(
+        //       child: CircularProgressIndicator(
+        //         color: ColorConst.gradientColor1,
+        //       ),
+        //     ),
+        //   ),
       ],
     );
   }

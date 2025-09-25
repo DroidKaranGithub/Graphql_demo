@@ -12,6 +12,7 @@ import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_das
 import 'package:flutter_avatar_connex/models/create_consent/create_consent.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -25,10 +26,14 @@ import 'package:video_thumbnail/video_thumbnail.dart' as vt;
 
 class CreatorsOnboardingViewmodel
     extends StateNotifier<CreatorsOnboardingState> {
-  CreatorsOnboardingViewmodel(this._graphQLService)
-      : super(const CreatorsOnboardingState()) {
+  CreatorsOnboardingViewmodel(
+    this._graphQLService,
+    this._secureTokenStorage,
+  ) : super(const CreatorsOnboardingState()) {
     _init();
   }
+
+  final SecureTokenStorageService _secureTokenStorage;
   final ImagePicker picker = ImagePicker();
   // 🧠 Controllers & FocusNodes for each TextField
   final controller1 = TextEditingController();
@@ -61,8 +66,10 @@ class CreatorsOnboardingViewmodel
   CameraController? controller;
   bool isCameraInitialized = false;
   late VideoPlayerController videoPlayerController;
-  void _init() {
-    initVideoPlayer();
+  Future<void> _init() async {
+    await initVideoPlayer();
+    final loginUserData = await _secureTokenStorage.getUserData();
+    state = state.copyWith(loginUserData: loginUserData);
   }
 
   void selectFileClick() {
@@ -107,6 +114,7 @@ class CreatorsOnboardingViewmodel
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
+              behavior: SnackBarBehavior.floating,
               content: Text(
                 'Unsupported file type. Please select a .jpg or .png image.',
               ),
@@ -129,6 +137,7 @@ class CreatorsOnboardingViewmodel
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
+              behavior: SnackBarBehavior.floating,
               content: Text('Selected file is not a valid image.'),
             ),
           );
@@ -144,7 +153,9 @@ class CreatorsOnboardingViewmodel
       AppLogger.error('pickImageFromGallery error', 'IMAGE', e);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to pick image: $e')),
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text('Failed to pick image: $e'),),
         );
       }
     }
@@ -969,6 +980,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
+              behavior: SnackBarBehavior.floating,
               content: Text(
                 'Unsupported file type. Please select a .jpg or .png image.',
               ),
@@ -991,6 +1003,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
+              behavior: SnackBarBehavior.floating,
               content: Text('Selected file is not a valid image.'),
             ),
           );
@@ -1006,7 +1019,9 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       AppLogger.error('pickImageFromGallery error', 'IMAGE', e);
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to pick image: $e')),
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text('Failed to pick image: $e'),),
         );
       }
     }
@@ -1017,7 +1032,8 @@ final creatorsOnboardingViewmodelProvider =
     StateNotifierProvider<CreatorsOnboardingViewmodel, CreatorsOnboardingState>(
         (ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  final vm = CreatorsOnboardingViewmodel(graphQLService);
+  final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final vm = CreatorsOnboardingViewmodel(graphQLService, secureTokenStorage);
   ref.onDispose(vm.disposeFields);
   return vm;
 });
