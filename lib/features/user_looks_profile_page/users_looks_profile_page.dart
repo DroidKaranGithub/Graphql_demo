@@ -78,6 +78,7 @@ class UsersLooksProfile extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: GestureDetector(
+                       behavior: HitTestBehavior.translucent,
                       onTap: () {},
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -118,6 +119,7 @@ class UsersLooksProfile extends ConsumerWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: GestureDetector(
+                       behavior: HitTestBehavior.translucent,
                       onTap: () {},
                       child: Container(
                         padding: const EdgeInsets.symmetric(
@@ -153,6 +155,7 @@ class UsersLooksProfile extends ConsumerWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: GestureDetector(
+                       behavior: HitTestBehavior.translucent,
                       onTap: () {},
                       child: Container(
                         padding: const EdgeInsets.symmetric(

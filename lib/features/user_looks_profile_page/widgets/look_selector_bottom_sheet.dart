@@ -67,6 +67,7 @@ class LookSelectorBottomSheet extends ConsumerWidget {
               separatorBuilder: (_, __) => const SizedBox(width: 16),
               itemBuilder: (context, index) {
                 return GestureDetector(
+                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     state.selectedLookIndex(index);
                   },

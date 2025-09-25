@@ -15,6 +15,7 @@ class OnboardingPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.read(onboardingViewModelProvider.notifier);
+    final state = ref.watch(onboardingViewModelProvider);
 
     return Scaffold(
       body: Semantics(
@@ -97,7 +98,7 @@ class OnboardingPage extends ConsumerWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 15),
+                  SizedBox(height: state.isAcceptAndContinueClicked ? 25 : 15),
                   // Spacer()
                 ],
               ),
@@ -105,45 +106,51 @@ class OnboardingPage extends ConsumerWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Container(
-        width: MediaQuery.of(context).size.width,
-        padding: const EdgeInsets.symmetric(vertical: 24),
-        decoration: const BoxDecoration(
-          color: Color(0xFF100430),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Cookie notice
-            Center(
-              child: Text(
-                LocalizationService.translate('use_third_party_cookies'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Color(0xFF9557F1), // #9557F1
-                  height: 1.5,
-                ),
-              ),
-            ),
 
-            // Accept & Continue button
-            TextButton(
-              onPressed: () {},
-              child: Text(
-                LocalizationService.translate('accept_continue'),
-                semanticsLabel:
-                    LocalizationService.translate('accept_continue_btn'),
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
+      bottomNavigationBar: state.isAcceptAndContinueClicked
+          ? const SizedBox.shrink()
+          : Container(
+              width: MediaQuery.of(context).size.width,
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              decoration: const BoxDecoration(
+                color: Color(0xFF100430),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Cookie notice
+                  Center(
+                    child: Text(
+                      LocalizationService.translate('use_third_party_cookies'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF9557F1), // #9557F1
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+
+                  // Accept & Continue button
+                  TextButton(
+                    onPressed: () {
+                      debugPrint('Accept & Continue clicked');
+                      vm.acceptAndContinueClicked(isClicked: true);
+                    },
+                    child: Text(
+                      LocalizationService.translate('accept_continue'),
+                      semanticsLabel:
+                          LocalizationService.translate('accept_continue_btn'),
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
       // bottomSheet: Container(
       //   width: MediaQuery.of(context).size.width,
       //   padding: const EdgeInsets.symmetric(vertical: 24),

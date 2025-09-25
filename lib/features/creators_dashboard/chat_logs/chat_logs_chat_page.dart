@@ -276,6 +276,7 @@ class ChatLogsChatPage extends ConsumerWidget {
         if (state.isSuggestionClick)
           Positioned.fill(
             child: GestureDetector(
+               behavior: HitTestBehavior.translucent,
               onTap: () {
                 vm.isSuggestionClicked(isClicked: false);
                 ref.read(selectedMessageProvider.notifier).state = null;

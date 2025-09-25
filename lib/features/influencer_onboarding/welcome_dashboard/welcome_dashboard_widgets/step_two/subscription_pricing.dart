@@ -67,8 +67,12 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                   ),
                 ),
                 Text(
-                  semanticsLabel: 'Set Up Subscription Pricing',
-                  'Set Up Subscription Pricing',
+                  semanticsLabel: LocalizationService.translate(
+                    'set_up_subscription_pricing',
+                  ),
+                  LocalizationService.translate(
+                    'set_up_subscription_pricing',
+                  ),
                   style: size14W700(
                     lineHeight: 1.29,
                     textColor: Colors.white,
@@ -78,10 +82,12 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                   height: 10,
                 ),
                 Text(
-                  semanticsLabel: '''
-Define the pricing your customers will pay for their subscription.''',
-                  '''
-Define the pricing your customers will pay for their subscription.''',
+                  semanticsLabel: LocalizationService.translate(
+                    'define_the_pricing_your_customers',
+                  ),
+                  LocalizationService.translate(
+                    'define_the_pricing_your_customers',
+                  ),
                   style: size14W400(
                     lineHeight: 1.29,
                     textColor: Colors.white,
@@ -136,13 +142,13 @@ Define the pricing your customers will pay for their subscription.''',
                       ),
                       CustomTextField(
                         hintText: 'Response',
+                        
                         controller: vm.subscriberController,
                         focusNode: vm.subscriberFocusNode,
                         maxLines: 1,
                         minLines: 1,
                         suffixText: 'Per Month',
                         onChanged: (text) {},
-                        textInputType: TextInputType.number,
                       ),
                       const SizedBox(
                         height: 30,

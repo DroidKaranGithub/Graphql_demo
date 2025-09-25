@@ -199,6 +199,10 @@ class ImageConst {
   static const instagramIcon = 'assets/images/icons/instagram.svg';
   static const tiktokIcon = 'assets/images/icons/tiktok.svg';
   static const facebookIcon = 'assets/images/icons/facebook.svg';
+
+  static const brightnessIcon = 'assets/images/icons/brightness.svg';
+  static const lenceIcon = 'assets/images/icons/lence.svg';
+  static const micWhiteIcon = 'assets/images/icons/mic_white.svg';
  
 
 }

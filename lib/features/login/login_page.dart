@@ -225,6 +225,7 @@ class LoginPage extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           GestureDetector(
+             behavior: HitTestBehavior.translucent,
             onTap: onAction,
             child: Text(
               actionText,

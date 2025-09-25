@@ -23,108 +23,111 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
-    return Scaffold(
-      backgroundColor: ColorConst.appBgColor,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 8,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SvgPicture.asset(
-                    semanticsLabel: LocalizationService.translate(
-                      'avatar_connex_logo',
-                    ),
-                    ImageConst.avatarConnexLogo,
-                  ),
-                  Row(
-                    children: [
-                      SvgPicture.asset(
-                        semanticsLabel: LocalizationService.translate(
-                          'notification_icon',
-                        ),
-                        ImageConst.notificationsReadIcon,
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      const GradientBorderAvatar(
-                        height: 30,
-                        width: 30,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            const Divider(
-              color: ColorConst.lineBgColor,
-              height: 2,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 10,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SvgPicture.asset(
-                    semanticsLabel: LocalizationService.translate(
-                      'dashboard_text_logo',
-                    ),
-                    ImageConst.dashboardLogo,
-                  ),
-                  const Icon(
-                    Icons.keyboard_arrow_down,
-                    color: ColorConst.lineBgColor,
-                  ),
-                ],
-              ),
-            ),
-            const Divider(
-              color: ColorConst.lineBgColor,
-              height: 2,
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: ColorConst.appBgColor,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    if (state.mainStepIndex == 0) const WelcomeWidget(),
-                    if (state.mainStepIndex == 1 && state.subStepIndex == 1)
-                      const VideoConsentAgreementWidget(),
-                    if (state.mainStepIndex == 1 && state.subStepIndex == 2)
-                      const IdVerificationWidget(),
-                    if (state.mainStepIndex == 2 && state.subStepIndex == 1)
-                      const SetUpMyFirstAvatarWidget(),
-                    if (state.mainStepIndex == 2 && state.subStepIndex == 2)
-                      const TrainYourAvatarOnboarding(),
-                    if (state.mainStepIndex == 2 && state.subStepIndex == 3)
-                      const VideoUploadWidgetOnBoarding(),
-                    if (state.mainStepIndex == 2 && state.subStepIndex == 4)
-                      const SubscriptionPricing(),
-                    if (state.mainStepIndex == 3)
-                      const PersonalityQuestionnairedWidget(),
-                    if (state.mainStepIndex == 4 && state.subStepIndex == 1)
-                      const IntroductoryInterviewWidget(),
-
-                    // if (state.mainStepIndex == 4 && state.subStepIndex == 2)
-                    //   const Expanded(
-                    //     child: IntroductoryInterviewChatPage(),
-                    //   ),
-                    const BottomPartWidget(),
+                    SvgPicture.asset(
+                      semanticsLabel: LocalizationService.translate(
+                        'avatar_connex_logo',
+                      ),
+                      ImageConst.avatarConnexLogo,
+                    ),
+                    Row(
+                      children: [
+                        SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                            'notification_icon',
+                          ),
+                          ImageConst.notificationsReadIcon,
+                        ),
+                        const SizedBox(
+                          width: 10,
+                        ),
+                        const GradientBorderAvatar(
+                          height: 30,
+                          width: 30,
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
-            ),
-          ],
+              const SizedBox(
+                height: 10,
+              ),
+              const Divider(
+                color: ColorConst.lineBgColor,
+                height: 2,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 10,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SvgPicture.asset(
+                      semanticsLabel: LocalizationService.translate(
+                        'dashboard_text_logo',
+                      ),
+                      ImageConst.dashboardLogo,
+                    ),
+                    const Icon(
+                      Icons.keyboard_arrow_down,
+                      color: ColorConst.lineBgColor,
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(
+                color: ColorConst.lineBgColor,
+                height: 2,
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      if (state.mainStepIndex == 0) const WelcomeWidget(),
+                      if (state.mainStepIndex == 1 && state.subStepIndex == 1)
+                        const VideoConsentAgreementWidget(),
+                      if (state.mainStepIndex == 1 && state.subStepIndex == 2)
+                        const IdVerificationWidget(),
+                      if (state.mainStepIndex == 2 && state.subStepIndex == 1)
+                        const SetUpMyFirstAvatarWidget(),
+                      if (state.mainStepIndex == 2 && state.subStepIndex == 2)
+                        const TrainYourAvatarOnboarding(),
+                      if (state.mainStepIndex == 2 && state.subStepIndex == 3)
+                        const VideoUploadWidgetOnBoarding(),
+                      if (state.mainStepIndex == 2 && state.subStepIndex == 4)
+                        const SubscriptionPricing(),
+                      if (state.mainStepIndex == 3)
+                        const PersonalityQuestionnairedWidget(),
+                      if (state.mainStepIndex == 4 && state.subStepIndex == 1)
+                        const IntroductoryInterviewWidget(),
+      
+                      // if (state.mainStepIndex == 4 && state.subStepIndex == 2)
+                      //   const Expanded(
+                      //     child: IntroductoryInterviewChatPage(),
+                      //   ),
+                      const BottomPartWidget(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

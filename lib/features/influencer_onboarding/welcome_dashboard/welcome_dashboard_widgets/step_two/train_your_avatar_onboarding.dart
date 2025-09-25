@@ -134,12 +134,12 @@ class _TrainYourAvatarState extends ConsumerState<TrainYourAvatarOnboarding> {
                   Stack(
                     children: [
                       SizedBox(
-                        width: vm.videoPlayerController.value.size.width,
+                        width: vm.dummyVideoPlayerController.value.size.width,
                         height: MediaQuery.sizeOf(context).height * 0.58,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
                           child: VideoPlayer(
-                            vm.videoPlayerController,
+                            vm.dummyVideoPlayerController,
                           ),
                         ),
                       ),

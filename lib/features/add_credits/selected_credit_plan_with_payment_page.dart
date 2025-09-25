@@ -135,9 +135,11 @@ class SelectedCreditPlanWithPaymentMethodPage extends ConsumerWidget {
                     confirmedText: 'Purchase in progress',
                     initialText: 'Slide to Pay \$${vm.creditPlan?.price}',
                     onConfirm: () {
-                      ref
-                          .read(addCreditsViewModelProvider.notifier)
-                          .creditPurchase(context);
+                      if (!vm.isAddNewCardLoading) {
+                        ref
+                            .read(addCreditsViewModelProvider.notifier)
+                            .creditPurchase(context);
+                      }
                     },
                     semanticLable: LocalizationService.translate(
                       'confirm_payment_slider_button',

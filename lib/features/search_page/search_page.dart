@@ -100,6 +100,7 @@ class SearchPage extends ConsumerWidget {
               children: [
                 if (state.isSubmitted && !state.searchFieldFocus)
                   GestureDetector(
+                     behavior: HitTestBehavior.translucent,
                     onTap: () {
                       viewModel.submitSearch(isSubmitted: false);
                       if (state.searchPageIndex == 1) {

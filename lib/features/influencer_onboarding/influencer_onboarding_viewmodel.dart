@@ -61,8 +61,10 @@ class CreatorsOnboardingViewmodel
   CameraController? controller;
   bool isCameraInitialized = false;
   late VideoPlayerController videoPlayerController;
+  late VideoPlayerController dummyVideoPlayerController;
   void _init() {
     initVideoPlayer();
+    initVideoPlayerForDummyVideo();
   }
 
   void selectFileClick() {
@@ -75,6 +77,15 @@ class CreatorsOnboardingViewmodel
         VideoPlayerController.asset(ImageConst.videoCallDemo);
     await videoPlayerController.initialize();
     await videoPlayerController.setLooping(true);
+
+    state = state.copyWith(isVideoInitialized: true);
+  }
+
+  Future<void> initVideoPlayerForDummyVideo() async {
+    dummyVideoPlayerController =
+        VideoPlayerController.asset(ImageConst.videoCallDemo);
+    await dummyVideoPlayerController.initialize();
+    await dummyVideoPlayerController.setLooping(true);
 
     state = state.copyWith(isVideoInitialized: true);
   }
@@ -780,8 +791,22 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     state = state.copyWith(isLoading: true);
     try {
       final resp = await _graphQLService.getOnboardingProgress(userId: userId);
-
+      AppLogger.info('fetchOnboardingProgress response -> $resp', 'ONBOARD');
       if (resp.success != true) {
+        if (context.mounted) {
+          if (resp.message != null &&
+              resp.message!.contains('Influencer not found')) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                behavior: SnackBarBehavior.floating,
+                duration: Duration(seconds: 3),
+                content: Text(
+                  'Influencer not found for this user ID',
+                ),
+              ),
+            );
+          }
+        }
         throw Exception(resp.message ?? 'Failed to get onboarding progress.');
       }
       final prog =
@@ -928,7 +953,8 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
           TikTokPermissionType.userInfoBasic,
           TikTokPermissionType.videoList,
         },
-        redirectUri: 'https://webhook.site/7f435ea7-9730-4496-8564-1e409fcce356',
+        redirectUri:
+            'https://webhook.site/7f435ea7-9730-4496-8564-1e409fcce356',
       );
       if (result.status == TikTokLoginStatus.success) {
         AppLogger.debug('Tiktok Details: $result');
@@ -937,6 +963,63 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       }
     } catch (e) {
       throw Exception('Error during TikTok login: $e');
+    }
+  }
+
+  Future<void> pickPhotoIdStep1(BuildContext context) async {
+    try {
+      final picked = await picker.pickImage(source: ImageSource.gallery);
+      if (picked == null) return;
+
+      final ext = p.extension(picked.path).toLowerCase();
+      debugPrint('Picked file: ${picked.path}');
+      debugPrint('File extension: $ext');
+      const allowed = {'.jpg', '.jpeg', '.png'};
+
+      if (!allowed.contains(ext)) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Unsupported file type. Please select a .jpg or .png image.',
+              ),
+            ),
+          );
+        }
+        return;
+      }
+
+      //  Read file into memory
+      final bytes = await File(picked.path).readAsBytes();
+      try {
+        // If the file really is a PNG/JPG/etc., this succeeds.
+        // If the file is corrupted or not really an image, it throws.
+        await decodeImage(bytes);
+      } catch (_) {
+        // If decoding fails, it means the user picked something that looks
+        // like an image file but isn’t valid.
+        // In that case, a SnackBar is shown to warn the user.
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Selected file is not a valid image.'),
+            ),
+          );
+        }
+        return;
+      }
+
+      state = state.copyWith(
+        photoIdStep1: File(picked.path),
+        progress: 0.5,
+      );
+    } catch (e) {
+      AppLogger.error('pickImageFromGallery error', 'IMAGE', e);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to pick image: $e')),
+        );
+      }
     }
   }
 }

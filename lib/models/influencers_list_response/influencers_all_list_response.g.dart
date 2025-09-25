@@ -7,7 +7,7 @@ part of 'influencers_all_list_response.dart';
 // **************************************************************************
 
 _$InfluencersAllListResponseImpl _$$InfluencersAllListResponseImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$InfluencersAllListResponseImpl(
       data: json['data'] == null
           ? null
@@ -15,13 +15,13 @@ _$InfluencersAllListResponseImpl _$$InfluencersAllListResponseImplFromJson(
     );
 
 Map<String, dynamic> _$$InfluencersAllListResponseImplToJson(
-        _$InfluencersAllListResponseImpl instance) =>
+        _$InfluencersAllListResponseImpl instance,) =>
     <String, dynamic>{
       'data': instance.data,
     };
 
 _$InfluencersDataImpl _$$InfluencersDataImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$InfluencersDataImpl(
       getInfluencers: (json['getInfluencers'] as List<dynamic>?)
           ?.map((e) => Influencer.fromJson(e as Map<String, dynamic>))
@@ -29,7 +29,7 @@ _$InfluencersDataImpl _$$InfluencersDataImplFromJson(
     );
 
 Map<String, dynamic> _$$InfluencersDataImplToJson(
-        _$InfluencersDataImpl instance) =>
+        _$InfluencersDataImpl instance,) =>
     <String, dynamic>{
       'getInfluencers': instance.getInfluencers,
     };
@@ -174,7 +174,7 @@ Map<String, dynamic> _$$InterestImplToJson(_$InterestImpl instance) =>
     };
 
 _$SocialMediaLinkImpl _$$SocialMediaLinkImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$SocialMediaLinkImpl(
       id: json['id'] as String?,
       influencerId: json['influencerId'] as String?,
@@ -189,7 +189,7 @@ _$SocialMediaLinkImpl _$$SocialMediaLinkImplFromJson(
     );
 
 Map<String, dynamic> _$$SocialMediaLinkImplToJson(
-        _$SocialMediaLinkImpl instance) =>
+        _$SocialMediaLinkImpl instance,) =>
     <String, dynamic>{
       'id': instance.id,
       'influencerId': instance.influencerId,

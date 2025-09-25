@@ -47,7 +47,7 @@ class AuthRepositoryImpl implements AuthRepository {
           expiresAt: DateTime.now().add(const Duration(hours: 24)),
         );
         
-        final LoginUserData userData = LoginUserData.fromJson(data);
+        final userData = LoginUserData.fromJson(data);
         // Store user data securely
         await _tokenStorage.storeUserData(userData);
         

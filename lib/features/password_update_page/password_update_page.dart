@@ -134,6 +134,7 @@ class PasswordUpdatePage extends ConsumerWidget {
             ),
             const Spacer(),
             GestureDetector(
+               behavior: HitTestBehavior.translucent,
               onTap: passwordUpdateState.isLoading
                   ? null
                   : () async {

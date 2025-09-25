@@ -7,6 +7,7 @@ import 'package:flutter_avatar_connex/features/account_role_page/select_account_
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_page.dart';
 import 'package:flutter_avatar_connex/features/add_credits/selected_credit_plan_with_payment_page.dart';
 import 'package:flutter_avatar_connex/features/add_credits/success_animation_page.dart';
+import 'package:flutter_avatar_connex/features/after_login_page/after_login_page.dart';
 import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page.dart';
@@ -29,6 +30,7 @@ import 'package:flutter_avatar_connex/features/influencer_onboarding/creators_on
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/connect_social_network.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/inroductory_interview_chat_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/interview_completed_widget.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/consent_video_completed.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_page.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
@@ -78,9 +80,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
       final currentPath = state.uri.toString();
-
+debugPrint('GoRouter isLoggedIn ----> $isLoggedIn');
+debugPrint('GoRouter currentPath ----> $currentPath');
       if (isLoggedIn && currentPath == RoutePath.onboarding) {
-        return RoutePath.dashBoard; // valid
+        return RoutePath.afterLoginPage; // valid
         // return RoutePath.influencerOnBoardingWelcomePage;
       }
       return null;
@@ -334,6 +337,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePath.signUpNewPage,
         builder: (context, state) => const SignUpNewPage(),
+      ),
+      GoRoute(
+        path: RoutePath.afterLoginPage,
+        builder: (context, state) => const AfterLoginPage(),
+      ),
+      GoRoute(
+        path: RoutePath.consentVideoCompletedPage,
+        builder: (context, state) => const ConsentVideoCompleted(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

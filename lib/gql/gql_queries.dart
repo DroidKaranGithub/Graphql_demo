@@ -909,11 +909,9 @@ mutation RegisterUserDevice(\$deviceId: String!, \$deviceType: DeviceType!) {
   static const String getDashboardField = 'getDashboard';
   static const String getDashboardFetch = '''
 query GetDashboard {
-  $getDashboardField {
-    message
-    success
+ $getDashboardField {
     influencerCategoryWise {
-      popular {
+      arts {
         id
         userId
         user {
@@ -1049,7 +1047,7 @@ query GetDashboard {
           updatedAt
         }
       }
-      technology {
+      author {
         id
         userId
         user {
@@ -1185,279 +1183,7 @@ query GetDashboard {
           updatedAt
         }
       }
-      travel {
-        id
-        userId
-        user {
-          id
-          firstName
-          lastName
-          fullName
-          email
-          phoneNumber
-          userType
-          status
-          isEmailVerified
-          isPhoneNumberVerified
-          isTwoFactorEnabled
-          profileImagePath
-          profileImageTimestamp
-          ciamUserId
-          interests {
-            id
-            name
-            displayName
-            description
-            cms_category_id
-            base64Icon
-            icon
-            active
-          }
-          chatExperience
-          createdAt
-          updatedAt
-          fan {
-            id
-            userId
-            name
-            username
-            status
-            profileImage
-            createdAt
-            updatedAt
-          }
-          influencer {
-            id
-            userId
-            firstName
-            lastName
-            username
-            phoneNumber
-            displayName
-            bio
-            isVerified
-            status
-            createdAt
-            updatedAt
-            is_liked
-            socialMediaLinks {
-              id
-              influencerId
-              platform
-              linkOrHandler
-              createdAt
-              updatedAt
-            }
-            imageAssets {
-              id
-              userId
-              imageUrl
-              imageType
-              alt
-              originalFilename
-              contentType
-              uploadedAt
-              updatedAt
-            }
-            videoAssets {
-              id
-              userId
-              videoUrl
-              videoType
-              createdAt
-              updatedAt
-            }
-            agencyId
-          }
-          imageAssets {
-            id
-            userId
-            imageUrl
-            imageType
-            alt
-            originalFilename
-            contentType
-            uploadedAt
-            updatedAt
-          }
-        }
-        firstName
-        lastName
-        username
-        phoneNumber
-        displayName
-        bio
-        isVerified
-        status
-        agencyId
-        createdAt
-        updatedAt
-        is_liked
-        socialMediaLinks {
-          id
-          influencerId
-          platform
-          linkOrHandler
-          createdAt
-          updatedAt
-        }
-        imageAssets {
-          id
-          userId
-          imageUrl
-          imageType
-          alt
-          originalFilename
-          contentType
-          uploadedAt
-          updatedAt
-        }
-        videoAssets {
-          id
-          userId
-          videoUrl
-          videoType
-          createdAt
-          updatedAt
-        }
-      }
-      lifestyle {
-        id
-        userId
-        user {
-          id
-          firstName
-          lastName
-          fullName
-          email
-          phoneNumber
-          userType
-          status
-          isEmailVerified
-          isPhoneNumberVerified
-          isTwoFactorEnabled
-          profileImagePath
-          profileImageTimestamp
-          ciamUserId
-          interests {
-            id
-            name
-            displayName
-            description
-            cms_category_id
-            base64Icon
-            icon
-            active
-          }
-          chatExperience
-          createdAt
-          updatedAt
-          fan {
-            id
-            userId
-            name
-            username
-            status
-            profileImage
-            createdAt
-            updatedAt
-          }
-          influencer {
-            id
-            userId
-            firstName
-            lastName
-            username
-            phoneNumber
-            displayName
-            bio
-            isVerified
-            status
-            createdAt
-            updatedAt
-            is_liked
-            socialMediaLinks {
-              id
-              influencerId
-              platform
-              linkOrHandler
-              createdAt
-              updatedAt
-            }
-            imageAssets {
-              id
-              userId
-              imageUrl
-              imageType
-              alt
-              originalFilename
-              contentType
-              uploadedAt
-              updatedAt
-            }
-            videoAssets {
-              id
-              userId
-              videoUrl
-              videoType
-              createdAt
-              updatedAt
-            }
-            agencyId
-          }
-          imageAssets {
-            id
-            userId
-            imageUrl
-            imageType
-            alt
-            originalFilename
-            contentType
-            uploadedAt
-            updatedAt
-          }
-        }
-        firstName
-        lastName
-        username
-        phoneNumber
-        displayName
-        bio
-        isVerified
-        status
-        agencyId
-        createdAt
-        updatedAt
-        is_liked
-        socialMediaLinks {
-          id
-          influencerId
-          platform
-          linkOrHandler
-          createdAt
-          updatedAt
-        }
-        imageAssets {
-          id
-          userId
-          imageUrl
-          imageType
-          alt
-          originalFilename
-          contentType
-          uploadedAt
-          updatedAt
-        }
-        videoAssets {
-          id
-          userId
-          videoUrl
-          videoType
-          createdAt
-          updatedAt
-        }
-      }
-      food {
+      cooking {
         id
         userId
         user {
@@ -1594,6 +1320,414 @@ query GetDashboard {
         }
       }
       fitness {
+        id
+        userId
+        user {
+          id
+          firstName
+          lastName
+          fullName
+          email
+          phoneNumber
+          userType
+          status
+          isEmailVerified
+          isPhoneNumberVerified
+          isTwoFactorEnabled
+          profileImagePath
+          profileImageTimestamp
+          ciamUserId
+          interests {
+            id
+            name
+            displayName
+            description
+            cms_category_id
+            base64Icon
+            icon
+            active
+          }
+          chatExperience
+          createdAt
+          updatedAt
+          fan {
+            id
+            userId
+            name
+            username
+            status
+            profileImage
+            createdAt
+            updatedAt
+          }
+          influencer {
+            id
+            userId
+            firstName
+            lastName
+            username
+            phoneNumber
+            displayName
+            bio
+            isVerified
+            status
+            createdAt
+            updatedAt
+            is_liked
+            socialMediaLinks {
+              id
+              influencerId
+              platform
+              linkOrHandler
+              createdAt
+              updatedAt
+            }
+            imageAssets {
+              id
+              userId
+              imageUrl
+              imageType
+              alt
+              originalFilename
+              contentType
+              uploadedAt
+              updatedAt
+            }
+            videoAssets {
+              id
+              userId
+              videoUrl
+              videoType
+              createdAt
+              updatedAt
+            }
+            agencyId
+          }
+          imageAssets {
+            id
+            userId
+            imageUrl
+            imageType
+            alt
+            originalFilename
+            contentType
+            uploadedAt
+            updatedAt
+          }
+        }
+        firstName
+        lastName
+        username
+        phoneNumber
+        displayName
+        bio
+        isVerified
+        status
+        agencyId
+        createdAt
+        updatedAt
+        is_liked
+        socialMediaLinks {
+          id
+          influencerId
+          platform
+          linkOrHandler
+          createdAt
+          updatedAt
+        }
+        imageAssets {
+          id
+          userId
+          imageUrl
+          imageType
+          alt
+          originalFilename
+          contentType
+          uploadedAt
+          updatedAt
+        }
+        videoAssets {
+          id
+          userId
+          videoUrl
+          videoType
+          createdAt
+          updatedAt
+        }
+      }
+      music {
+        id
+        userId
+        user {
+          id
+          firstName
+          lastName
+          fullName
+          email
+          phoneNumber
+          userType
+          status
+          isEmailVerified
+          isPhoneNumberVerified
+          isTwoFactorEnabled
+          profileImagePath
+          profileImageTimestamp
+          ciamUserId
+          interests {
+            id
+            name
+            displayName
+            description
+            cms_category_id
+            base64Icon
+            icon
+            active
+          }
+          chatExperience
+          createdAt
+          updatedAt
+          fan {
+            id
+            userId
+            name
+            username
+            status
+            profileImage
+            createdAt
+            updatedAt
+          }
+          influencer {
+            id
+            userId
+            firstName
+            lastName
+            username
+            phoneNumber
+            displayName
+            bio
+            isVerified
+            status
+            createdAt
+            updatedAt
+            is_liked
+            socialMediaLinks {
+              id
+              influencerId
+              platform
+              linkOrHandler
+              createdAt
+              updatedAt
+            }
+            imageAssets {
+              id
+              userId
+              imageUrl
+              imageType
+              alt
+              originalFilename
+              contentType
+              uploadedAt
+              updatedAt
+            }
+            videoAssets {
+              id
+              userId
+              videoUrl
+              videoType
+              createdAt
+              updatedAt
+            }
+            agencyId
+          }
+          imageAssets {
+            id
+            userId
+            imageUrl
+            imageType
+            alt
+            originalFilename
+            contentType
+            uploadedAt
+            updatedAt
+          }
+        }
+        firstName
+        lastName
+        username
+        phoneNumber
+        displayName
+        bio
+        isVerified
+        status
+        agencyId
+        createdAt
+        updatedAt
+        is_liked
+        socialMediaLinks {
+          id
+          influencerId
+          platform
+          linkOrHandler
+          createdAt
+          updatedAt
+        }
+        imageAssets {
+          id
+          userId
+          imageUrl
+          imageType
+          alt
+          originalFilename
+          contentType
+          uploadedAt
+          updatedAt
+        }
+        videoAssets {
+          id
+          userId
+          videoUrl
+          videoType
+          createdAt
+          updatedAt
+        }
+      }
+      popular {
+        id
+        userId
+        user {
+          id
+          firstName
+          lastName
+          fullName
+          email
+          phoneNumber
+          userType
+          status
+          isEmailVerified
+          isPhoneNumberVerified
+          isTwoFactorEnabled
+          profileImagePath
+          profileImageTimestamp
+          ciamUserId
+          interests {
+            id
+            name
+            displayName
+            description
+            cms_category_id
+            base64Icon
+            icon
+            active
+          }
+          chatExperience
+          createdAt
+          updatedAt
+          fan {
+            id
+            userId
+            name
+            username
+            status
+            profileImage
+            createdAt
+            updatedAt
+          }
+          influencer {
+            id
+            userId
+            firstName
+            lastName
+            username
+            phoneNumber
+            displayName
+            bio
+            isVerified
+            status
+            createdAt
+            updatedAt
+            is_liked
+            socialMediaLinks {
+              id
+              influencerId
+              platform
+              linkOrHandler
+              createdAt
+              updatedAt
+            }
+            imageAssets {
+              id
+              userId
+              imageUrl
+              imageType
+              alt
+              originalFilename
+              contentType
+              uploadedAt
+              updatedAt
+            }
+            videoAssets {
+              id
+              userId
+              videoUrl
+              videoType
+              createdAt
+              updatedAt
+            }
+            agencyId
+          }
+          imageAssets {
+            id
+            userId
+            imageUrl
+            imageType
+            alt
+            originalFilename
+            contentType
+            uploadedAt
+            updatedAt
+          }
+        }
+        firstName
+        lastName
+        username
+        phoneNumber
+        displayName
+        bio
+        isVerified
+        status
+        agencyId
+        createdAt
+        updatedAt
+        is_liked
+        socialMediaLinks {
+          id
+          influencerId
+          platform
+          linkOrHandler
+          createdAt
+          updatedAt
+        }
+        imageAssets {
+          id
+          userId
+          imageUrl
+          imageType
+          alt
+          originalFilename
+          contentType
+          uploadedAt
+          updatedAt
+        }
+        videoAssets {
+          id
+          userId
+          videoUrl
+          videoType
+          createdAt
+          updatedAt
+        }
+      }
+      sports {
         id
         userId
         user {

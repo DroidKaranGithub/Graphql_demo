@@ -85,7 +85,7 @@ class SignUpNewPage extends ConsumerWidget {
                               right: 24,
                               child: SvgPicture.asset(
                                 semanticsLabel: LocalizationService.translate(
-                                    'add_photo_icon'),
+                                    'add_photo_icon',),
                                 ImageConst.addAPhotoIcon,
                               ),
                             ),
@@ -215,6 +215,7 @@ class SignUpNewPage extends ConsumerWidget {
                   ),
                 const Spacer(),
                 GestureDetector(
+                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     state.registerUser(context);
                   },

@@ -7,8 +7,6 @@ import 'package:flutter_avatar_connex/repositories/user/user_registration_reposi
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_cropper/image_cropper.dart';
-import 'package:image_picker/image_picker.dart';
 
 class SignupViewModel extends StateNotifier<SignupState> {
   SignupViewModel(this._graphQLService, this._userRegistrationRepository)

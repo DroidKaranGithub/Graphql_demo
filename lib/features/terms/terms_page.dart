@@ -105,6 +105,7 @@ class TermsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           GestureDetector(
+             behavior: HitTestBehavior.translucent,
             onTap: () => ref
                 .read(termsViewModelProvider.notifier)
                 .toggleAgeConfirmation(),

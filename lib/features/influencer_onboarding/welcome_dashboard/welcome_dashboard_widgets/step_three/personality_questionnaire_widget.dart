@@ -89,24 +89,19 @@ class _PersonalityQuestionnairedWidgetState
                 //   child: Row(
                 //     children: [
                 //       // First progress indicator
-                //       _buildProgressIndicator
-                // (vm.controller1.text.isNotEmpty),
+                //       _buildProgressIndicator(vm.controller1.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Second progress indicator
-                //       _buildProgressIndicator
-                // (vm.controller2.text.isNotEmpty),
+                //       _buildProgressIndicator(vm.controller2.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Third progress indicator
-                //       _buildProgressIndicator
-                // (vm.controller3.text.isNotEmpty),
+                //       _buildProgressIndicator(vm.controller3.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Fourth progress indicator
-                //       _buildProgressIndicator
-                // (vm.controller4.text.isNotEmpty),
+                //       _buildProgressIndicator(vm.controller4.text.isNotEmpty),
                 //       const SizedBox(width: 4),
                 //       // Fifth progress indicator
-                //       _buildProgressIndicator
-                // (vm.controller5.text.isNotEmpty),
+                //       _buildProgressIndicator(vm.controller5.text.isNotEmpty),
                 //     ],
                 //   ),
                 // ),
@@ -340,30 +335,33 @@ Do you have any pet peeves? Could you give me at least one example?''',
                                   ..previousSubStep(0);
                               }
                             : null,
-                        child: Container(
-                          width: double.infinity,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: _allQuestionsAnswered
-                                ? null
-                                : ColorConst.btnBgColor.withValues(
-                                    alpha: 0.35,
-                                  ),
-                            borderRadius: BorderRadius.circular(8),
-                            gradient: _allQuestionsAnswered
-                                ? const LinearGradient(
-                                    colors: [
-                                      ColorConst.gradientColor1,
-                                      ColorConst.gradientColor2,
-                                    ],
-                                  )
-                                : null,
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Save & Continue',
-                              style: size18W700(
-                                textColor: Colors.white,
+                        child: AbsorbPointer(
+                          absorbing: state.isLoading,
+                          child: Container(
+                            width: double.infinity,
+                            height: 50,
+                            decoration: BoxDecoration(
+                              color: _allQuestionsAnswered
+                                  ? null
+                                  : ColorConst.btnBgColor.withValues(
+                                      alpha: 0.35,
+                                    ),
+                              borderRadius: BorderRadius.circular(8),
+                              gradient: _allQuestionsAnswered
+                                  ? const LinearGradient(
+                                      colors: [
+                                        ColorConst.gradientColor1,
+                                        ColorConst.gradientColor2,
+                                      ],
+                                    )
+                                  : null,
+                            ),
+                            child: Center(
+                              child: Text(
+                                'Save & Continue',
+                                style: size18W700(
+                                  textColor: Colors.white,
+                                ),
                               ),
                             ),
                           ),
@@ -380,8 +378,15 @@ Do you have any pet peeves? Could you give me at least one example?''',
           ),
         ),
         if (state.isLoading)
-          const Center(
-            child: CircularProgressIndicator(),
+          Positioned.fill(
+            child: AbsorbPointer(
+              absorbing: true,
+              child: Container(
+                color: Colors.black45,
+                alignment: Alignment.center,
+                child: const CircularProgressIndicator(),
+              ),
+            ),
           ),
       ],
     );

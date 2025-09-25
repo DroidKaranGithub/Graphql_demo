@@ -63,6 +63,9 @@ class RoutePath {
   static const String myCreditPage = '/my-credit-page';
   static const String connectSocialNetworkPage = '/connect-social-network-page';
   static const String signUpNewPage = '/sign-up-new-page';
+  static const String afterLoginPage = '/after-login-page';
+  static const String consentVideoCompletedPage =
+      '/consent-video-completed-page';
 
   static const String stripePublishableKey = '''
 pk_test_51Rv3FyQlfQBSNHxLYjhIGcom90unjBwGbE2BycV8boAYD3rMDRIA7T0Gn05Sgs1F3jkpJYHmBvapqmkRECjdXDqQ00Jlp5o9mX''';

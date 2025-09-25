@@ -61,6 +61,7 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                             ),
                           ),
                           GestureDetector(
+                             behavior: HitTestBehavior.translucent,
                             onTap: () {
                               context.pop();
                             },
@@ -224,6 +225,7 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                                         ],
                                       ),
                                       GestureDetector(
+                                         behavior: HitTestBehavior.translucent,
                                         onTap: () async {
                                           await viewModel.connectTikTok();
                                         },
@@ -285,6 +287,7 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                                         ],
                                       ),
                                       GestureDetector(
+                                         behavior: HitTestBehavior.translucent,
                                         onTap: () async {
                                           await viewModel.connectFacebook();
                                         },

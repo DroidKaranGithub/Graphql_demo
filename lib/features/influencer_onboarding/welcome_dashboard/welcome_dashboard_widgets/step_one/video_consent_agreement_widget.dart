@@ -2,10 +2,12 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/video_consent.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:video_player/video_player.dart';
+import 'package:flutter_svg/svg.dart';
 
 class VideoConsentAgreementWidget extends ConsumerWidget {
   const VideoConsentAgreementWidget({super.key});
@@ -22,19 +24,19 @@ class VideoConsentAgreementWidget extends ConsumerWidget {
         vm.initCamera();
       });
     }
-    if (!state.isConsentLoading && state.consentText == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        try {
-          await vm.createConsent();
-        } catch (e) {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Failed to load consent: $e')),
-            );
-          }
-        }
-      });
-    }
+    // if (!state.isConsentLoading && state.consentText == null) {
+    //   WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //     try {
+    //       await vm.createConsent();
+    //     } catch (e) {
+    //       if (context.mounted) {
+    //         ScaffoldMessenger.of(context).showSnackBar(
+    //           SnackBar(content: Text('Failed to load consent: $e')),
+    //         );
+    //       }
+    //     }
+    //   });
+    // }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -163,7 +165,7 @@ AvatarConnex requires video consent and ID validation for a comprehensive verifi
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Provide Consent',
+                  'Preparation Instructions',
                   style: size18W700(
                     textColor: Colors.white,
                   ),
@@ -172,8 +174,80 @@ AvatarConnex requires video consent and ID validation for a comprehensive verifi
                   height: 15,
                 ),
                 Text(
+                  'Before you begin, please make sure:',
+                  style: size14W400(
+                    textColor: Colors.white,
+                    lineHeight: 1.29,
+                    letterSpacing: 0.28,
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  children: [
+                    SvgPicture.asset(ImageConst.lenceIcon),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      'Your face is clearly visible (front-facing)',
+                      style: size14W400(
+                        textColor: Colors.white,
+                        lineHeight: 1.29,
+                        letterSpacing: 0.28,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Row(
+                  children: [
+                    SvgPicture.asset(ImageConst.brightnessIcon),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      'You re in a well-lit space',
+                      style: size14W400(
+                        textColor: Colors.white,
+                        lineHeight: 1.29,
+                        letterSpacing: 0.28,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Row(
+                  children: [
+                    SvgPicture.asset(
+                      height: 22,
+                      width: 22,
+                      ImageConst.micWhiteIcon,
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      'Your microphone is working properly',
+                      style: size14W400(
+                        textColor: Colors.white,
+                        lineHeight: 1.29,
+                        letterSpacing: 0.28,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                Text(
                   '''
-Please press record and read the following consent agreement statement:''',
+When youre ready, press "Continue" and read the consent statement displayed on the screen.''',
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.29,
@@ -183,101 +257,39 @@ Please press record and read the following consent agreement statement:''',
                 const SizedBox(
                   height: 15,
                 ),
-                Text(
-                  '${state.consentText}',
-//                   '''
-// “I, [state name], hereby consent and allow AvatarConnex and HeyGen to use
-// video footage of me, along with other information about me,
-// to build an avatar
-// for use on the AvatarConnex platform.”''',
-                  style: size14W400(
-                    textColor: Colors.white,
-                    lineHeight: 1.29,
-                    letterSpacing: 0.28,
-                  ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                // Container(
-                //   width: double.infinity,
-                //   decoration: BoxDecoration(
-                //     borderRadius: BorderRadius.circular(12),
-                //   ),
-                //   child: ClipRRect(
-                //     child: Image.asset(ImageConst.demoVideo),
-                //   ),
-                // ),
-                Container(
-                  width: double.infinity,
-                  height: MediaQuery.sizeOf(context).width * 0.99,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: Colors.black,
-                  ),
-                  child: state.isRecordingStop &&
-                          state.videoPlayerController != null
-                      ? ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: AspectRatio(
-                            aspectRatio:
-                                state.videoPlayerController!.value.aspectRatio,
-                            child: VideoPlayer(state.videoPlayerController!),
-                          ),
-                        )
-                      : vm.controller != null &&
-                              vm.controller!.value.isInitialized
-                          ? ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: CameraPreview(vm.controller!),
-                            )
-                          : const Center(child: CircularProgressIndicator()),
-                ),
+//
 
                 const SizedBox(
                   height: 20,
                 ),
-                if (!state.isRecording && state.isRecordingStop)
-                  GestureDetector(
-                    behavior: HitTestBehavior.translucent,
-                    onTap: vm.cancelAndRetry,
-                    child: Container(
-                      width: double.infinity,
-                      height: 50,
-                      decoration: BoxDecoration(
-                        color: ColorConst.btnBgColor,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Center(
-                        child: Text(
-                          'Cancel & Retry',
-                          style: size18W700(
-                            textColor: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                const SizedBox(
-                  height: 20,
-                ),
+                // if (!state.isRecording && state.isRecordingStop)
+
                 GestureDetector(
                   behavior: HitTestBehavior.translucent,
-                  onTap: state.isLoading
-                      ? null
-                      : () async {
-                          if (!state.isRecording && !state.isRecordingStop) {
-                            await vm.startRecording();
-                          } else if (!state.isRecording &&
-                              state.isRecordingStop) {
-                            await vm.stopPalying();
-                            // vm.nextSubStep(2);
-                            final userId = dashBoardState.loginUserData?.id;
-                            await vm.uploadVideo(userId: userId!);
-                          } else {
-                            await vm.stopRecording();
-                          }
-                        },
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const VideoConsentWidget(),
+                      ),
+                    );
+                  },
+                  // onTap: state.isLoading
+                  //     ? null
+                  //     : () async {
+                  //         if (!state.isRecording && !state.isRecordingStop) {
+                  //           await vm.startRecording();
+                  //         } else if (!state.isRecording &&
+                  //             state.isRecordingStop) {
+                  //           await vm.stopPalying();
+                  //           // vm.nextSubStep(2);
+                  //           final userId =
+                  //               dashBoardState.loginUserData?.data?.me?.id;
+                  //           await vm.uploadVideo(userId: userId!);
+                  //         } else {
+                  //           await vm.stopRecording();
+                  //         }
+                  //       },
                   child: Container(
                     width: double.infinity,
                     height: 50,
@@ -305,15 +317,34 @@ Please press record and read the following consent agreement statement:''',
                               ),
                             )
                           : Text(
-                              state.isRecording
-                                  ? 'Finish Recording'
-                                  : state.isRecordingStop
-                                      ? 'Save & Continue'
-                                      : 'Start Recording',
+                              'Continue',
                               style: size18W700(
                                 textColor: Colors.white,
                               ),
                             ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: vm.cancelAndRetry,
+                  child: Container(
+                    width: double.infinity,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: ColorConst.btnBgColor,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Center(
+                      child: Text(
+                        'Cancel',
+                        style: size18W700(
+                          textColor: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
                 ),

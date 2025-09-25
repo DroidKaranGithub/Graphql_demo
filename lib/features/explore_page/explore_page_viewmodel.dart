@@ -89,13 +89,11 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       isInfluencersListLoading: true,
     );
     await Future<void>.delayed(const Duration(milliseconds: 800), () async {
-      await Future.any(
-        [
-          getCategories(),
-          // geetInfluencers(),
-          getDashboardInfluencers(),
-        ],
-      );
+      await Future.microtask(() async {
+        await getCategories();
+        await getDashboardInfluencers();
+        // geetInfluencers(),
+      });
     });
   }
 
@@ -262,6 +260,8 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     );
     if (index == 1) {
       getFanFavouriteInfluencersApiCall();
+    } else if (index == 0) {
+      getDashboardInfluencers();
     } else {
       geetInfluencers();
     }

@@ -217,6 +217,7 @@ Tell me what was your last vacation like? Where did you go? Please answer with a
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   GestureDetector(
+                     behavior: HitTestBehavior.translucent,
                     onTap: viewModel.clearSearchFocus,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
