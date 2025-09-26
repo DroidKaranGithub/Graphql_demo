@@ -102,10 +102,12 @@ class CreatorsInfoPage extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      listData.displayName ?? '',
-                      style: size32W700(
-                        textColor: Colors.white,
+                    Expanded(
+                      child: Text(
+                        listData.displayName ?? '',
+                        style: size32W700(
+                          textColor: Colors.white,
+                        ),
                       ),
                     ),
                     LikeHeartButton(
@@ -135,17 +137,26 @@ class CreatorsInfoPage extends ConsumerWidget {
                 const SizedBox(
                   height: 10,
                 ),
-                Text(
+//                 Text(
+//                   listData.bio ?? '',
+// //                       '''
+// // Just a Soal creator trying to show off my life at home in beautiful
+// // Los Angeles!🪴✨''',
+//                   style: size14W400(
+//                     textColor: Colors.white,
+//                     lineHeight: 1.28,
+//                     letterSpacing: 0.2,
+//                   ),
+//                 ),
+                ExpandableText(
                   listData.bio ?? '',
-//                       '''
-// Just a Soal creator trying to show off my life at home in beautiful
-// Los Angeles!🪴✨''',
                   style: size14W400(
                     textColor: Colors.white,
                     lineHeight: 1.28,
                     letterSpacing: 0.2,
                   ),
                 ),
+
                 const SizedBox(
                   height: 30,
                 ),
@@ -175,6 +186,65 @@ class CreatorsInfoPage extends ConsumerWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class ExpandableText extends ConsumerWidget {
+  const ExpandableText(
+    this.text, {
+    super.key,
+    this.style,
+    this.trimLines = 2,
+  });
+
+  final String text;
+  final TextStyle? style;
+  final int trimLines;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final vm = ref.watch(subscribeChatViewModelProvider);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final span = TextSpan(text: text, style: style);
+        final tp = TextPainter(
+          text: span,
+          maxLines: trimLines,
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: constraints.maxWidth);
+
+        final isOverflowing = tp.didExceedMaxLines;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              text,
+              style: style,
+              maxLines: vm.isExpanded ? null : trimLines,
+              overflow:
+                  vm.isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+            ),
+            if (isOverflowing)
+              GestureDetector(
+                onTap: () {
+                  ref
+                      .read(subscribeChatViewModelProvider.notifier)
+                      .isTextExpanded(isExpanded: !vm.isExpanded);
+                },
+                child: Text(
+                  vm.isExpanded ? 'See less' : 'See more',
+                  style: style?.copyWith(
+                    color: ColorConst.gradientColor1,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
