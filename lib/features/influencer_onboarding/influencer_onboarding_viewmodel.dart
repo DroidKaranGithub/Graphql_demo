@@ -155,7 +155,8 @@ class CreatorsOnboardingViewmodel
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             behavior: SnackBarBehavior.floating,
-            content: Text('Failed to pick image: $e'),),
+            content: Text('Failed to pick image: $e'),
+          ),
         );
       }
     }
@@ -1021,10 +1022,15 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             behavior: SnackBarBehavior.floating,
-            content: Text('Failed to pick image: $e'),),
+            content: Text('Failed to pick image: $e'),
+          ),
         );
       }
     }
+  }
+
+  void updateCompletedSteps(List<int> completed) {
+    state = state.copyWith(completedSteps: completed);
   }
 }
 

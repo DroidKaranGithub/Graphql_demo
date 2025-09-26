@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/after_login_page/after_login_page_state.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
@@ -14,10 +15,12 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
   AfterLoginPageViewModel(
     this._graphQLService,
     this._secureStorage,
+    this._ref,
   ) : super(
           const AfterLoginPageState(),
         );
 
+  final Ref _ref;
   final GraphQLService _graphQLService;
   final SecureTokenStorageService _secureStorage;
   Future<void> init() async {
@@ -52,9 +55,7 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
       await _secureStorage.clearTokens();
       navigatorKey.currentContext!.go(RoutePath.onboarding);
       rethrow;
-    } finally {
-      
-    }
+    } finally {}
   }
 
   Future<List<int>> fetchOnboardingProgress(
@@ -88,6 +89,9 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
 
       final completed = prog.completedSteps ?? const <int>[];
       final pct = (prog.completionPercentage ?? 0).clamp(0, 100) / 100.0;
+      _ref
+          .read(creatorsOnboardingViewmodelProvider.notifier)
+          .updateCompletedSteps(completed);
 
       state = state.copyWith(
         isLoading: false,
@@ -125,6 +129,8 @@ final afterLoginPageViewModelProvider = StateNotifierProvider.autoDispose<
     AfterLoginPageViewModel, AfterLoginPageState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
   final secureStorage = ref.watch(secureTokenStorageServiceProvider);
-  final vm = AfterLoginPageViewModel(graphQLService, secureStorage)..init();
+
+  final vm = AfterLoginPageViewModel(graphQLService, secureStorage, ref)
+    ..init();
   return vm;
 });

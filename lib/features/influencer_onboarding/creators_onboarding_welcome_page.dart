@@ -54,9 +54,10 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
                         const SizedBox(
                           width: 10,
                         ),
-                        const GradientBorderAvatar(
+                        GradientBorderAvatar(
                           height: 30,
                           width: 30,
+                          imageUrl: state.loginUserData?.profileImagePath,
                         ),
                       ],
                     ),
@@ -116,7 +117,7 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
                         const PersonalityQuestionnairedWidget(),
                       if (state.mainStepIndex == 4 && state.subStepIndex == 1)
                         const IntroductoryInterviewWidget(),
-      
+
                       // if (state.mainStepIndex == 4 && state.subStepIndex == 2)
                       //   const Expanded(
                       //     child: IntroductoryInterviewChatPage(),

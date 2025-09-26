@@ -115,8 +115,8 @@ class _InterviewCompletedWidgetState
 
                 // 1) Update onboarding state so the welcome page shows the right step/progress
                 final n =
-                    ref.read(creatorsOnboardingViewmodelProvider.notifier);
-                n
+                    ref.read(creatorsOnboardingViewmodelProvider.notifier)
+                
                   ..markStepAsCompleted(4)
                   ..goToMainStep(0)
                   ..previousSubStep(0);

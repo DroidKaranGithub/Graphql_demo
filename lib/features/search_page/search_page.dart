@@ -285,14 +285,14 @@ class SearchPage extends ConsumerWidget {
                             LocalizationService.translate('topic_text_logo'),
                       ),
                       const SizedBox(
-                        height: 30,
+                        height: 20,
                       ),
                       const SizedBox(
                         height: 45,
                         child: CategoriesList(),
                       ),
                       const SizedBox(
-                        height: 40,
+                        height: 25,
                       ),
                       SvgPicture.asset(
                         ImageConst.popularNowLogo,
@@ -300,7 +300,7 @@ class SearchPage extends ConsumerWidget {
                             LocalizationService.translate('popular_logo'),
                       ),
                       const SizedBox(
-                        height: 30,
+                        height: 20,
                       ),
                       const PopularInfluencerList(),
                       const SizedBox(

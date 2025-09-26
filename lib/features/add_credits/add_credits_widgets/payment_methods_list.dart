@@ -145,7 +145,10 @@ Default Payment Method Found: ${listData?.stripePaymentMethodId}''',
                               semanticsLabel: LocalizationService.translate(
                                 'payment_card_logo',
                               ),
-                              ImageConst.masterCardLogo,
+                              listData?.cardBrand != null &&
+                                      listData!.cardBrand!.contains('visa')
+                                  ? ImageConst.visaCardLogo
+                                  : ImageConst.masterCardLogo,
                               height: 22,
                             ),
                           ),
@@ -156,9 +159,7 @@ Default Payment Method Found: ${listData?.stripePaymentMethodId}''',
                               children: [
                                 const SizedBox(height: 2),
                                 Text(
-                                  semanticsLabel: LocalizationService.translate(
-                                    'mastercards',
-                                  ),
+                                  semanticsLabel: 'Card Logo',
                                   listData?.cardBrand ?? '',
                                   style: size14W700(
                                     textColor: Colors.white,
