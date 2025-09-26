@@ -138,6 +138,8 @@ final graphqlAvatarDioProvider = Provider<Dio>((ref) {
 });
  
 
+ 
+
 // Future<void> _refreshSession() async {
 //     if (_isRefreshing) {
 //       final c = Completer<void>();

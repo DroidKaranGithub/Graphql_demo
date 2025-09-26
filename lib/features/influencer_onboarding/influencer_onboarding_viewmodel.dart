@@ -11,6 +11,8 @@ import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/models/create_consent/create_consent.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
+import 'package:flutter_avatar_connex/services/graphql_avatar_service.dart';
+import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -29,10 +31,13 @@ class CreatorsOnboardingViewmodel
   CreatorsOnboardingViewmodel(
     this._graphQLService,
     this._secureTokenStorage,
+    this._graphQLFinanceService,
+    this._graphQLAvatarService,
   ) : super(const CreatorsOnboardingState()) {
     _init();
   }
-
+  final GraphQlFinanceService _graphQLFinanceService;
+  final GraphQlAvatarService _graphQLAvatarService;
   final SecureTokenStorageService _secureTokenStorage;
   final ImagePicker picker = ImagePicker();
   // 🧠 Controllers & FocusNodes for each TextField
@@ -762,7 +767,8 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
 
     state = state.copyWith(isLoading: true);
     try {
-      final result = await _graphQLService.createInfluencerSubscriptionPlanRaw(
+      final result =
+          await _graphQLFinanceService.createInfluencerSubscriptionPlanRaw(
         planAmount: amount,
       );
 
@@ -874,7 +880,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     }
     state = state.copyWith(isConsentLoading: true);
     try {
-      final result = await _graphQLService.createConsent();
+      final result = await _graphQLAvatarService.createConsent();
       final data = result.createConsent;
 
       final name = controller1.text.trim();
@@ -1039,7 +1045,14 @@ final creatorsOnboardingViewmodelProvider =
         (ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
   final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
-  final vm = CreatorsOnboardingViewmodel(graphQLService, secureTokenStorage);
+  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
+  final graphQLAvatarService = ref.watch(graphqlAvatarServiceProvider);
+  final vm = CreatorsOnboardingViewmodel(
+    graphQLService,
+    secureTokenStorage,
+    graphQLFinanceService,
+    graphQLAvatarService,
+  );
   ref.onDispose(vm.disposeFields);
   return vm;
 });

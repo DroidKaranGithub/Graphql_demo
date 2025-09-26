@@ -6,14 +6,19 @@ import 'package:flutter_avatar_connex/features/provider/token_version_provider.d
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart'
     as cat;
 import 'package:flutter_avatar_connex/models/dashboard_influencer_list/dashboard_influencer_list.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
+import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
+    hide Interest;
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
-  ExplorePageViewModel(this._graphQLService)
-      : super(
+  ExplorePageViewModel(
+    this._graphQLService,
+    this._secureTokenStorage,
+  ) : super(
           ExplorePageState(
             popularList: [
               MockDataList(
@@ -81,7 +86,8 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         );
 
   final GraphQLService _graphQLService;
-
+  final SecureTokenStorageService _secureTokenStorage;
+  LoginUserData? loginUserData;
   Future<void> init() async {
     // Add a small delay to ensure token is fully available
     state = state.copyWith(
@@ -90,6 +96,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     );
     await Future<void>.delayed(const Duration(milliseconds: 800), () async {
       await Future.microtask(() async {
+        loginUserData = await _secureTokenStorage.getUserData();
         await getCategories();
         await getDashboardInfluencers();
         // geetInfluencers(),
@@ -100,38 +107,27 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
   Future<void> getCategories() async {
     try {
       final response = await _graphQLService.getCategoryList();
+      //    const allCategory = Interest(
+      //   id: '0',
+      //   name: 'ALL',
+      //   description: 'All categories',
+      //   active: true,
+      //   displayName: 'ALL',
+      // );
 
-      // Add a dummy "ALL" category at the beginning
-      const allCategory = cat.Category(
-        id: '0',
-        name: 'ALL',
-        description: 'All categories',
-        active: true,
-        displayName: 'ALL',
-        createdAt: '',
-        updatedAt: '',
-        cms_category_id: '',
-      );
-
-      const favoritesCategory = cat.Category(
-        id: '1', // pick an id that won't collide with backend ids
-        name: 'My Favorites',
-        description: 'My Favorites',
-        active: true,
-        displayName: 'My Favorites',
-        createdAt: '',
-        updatedAt: '',
-        cms_category_id: '',
-      );
-      final updatedList = [
-        allCategory,
-        favoritesCategory,
-        ...?response.getCategories,
-      ];
-      //
-      state = state.copyWith(
-        categoryList: response.copyWith(getCategories: updatedList),
-      );
+      // const favoritesCategory = Interest(
+      //   id: '1', // pick an id that won't collide with backend ids
+      //   name: 'My Favorites',
+      //   description: 'My Favorites',
+      //   active: true,
+      //   displayName: 'My Favorites',
+      // );
+      // final updatedList = [
+      //     allCategory,
+      //     favoritesCategory,
+      //     ...?response.getCategories,
+      //   ];
+      await getUpdateCatList();
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
     } finally {
@@ -139,6 +135,50 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         isCategoryListLoading: false,
       );
     }
+  }
+
+  Future<void> getUpdateCatList() async {
+    // Add a dummy "ALL" category at the beginning
+    const allCategory = Interest(
+      id: '0',
+      name: 'ALL',
+      description: 'All categories',
+      active: true,
+      displayName: 'ALL',
+    );
+
+    const favoritesCategory = Interest(
+      id: '1', // pick an id that won't collide with backend ids
+      name: 'My Favorites',
+      description: 'My Favorites',
+      active: true,
+      displayName: 'My Favorites',
+    );
+    debugPrint('LOGIN USER DATA -> $loginUserData');
+    debugPrint('LOGIN USER DATA -> ${loginUserData!.interests}');
+    if (loginUserData != null &&
+        (loginUserData!.interests != null &&
+            loginUserData!.interests!.isNotEmpty)) {
+      final updatedList = [
+        allCategory,
+        favoritesCategory,
+        ...?loginUserData!.interests,
+      ];
+      state = state.copyWith(
+        filterCategoryList: updatedList,
+      );
+    } else {
+      final updatedList = [
+        allCategory,
+        favoritesCategory,
+        // ...?response.getCategories,
+      ];
+      state = state.copyWith(
+        filterCategoryList: updatedList,
+      );
+    }
+
+    //
   }
 
   Future<void> geetInfluencers() async {
@@ -302,7 +342,8 @@ final explorePageViewModelProvider =
   ref.watch(tokenVersionProvider);
 
   final graphQL = ref.watch(graphqlServiceProvider);
-  final vm = ExplorePageViewModel(graphQL);
+  final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final vm = ExplorePageViewModel(graphQL, secureTokenStorage);
 
   // Kick off fetch on creation (use microtask to avoid “setState during build”)
   Future.microtask(vm.init);

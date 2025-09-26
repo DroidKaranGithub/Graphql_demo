@@ -47,10 +47,6 @@ class AppInterceptor extends Interceptor {
           actions: [
             TextButton(
               onPressed: () {
-                // _ref
-                //     .read(descopeServiceProvider)
-                //     .logout(navigatorKey.currentContext!);
-                // Use a detached container to break circular link
                 final container = ProviderScope.containerOf(
                   navigatorKey.currentContext!,
                   listen: false,
@@ -59,9 +55,6 @@ class AppInterceptor extends Interceptor {
                     .read(descopeServiceProvider)
                     .logout(navigatorKey.currentContext!);
                 navigatorKey.currentContext!.pop(); // Close the dialog
-                // navigatorKey.currentContext!.push(RoutePath.onboarding);
-                // Optionally, you can navigate to the login page
-                // context.go(AppRouter.loginRoute);
               },
               child: Text(
                 LocalizationService.translate('ok'),

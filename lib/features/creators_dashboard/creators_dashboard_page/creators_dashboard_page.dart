@@ -42,29 +42,35 @@ class CreatorsDashboardPage extends ConsumerWidget {
                         ),
                         ImageConst.avatarConnexLogo,
                       ),
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            semanticsLabel: LocalizationService.translate(
-                              'notification_icon',
+                      GestureDetector(
+                        onTap: () {
+                          context.push(RoutePath.notification);
+                        },
+                        child: Row(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(5),
+                              child: SvgPicture.asset(
+                                semanticsLabel: LocalizationService.translate(
+                                  'notification_icon',
+                                ),
+                                ImageConst.notificationsReadIcon,
+                              ),
                             ),
-                            ImageConst.notificationsReadIcon,
-                          ),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          GestureDetector(
-                            behavior: HitTestBehavior.translucent,
-                            onTap: () {
-                              
-                            },
-                            child: GradientBorderAvatar(
-                              height: 30,
-                              width: 30,
-                              imageUrl: state.loginUserData?.profileImagePath,
+                            const SizedBox(
+                              width: 10,
                             ),
-                          ),
-                        ],
+                            GestureDetector(
+                              behavior: HitTestBehavior.translucent,
+                              onTap: () {},
+                              child: GradientBorderAvatar(
+                                height: 30,
+                                width: 30,
+                                imageUrl: state.loginUserData?.profileImagePath,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -91,7 +97,7 @@ class CreatorsDashboardPage extends ConsumerWidget {
                         ImageConst.dashboardLogo,
                       ),
                       GestureDetector(
-                         behavior: HitTestBehavior.translucent,
+                        behavior: HitTestBehavior.translucent,
                         onTap: viewmodel.toggleUpDown,
                         child: Padding(
                           padding: const EdgeInsets.all(4),
@@ -153,7 +159,7 @@ class CreatorsDashboardPage extends ConsumerWidget {
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 10,
-                                    vertical: 16,
+                                    vertical: 12,
                                   ),
                                   child: Row(
                                     mainAxisAlignment:
@@ -338,6 +344,36 @@ class CreatorsDashboardPage extends ConsumerWidget {
                                     GestureDetector(
                                       behavior: HitTestBehavior.translucent,
                                       onTap: () {
+                                        context.push(RoutePath.myAccountPage);
+                                      },
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 16),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Social Account',
+                                              style: size20W500(
+                                                textColor: Colors.white,
+                                              ),
+                                            ),
+                                            const Icon(
+                                              Icons.arrow_forward,
+                                              color: ColorConst.lineBgColor,
+                                              size: 22,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    GestureDetector(
+                                      behavior: HitTestBehavior.translucent,
+                                      onTap: () {
                                         context.push(
                                           RoutePath.passwordSettingsPage,
                                         );
@@ -399,13 +435,42 @@ class CreatorsDashboardPage extends ConsumerWidget {
                                 ),
                               ),
                               GestureDetector(
-                                 behavior: HitTestBehavior.translucent,
+                                behavior: HitTestBehavior.translucent,
+                                onTap: () {
+                                  context.push(RoutePath.selectAccountRolePage);
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 16,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'Account Type',
+                                        style: size20W500(
+                                          textColor: Colors.white,
+                                        ),
+                                      ),
+                                      const Icon(
+                                        Icons.arrow_forward,
+                                        color: ColorConst.lineBgColor,
+                                        size: 22,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              GestureDetector(
+                                behavior: HitTestBehavior.translucent,
                                 onTap: () {
                                   logoutDialog(context, ref);
                                 },
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 25,
+                                    horizontal: 10,
                                     vertical: 16,
                                   ),
                                   child: Row(

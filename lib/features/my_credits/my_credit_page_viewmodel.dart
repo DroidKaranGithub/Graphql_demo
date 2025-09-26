@@ -2,14 +2,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_state.dart';
 import 'package:flutter_avatar_connex/models/get_credit_log_history/get_credit_log_history.dart';
+import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MyCreditPageViewmodel extends StateNotifier<MyCreditPageState> {
-  MyCreditPageViewmodel(this._graphQLService)
+  MyCreditPageViewmodel(this._graphQLFinanceService)
       : super(const MyCreditPageState());
 
-  final GraphQLService _graphQLService;
+  final GraphQlFinanceService _graphQLFinanceService;
 
   Future<void> init() async {
     await getCreditLogHistory();
@@ -20,7 +21,8 @@ class MyCreditPageViewmodel extends StateNotifier<MyCreditPageState> {
       isLoading: true,
     );
     try {
-      final response = await _graphQLService.getCreditLogHistoryApiCall();
+      final response =
+          await _graphQLFinanceService.getCreditLogHistoryApiCall();
       debugPrint('getCreditLogHistory Response: $response');
 
       final creditLogHistory = GetCreditLogHistory.fromJson(
@@ -42,6 +44,6 @@ class MyCreditPageViewmodel extends StateNotifier<MyCreditPageState> {
 
 final myCreditPageViewmodelProvider =
     StateNotifierProvider<MyCreditPageViewmodel, MyCreditPageState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  return MyCreditPageViewmodel(graphQLService)..init();
+  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
+  return MyCreditPageViewmodel(graphQLFinanceService)..init();
 });

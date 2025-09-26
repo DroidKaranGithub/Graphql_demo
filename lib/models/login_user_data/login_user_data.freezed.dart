@@ -32,17 +32,18 @@ mixin _$LoginUserData {
   bool? get isPhoneNumberVerified => throw _privateConstructorUsedError;
   bool? get isTwoFactorEnabled => throw _privateConstructorUsedError;
   String? get profileImagePath => throw _privateConstructorUsedError;
-  String? get profileImageTimestamp => throw _privateConstructorUsedError;
+  DateTime? get profileImageTimestamp => throw _privateConstructorUsedError;
   String? get ciamUserId => throw _privateConstructorUsedError;
   String? get chatExperience => throw _privateConstructorUsedError;
   DateTime? get createdAt => throw _privateConstructorUsedError;
   DateTime? get updatedAt => throw _privateConstructorUsedError;
   String? get fanId => throw _privateConstructorUsedError;
-  String? get influencerId => throw _privateConstructorUsedError;
-  dynamic get fan => throw _privateConstructorUsedError;
-  dynamic get influencer => throw _privateConstructorUsedError;
-  String? get token => throw _privateConstructorUsedError;
-  String? get refreshToken => throw _privateConstructorUsedError;
+  String? get influencerId =>
+      throw _privateConstructorUsedError; // Can be a nested object later; the API returns null in your sample
+  Map<String, dynamic>? get fan => throw _privateConstructorUsedError;
+  Map<String, dynamic>? get influencer => throw _privateConstructorUsedError;
+  List<ImageAsset>? get imageAssets => throw _privateConstructorUsedError;
+  List<Interest>? get interests => throw _privateConstructorUsedError;
 
   /// Serializes this LoginUserData to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -73,17 +74,17 @@ abstract class $LoginUserDataCopyWith<$Res> {
       bool? isPhoneNumberVerified,
       bool? isTwoFactorEnabled,
       String? profileImagePath,
-      String? profileImageTimestamp,
+      DateTime? profileImageTimestamp,
       String? ciamUserId,
       String? chatExperience,
       DateTime? createdAt,
       DateTime? updatedAt,
       String? fanId,
       String? influencerId,
-      dynamic fan,
-      dynamic influencer,
-      String? token,
-      String? refreshToken});
+      Map<String, dynamic>? fan,
+      Map<String, dynamic>? influencer,
+      List<ImageAsset>? imageAssets,
+      List<Interest>? interests});
 }
 
 /// @nodoc
@@ -122,8 +123,8 @@ class _$LoginUserDataCopyWithImpl<$Res, $Val extends LoginUserData>
     Object? influencerId = freezed,
     Object? fan = freezed,
     Object? influencer = freezed,
-    Object? token = freezed,
-    Object? refreshToken = freezed,
+    Object? imageAssets = freezed,
+    Object? interests = freezed,
   }) {
     return _then(_value.copyWith(
       id: freezed == id
@@ -177,7 +178,7 @@ class _$LoginUserDataCopyWithImpl<$Res, $Val extends LoginUserData>
       profileImageTimestamp: freezed == profileImageTimestamp
           ? _value.profileImageTimestamp
           : profileImageTimestamp // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
       ciamUserId: freezed == ciamUserId
           ? _value.ciamUserId
           : ciamUserId // ignore: cast_nullable_to_non_nullable
@@ -205,19 +206,19 @@ class _$LoginUserDataCopyWithImpl<$Res, $Val extends LoginUserData>
       fan: freezed == fan
           ? _value.fan
           : fan // ignore: cast_nullable_to_non_nullable
-              as dynamic,
+              as Map<String, dynamic>?,
       influencer: freezed == influencer
           ? _value.influencer
           : influencer // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      token: freezed == token
-          ? _value.token
-          : token // ignore: cast_nullable_to_non_nullable
-              as String?,
-      refreshToken: freezed == refreshToken
-          ? _value.refreshToken
-          : refreshToken // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as Map<String, dynamic>?,
+      imageAssets: freezed == imageAssets
+          ? _value.imageAssets
+          : imageAssets // ignore: cast_nullable_to_non_nullable
+              as List<ImageAsset>?,
+      interests: freezed == interests
+          ? _value.interests
+          : interests // ignore: cast_nullable_to_non_nullable
+              as List<Interest>?,
     ) as $Val);
   }
 }
@@ -243,17 +244,17 @@ abstract class _$$LoginUserDataImplCopyWith<$Res>
       bool? isPhoneNumberVerified,
       bool? isTwoFactorEnabled,
       String? profileImagePath,
-      String? profileImageTimestamp,
+      DateTime? profileImageTimestamp,
       String? ciamUserId,
       String? chatExperience,
       DateTime? createdAt,
       DateTime? updatedAt,
       String? fanId,
       String? influencerId,
-      dynamic fan,
-      dynamic influencer,
-      String? token,
-      String? refreshToken});
+      Map<String, dynamic>? fan,
+      Map<String, dynamic>? influencer,
+      List<ImageAsset>? imageAssets,
+      List<Interest>? interests});
 }
 
 /// @nodoc
@@ -290,8 +291,8 @@ class __$$LoginUserDataImplCopyWithImpl<$Res>
     Object? influencerId = freezed,
     Object? fan = freezed,
     Object? influencer = freezed,
-    Object? token = freezed,
-    Object? refreshToken = freezed,
+    Object? imageAssets = freezed,
+    Object? interests = freezed,
   }) {
     return _then(_$LoginUserDataImpl(
       id: freezed == id
@@ -345,7 +346,7 @@ class __$$LoginUserDataImplCopyWithImpl<$Res>
       profileImageTimestamp: freezed == profileImageTimestamp
           ? _value.profileImageTimestamp
           : profileImageTimestamp // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as DateTime?,
       ciamUserId: freezed == ciamUserId
           ? _value.ciamUserId
           : ciamUserId // ignore: cast_nullable_to_non_nullable
@@ -371,21 +372,21 @@ class __$$LoginUserDataImplCopyWithImpl<$Res>
           : influencerId // ignore: cast_nullable_to_non_nullable
               as String?,
       fan: freezed == fan
-          ? _value.fan
+          ? _value._fan
           : fan // ignore: cast_nullable_to_non_nullable
-              as dynamic,
+              as Map<String, dynamic>?,
       influencer: freezed == influencer
-          ? _value.influencer
+          ? _value._influencer
           : influencer // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-      token: freezed == token
-          ? _value.token
-          : token // ignore: cast_nullable_to_non_nullable
-              as String?,
-      refreshToken: freezed == refreshToken
-          ? _value.refreshToken
-          : refreshToken // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as Map<String, dynamic>?,
+      imageAssets: freezed == imageAssets
+          ? _value._imageAssets
+          : imageAssets // ignore: cast_nullable_to_non_nullable
+              as List<ImageAsset>?,
+      interests: freezed == interests
+          ? _value._interests
+          : interests // ignore: cast_nullable_to_non_nullable
+              as List<Interest>?,
     ));
   }
 }
@@ -413,10 +414,14 @@ class _$LoginUserDataImpl implements _LoginUserData {
       this.updatedAt,
       this.fanId,
       this.influencerId,
-      this.fan,
-      this.influencer,
-      this.token,
-      this.refreshToken});
+      final Map<String, dynamic>? fan,
+      final Map<String, dynamic>? influencer,
+      final List<ImageAsset>? imageAssets,
+      final List<Interest>? interests})
+      : _fan = fan,
+        _influencer = influencer,
+        _imageAssets = imageAssets,
+        _interests = interests;
 
   factory _$LoginUserDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$LoginUserDataImplFromJson(json);
@@ -446,7 +451,7 @@ class _$LoginUserDataImpl implements _LoginUserData {
   @override
   final String? profileImagePath;
   @override
-  final String? profileImageTimestamp;
+  final DateTime? profileImageTimestamp;
   @override
   final String? ciamUserId;
   @override
@@ -459,18 +464,51 @@ class _$LoginUserDataImpl implements _LoginUserData {
   final String? fanId;
   @override
   final String? influencerId;
+// Can be a nested object later; the API returns null in your sample
+  final Map<String, dynamic>? _fan;
+// Can be a nested object later; the API returns null in your sample
   @override
-  final dynamic fan;
+  Map<String, dynamic>? get fan {
+    final value = _fan;
+    if (value == null) return null;
+    if (_fan is EqualUnmodifiableMapView) return _fan;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  final Map<String, dynamic>? _influencer;
   @override
-  final dynamic influencer;
+  Map<String, dynamic>? get influencer {
+    final value = _influencer;
+    if (value == null) return null;
+    if (_influencer is EqualUnmodifiableMapView) return _influencer;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  final List<ImageAsset>? _imageAssets;
   @override
-  final String? token;
+  List<ImageAsset>? get imageAssets {
+    final value = _imageAssets;
+    if (value == null) return null;
+    if (_imageAssets is EqualUnmodifiableListView) return _imageAssets;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<Interest>? _interests;
   @override
-  final String? refreshToken;
+  List<Interest>? get interests {
+    final value = _interests;
+    if (value == null) return null;
+    if (_interests is EqualUnmodifiableListView) return _interests;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   String toString() {
-    return 'LoginUserData(id: $id, firstName: $firstName, lastName: $lastName, fullName: $fullName, email: $email, phoneNumber: $phoneNumber, userType: $userType, status: $status, isEmailVerified: $isEmailVerified, isPhoneNumberVerified: $isPhoneNumberVerified, isTwoFactorEnabled: $isTwoFactorEnabled, profileImagePath: $profileImagePath, profileImageTimestamp: $profileImageTimestamp, ciamUserId: $ciamUserId, chatExperience: $chatExperience, createdAt: $createdAt, updatedAt: $updatedAt, fanId: $fanId, influencerId: $influencerId, fan: $fan, influencer: $influencer, token: $token, refreshToken: $refreshToken)';
+    return 'LoginUserData(id: $id, firstName: $firstName, lastName: $lastName, fullName: $fullName, email: $email, phoneNumber: $phoneNumber, userType: $userType, status: $status, isEmailVerified: $isEmailVerified, isPhoneNumberVerified: $isPhoneNumberVerified, isTwoFactorEnabled: $isTwoFactorEnabled, profileImagePath: $profileImagePath, profileImageTimestamp: $profileImageTimestamp, ciamUserId: $ciamUserId, chatExperience: $chatExperience, createdAt: $createdAt, updatedAt: $updatedAt, fanId: $fanId, influencerId: $influencerId, fan: $fan, influencer: $influencer, imageAssets: $imageAssets, interests: $interests)';
   }
 
   @override
@@ -512,12 +550,13 @@ class _$LoginUserDataImpl implements _LoginUserData {
             (identical(other.fanId, fanId) || other.fanId == fanId) &&
             (identical(other.influencerId, influencerId) ||
                 other.influencerId == influencerId) &&
-            const DeepCollectionEquality().equals(other.fan, fan) &&
+            const DeepCollectionEquality().equals(other._fan, _fan) &&
             const DeepCollectionEquality()
-                .equals(other.influencer, influencer) &&
-            (identical(other.token, token) || other.token == token) &&
-            (identical(other.refreshToken, refreshToken) ||
-                other.refreshToken == refreshToken));
+                .equals(other._influencer, _influencer) &&
+            const DeepCollectionEquality()
+                .equals(other._imageAssets, _imageAssets) &&
+            const DeepCollectionEquality()
+                .equals(other._interests, _interests));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -543,10 +582,10 @@ class _$LoginUserDataImpl implements _LoginUserData {
         updatedAt,
         fanId,
         influencerId,
-        const DeepCollectionEquality().hash(fan),
-        const DeepCollectionEquality().hash(influencer),
-        token,
-        refreshToken
+        const DeepCollectionEquality().hash(_fan),
+        const DeepCollectionEquality().hash(_influencer),
+        const DeepCollectionEquality().hash(_imageAssets),
+        const DeepCollectionEquality().hash(_interests)
       ]);
 
   /// Create a copy of LoginUserData
@@ -579,17 +618,17 @@ abstract class _LoginUserData implements LoginUserData {
       final bool? isPhoneNumberVerified,
       final bool? isTwoFactorEnabled,
       final String? profileImagePath,
-      final String? profileImageTimestamp,
+      final DateTime? profileImageTimestamp,
       final String? ciamUserId,
       final String? chatExperience,
       final DateTime? createdAt,
       final DateTime? updatedAt,
       final String? fanId,
       final String? influencerId,
-      final dynamic fan,
-      final dynamic influencer,
-      final String? token,
-      final String? refreshToken}) = _$LoginUserDataImpl;
+      final Map<String, dynamic>? fan,
+      final Map<String, dynamic>? influencer,
+      final List<ImageAsset>? imageAssets,
+      final List<Interest>? interests}) = _$LoginUserDataImpl;
 
   factory _LoginUserData.fromJson(Map<String, dynamic> json) =
       _$LoginUserDataImpl.fromJson;
@@ -619,7 +658,7 @@ abstract class _LoginUserData implements LoginUserData {
   @override
   String? get profileImagePath;
   @override
-  String? get profileImageTimestamp;
+  DateTime? get profileImageTimestamp;
   @override
   String? get ciamUserId;
   @override
@@ -631,20 +670,641 @@ abstract class _LoginUserData implements LoginUserData {
   @override
   String? get fanId;
   @override
-  String? get influencerId;
+  String?
+      get influencerId; // Can be a nested object later; the API returns null in your sample
   @override
-  dynamic get fan;
+  Map<String, dynamic>? get fan;
   @override
-  dynamic get influencer;
+  Map<String, dynamic>? get influencer;
   @override
-  String? get token;
+  List<ImageAsset>? get imageAssets;
   @override
-  String? get refreshToken;
+  List<Interest>? get interests;
 
   /// Create a copy of LoginUserData
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$LoginUserDataImplCopyWith<_$LoginUserDataImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ImageAsset _$ImageAssetFromJson(Map<String, dynamic> json) {
+  return _ImageAsset.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ImageAsset {
+  String? get id => throw _privateConstructorUsedError;
+  String? get userId => throw _privateConstructorUsedError;
+  String? get imageUrl => throw _privateConstructorUsedError;
+  String? get imageType => throw _privateConstructorUsedError;
+  String? get alt => throw _privateConstructorUsedError;
+  String? get originalFilename => throw _privateConstructorUsedError;
+  String? get contentType => throw _privateConstructorUsedError;
+  DateTime? get uploadedAt => throw _privateConstructorUsedError;
+  DateTime? get updatedAt => throw _privateConstructorUsedError;
+
+  /// Serializes this ImageAsset to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ImageAsset
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ImageAssetCopyWith<ImageAsset> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ImageAssetCopyWith<$Res> {
+  factory $ImageAssetCopyWith(
+          ImageAsset value, $Res Function(ImageAsset) then) =
+      _$ImageAssetCopyWithImpl<$Res, ImageAsset>;
+  @useResult
+  $Res call(
+      {String? id,
+      String? userId,
+      String? imageUrl,
+      String? imageType,
+      String? alt,
+      String? originalFilename,
+      String? contentType,
+      DateTime? uploadedAt,
+      DateTime? updatedAt});
+}
+
+/// @nodoc
+class _$ImageAssetCopyWithImpl<$Res, $Val extends ImageAsset>
+    implements $ImageAssetCopyWith<$Res> {
+  _$ImageAssetCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ImageAsset
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? userId = freezed,
+    Object? imageUrl = freezed,
+    Object? imageType = freezed,
+    Object? alt = freezed,
+    Object? originalFilename = freezed,
+    Object? contentType = freezed,
+    Object? uploadedAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      userId: freezed == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      imageUrl: freezed == imageUrl
+          ? _value.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      imageType: freezed == imageType
+          ? _value.imageType
+          : imageType // ignore: cast_nullable_to_non_nullable
+              as String?,
+      alt: freezed == alt
+          ? _value.alt
+          : alt // ignore: cast_nullable_to_non_nullable
+              as String?,
+      originalFilename: freezed == originalFilename
+          ? _value.originalFilename
+          : originalFilename // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentType: freezed == contentType
+          ? _value.contentType
+          : contentType // ignore: cast_nullable_to_non_nullable
+              as String?,
+      uploadedAt: freezed == uploadedAt
+          ? _value.uploadedAt
+          : uploadedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ImageAssetImplCopyWith<$Res>
+    implements $ImageAssetCopyWith<$Res> {
+  factory _$$ImageAssetImplCopyWith(
+          _$ImageAssetImpl value, $Res Function(_$ImageAssetImpl) then) =
+      __$$ImageAssetImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String? id,
+      String? userId,
+      String? imageUrl,
+      String? imageType,
+      String? alt,
+      String? originalFilename,
+      String? contentType,
+      DateTime? uploadedAt,
+      DateTime? updatedAt});
+}
+
+/// @nodoc
+class __$$ImageAssetImplCopyWithImpl<$Res>
+    extends _$ImageAssetCopyWithImpl<$Res, _$ImageAssetImpl>
+    implements _$$ImageAssetImplCopyWith<$Res> {
+  __$$ImageAssetImplCopyWithImpl(
+      _$ImageAssetImpl _value, $Res Function(_$ImageAssetImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of ImageAsset
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? userId = freezed,
+    Object? imageUrl = freezed,
+    Object? imageType = freezed,
+    Object? alt = freezed,
+    Object? originalFilename = freezed,
+    Object? contentType = freezed,
+    Object? uploadedAt = freezed,
+    Object? updatedAt = freezed,
+  }) {
+    return _then(_$ImageAssetImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      userId: freezed == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      imageUrl: freezed == imageUrl
+          ? _value.imageUrl
+          : imageUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      imageType: freezed == imageType
+          ? _value.imageType
+          : imageType // ignore: cast_nullable_to_non_nullable
+              as String?,
+      alt: freezed == alt
+          ? _value.alt
+          : alt // ignore: cast_nullable_to_non_nullable
+              as String?,
+      originalFilename: freezed == originalFilename
+          ? _value.originalFilename
+          : originalFilename // ignore: cast_nullable_to_non_nullable
+              as String?,
+      contentType: freezed == contentType
+          ? _value.contentType
+          : contentType // ignore: cast_nullable_to_non_nullable
+              as String?,
+      uploadedAt: freezed == uploadedAt
+          ? _value.uploadedAt
+          : uploadedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      updatedAt: freezed == updatedAt
+          ? _value.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ImageAssetImpl implements _ImageAsset {
+  const _$ImageAssetImpl(
+      {this.id,
+      this.userId,
+      this.imageUrl,
+      this.imageType,
+      this.alt,
+      this.originalFilename,
+      this.contentType,
+      this.uploadedAt,
+      this.updatedAt});
+
+  factory _$ImageAssetImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ImageAssetImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String? userId;
+  @override
+  final String? imageUrl;
+  @override
+  final String? imageType;
+  @override
+  final String? alt;
+  @override
+  final String? originalFilename;
+  @override
+  final String? contentType;
+  @override
+  final DateTime? uploadedAt;
+  @override
+  final DateTime? updatedAt;
+
+  @override
+  String toString() {
+    return 'ImageAsset(id: $id, userId: $userId, imageUrl: $imageUrl, imageType: $imageType, alt: $alt, originalFilename: $originalFilename, contentType: $contentType, uploadedAt: $uploadedAt, updatedAt: $updatedAt)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ImageAssetImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.imageUrl, imageUrl) ||
+                other.imageUrl == imageUrl) &&
+            (identical(other.imageType, imageType) ||
+                other.imageType == imageType) &&
+            (identical(other.alt, alt) || other.alt == alt) &&
+            (identical(other.originalFilename, originalFilename) ||
+                other.originalFilename == originalFilename) &&
+            (identical(other.contentType, contentType) ||
+                other.contentType == contentType) &&
+            (identical(other.uploadedAt, uploadedAt) ||
+                other.uploadedAt == uploadedAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, userId, imageUrl, imageType,
+      alt, originalFilename, contentType, uploadedAt, updatedAt);
+
+  /// Create a copy of ImageAsset
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ImageAssetImplCopyWith<_$ImageAssetImpl> get copyWith =>
+      __$$ImageAssetImplCopyWithImpl<_$ImageAssetImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ImageAssetImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ImageAsset implements ImageAsset {
+  const factory _ImageAsset(
+      {final String? id,
+      final String? userId,
+      final String? imageUrl,
+      final String? imageType,
+      final String? alt,
+      final String? originalFilename,
+      final String? contentType,
+      final DateTime? uploadedAt,
+      final DateTime? updatedAt}) = _$ImageAssetImpl;
+
+  factory _ImageAsset.fromJson(Map<String, dynamic> json) =
+      _$ImageAssetImpl.fromJson;
+
+  @override
+  String? get id;
+  @override
+  String? get userId;
+  @override
+  String? get imageUrl;
+  @override
+  String? get imageType;
+  @override
+  String? get alt;
+  @override
+  String? get originalFilename;
+  @override
+  String? get contentType;
+  @override
+  DateTime? get uploadedAt;
+  @override
+  DateTime? get updatedAt;
+
+  /// Create a copy of ImageAsset
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ImageAssetImplCopyWith<_$ImageAssetImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+Interest _$InterestFromJson(Map<String, dynamic> json) {
+  return _Interest.fromJson(json);
+}
+
+/// @nodoc
+mixin _$Interest {
+  String? get id => throw _privateConstructorUsedError;
+  String? get name => throw _privateConstructorUsedError;
+  String? get displayName => throw _privateConstructorUsedError;
+  String? get description => throw _privateConstructorUsedError;
+  @JsonKey(name: 'cms_category_id')
+  String? get cmsCategoryId => throw _privateConstructorUsedError;
+  String? get base64Icon => throw _privateConstructorUsedError;
+  String? get icon => throw _privateConstructorUsedError;
+  bool? get active => throw _privateConstructorUsedError;
+
+  /// Serializes this Interest to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of Interest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $InterestCopyWith<Interest> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $InterestCopyWith<$Res> {
+  factory $InterestCopyWith(Interest value, $Res Function(Interest) then) =
+      _$InterestCopyWithImpl<$Res, Interest>;
+  @useResult
+  $Res call(
+      {String? id,
+      String? name,
+      String? displayName,
+      String? description,
+      @JsonKey(name: 'cms_category_id') String? cmsCategoryId,
+      String? base64Icon,
+      String? icon,
+      bool? active});
+}
+
+/// @nodoc
+class _$InterestCopyWithImpl<$Res, $Val extends Interest>
+    implements $InterestCopyWith<$Res> {
+  _$InterestCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of Interest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? name = freezed,
+    Object? displayName = freezed,
+    Object? description = freezed,
+    Object? cmsCategoryId = freezed,
+    Object? base64Icon = freezed,
+    Object? icon = freezed,
+    Object? active = freezed,
+  }) {
+    return _then(_value.copyWith(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      description: freezed == description
+          ? _value.description
+          : description // ignore: cast_nullable_to_non_nullable
+              as String?,
+      cmsCategoryId: freezed == cmsCategoryId
+          ? _value.cmsCategoryId
+          : cmsCategoryId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      base64Icon: freezed == base64Icon
+          ? _value.base64Icon
+          : base64Icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      icon: freezed == icon
+          ? _value.icon
+          : icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      active: freezed == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool?,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$InterestImplCopyWith<$Res>
+    implements $InterestCopyWith<$Res> {
+  factory _$$InterestImplCopyWith(
+          _$InterestImpl value, $Res Function(_$InterestImpl) then) =
+      __$$InterestImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String? id,
+      String? name,
+      String? displayName,
+      String? description,
+      @JsonKey(name: 'cms_category_id') String? cmsCategoryId,
+      String? base64Icon,
+      String? icon,
+      bool? active});
+}
+
+/// @nodoc
+class __$$InterestImplCopyWithImpl<$Res>
+    extends _$InterestCopyWithImpl<$Res, _$InterestImpl>
+    implements _$$InterestImplCopyWith<$Res> {
+  __$$InterestImplCopyWithImpl(
+      _$InterestImpl _value, $Res Function(_$InterestImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of Interest
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = freezed,
+    Object? name = freezed,
+    Object? displayName = freezed,
+    Object? description = freezed,
+    Object? cmsCategoryId = freezed,
+    Object? base64Icon = freezed,
+    Object? icon = freezed,
+    Object? active = freezed,
+  }) {
+    return _then(_$InterestImpl(
+      id: freezed == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String?,
+      name: freezed == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String?,
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      description: freezed == description
+          ? _value.description
+          : description // ignore: cast_nullable_to_non_nullable
+              as String?,
+      cmsCategoryId: freezed == cmsCategoryId
+          ? _value.cmsCategoryId
+          : cmsCategoryId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      base64Icon: freezed == base64Icon
+          ? _value.base64Icon
+          : base64Icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      icon: freezed == icon
+          ? _value.icon
+          : icon // ignore: cast_nullable_to_non_nullable
+              as String?,
+      active: freezed == active
+          ? _value.active
+          : active // ignore: cast_nullable_to_non_nullable
+              as bool?,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$InterestImpl implements _Interest {
+  const _$InterestImpl(
+      {this.id,
+      this.name,
+      this.displayName,
+      this.description,
+      @JsonKey(name: 'cms_category_id') this.cmsCategoryId,
+      this.base64Icon,
+      this.icon,
+      this.active});
+
+  factory _$InterestImpl.fromJson(Map<String, dynamic> json) =>
+      _$$InterestImplFromJson(json);
+
+  @override
+  final String? id;
+  @override
+  final String? name;
+  @override
+  final String? displayName;
+  @override
+  final String? description;
+  @override
+  @JsonKey(name: 'cms_category_id')
+  final String? cmsCategoryId;
+  @override
+  final String? base64Icon;
+  @override
+  final String? icon;
+  @override
+  final bool? active;
+
+  @override
+  String toString() {
+    return 'Interest(id: $id, name: $name, displayName: $displayName, description: $description, cmsCategoryId: $cmsCategoryId, base64Icon: $base64Icon, icon: $icon, active: $active)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$InterestImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.name, name) || other.name == name) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
+            (identical(other.cmsCategoryId, cmsCategoryId) ||
+                other.cmsCategoryId == cmsCategoryId) &&
+            (identical(other.base64Icon, base64Icon) ||
+                other.base64Icon == base64Icon) &&
+            (identical(other.icon, icon) || other.icon == icon) &&
+            (identical(other.active, active) || other.active == active));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, name, displayName,
+      description, cmsCategoryId, base64Icon, icon, active);
+
+  /// Create a copy of Interest
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$InterestImplCopyWith<_$InterestImpl> get copyWith =>
+      __$$InterestImplCopyWithImpl<_$InterestImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$InterestImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _Interest implements Interest {
+  const factory _Interest(
+      {final String? id,
+      final String? name,
+      final String? displayName,
+      final String? description,
+      @JsonKey(name: 'cms_category_id') final String? cmsCategoryId,
+      final String? base64Icon,
+      final String? icon,
+      final bool? active}) = _$InterestImpl;
+
+  factory _Interest.fromJson(Map<String, dynamic> json) =
+      _$InterestImpl.fromJson;
+
+  @override
+  String? get id;
+  @override
+  String? get name;
+  @override
+  String? get displayName;
+  @override
+  String? get description;
+  @override
+  @JsonKey(name: 'cms_category_id')
+  String? get cmsCategoryId;
+  @override
+  String? get base64Icon;
+  @override
+  String? get icon;
+  @override
+  bool? get active;
+
+  /// Create a copy of Interest
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$InterestImplCopyWith<_$InterestImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
