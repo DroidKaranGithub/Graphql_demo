@@ -26,18 +26,41 @@ class UserRegistrationService {
   }) async {
     final token = await _tokenStorage.getAccessToken();
     const mutation = r'''
-      mutation RegisterUser($input: RegisterUserInput!, $profileImage: Upload) {
-        registerUser(input: $input, profileImage: $profileImage) {
-          success
+      mutation RegisterUser($input: RegisterUserInput!) {
+  registerUser(input: $input) {
+    success
     message
     user {
-      ciamUserId
-      createdAt
+      id
+      firstName
+      lastName
+      fullName
       email
+      phoneNumber
+      userType
+      status
+      isEmailVerified
+      isPhoneNumberVerified
+      isTwoFactorEnabled
+      profileImagePath
+      profileImageTimestamp
+      ciamUserId
+      interests {
+        id
+        name
+        displayName
+        description
+        cms_category_id
+        base64Icon
+        icon
+        active
+      }
+      chatExperience
+      createdAt
+      updatedAt
       fan {
         id
         userId
- 
         name
         username
         status
@@ -56,30 +79,6 @@ class UserRegistrationService {
         createdAt
         updatedAt
       }
-      userType
-      updatedAt
-      status
-      profileImageTimestamp
-      profileImagePath
-      phoneNumber
-      lastName
-      isTwoFactorEnabled
-      isPhoneNumberVerified
-      isEmailVerified
-      interests {
-        id
-        name
-        displayName
-        description
-        cms_category_id
-        base64Icon
-        icon
-        active
-      }
-      fanId
-      firstName
-      fullName
-      id
       imageAssets {
         id
         userId
@@ -87,13 +86,20 @@ class UserRegistrationService {
         imageType
         alt
         originalFilename
-        contentType
         uploadedAt
+        createdAt
         updatedAt
       }
+      fanId
+      influencerId
     }
-        }
-      }
+    credits {
+      credits
+      currency
+      message
+    }
+  }
+}
     ''';
 
     final variables = {

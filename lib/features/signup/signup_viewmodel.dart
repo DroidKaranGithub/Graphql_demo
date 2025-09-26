@@ -102,7 +102,6 @@ class SignupViewModel extends StateNotifier<SignupState> {
       confirmPasswordError: confirmPasswordError,
     );
   }
-  
 
   Future<bool> signup(BuildContext context) async {
     // Validate all fields before signup
@@ -181,40 +180,51 @@ class SignupViewModel extends StateNotifier<SignupState> {
   Future<bool> registerUser(BuildContext context) async {
     try {
       // Validate all fields before saving
-    final firstNameError = _validateFirstName(state.firstName);
-    final lastNameError = _validateLastName(state.lastName);
+      final firstNameError = _validateFirstName(state.firstName);
+      final lastNameError = _validateLastName(state.lastName);
 
-    if (firstNameError.isNotEmpty || lastNameError.isNotEmpty) {
-      state = state.copyWith(
-        firstNameError: firstNameError,
-        lastName: lastNameError,
-      );
-      return false;
-    }
-
-    state = state.copyWith(isLoading: true);
-    final registrationResult =
-        await _userRegistrationRepository.registerDescopeUserApi(
-      firstName: state.firstName,
-      lastName: state.lastName,
-      categories: state.selectedCategories ?? [],
-      profileImagePath: state.profileImagePath ?? '',
-    );
-
-    if (registrationResult['success'] == true) {
-      AppLogger.auth('User registered successfully');
-      if (context.mounted) {
-        await context.push(RoutePath.dashBoard);
+      if (firstNameError.isNotEmpty || lastNameError.isNotEmpty) {
+        state = state.copyWith(
+          firstNameError: firstNameError,
+          lastName: lastNameError,
+        );
+        return false;
       }
-    } else {
-      AppLogger.error('Registration failed', 'DESCOPE');
-    }
-    state = state.copyWith(isLoading: false);
-    // For now, always return true for demo
-    return true;
+
+      state = state.copyWith(isLoading: true);
+      final registrationResult =
+          await _userRegistrationRepository.registerDescopeUserApi(
+        firstName: state.firstName,
+        lastName: state.lastName,
+        categories: state.selectedCategories ?? [],
+        profileImagePath: state.profileImagePath ?? '',
+      );
+
+      if (registrationResult['success'] == true) {
+        AppLogger.auth('User registered successfully');
+        if (context.mounted) {
+          await context.push(RoutePath.dashBoard);
+        }
+      } else {
+        AppLogger.error('Registration failed', 'DESCOPE');
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              behavior: SnackBarBehavior.floating,
+              duration: Duration(seconds: 3),
+              content: Text(
+                'Registration failed',
+              ),
+            ),
+          );
+        }
+      }
+      state = state.copyWith(isLoading: false);
+      // For now, always return true for demo
+      return true;
     } catch (e) {
-     AppLogger.error('Registration error', 'USER', e);
-    rethrow;
+      AppLogger.error('Registration error', 'USER', e);
+      rethrow;
     }
   }
 
@@ -248,10 +258,6 @@ class SignupViewModel extends StateNotifier<SignupState> {
       );
     }
   }
-
-
-
-  
 }
 
 final signupViewModelProvider =
