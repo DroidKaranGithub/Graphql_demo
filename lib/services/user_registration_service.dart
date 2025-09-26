@@ -26,8 +26,8 @@ class UserRegistrationService {
   }) async {
     final token = await _tokenStorage.getAccessToken();
     const mutation = r'''
-      mutation RegisterUser($input: RegisterUserInput!) {
-  registerUser(input: $input) {
+      mutation RegisterUser($input: RegisterUserInput!, $profileImage: Upload) {
+  registerUser(input: $input, profileImage: $profileImage) {
     success
     message
     user {
