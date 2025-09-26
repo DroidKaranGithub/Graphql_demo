@@ -256,6 +256,10 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       AppLogger.error('Error fetching setDefaultPaymentMethod: $e');
     } finally {}
   }
+
+  void isTextExpanded({required bool isExpanded}) {
+    state = state.copyWith(isExpanded: isExpanded);
+  }
 }
 
 final subscribeChatViewModelProvider =

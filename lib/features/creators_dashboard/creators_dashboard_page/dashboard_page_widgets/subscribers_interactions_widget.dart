@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/creators_dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +11,7 @@ class SubscribersAndInteractionsWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final viewModel = ref.watch(creatorsDashboardViewmodelProvider);
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: () {
@@ -40,7 +42,7 @@ class SubscribersAndInteractionsWidget extends ConsumerWidget {
                     height: 15,
                   ),
                   Text(
-                    '12',
+                    viewModel.totalSubscribers.toString(),
                     style: size48W500(
                       textColor: Colors.white,
                     ),

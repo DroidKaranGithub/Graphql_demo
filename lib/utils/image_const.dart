@@ -39,6 +39,7 @@ class ImageConst {
   //Add Credits page
   static const addCreditsLogo = 'assets/images/icons/add_credits_logo.svg';
   static const masterCardLogo = 'assets/images/icons/mastercard.svg';
+  // static const masterCardLogo = 'assets/images/icons/visa.svg';
   static const visaCardLogo = 'assets/images/icons/visa.svg';
   static const starsColorIcon = 'assets/images/icons/stars_color.svg';
 

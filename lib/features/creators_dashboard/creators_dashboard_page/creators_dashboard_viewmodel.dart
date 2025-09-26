@@ -85,9 +85,11 @@ class CreatorsDashboardViewmodel extends StateNotifier<CreatorsDashboardState> {
         'Total Subscribers Count: $response',
         'FINANCE',
       );
+      final subCount = response['data']['getSubscriberCountAcrossAllPlans']
+          ['totalSubscribers'] as int;
+
       state = state.copyWith(
-        issSubCount: false,
-        totalSubscribers: response.totalSubscribers,
+        totalSubscribers: subCount,
       );
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
@@ -109,6 +111,18 @@ final creatorsDashboardViewmodelProvider =
   final financeGraphQlService = ref.watch(graphqlFinanceServiceProvider);
   final secureStorageService = ref.watch(secureTokenStorageServiceProvider);
   return CreatorsDashboardViewmodel(
-      graphQLService, financeGraphQlService, secureStorageService)
-    ..init();
+    graphQLService,
+    financeGraphQlService,
+    secureStorageService,
+  )..init();
 });
+
+
+
+// -> List of apis for influencer dashboard
+ 
+// -> getSubscriberCountAcrossAllPlans
+// -> getProratedEarnings
+// -> getUserAvatars
+// -> For interaction they not provide any api
+// for now

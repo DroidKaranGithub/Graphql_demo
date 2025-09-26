@@ -14,7 +14,7 @@ class GraphQlFinanceService {
   final Dio _financeDio;
   final SecureTokenStorageService _tokenStorage;
 
-  Future<GetSubscriberCountAcrossAllPlans> getSubscriberCountAcrossAllPlans(
+  Future<Map<String, dynamic>> getSubscriberCountAcrossAllPlans(
     String influencerId,
   ) async {
     try {
@@ -44,10 +44,13 @@ class GraphQlFinanceService {
       );
       AppLogger.info('RESPONSE: $response');
       AppLogger.info('RESPONSE: ${response.statusCode}');
+      AppLogger.info('RESPONSE DATA: ${response.data?['data']}');
 
-      final dataResponse =
-          GetSubscriberCountAcrossAllPlans.fromJson(response.data!);
-      return dataResponse;
+      // final dataResponse = GetSubscriberCountAcrossAllPlans.fromJson(
+      //   response.data?['data'] as Map<String, dynamic>,
+      // );
+      // AppLogger.info('RESPONSE DATA2: ${dataResponse}');
+      return response.data!;
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {

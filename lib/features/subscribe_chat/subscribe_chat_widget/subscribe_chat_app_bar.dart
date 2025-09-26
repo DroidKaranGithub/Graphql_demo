@@ -25,6 +25,9 @@ class SubscribeChatAppBar extends ConsumerWidget
         tooltip: LocalizationService.translate('back_arrow'),
         icon: const Icon(Icons.arrow_back, color: Colors.white),
         onPressed: () {
+          ref.read(subscribeChatViewModelProvider.notifier).isTextExpanded(
+                isExpanded: false,
+              );
           Navigator.pop(context);
         },
       ),

@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/models/get_influencer_subscription_plans/g
 class SubscribeChatState {
   const SubscribeChatState({
     this.isSubscribePage = false,
+    this.isExpanded = false,
     this.isConfirmed = false,
     this.dragPosition = 0.0,
     this.isLoading = false,
@@ -13,6 +14,7 @@ class SubscribeChatState {
   });
 
   final bool isSubscribePage;
+  final bool isExpanded;
   final bool isConfirmed;
   final double dragPosition;
   final bool isLoading;
@@ -23,6 +25,7 @@ class SubscribeChatState {
 
   SubscribeChatState copyWith({
     bool? isSubscribePage,
+    bool? isExpanded,
     bool? isConfirmed,
     double? dragPosition,
     bool? isLoading,
@@ -33,6 +36,7 @@ class SubscribeChatState {
   }) {
     return SubscribeChatState(
       isSubscribePage: isSubscribePage ?? this.isSubscribePage,
+      isExpanded: isExpanded ?? this.isExpanded,
       isConfirmed: isConfirmed ?? this.isConfirmed,
       dragPosition: dragPosition ?? this.dragPosition,
       isLoading: isLoading ?? this.isLoading,

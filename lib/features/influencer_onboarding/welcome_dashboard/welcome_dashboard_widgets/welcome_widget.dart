@@ -41,6 +41,7 @@ class _WelcomeWidgetState extends ConsumerState<WelcomeWidget> {
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
     final secureTokenStorageViewModel =
         ref.read(secureTokenStorageServiceProvider);
+        debugPrint('COMPLETED STEP -> ${state.completedSteps}');
     return Stack(
       children: [
         Column(
