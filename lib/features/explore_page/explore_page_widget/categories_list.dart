@@ -18,9 +18,11 @@ class CategoriesList extends ConsumerWidget {
       padding: EdgeInsets.zero,
       clipBehavior: Clip.none,
       scrollDirection: Axis.horizontal,
-      itemCount: vm.categoryList?.getCategories?.length ?? 0,
+      // itemCount: vm.categoryList?.getCategories?.length ?? 0,
+      itemCount: vm.filterCategoryList?.length ?? 0,
       itemBuilder: (context, index) {
-        final listData = vm.categoryList?.getCategories?[index];
+        // final listData = vm.categoryList?.getCategories?[index];
+        final listData = vm.filterCategoryList?[index];
         return Semantics(
           label: LocalizationService.translate(
             'categories_icon',

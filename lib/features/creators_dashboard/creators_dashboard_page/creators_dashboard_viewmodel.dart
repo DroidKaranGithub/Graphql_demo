@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/creators_dashboard_state.dart';
-import 'package:flutter_avatar_connex/models/get_subscriber_count_across_all_plans/get_subscriber_count_across_all_plans.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';

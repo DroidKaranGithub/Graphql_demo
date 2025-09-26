@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_widget/categories_list.dart';
-import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/popular_influencer_list.dart';
-import 'package:flutter_avatar_connex/features/search_page/search_page_widget/see_all_list.dart';
-import 'package:flutter_avatar_connex/features/search_page/search_page_widget/top_result.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -20,71 +16,7 @@ class SearchPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final viewModel = ref.watch(searchPageViewModelProvider.notifier);
     final state = ref.watch(searchPageViewModelProvider);
-    final favoriteList = <MockDataList>[
-      MockDataList(
-        image: ImageConst.rory,
-        name: 'Rory Singer',
-        name1: '@rorysinger',
-      ),
-      MockDataList(
-        image: ImageConst.oliviaDiaz,
-        name: 'Olivia Diaz',
-        name1: '@oliviadiaz',
-      ),
-      MockDataList(
-        image: ImageConst.chloe,
-        name: 'Chloe Brown',
-        name1: '@chloebrown',
-      ),
-      MockDataList(
-        image: ImageConst.demoImage1Logo,
-        name: 'Jess Williams',
-        name1: '@jesswilliams',
-      ),
-      MockDataList(
-        image: ImageConst.monica,
-        name: 'Monica Green',
-        name1: '@monicareen',
-      ),
-      MockDataList(
-        image: ImageConst.kylie,
-        name: 'Kylie Ross',
-        name1: '@kylieross',
-      ),
-      MockDataList(
-        image: ImageConst.brianne,
-        name: 'Brianne Thomas',
-        name1: '@briannethomas',
-      ),
-      MockDataList(
-        image: ImageConst.ruby,
-        name: 'Abigail Smith',
-        name1: '@abigailsmith',
-      ),
-      MockDataList(
-        image: ImageConst.emma,
-        name: 'Emma Jones',
-        name1: '@emmajones',
-      ),
-      MockDataList(
-        image: ImageConst.lily1,
-        name: 'Lily Martinez',
-        name1: '@lilymartinez',
-      ),
-    ];
-
-    // ✅ Filtering based on search text
-    final filteredList = favoriteList.where((item) {
-      final lowerQuery = state.searchText.toLowerCase();
-      final nameMatch = item.name?.toLowerCase().contains(lowerQuery) ?? false;
-      final name1Match =
-          item.name1?.toLowerCase().contains(lowerQuery) ?? false;
-      return nameMatch || name1Match;
-    }).toList();
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   ref.read(searchPageViewModelProvider.notifier)
-    // .initPopularInfluencers();
-    // });
+   
 
     return Scaffold(
       resizeToAvoidBottomInset: true,
@@ -98,26 +30,26 @@ class SearchPage extends ConsumerWidget {
             ),
             Row(
               children: [
-                if (state.isSubmitted && !state.searchFieldFocus)
-                  GestureDetector(
-                     behavior: HitTestBehavior.translucent,
-                    onTap: () {
-                      viewModel.submitSearch(isSubmitted: false);
-                      if (state.searchPageIndex == 1) {
-                        viewModel.changePageIndex(0);
-                      }
-                    },
-                    child: Icon(
-                      semanticLabel:
-                          LocalizationService.translate('back_arrow'),
-                      Icons.arrow_back,
-                      color: Colors.white,
-                    ),
-                  ),
-                if (state.isSubmitted && !state.searchFieldFocus)
-                  const SizedBox(
-                    width: 10,
-                  ),
+                // if (state.isSubmitted && !state.searchFieldFocus)
+                //   GestureDetector(
+                //     behavior: HitTestBehavior.translucent,
+                //     onTap: () {
+                //       viewModel.submitSearch(isSubmitted: false);
+                //       if (state.searchPageIndex == 1) {
+                //         viewModel.changePageIndex(0);
+                //       }
+                //     },
+                //     child: Icon(
+                //       semanticLabel:
+                //           LocalizationService.translate('back_arrow'),
+                //       Icons.arrow_back,
+                //       color: Colors.white,
+                //     ),
+                //   ),
+                // if (state.isSubmitted && !state.searchFieldFocus)
+                //   const SizedBox(
+                //     width: 10,
+                //   ),
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(
@@ -148,7 +80,11 @@ class SearchPage extends ConsumerWidget {
                           viewModel.onSearchTextChanged();
                         },
                         onSubmitted: (value) {
-                          viewModel.submitSearch(isSubmitted: true);
+                          if (value.isEmpty) {}
+                          viewModel.submitSearch(
+                            isSubmitted: value.isNotEmpty,
+                          );
+                          FocusScope.of(context).unfocus();
                           // context.push(RoutePath.searchPage2);
                         },
                         textAlignVertical: TextAlignVertical.center,
@@ -185,134 +121,201 @@ class SearchPage extends ConsumerWidget {
                 ),
               ],
             ),
-            if (state.searchPageIndex == 1)
-              SeeAllList(
-                filteredList: filteredList,
-              )
-            else if (filteredList.isEmpty)
-              Row(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 20,
+            // if (state.searchPageIndex == 1)
+            //   SeeAllList(
+            //     filteredList: filteredList,
+            //   )
+            // else if (filteredList.isEmpty)
+            //   Row(
+            //     children: [
+            //       Padding(
+            //         padding: const EdgeInsets.symmetric(
+            //           vertical: 20,
+            //         ),
+            //         child: SvgPicture.asset(
+            //           ImageConst.noResultFound,
+            //           semanticsLabel: LocalizationService.translate(
+            //             'no_result_found_text_logo',
+            //           ),
+            //         ),
+            //       ),
+            //     ],
+            //   )
+            // else if (filteredList.isNotEmpty &&
+            //     state.isSubmitted &&
+            //     state.searchPageIndex == 0)
+            //   TopResultList(
+            //     filteredList: filteredList,
+            //   )
+            // else if (state.searchFieldFocus)
+            //   Column(
+            //     children: [
+            //       SizedBox(
+            //         height: 320,
+            //         child: ListView.builder(
+            //           itemCount:
+            //               filteredList.length < 3 ? filteredList.length : 3,
+            //           shrinkWrap: true,
+            //           physics: const NeverScrollableScrollPhysics(),
+            //           itemBuilder: (context, index) {
+            //             return Container(
+            //               height: 100,
+            //               padding: const EdgeInsets.all(20),
+            //               margin: const EdgeInsets.only(top: 10),
+            //               decoration: const BoxDecoration(
+            //                 color: ColorConst.cardBgColor,
+            //               ),
+            //               child: Row(
+            //                 children: [
+            //                   GradientBorderAvatar(
+            //                     height: 60,
+            //                     width: 60,
+            //                     imageUrl: filteredList[index].image,
+            //                   ),
+            //                   const SizedBox(
+            //                     width: 10,
+            //                   ),
+            //                   Column(
+            //                     children: [
+            //                       Text(
+            //                         filteredList[index].name ?? '',
+            //                         style: size14W700(
+            //                           textColor: Colors.white,
+            //                           lineHeight: 1.28,
+            //                         ),
+            //                       ),
+            //                       const SizedBox(
+            //                         height: 5,
+            //                       ),
+            //                       Text(
+            //                         filteredList[index].name1 ?? '',
+            //                         style: size14W500(
+            //                           textColor: Colors.white.withValues(
+            //                             alpha: 0.5,
+            //                           ),
+            //                           lineHeight: 1.28,
+            //                         ),
+            //                       ),
+            //                     ],
+            //                   ),
+            //                 ],
+            //               ),
+            //             );
+            //           },
+            //         ),
+            //       ),
+            //     ],
+            //   )
+            // else
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 20,
                     ),
-                    child: SvgPicture.asset(
-                      ImageConst.noResultFound,
-                      semanticsLabel: LocalizationService.translate(
-                        'no_result_found_text_logo',
-                      ),
+                    SvgPicture.asset(
+                      ImageConst.topicLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('topic_text_logo'),
                     ),
-                  ),
-                ],
-              )
-            else if (filteredList.isNotEmpty &&
-                state.isSubmitted &&
-                state.searchPageIndex == 0)
-              TopResultList(
-                filteredList: filteredList,
-              )
-            else if (state.searchFieldFocus)
-              Column(
-                children: [
-                  SizedBox(
-                    height: 320,
-                    child: ListView.builder(
-                      itemCount:
-                          filteredList.length < 3 ? filteredList.length : 3,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return Container(
-                          height: 100,
-                          padding: const EdgeInsets.all(20),
-                          margin: const EdgeInsets.only(top: 10),
-                          decoration: const BoxDecoration(
-                            color: ColorConst.cardBgColor,
-                          ),
-                          child: Row(
-                            children: [
-                              GradientBorderAvatar(
-                                height: 60,
-                                width: 60,
-                                imageUrl: filteredList[index].image,
-                              ),
-                              const SizedBox(
-                                width: 10,
-                              ),
-                              Column(
-                                children: [
-                                  Text(
-                                    filteredList[index].name ?? '',
-                                    style: size14W700(
-                                      textColor: Colors.white,
-                                      lineHeight: 1.28,
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    height: 5,
-                                  ),
-                                  Text(
-                                    filteredList[index].name1 ?? '',
-                                    style: size14W500(
-                                      textColor: Colors.white.withValues(
-                                        alpha: 0.5,
-                                      ),
-                                      lineHeight: 1.28,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        );
-                      },
+                    const SizedBox(
+                      height: 20,
                     ),
-                  ),
-                ],
-              )
-            else
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      SvgPicture.asset(
-                        ImageConst.topicLogo,
-                        semanticsLabel:
-                            LocalizationService.translate('topic_text_logo'),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      const SizedBox(
-                        height: 45,
-                        child: CategoriesList(),
-                      ),
-                      const SizedBox(
-                        height: 25,
-                      ),
-                      SvgPicture.asset(
-                        ImageConst.popularNowLogo,
-                        semanticsLabel:
-                            LocalizationService.translate('popular_logo'),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      const PopularInfluencerList(),
-                      const SizedBox(
-                        height: 40,
-                      ),
-                    ],
-                  ),
+                    const SizedBox(
+                      height: 45,
+                      child: CategoriesList(),
+                    ),
+                    const SizedBox(
+                      height: 25,
+                    ),
+                    SvgPicture.asset(
+                      ImageConst.popularNowLogo,
+                      semanticsLabel:
+                          LocalizationService.translate('popular_logo'),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const PopularInfluencerList(),
+                    const SizedBox(
+                      height: 40,
+                    ),
+                  ],
                 ),
               ),
+            ),
           ],
         ),
       ),
     );
   }
 }
+
+
+ // final favoriteList = <MockDataList>[
+    //   MockDataList(
+    //     image: ImageConst.rory,
+    //     name: 'Rory Singer',
+    //     name1: '@rorysinger',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.oliviaDiaz,
+    //     name: 'Olivia Diaz',
+    //     name1: '@oliviadiaz',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.chloe,
+    //     name: 'Chloe Brown',
+    //     name1: '@chloebrown',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.demoImage1Logo,
+    //     name: 'Jess Williams',
+    //     name1: '@jesswilliams',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.monica,
+    //     name: 'Monica Green',
+    //     name1: '@monicareen',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.kylie,
+    //     name: 'Kylie Ross',
+    //     name1: '@kylieross',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.brianne,
+    //     name: 'Brianne Thomas',
+    //     name1: '@briannethomas',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.ruby,
+    //     name: 'Abigail Smith',
+    //     name1: '@abigailsmith',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.emma,
+    //     name: 'Emma Jones',
+    //     name1: '@emmajones',
+    //   ),
+    //   MockDataList(
+    //     image: ImageConst.lily1,
+    //     name: 'Lily Martinez',
+    //     name1: '@lilymartinez',
+    //   ),
+    // ];
+
+    // ✅ Filtering based on search text
+    // final filteredList = favoriteList.where((item) {
+    //   final lowerQuery = state.searchText.toLowerCase();
+    //   final nameMatch = item.name?.toLowerCase().contains(lowerQuery) ?? false;
+    //   final name1Match =
+    //       item.name1?.toLowerCase().contains(lowerQuery) ?? false;
+    //   return nameMatch || name1Match;
+    // }).toList();
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   ref.read(searchPageViewModelProvider.notifier)
+    // .initPopularInfluencers();
+    // });

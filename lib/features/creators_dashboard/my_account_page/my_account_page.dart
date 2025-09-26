@@ -27,15 +27,15 @@ class MyAccountPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
-                     semanticsLabel: LocalizationService.translate(
-                          'avatar_connex_logo',
-                        ),
+                    semanticsLabel: LocalizationService.translate(
+                      'avatar_connex_logo',
+                    ),
                     ImageConst.avatarConnexLogo,
                   ),
                   Row(
                     children: [
                       SvgPicture.asset(
-                         semanticsLabel: LocalizationService.translate(
+                        semanticsLabel: LocalizationService.translate(
                           'notification_icon',
                         ),
                         ImageConst.notificationsReadIcon,
@@ -68,9 +68,9 @@ class MyAccountPage extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(
-                     semanticsLabel: LocalizationService.translate(
-                          'my_account_text_logo',
-                        ),
+                    semanticsLabel: LocalizationService.translate(
+                      'my_account_text_logo',
+                    ),
                     ImageConst.myAccountLogo,
                   ),
                   GestureDetector(
@@ -232,6 +232,60 @@ class MyAccountPage extends ConsumerWidget {
                           ),
                           const SizedBox(
                             height: 20,
+                          ),
+                          Text(
+                            'Bio',
+                            style: size14W700(
+                              textColor: Colors.white,
+                              lineHeight: 1.29,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          TextField(
+                            controller: TextEditingController(
+                              text: 'Bio',
+                            ),
+                            maxLines: 8,
+                            style: size14W400(
+                              textColor: Colors.white,
+                              lineHeight: 1.28,
+                              letterSpacing: 0.2,
+                            ),
+                            decoration: InputDecoration(
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 16,
+                                horizontal: 12,
+                              ),
+                              filled: true,
+                              fillColor: Colors.transparent,
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: const BorderSide(
+                                  color: ColorConst.lineBgColor,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: const BorderSide(
+                                  color: ColorConst.gradientColor1,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 30,
+                          ),
+                          Text(
+                            'Profile Info',
+                            style: size32W600(
+                              textColor: Colors.white,
+                              lineHeight: 1.5,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 30,
                           ),
                           Text(
                             'First Name',

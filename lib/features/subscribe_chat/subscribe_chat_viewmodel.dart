@@ -8,6 +8,7 @@ import 'package:flutter_avatar_connex/models/create_subscription/create_subscrip
 import 'package:flutter_avatar_connex/models/get_default_payment_method/get_default_payment_method.dart';
 import 'package:flutter_avatar_connex/models/get_influencer_subscription_plans/get_influencer_subscription_plans.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
+import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -15,10 +16,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
-  SubscribeChatViewModel(this._graphQLService, this._ref)
-      : super(const SubscribeChatState());
+  SubscribeChatViewModel(
+    this._graphQLService,
+    this._graphQLFinanceService,
+    this._ref,
+  ) : super(const SubscribeChatState());
 
   final GraphQLService _graphQLService;
+  final GraphQlFinanceService _graphQLFinanceService;
   final Ref _ref;
   void changePage({required bool isChanged}) {
     state = state.copyWith(isSubscribePage: isChanged);
@@ -57,7 +62,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       isLoading: true,
     );
     try {
-      final response = await _graphQLService
+      final response = await _graphQLFinanceService
           .getInfluencerSubscriptionPlans(listData.id ?? '');
       debugPrint('getInfluencerSubscriptionPlans Response: $response');
       final getInfluencerSubscriptionPlans =
@@ -107,7 +112,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       isLoading: true,
     );
     try {
-      final response = await _graphQLService.fetchDefaultPaymentMethod();
+      final response = await _graphQLFinanceService.fetchDefaultPaymentMethod();
 
       final getDefaultPaymentMethod = GetDefaultPaymentMethod.fromJson(
         response['data']['getDefaultPaymentMethod'] as Map<String, dynamic>,
@@ -158,7 +163,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       isLoading: true,
     );
     try {
-      final response = await _graphQLService.createSubscriptionApiCall(
+      final response = await _graphQLFinanceService.createSubscriptionApiCall(
         state.influencerSubPlanId ?? '0',
         state.stripePaymentMethodId ?? '0',
       );
@@ -265,5 +270,10 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
 final subscribeChatViewModelProvider =
     StateNotifierProvider<SubscribeChatViewModel, SubscribeChatState>((ref) {
   final graphQLService = ref.watch(graphqlServiceProvider);
-  return SubscribeChatViewModel(graphQLService, ref);
+  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
+  return SubscribeChatViewModel(
+    graphQLService,
+    graphQLFinanceService,
+    ref,
+  );
 });

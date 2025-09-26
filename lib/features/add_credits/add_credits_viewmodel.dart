@@ -6,17 +6,17 @@ import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmod
 import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
 import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
 import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
-import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:go_router/go_router.dart';
 
 class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
-  AddCreditsViewModel(this._graphQLService, this._ref)
+  AddCreditsViewModel(this._graphQLFinanceService, this._ref)
       : super(const AddCreditsState());
 
-  final GraphQLService _graphQLService;
+  final GraphQlFinanceService _graphQLFinanceService;
   final Ref _ref;
 
   Future<void> init() async {
@@ -77,7 +77,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       isLoading: true,
     );
     try {
-      final response = await _graphQLService.getCreditsListPlans();
+      final response = await _graphQLFinanceService.getCreditsListPlans();
       final creditPlansResponse = ListCreditPlansResponse.fromJson(response);
       state = state.copyWith(
         creditPlansResponse: creditPlansResponse,
@@ -96,7 +96,8 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       isAddNewCardLoading: true,
     );
     try {
-      final response = await _graphQLService.getInitiateAddPaymentMethod();
+      final response =
+          await _graphQLFinanceService.getInitiateAddPaymentMethod();
 
       final initiateAddPaymentMethodResponse =
           InitiateAddPaymentMethodResponse.fromJson(
@@ -175,7 +176,8 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           behavior: SnackBarBehavior.floating,
-          content: Text('Payment successful!'),),
+          content: Text('Payment successful!'),
+        ),
       );
       await fetchListOfPaymentMethods();
     } catch (e) {
@@ -189,7 +191,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       isAddNewCardLoading: state.isAddNewCardLoading,
     );
     try {
-      final response = await _graphQLService.getListPaymentMethods();
+      final response = await _graphQLFinanceService.getListPaymentMethods();
       debugPrint('List Payment Methods Response : $response');
       final listPaymentMethodsResponse = ListPaymentMethodsResponse.fromJson(
         response,
@@ -240,7 +242,8 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
     );
 
     try {
-      final response = await _graphQLService.setDefaultPaymentMethodApiCall(
+      final response =
+          await _graphQLFinanceService.setDefaultPaymentMethodApiCall(
         paymentMethodId,
       );
       debugPrint('setDefaultPaymentMethod Response: $response');
@@ -287,7 +290,7 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
       isAddNewCardLoading: true,
     );
     try {
-      final response = await _graphQLService.creditPurchaseApiCall(
+      final response = await _graphQLFinanceService.creditPurchaseApiCall(
         state.creditPlan!.id!,
         state.paymentMethodId!,
       );
@@ -318,6 +321,6 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
 
 final addCreditsViewModelProvider =
     StateNotifierProvider<AddCreditsViewModel, AddCreditsState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  return AddCreditsViewModel(graphQLService, ref)..init();
+  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
+  return AddCreditsViewModel(graphQLFinanceService, ref)..init();
 });

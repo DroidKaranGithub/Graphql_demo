@@ -15,24 +15,6 @@ class GraphQlQueries {
   }
   ''';
 
-  static const notificationListField = 'getNotificationList';
-  static const String notificationListFetch = '''
-query GetNotificationList(\$notificationType: [String!], \$limit: Float, \$offset: Float) {
-  $notificationListField(notificationType: \$notificationType, limit: \$limit, offset: \$offset) {
-    notifications {
-      id
-      title
-      message
-      createdAt
-      eventType
-      eventId
-      eventName
-      timePeriod
-      readStatus
-    }
-  }
-}''';
-
   static const String submitAccessibilityFeedbackField =
       'submitAccessibilityFeedback';
   static const String submitAccessibilityFeedback = '''
@@ -443,26 +425,6 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
   }
 }''';
 
-  static const String creditsListPlansField = 'listCreditPlans';
-  static const String creditsListPlansFetch = '''
-query ListCreditPlans {
-  $creditsListPlansField {
-    updatedAt
-    trial
-    stripeProductId
-    starCount
-    publishedAt
-    price
-    name
-    isPublished
-    id
-    description
-    credits
-    createdAt
-    active
-  }
-}''';
-
   static const String stepOneUploadConsentVideoField =
       'stepOneUploadConsentVideo';
   static const String stepOneUploadConsentVideoFetch = '''
@@ -480,72 +442,6 @@ mutation StepOneUploadPhotoIds(\$govtId: Upload, \$selfieWithGovtId: Upload) {
   $stepOneUploadPhotoIdsField(govtId: \$govtId, selfieWithGovtId: \$selfieWithGovtId) {
     message
     success
-  }
-}''';
-
-  static const String initiateAddPaymentMethodField =
-      'initiateAddPaymentMethod';
-  static const String initiateAddPaymentMethodFetch = '''
-mutation InitiateAddPaymentMethod {
-  $initiateAddPaymentMethodField {
-    clientSecret
-    customer {
-      createdAt
-      id
-      stripeCustomerId
-      updatedAt
-      userId
-    }
-    message
-    success
-  }
-}''';
-
-  static const String listPaymentMethodField = 'ListPaymentMethods';
-  static const String listPaymentMethodFetch = '''
-query $listPaymentMethodField {
-  listPaymentMethods {
-    billingAddressCity
-    billingAddressCountry
-    billingAddressLine1
-    billingAddressLine2
-    billingAddressPostalCode
-    billingAddressState
-    billingEmail
-    billingName
-    billingPhone
-    cardBrand
-    cardCountry
-    cardExpMonth
-    cardExpYear
-    cardLast4
-    createdAt
-    customerId
-    displayName
-    id
-    isActive
-    isDefault
-    stripePaymentMethodId
-    updatedAt
-    userId
-  }
-}''';
-  static const String influencerSubscriptionPlansField =
-      'getInfluencerSubscriptionPlans';
-  static const String influencerSubscriptionPlansFetch = '''
-query Query(\$influencerId: String!) {
-  $influencerSubscriptionPlansField(influencerId: \$influencerId) {
-    active
-    createdAt
-    id
-    influencerId
-    planAmount
-    planCurrency
-    planFrequency
-    planName
-    stripePriceId
-    subscriptionPlanId
-    updatedAt
   }
 }''';
 
@@ -582,30 +478,6 @@ mutation StepTwoUploadAvatarVideos(\$files: [Upload]) {
   }
 }''';
 
-  static const String createInfluencerSubscriptionPlanField =
-      'createInfluencerSubscriptionPlan';
-  static const String createInfluencerSubscriptionPlanFetch = '''
-mutation CreateInfluencerSubscriptionPlan(\$input: CreateInfluencerSubscriptionPlanInput!) {
-  $createInfluencerSubscriptionPlanField(input: \$input) {
-    message
-    plan {
-      active
-      createdAt
-      id
-      influencerId
-      planAmount
-      planCurrency
-      planFrequency
-      planName
-      
-      stripePriceId
-      subscriptionPlanId
-      updatedAt
-    }
-    success
-  }
-}''';
-
   static const String stepFourUploadIntroductoryInterviewField =
       'stepFourUploadIntroductoryInterview';
   static const String stepFourUploadIntroductoryInterviewFetch = '''
@@ -615,88 +487,6 @@ mutation Mutation(\$input: StepFourInput!) {
     message
     statusCode
     success
-  }
-}''';
-
-  static const String getDefaultPaymentMethodField = 'getDefaultPaymentMethod';
-  static const String getDefaultPaymentMethodFetch = '''
-query GetDefaultPaymentMethod {
-  $getDefaultPaymentMethodField {
-    billingAddressCity
-    billingAddressCountry
-    billingAddressLine1
-    billingAddressLine2
-    billingAddressPostalCode
-    billingAddressState
-    billingEmail
-    billingName
-    billingPhone
-    cardBrand
-    cardCountry
-    cardExpMonth
-    cardExpYear
-    cardLast4
-    createdAt
-    customerId
-    displayName
-    id
-    isActive
-    isDefault
-    stripePaymentMethodId
-    updatedAt
-    userId
-  }
-}''';
-
-  static const String createSubscriptionField = 'createSubscription';
-  static const String createSubscriptionFetch = '''
-mutation CreateSubscription(\$input: CreateSubscriptionDto!) {
-  $createSubscriptionField(input: \$input) {
-    message
-    subscription {
-      autoRenew
-      createdAt
-      endDate
-      id
-      influencerSubPlanId
-      isActive
-      remainingDays
-      startDate
-      stripeSubscriptionId
-      subscriberUserId
-      subscriptionStatus
-      updatedAt
-    }
-    success
-  }
-}''';
-  static const String creditPurchaseField = 'creditPurchase';
-  static const String creditPurchaseFetch = '''
-mutation CreditPurchase(\$input: CreditPurchaseInput!) {
-  $creditPurchaseField(input: \$input) {
-    status
-    transactionId
-  }
-}''';
-
-  static const String getCreditLogHistoryField = 'getCreditLogHistory';
-  static const String getCreditLogHistoryFetch = '''
-query GetCreditLogHistory {
-  getCreditLogHistory {
-    logs {
-      amount
-      chatSessionId
-      createdAt
-      creditsChanged
-      currency
-      description
-      id
-      logType
-      remainingCredits
-      transactionId
-      userId
-    }
-    remainingCredits
   }
 }''';
 
@@ -841,40 +631,6 @@ query Me {
       uploadedAt
       updatedAt
     }
-  }
-}''';
-
-  static const String setDefaultPaymentMethodField = 'setDefaultPaymentMethod';
-  static const String setDefaultPaymentMethodFetch = '''
-mutation SetDefaultPaymentMethod(\$paymentMethodId: Int!) {
-  $setDefaultPaymentMethodField(paymentMethodId: \$paymentMethodId) {
-    message
-    paymentMethod {
-      billingAddressCity
-      billingAddressCountry
-      billingAddressLine1
-      billingAddressLine2
-      billingAddressPostalCode
-      billingAddressState
-      billingEmail
-      billingName
-      billingPhone
-      cardBrand
-      cardCountry
-      cardExpMonth
-      cardExpYear
-      cardLast4
-      createdAt
-      customerId
-      displayName
-      id
-      isActive
-      isDefault
-      stripePaymentMethodId
-      updatedAt
-      userId
-    }
-    success
   }
 }''';
 
@@ -1966,16 +1722,6 @@ query Query(\$page: Int, \$limit: Int, \$categories: [String]) {
       hasNextPage
       hasPreviousPage
     }
-  }
-}''';
-
-  static const String createConsentField = 'createConsent';
-  static const String createConsentFetch = r'''
-mutation Mutation($input: CreateConsentInput!) {
-  createConsent(input: $input) {
-    consentId
-    consentText
-    message
   }
 }''';
 

@@ -44,7 +44,7 @@ class ExplorePage extends ConsumerWidget {
                     : vm.selectedCategoryIndex == 1
                         ? const MyFavoriteList()
                         : const FanDashboardCategoryWiseInfluencersList(),
-
+              if(!vm.isInfluencersListLoading && vm.)
               // if (vm.isInfluencersListLoading == true)
               //   const SizedBox(
               //     height: 24,

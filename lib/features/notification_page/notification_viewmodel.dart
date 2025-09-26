@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_state.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
-import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/services/graphql_notification_service.dart';
 import 'package:flutter_avatar_connex/utils/error_alertdialog_box.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class NotificationViewModel extends StateNotifier<NotificationState> {
-  NotificationViewModel(this._graphQLService)
-      : super(const NotificationState());
+  NotificationViewModel(
+    this._graphQLNotificationService,
+  ) : super(const NotificationState());
 
-  final GraphQLService _graphQLService;
+  final GraphQlNotificationService _graphQLNotificationService;
 
   Future<void> init() async {
     await getNotificationList();
@@ -21,11 +22,12 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
       isLoading: true,
     );
     try {
-      final response = await _graphQLService.getNotificationList(limit: 20);
+      final response = await _graphQLNotificationService.getNotificationList(
+        limit: 20,
+      );
       AppLogger.info('ViewModellll RESPONSE getNotificationList: $response');
       state = state.copyWith(
-        notificationList:
-            response,
+        notificationList: response,
       );
     } catch (e) {
       AppLogger.error('Error fetching NotificationList: $e');
@@ -46,6 +48,7 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
 
 final notificationViewModelProvider =
     StateNotifierProvider<NotificationViewModel, NotificationState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  return NotificationViewModel(graphQLService)..init();
+  final graphQLNotificationService =
+      ref.watch(graphqlNotificationServiceProvider);
+  return NotificationViewModel(graphQLNotificationService)..init();
 });
