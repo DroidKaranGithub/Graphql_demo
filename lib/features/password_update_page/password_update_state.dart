@@ -7,6 +7,9 @@ class PasswordUpdateState {
     this.currentPasswordError = '',
     this.newPasswordError = '',
     this.confirmPasswordError = '',
+    this.showCurrentPassword = false,
+    this.showNewPassword = false,
+    this.showConfirmPassword = false,
   });
 
   final String currentPassword;
@@ -16,6 +19,9 @@ class PasswordUpdateState {
   final String currentPasswordError;
   final String newPasswordError;
   final String confirmPasswordError;
+  final bool showCurrentPassword;
+  final bool showNewPassword;
+  final bool showConfirmPassword;
 
   bool get hasCurrentPasswordValidationError => currentPasswordError.isNotEmpty;
   bool get hasNewPasswordValidationError => newPasswordError.isNotEmpty;
@@ -29,6 +35,9 @@ class PasswordUpdateState {
     String? currentPasswordError,
     String? newPasswordError,
     String? confirmPasswordError,
+    bool? showCurrentPassword,
+    bool? showNewPassword,
+    bool? showConfirmPassword,
   }) {
     return PasswordUpdateState(
       currentPassword: currentPassword ?? this.currentPassword,
@@ -38,6 +47,9 @@ class PasswordUpdateState {
       currentPasswordError: currentPasswordError ?? this.currentPasswordError,
       newPasswordError: newPasswordError ?? this.newPasswordError,
       confirmPasswordError: confirmPasswordError ?? this.confirmPasswordError,
+      showCurrentPassword: showCurrentPassword ?? this.showCurrentPassword,
+      showNewPassword: showNewPassword ?? this.showNewPassword,
+      showConfirmPassword: showConfirmPassword ?? this.showConfirmPassword,
     );
   }
 }

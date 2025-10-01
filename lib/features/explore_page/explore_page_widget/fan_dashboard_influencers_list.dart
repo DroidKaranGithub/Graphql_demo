@@ -72,6 +72,9 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                 : viewModel.popularListData?.length,
             itemBuilder: (context, index) {
               final listData = viewModel.popularListData![index];
+              debugPrint(
+                'NAME:-> ${listData.displayName} Is Liked:-> ${listData.isLiked}',
+              );
               return GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () {

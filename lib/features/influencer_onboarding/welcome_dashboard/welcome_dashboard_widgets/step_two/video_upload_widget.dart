@@ -118,7 +118,9 @@
 //           ),
 //           Text(
 //             '''
-// Please upload five videos (each one in a separate look at different locations). Videos should be no longer than 2 minutes.''',
+// Please upload five videos (each one in a separate
+// look at different locations).
+// Videos should be no longer than 2 minutes.''',
 //             style: size14W400(
 //               textColor: Colors.white,
 //               lineHeight: 1.29,

@@ -9,7 +9,7 @@ class GradientBorderAvatar extends StatelessWidget {
   const GradientBorderAvatar({
     this.height = 40,
     this.width = 40,
-    this.imageUrl = ImageConst.demoImage1Logo,
+    this.imageUrl = ImageConst.userImagePlaceHolderPng,
     super.key,
   });
 
@@ -71,8 +71,8 @@ class GradientBorderAvatar extends StatelessWidget {
                         ),
                       )
                     : Image.asset(
-                        imageUrl ?? ImageConst.demoImage1Logo,
-                        fit: BoxFit.cover,
+                        ImageConst.userImagePlaceHolderPng,
+                        fit: BoxFit.fill,
                       ),
               ),
             ),

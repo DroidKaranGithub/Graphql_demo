@@ -30,7 +30,6 @@ class Influencer with _$Influencer {
     String? id,
     String? userId,
     AppUser? user,
-
     String? firstName,
     String? lastName,
     String? username,
@@ -42,7 +41,6 @@ class Influencer with _$Influencer {
     String? agencyId,
     DateTime? createdAt,
     DateTime? updatedAt,
-
     bool? isLiked,
     List<SocialMediaLink>? socialMediaLinks,
     List<ImageAsset>? imageAssets,

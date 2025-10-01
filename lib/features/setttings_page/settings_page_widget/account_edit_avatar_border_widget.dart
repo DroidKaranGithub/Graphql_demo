@@ -1,12 +1,14 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
+import 'package:flutter_avatar_connex/utils/url_validator.dart';
 
 class AccountEditAvatarBorder extends StatelessWidget {
   const AccountEditAvatarBorder({
     this.height = 40,
     this.width = 40,
-    this.imageUrl = ImageConst.demoImage1Logo,
+    this.imageUrl = ImageConst.userImagePlaceHolderPng,
     super.key,
   });
 
@@ -44,10 +46,30 @@ class AccountEditAvatarBorder extends StatelessWidget {
             color: ColorConst.cardBgColor,
           ),
           child: ClipOval(
-            child: Image.asset(
-              imageUrl!,
-              fit: BoxFit.cover,
-            ),
+            child: isValidImageUrl(imageUrl)
+                ? CachedNetworkImage(
+                    fit: BoxFit.cover,
+                    imageUrl: imageUrl ?? '',
+                    progressIndicatorBuilder:
+                        (context, url, downloadProgress) => Center(
+                      child: SizedBox(
+                        height: 15,
+                        width: 15,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 1,
+                          value: downloadProgress.progress,
+                        ),
+                      ),
+                    ),
+                    errorWidget: (context, url, error) => const Icon(
+                      Icons.image_not_supported,
+                      color: Colors.white,
+                    ),
+                  )
+                : Image.asset(
+                    imageUrl ?? ImageConst.userImagePlaceHolderPng,
+                    fit: BoxFit.cover,
+                  ),
           ),
         ),
       ),

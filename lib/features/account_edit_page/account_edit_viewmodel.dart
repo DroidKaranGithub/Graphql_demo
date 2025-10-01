@@ -1,20 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_state.dart';
+import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AccountEditViewModel extends StateNotifier<AccountEditState> {
-  AccountEditViewModel() : super(const AccountEditState());
+  AccountEditViewModel(
+    this._ref,
+    this._graphQLService,
+  ) : super(const AccountEditState());
 
+  final GraphQLService _graphQLService;
+  final Ref _ref;
   final displayNameController = TextEditingController();
   final emailNameController = TextEditingController();
   final phoneNumberNameController = TextEditingController();
 
+  LoginUserData? loginUserData;
+  Future<void> init() async {
+    loginUserData = await _ref.watch(userProvider);
+    if (loginUserData != null && loginUserData!.interests != null) {
+      initializeData(
+        userName: '@${loginUserData?.firstName}',
+        profileImagePath: loginUserData?.profileImagePath ?? '',
+        displayName:
+            '''${loginUserData?.firstName} ${loginUserData?.lastName}''',
+        email: loginUserData?.email ?? '',
+        phoneNumber: loginUserData?.phoneNumber ?? '',
+      );
+    }
+  }
+
   void initializeData({
+    required String profileImagePath,
+    required String userName,
     required String displayName,
     required String email,
     required String phoneNumber,
   }) {
     state = state.copyWith(
+      profileImagePath: profileImagePath,
+      userName: userName,
       displayName: displayName,
       email: email,
       phoneNumber: phoneNumber,
@@ -88,12 +116,10 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
     if (email.trim().isEmpty) {
       return 'Email is required';
     }
-
     final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+$');
     if (!emailRegex.hasMatch(email.trim())) {
       return 'Please enter a valid email address';
     }
-
     return '';
   }
 
@@ -101,23 +127,76 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
     if (phoneNumber.trim().isEmpty) {
       return 'Phone number is required';
     }
-
     // Remove all non-digit characters for validation
     final digitsOnly = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
-
     if (digitsOnly.length < 7) {
       return 'Phone number must be at least 7 digits';
     }
-
     if (digitsOnly.length > 15) {
       return 'Phone number must be less than 15 digits';
     }
-
     return '';
+  }
+
+  void setProfileImage(String path, BuildContext context) {
+    state = state.copyWith(profileImagePath: path);
+    updateFanUserProfileImage(context);
+  }
+
+  Future<bool> updateFanUserProfileImage(BuildContext context) async {
+    try {
+      state = state.copyWith(isLoading: true);
+      final updateProfileResonse = await _graphQLService.updateFanProfileImage(
+        profileImagePath: state.profileImagePath,
+      );
+      if (updateProfileResonse.data.updateProfileImage.success == true) {
+        AppLogger.info('VIEWMODEL RESPONSE DATA $updateProfileResonse');
+        await _ref.read(userProvider.notifier).updateProfileImage(
+              updateProfileResonse.data.updateProfileImage.imageUrl!,
+            );
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: Colors.green,
+              duration: Duration(seconds: 3),
+              content: Text(
+                'Profile image updated successfully',
+              ),
+            ),
+          );
+        }
+      } else {
+        AppLogger.error('Update Profile Image failed', 'DESCOPE');
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              behavior: SnackBarBehavior.floating,
+              duration: Duration(seconds: 3),
+              content: Text(
+                'Update profile image failed',
+              ),
+            ),
+          );
+        }
+      }
+      state = state.copyWith(isLoading: false);
+      // For now, always return true for demo
+      return true;
+    } catch (e) {
+      state = state.copyWith(isLoading: false);
+      AppLogger.error('Update Profile Image error', 'USER', e);
+      rethrow;
+    }
   }
 }
 
 final accountEditViewModelProvider =
     StateNotifierProvider<AccountEditViewModel, AccountEditState>((ref) {
-  return AccountEditViewModel();
+  final graphQLService = ref.watch(graphqlServiceProvider);
+
+  return AccountEditViewModel(
+    ref,
+    graphQLService,
+  )..init();
 });

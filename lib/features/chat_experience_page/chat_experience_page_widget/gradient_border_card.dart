@@ -12,7 +12,7 @@ class GradientBorderCard extends ConsumerWidget {
     required this.icon,
     required this.title,
     required this.subTitle,
-    this.index = 1,
+    required this.index,
     this.onTap,
     super.key,
   });

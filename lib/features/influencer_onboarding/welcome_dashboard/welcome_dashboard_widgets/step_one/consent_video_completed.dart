@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
-import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/id_verification_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';

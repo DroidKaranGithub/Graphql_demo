@@ -1,5 +1,7 @@
 class AccountEditState {
   const AccountEditState({
+    this.userName = '',
+    this.profileImagePath = '',
     this.displayName = '',
     this.email = '',
     this.phoneNumber = '',
@@ -9,6 +11,8 @@ class AccountEditState {
     this.phoneNumberError = '',
   });
 
+  final String userName;
+  final String profileImagePath;
   final String displayName;
   final String email;
   final String phoneNumber;
@@ -22,6 +26,8 @@ class AccountEditState {
   bool get hasPhoneNumberValidationError => phoneNumberError.isNotEmpty;
 
   AccountEditState copyWith({
+    String? userName,
+    String? profileImagePath,
     String? displayName,
     String? email,
     String? phoneNumber,
@@ -31,6 +37,8 @@ class AccountEditState {
     String? phoneNumberError,
   }) {
     return AccountEditState(
+      userName: userName ?? this.userName,
+      profileImagePath: profileImagePath ?? this.profileImagePath,
       displayName: displayName ?? this.displayName,
       email: email ?? this.email,
       phoneNumber: phoneNumber ?? this.phoneNumber,

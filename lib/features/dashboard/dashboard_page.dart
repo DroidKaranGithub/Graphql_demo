@@ -16,6 +16,7 @@ class DashBoardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dashBoardState = ref.watch(dashboardViewModelProvider);
+   
     debugPrint('Dashboard State called 1');
     const screens = [
       ExplorePage(),

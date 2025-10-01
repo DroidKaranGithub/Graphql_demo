@@ -34,21 +34,6 @@ class ManageSubscriptionPage extends ConsumerWidget {
           ),
         ),
         centerTitle: true,
-        // title: SvgPicture.asset(
-        //   ImageConst.appBarLogo,
-        // ),
-        // actions: [
-        //   Padding(
-        //     padding: const EdgeInsets.all(8),
-        //     child: Text(
-        //       'Done',
-        //       style: size14W700(
-        //         textColor: ColorConst.lineBgColor,
-        //         letterSpacing: 0.2,
-        //       ),
-        //     ),
-        //   ),
-        // ],
       ),
       body: const Padding(
         padding: EdgeInsets.symmetric(
@@ -58,13 +43,6 @@ class ManageSubscriptionPage extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // const SizedBox(
-            //   height: 10,
-            // ),
-            // SvgPicture.asset(ImageConst.subscriptionsLogo),
-            // const SizedBox(
-            //   height: 20,
-            // ),
             ManageSubscribedUserList(),
           ],
         ),

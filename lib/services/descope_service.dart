@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
@@ -140,6 +141,59 @@ class DescopeService {
             .revokeSessions(RevokeType.currentSession, refreshJwt);
       } catch (e) {
         AppLogger.error('Failed to revoke session', 'DESCOPE', e);
+      }
+    }
+
+    // Clear stored tokens on logout
+    await _tokenStorage.clearTokens();
+
+    if (context.mounted) {
+      context.go(RoutePath.onboarding);
+    }
+  }
+
+  Future<void> changePassword(
+    BuildContext context,
+    String oldPassword,
+    String newPassword,
+  ) async {
+    final refreshJwt = Descope.sessionManager.session?.refreshToken.jwt;
+    final emailId = Descope.sessionManager.session?.user.email;
+
+    if (refreshJwt != null) {
+      try {
+        await Descope.password.update(
+          loginId: emailId!,
+          newPassword: newPassword,
+          refreshJwt: refreshJwt,
+        );
+        AppLogger.info(
+          'CHANGE PASSWORD DESCOPE SERVIEW->',
+        );
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(
+                seconds: 2,
+              ),
+              content: Text(
+                LocalizationService.translate(
+                  'password_updated_successfully_login_again',
+                ),
+              ),
+              backgroundColor: Colors.green,
+            ),
+          );
+          await logout(context);
+        }
+      } catch (e, st) {
+        AppLogger.error(
+          'Failed to change password',
+          'DESCOPE $st',
+          e,
+        );
+        rethrow;
       }
     }
 

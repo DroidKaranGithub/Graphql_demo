@@ -1,12 +1,18 @@
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
+import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart'
+    show MyFavoritesInfluencer;
+import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
+    show Influencer, InfluencersAllListResponse;
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart' show Interest;
 import 'package:flutter_avatar_connex/models/popular_influencer/popular_influencer_response.dart';
+
 
 class SearchPageState {
   const SearchPageState({
     this.popularList = const [],
     this.searchFieldFocus = false,
-    this.selectedTopicIndex = -1,
-    this.selectedCategoryIndex = -1,
+    this.selectedTopicIndex = 0,
+    this.selectedCategoryIndex = 0,
     this.searchText = '',
     this.isSubmitted = false,
     this.searchPageIndex = 0,
@@ -17,12 +23,18 @@ class SearchPageState {
     this.selectedPopularInfluencerIndex = 0,
     this.selectedCategoryName,
     this.selectedCategoryDisplayName = 'ALL',
+    this.favoriteInfluencers,
+    this.influencersListResponse,
+    this.getInfluencers,
+    this.filterCategoryList,
+    this.isCategoryListLoading = false,
   });
   final List<MockDataList> popularList;
   final bool searchFieldFocus;
   final int selectedTopicIndex;
   final String searchText;
   final bool isSubmitted;
+  final bool isCategoryListLoading;
   final int searchPageIndex;
   final bool isPopularLoading;
   final String? popularError;
@@ -32,6 +44,10 @@ class SearchPageState {
   final String? selectedCategoryName;
   final int selectedCategoryIndex;
   final String? selectedCategoryDisplayName;
+  final List<MyFavoritesInfluencer>? favoriteInfluencers;
+  final InfluencersAllListResponse? influencersListResponse;
+  final List<Influencer>? getInfluencers;
+  final List<Interest>? filterCategoryList;
 
   SearchPageState copyWith({
     List<MockDataList>? popularList,
@@ -40,6 +56,7 @@ class SearchPageState {
     int? selectedTopicIndex,
     String? searchText,
     bool? isSubmitted,
+    bool? isCategoryListLoading,
     int? searchPageIndex,
     bool? isPopularLoading,
     String? popularError,
@@ -48,6 +65,10 @@ class SearchPageState {
     int? selectedPopularInfluencerIndex,
     String? selectedCategoryName,
     String? selectedCategoryDisplayName,
+    List<MyFavoritesInfluencer>? favoriteInfluencers,
+    InfluencersAllListResponse? influencersListResponse,
+    List<Influencer>? getInfluencers,
+    List<Interest>? filterCategoryList,
   }) {
     return SearchPageState(
       popularList: popularList ?? this.popularList,
@@ -68,6 +89,12 @@ class SearchPageState {
       selectedCategoryName: selectedCategoryName ?? this.selectedCategoryName,
       selectedCategoryDisplayName:
           selectedCategoryDisplayName ?? this.selectedCategoryDisplayName,
+      favoriteInfluencers: favoriteInfluencers ?? this.favoriteInfluencers,
+      influencersListResponse:
+          influencersListResponse ?? this.influencersListResponse,
+      getInfluencers: getInfluencers ?? this.getInfluencers,
+      filterCategoryList: filterCategoryList ?? this.filterCategoryList,
+      isCategoryListLoading: isCategoryListLoading ?? this.isCategoryListLoading,
     );
   }
 }

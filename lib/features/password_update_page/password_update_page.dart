@@ -12,192 +12,234 @@ class PasswordUpdatePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final passwordUpdateState = ref.watch(passwordUpdateViewModelProvider);
-    return Scaffold(
-      backgroundColor: ColorConst.appBgColor,
-      appBar: AppBar(
-        backgroundColor: ColorConst.appBgColor,
-        leading: IconButton(
-          tooltip: LocalizationService.translate('back_arrow'),
-          onPressed: () {
-            context.pop();
-          },
-          icon: Icon(
-            semanticLabel: LocalizationService.translate('back_arrow'),
-            Icons.arrow_back,
-            color: Colors.white,
-          ),
-        ),
-        centerTitle: true,
-        title: Text(
-          LocalizationService.translate('change_password'),
-          style: size18W700(
-            textColor: Colors.white,
-            letterSpacing: 0.2,
-          ),
-        ),
-        // title: SvgPicture.asset(
-        //   ImageConst.appBarLogo,
-        // ),
-        // actions: [
-        //   Padding(
-        //     padding: const EdgeInsets.all(8),
-        //     child: Text(
-        //       'Done',
-        //       style: size14W700(
-        //         textColor: ColorConst.lineBgColor,
-        //         letterSpacing: 0.2,
-        //       ),
-        //     ),
-        //   ),
-        // ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 20,
-          horizontal: 16,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // SvgPicture.asset(ImageConst.passwordIcon),
-            const SizedBox(
-              height: 15,
+    return Stack(
+      children: [
+        Scaffold(
+          backgroundColor: ColorConst.appBgColor,
+          appBar: AppBar(
+            backgroundColor: ColorConst.appBgColor,
+            leading: IconButton(
+              tooltip: LocalizationService.translate('back_arrow'),
+              onPressed: () {
+                context.pop();
+              },
+              icon: Icon(
+                semanticLabel: LocalizationService.translate('back_arrow'),
+                Icons.arrow_back,
+                color: Colors.white,
+              ),
             ),
-            // Text(
-            //   'Forgot password?',
-            //   style: size14W400(
-            //     textColor: ColorConst.gradientColor1,
-            //     lineHeight: 1.29,
-            //     letterSpacing: 0.2,
-            //   ),
+            centerTitle: true,
+            title: Text(
+              LocalizationService.translate('change_password'),
+              style: size18W700(
+                textColor: Colors.white,
+                letterSpacing: 0.2,
+              ),
+            ),
+            // title: SvgPicture.asset(
+            //   ImageConst.appBarLogo,
             // ),
+            // actions: [
+            //   Padding(
+            //     padding: const EdgeInsets.all(8),
+            //     child: Text(
+            //       'Done',
+            //       style: size14W700(
+            //         textColor: ColorConst.lineBgColor,
+            //         letterSpacing: 0.2,
+            //       ),
+            //     ),
+            //   ),
+            // ],
+          ),
+          body: Padding(
+            padding: const EdgeInsets.symmetric(
+              vertical: 20,
+              horizontal: 16,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // SvgPicture.asset(ImageConst.passwordIcon),
+                const SizedBox(
+                  height: 15,
+                ),
+                // Text(
+                //   'Forgot password?',
+                //   style: size14W400(
+                //     textColor: ColorConst.gradientColor1,
+                //     lineHeight: 1.29,
+                //     letterSpacing: 0.2,
+                //   ),
+                // ),
 
-            Text(
-              LocalizationService.translate('current_password'),
-              style: size14W700(
-                textColor: Colors.white,
-                lineHeight: 1.29,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            _buildPasswordField(
-              hintText: LocalizationService.translate('enter_current_password'),
-              onChanged: (value) => ref
-                  .read(passwordUpdateViewModelProvider.notifier)
-                  .updateCurrentPassword(value),
-              hasError: passwordUpdateState.hasCurrentPasswordValidationError,
-              errorText: passwordUpdateState.currentPasswordError,
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            Text(
-              LocalizationService.translate('new_password'),
-              style: size14W700(
-                textColor: Colors.white,
-                lineHeight: 1.29,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            _buildPasswordField(
-              hintText: LocalizationService.translate('at_least_8_character'),
-              onChanged: (value) => ref
-                  .read(passwordUpdateViewModelProvider.notifier)
-                  .updateNewPassword(value),
-              hasError: passwordUpdateState.hasNewPasswordValidationError,
-              errorText: passwordUpdateState.newPasswordError,
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            Text(
-              LocalizationService.translate('confirm_password'),
-              style: size14W700(
-                textColor: Colors.white,
-                lineHeight: 1.29,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            _buildPasswordField(
-              hintText: LocalizationService.translate('at_least_8_character'),
-              onChanged: (value) => ref
-                  .read(passwordUpdateViewModelProvider.notifier)
-                  .updateConfirmPassword(value),
-              hasError: passwordUpdateState.hasConfirmPasswordValidationError,
-              errorText: passwordUpdateState.confirmPasswordError,
-            ),
-            const Spacer(),
-            GestureDetector(
-               behavior: HitTestBehavior.translucent,
-              onTap: passwordUpdateState.isLoading
-                  ? null
-                  : () async {
-                      final viewModel =
-                          ref.read(passwordUpdateViewModelProvider.notifier);
-                      final result = await viewModel.updatePassword(context);
-
-                      if (result && context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            behavior: SnackBarBehavior.floating,
-                            content: Text(
-                              LocalizationService.translate(
-                                'password_updated_successfully',
-                              ),
-                            ),
-                            backgroundColor: Colors.green,
-                          ),
+                Text(
+                  LocalizationService.translate('current_password'),
+                  style: size14W700(
+                    textColor: Colors.white,
+                    lineHeight: 1.29,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                _buildPasswordField(
+                  hintText:
+                      LocalizationService.translate('enter_current_password'),
+                  onChanged: (value) => ref
+                      .read(passwordUpdateViewModelProvider.notifier)
+                      .updateCurrentPassword(value),
+                  hasError:
+                      passwordUpdateState.hasCurrentPasswordValidationError,
+                  errorText: passwordUpdateState.currentPasswordError,
+                  isShow: passwordUpdateState.showCurrentPassword,
+                  onPasswordShowHide: () {
+                    ref
+                        .read(passwordUpdateViewModelProvider.notifier)
+                        .showCurrentPassword(
+                          isVisible: !passwordUpdateState.showCurrentPassword,
                         );
-                        context.pop();
-                      }
-                    },
-              child: Container(
-                height: 50,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: passwordUpdateState.isLoading
-                      ? ColorConst.btnBgColor.withValues(alpha: 0.6)
-                      : ColorConst.btnBgColor,
-                  borderRadius: BorderRadius.circular(8),
+                  },
                 ),
-                child: Center(
-                  child: passwordUpdateState.isLoading
-                      ? const CircularProgressIndicator(
-                          color: Colors.white,
-                          strokeWidth: 2,
-                        )
-                      : Text(
-                          LocalizationService.translate('confirm'),
-                          style: size18W700(
-                            textColor: Colors.white,
-                          ),
+                const SizedBox(
+                  height: 30,
+                ),
+                Text(
+                  LocalizationService.translate('new_password'),
+                  style: size14W700(
+                    textColor: Colors.white,
+                    lineHeight: 1.29,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                _buildPasswordField(
+                  hintText:
+                      LocalizationService.translate('at_least_8_character'),
+                  onChanged: (value) => ref
+                      .read(passwordUpdateViewModelProvider.notifier)
+                      .updateNewPassword(value),
+                  hasError: passwordUpdateState.hasNewPasswordValidationError,
+                  errorText: passwordUpdateState.newPasswordError,
+                  isShow: passwordUpdateState.showNewPassword,
+                  onPasswordShowHide: () {
+                    ref
+                        .read(passwordUpdateViewModelProvider.notifier)
+                        .showNewPassword(
+                          isVisible: !passwordUpdateState.showNewPassword,
+                        );
+                  },
+                ),
+                const SizedBox(
+                  height: 30,
+                ),
+                Text(
+                  LocalizationService.translate('confirm_password'),
+                  style: size14W700(
+                    textColor: Colors.white,
+                    lineHeight: 1.29,
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                _buildPasswordField(
+                  hintText:
+                      LocalizationService.translate('at_least_8_character'),
+                  onChanged: (value) => ref
+                      .read(passwordUpdateViewModelProvider.notifier)
+                      .updateConfirmPassword(value),
+                  hasError:
+                      passwordUpdateState.hasConfirmPasswordValidationError,
+                  errorText: passwordUpdateState.confirmPasswordError,
+                  isShow: passwordUpdateState.showConfirmPassword,
+                  onPasswordShowHide: () {
+                    ref
+                        .read(passwordUpdateViewModelProvider.notifier)
+                        .showConfirmPassword(
+                          isVisible: !passwordUpdateState.showConfirmPassword,
+                        );
+                  },
+                ),
+                const Spacer(),
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: passwordUpdateState.isLoading
+                      ? null
+                      : () async {
+                          final viewModel = ref
+                              .read(passwordUpdateViewModelProvider.notifier);
+                          await viewModel.updatePassword(context);
+
+                          // if (result && context.mounted) {
+                          //   ScaffoldMessenger.of(context).showSnackBar(
+                          //     SnackBar(
+                          //       behavior: SnackBarBehavior.floating,
+                          //       content: Text(
+                          //         LocalizationService.translate(
+                          //           'password_updated_successfully',
+                          //         ),
+                          //       ),
+                          //       backgroundColor: Colors.green,
+                          //     ),
+                          //   );
+                          // }
+                        },
+                  child: Container(
+                    height: 50,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: passwordUpdateState.currentPassword.isNotEmpty &&
+                              passwordUpdateState.newPassword.isNotEmpty &&
+                              passwordUpdateState.confirmPassword.isNotEmpty
+                          ? ColorConst.gradientColor1
+                          : ColorConst.btnBgColor,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Center(
+                      child: Text(
+                        LocalizationService.translate('confirm'),
+                        style: size18W700(
+                          textColor: Colors.white,
                         ),
+                      ),
+                    ),
+                  ),
                 ),
+              ],
+            ),
+          ),
+        ),
+        if (passwordUpdateState.isLoading)
+          Container(
+            color: Colors.transparent,
+            height: double.infinity,
+            width: double.infinity,
+            child: const Center(
+              child: CircularProgressIndicator(
+                color: ColorConst.gradientColor1,
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+      ],
     );
   }
 
   Widget _buildPasswordField({
     required String hintText,
     required void Function(String) onChanged,
+    required VoidCallback onPasswordShowHide,
     bool hasError = false,
+    bool isShow = false,
     String? errorText,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
-          obscureText: true,
+          obscureText: !isShow,
           onChanged: onChanged,
           style: size14W700(
             textColor: Colors.white,
@@ -230,9 +272,16 @@ class PasswordUpdatePage extends ConsumerWidget {
                     hasError ? Colors.red.shade400 : ColorConst.gradientColor1,
               ),
             ),
-            suffixIcon: hasError
-                ? Icon(Icons.error_outline, color: Colors.red.shade400)
-                : null,
+            // suffixIcon: hasError
+            //     ? Icon(Icons.error_outline, color: Colors.red.shade400)
+            //     : null,
+            suffixIcon: IconButton(
+              icon: Icon(
+                isShow ? Icons.visibility_off : Icons.visibility,
+                color: Colors.white,
+              ),
+              onPressed: onPasswordShowHide,
+            ),
           ),
         ),
         if (hasError && errorText != null && errorText.isNotEmpty)

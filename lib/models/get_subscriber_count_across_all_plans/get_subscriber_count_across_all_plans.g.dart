@@ -8,13 +8,13 @@ part of 'get_subscriber_count_across_all_plans.dart';
 
 _$GetSubscriberCountAcrossAllPlansImpl
     _$$GetSubscriberCountAcrossAllPlansImplFromJson(
-            Map<String, dynamic> json) =>
+            Map<String, dynamic> json,) =>
         _$GetSubscriberCountAcrossAllPlansImpl(
           totalSubscribers: (json['totalSubscribers'] as num?)?.toInt(),
         );
 
 Map<String, dynamic> _$$GetSubscriberCountAcrossAllPlansImplToJson(
-        _$GetSubscriberCountAcrossAllPlansImpl instance) =>
+        _$GetSubscriberCountAcrossAllPlansImpl instance,) =>
     <String, dynamic>{
       'totalSubscribers': instance.totalSubscribers,
     };

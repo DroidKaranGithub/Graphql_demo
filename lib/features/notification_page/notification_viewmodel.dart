@@ -14,13 +14,13 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
   final GraphQlNotificationService _graphQLNotificationService;
 
   Future<void> init() async {
+    state = state.copyWith(
+      isLoading: true,
+    );
     await getNotificationList();
   }
 
   Future<void> getNotificationList() async {
-    state = state.copyWith(
-      isLoading: true,
-    );
     try {
       final response = await _graphQLNotificationService.getNotificationList(
         limit: 20,

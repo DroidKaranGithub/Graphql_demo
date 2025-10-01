@@ -3,8 +3,6 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/provider/token_version_provider.dart';
-import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart'
-    as cat;
 import 'package:flutter_avatar_connex/models/dashboard_influencer_list/dashboard_influencer_list.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
     hide Interest;
@@ -104,9 +102,16 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
     });
   }
 
+  Future<void> getUpdateCatListFromTopic() async {
+    loginUserData = await _secureTokenStorage.getUserData();
+    if (loginUserData != null && loginUserData!.interests != null) {
+      await getUpdateCatList();
+    }
+  }
+
   Future<void> getCategories() async {
     try {
-      final response = await _graphQLService.getCategoryList();
+      await _graphQLService.getCategoryList();
       //    const allCategory = Interest(
       //   id: '0',
       //   name: 'ALL',
@@ -155,7 +160,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       displayName: 'My Favorites',
     );
     debugPrint('LOGIN USER DATA -> $loginUserData');
-    debugPrint('LOGIN USER DATA -> ${loginUserData!.interests}');
+    debugPrint('LOGIN USER DATA length-> ${loginUserData!.interests!.length}');
     if (loginUserData != null &&
         (loginUserData!.interests != null &&
             loginUserData!.interests!.isNotEmpty)) {
@@ -177,6 +182,10 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         filterCategoryList: updatedList,
       );
     }
+
+    debugPrint(
+      'LOGIN USER DATA state length-> ${state.filterCategoryList!.length}',
+    );
 
     //
   }

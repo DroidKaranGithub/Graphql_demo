@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
-import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/transactions_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +13,7 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
     required this.userData,
     super.key,
   });
-  final MockDataList userData;
+  final Subscription userData;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,7 +26,7 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
           onPressed: () {
             context.pop();
           },
-          icon:Icon(
+          icon: Icon(
             semanticLabel: LocalizationService.translate('back_arrow'),
             Icons.arrow_back,
             color: Colors.white,
@@ -78,7 +78,7 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
                   GradientBorderAvatar(
                     height: 100,
                     width: 100,
-                    imageUrl: userData.image,
+                    imageUrl: userData.profileImage,
                   ),
                   const SizedBox(
                     width: 10,
@@ -87,14 +87,14 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        userData.name1 ?? '',
+                        userData.username ?? '',
                         style: size24W700(
                           textColor: Colors.white,
                           lineHeight: 1.33,
                         ),
                       ),
                       Text(
-                        userData.price!.replaceAll('/mo', ' / Month'),
+                        "\$${userData.planAmount?.toStringAsFixed(2) ?? ''} / Month.",
                         style: size24W700(
                           textColor: ColorConst.fontAppColor,
                           lineHeight: 1.33,
@@ -103,13 +103,13 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
                       const SizedBox(
                         height: 10,
                       ),
-                      Text(
-                        'Subscribed since May 2024',
-                        style: size14W500(
-                          textColor: Colors.white.withValues(alpha: 0.5),
-                          lineHeight: 1.29,
-                        ),
-                      ),
+                      // Text(
+                      //   'Subscribed since May 2024',
+                      //   style: size14W500(
+                      //     textColor: Colors.white.withValues(alpha: 0.5),
+                      //     lineHeight: 1.29,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ],
@@ -148,7 +148,9 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
             const SizedBox(
               height: 10,
             ),
-            const TransactionsList(),
+            TransactionsList(
+              transactionList: userData.transactions ?? [],
+            ),
           ],
         ),
       ),

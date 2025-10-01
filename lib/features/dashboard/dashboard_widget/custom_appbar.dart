@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -22,7 +22,7 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dashBoardState = ref.watch(dashboardViewModelProvider);
+    final user = ref.watch(userProvider);
     final myCreditViewModel = ref.watch(myCreditPageViewmodelProvider);
     return AppBar(
       backgroundColor: ColorConst.appBgColor, // Dark background
@@ -39,7 +39,7 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: GradientBorderAvatar(
-            imageUrl: dashBoardState.loginUserData?.profileImagePath,
+            imageUrl: user?.profileImagePath,
           ), // Custom avatar widget
         ),
       ),

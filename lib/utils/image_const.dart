@@ -180,6 +180,7 @@ class ImageConst {
   //My Account Page
   static const myAccountLogo = 'assets/images/icons/my_account_logo.svg';
   static const passwordLogo = 'assets/images/icons/password_logo.svg';
+  static const changePasswordLogo = 'assets/images/icons/change_password_logo.svg';
   static const billingPayoutsLogo =
       'assets/images/icons/billing_payouts_logo.svg';
   static const mastercardLogo1 = 'assets/images/icons/master_card_logo.png';
@@ -204,6 +205,8 @@ class ImageConst {
   static const brightnessIcon = 'assets/images/icons/brightness.svg';
   static const lenceIcon = 'assets/images/icons/lence.svg';
   static const micWhiteIcon = 'assets/images/icons/mic_white.svg';
+  // static const userImagePlaceHolder = 'assets/images/icons/user_place_holder.svg';
+  static const userImagePlaceHolderPng = 'assets/images/icons/user_image_placeholder_1.png';
  
 
 }
