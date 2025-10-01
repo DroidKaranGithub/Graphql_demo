@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_viewmodel.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/setttings_page/settings_page_widget/account_edit_avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_helper.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -11,25 +11,27 @@ import 'package:flutter_avatar_connex/widgets/min_length_text_input_formatter.da
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AccountEditPage extends ConsumerWidget {
   const AccountEditPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final accountEditViewModel =
+        ref.watch(accountEditViewModelProvider.notifier);
     final accountEditState = ref.watch(accountEditViewModelProvider);
-    final dashboardState = ref.watch(dashboardViewModelProvider);
     // Initialize data on first build
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (accountEditState.displayName.isEmpty) {
-        ref.read(accountEditViewModelProvider.notifier).initializeData(
-          displayName:
-              '''${dashboardState.loginUserData?.firstName} ${dashboardState.loginUserData?.lastName}''',
-          email: dashboardState.loginUserData?.email ?? '',
-          phoneNumber: dashboardState.loginUserData?.phoneNumber ?? '',
-        );
-      }
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (accountEditState.displayName.isEmpty) {
+    //     ref.read(accountEditViewModelProvider.notifier).initializeData(
+    //       displayName:
+    //           '''${dashboardState.loginUserData?.firstName} ${dashboardState.loginUserData?.lastName}''',
+    //       email: dashboardState.loginUserData?.email ?? '',
+    //       phoneNumber: dashboardState.loginUserData?.phoneNumber ?? '',
+    //     );
+    //   }
+    // });
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -89,25 +91,56 @@ class AccountEditPage extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Stack(
-                  children: [
-                    const AccountEditAvatarBorder(
-                      height: 80,
-                      width: 80,
-                    ),
-                    Positioned(
-                      top: 24,
-                      bottom: 24,
-                      left: 24,
-                      right: 24,
-                      child: SvgPicture.asset(
-                        semanticsLabel: LocalizationService.translate(
-                          'add_photo_icon',
-                        ),
-                        ImageConst.addAPhotoIcon,
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () async {
+                    final source = await showPickImageSheet(context);
+                    if (source == null) return;
+                    final xfile = await ImagePicker().pickImage(
+                      source: source,
+                      maxWidth: 1600,
+                      maxHeight: 1600,
+                      imageQuality: 90,
+                    );
+                    if (xfile != null && context.mounted) {
+                      accountEditViewModel.setProfileImage(
+                        xfile.path,
+                        context,
+                      );
+                    }
+                  },
+                  child: Stack(
+                    children: [
+                      AccountEditAvatarBorder(
+                        height: 80,
+                        width: 80,
+                        imageUrl: accountEditState.profileImagePath,
                       ),
-                    ),
-                  ],
+                      Positioned(
+                        top: 24,
+                        bottom: 24,
+                        left: 24,
+                        right: 24,
+                        child: SvgPicture.asset(
+                          semanticsLabel: LocalizationService.translate(
+                            'add_photo_icon',
+                          ),
+                          ImageConst.addAPhotoIcon,
+                        ),
+                      ),
+                      if (accountEditState.isLoading)
+                        Container(
+                          color: Colors.transparent,
+                          width: 80,
+                          height: 80,
+                          child: const Center(
+                            child: CircularProgressIndicator(
+                              color: ColorConst.gradientColor1,
+                            ),
+                          ),
+                        )
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -132,7 +165,7 @@ class AccountEditPage extends ConsumerWidget {
             TextField(
               readOnly: true,
               controller: TextEditingController(
-                text: '@${dashboardState.loginUserData?.firstName}',
+                text: accountEditState.userName,
               ),
               style: size14W400(
                 textColor: ColorConst.labelColor,
@@ -201,6 +234,7 @@ class AccountEditPage extends ConsumerWidget {
               height: 10,
             ),
             _buildTextField(
+              isReadOnly: false,
               value: accountEditState.displayName,
               onChanged: (value) => ref
                   .read(accountEditViewModelProvider.notifier)
@@ -232,6 +266,7 @@ class AccountEditPage extends ConsumerWidget {
               height: 10,
             ),
             _buildTextField(
+              isReadOnly: true,
               value: accountEditState.email,
               onChanged: (value) => ref
                   .read(accountEditViewModelProvider.notifier)
@@ -263,6 +298,7 @@ class AccountEditPage extends ConsumerWidget {
               height: 10,
             ),
             _buildTextField(
+              isReadOnly: false,
               value: accountEditState.phoneNumber,
               onChanged: (value) => ref
                   .read(accountEditViewModelProvider.notifier)
@@ -277,7 +313,7 @@ class AccountEditPage extends ConsumerWidget {
             ),
             const Spacer(),
             GestureDetector(
-               behavior: HitTestBehavior.translucent,
+              behavior: HitTestBehavior.translucent,
               onTap: accountEditState.isLoading
                   ? null
                   : () async {
@@ -354,6 +390,7 @@ class AccountEditPage extends ConsumerWidget {
   }
 
   Widget _buildTextField({
+    required bool isReadOnly,
     required String value,
     required void Function(String) onChanged,
     bool hasError = false,
@@ -364,6 +401,7 @@ class AccountEditPage extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
+          readOnly: isReadOnly,
           inputFormatters: inputFormatters,
           controller: TextEditingController(text: value)
             ..selection = TextSelection.fromPosition(

@@ -56,7 +56,7 @@ _$InfluencerImpl _$$InfluencerImplFromJson(Map<String, dynamic> json) =>
       updatedAt: json['updatedAt'] == null
           ? null
           : DateTime.parse(json['updatedAt'] as String),
-      isLiked: json['isLiked'] as bool?,
+      isLiked: json['is_liked'] as bool?,
       socialMediaLinks: (json['socialMediaLinks'] as List<dynamic>?)
           ?.map((e) => SocialMediaLink.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -84,7 +84,7 @@ Map<String, dynamic> _$$InfluencerImplToJson(_$InfluencerImpl instance) =>
       'agencyId': instance.agencyId,
       'createdAt': instance.createdAt?.toIso8601String(),
       'updatedAt': instance.updatedAt?.toIso8601String(),
-      'isLiked': instance.isLiked,
+      'is_liked': instance.isLiked,
       'socialMediaLinks': instance.socialMediaLinks,
       'imageAssets': instance.imageAssets,
       'videoAssets': instance.videoAssets,

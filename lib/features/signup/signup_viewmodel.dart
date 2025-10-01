@@ -190,7 +190,6 @@ class SignupViewModel extends StateNotifier<SignupState> {
         );
         return false;
       }
-
       state = state.copyWith(isLoading: true);
       final registrationResult =
           await _userRegistrationRepository.registerDescopeUserApi(

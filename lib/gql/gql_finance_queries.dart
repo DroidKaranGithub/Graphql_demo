@@ -226,4 +226,24 @@ mutation SetDefaultPaymentMethod(\$paymentMethodId: Int!) {
     success
   }
 }''';
+
+  static const String getMySubscriptionsField = 'getMySubscriptions';
+  static const String getMySubscriptionsFetch = '''
+query GetMySubscriptions(\$input: GetMySubscriptionsInput) {
+  $getMySubscriptionsField(input: \$input) {
+    subscriptions {
+      displayName
+      planAmount
+      profileImage
+      stripeSubscriptionId
+      transactions {
+        amount
+        maskedCardNumber
+        transactionDate
+      }
+      username
+    }
+  }
+}
+''';
 }

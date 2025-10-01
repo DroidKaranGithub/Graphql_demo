@@ -88,7 +88,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 behavior: SnackBarBehavior.floating,
-                content: Text('Failed to load consent: $e'),),
+                content: Text('Failed to load consent: $e'),
+              ),
             );
           }
         }
@@ -128,7 +129,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             behavior: SnackBarBehavior.floating,
-            content: Text(resp['error'].toString()),),
+            content: Text(resp['error'].toString()),
+          ),
         );
         return;
       }
@@ -746,7 +748,7 @@ class RecordButton extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.45),
+                    color: Colors.white.withValues(alpha: 0.45),
                     width: 2,
                   ),
                 ),

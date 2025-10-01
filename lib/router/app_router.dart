@@ -62,6 +62,7 @@ import 'package:flutter_avatar_connex/features/video_audio_call_page/video_call_
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -223,7 +224,7 @@ debugPrint('GoRouter currentPath ----> $currentPath');
       GoRoute(
         path: RoutePath.subscriptionUserDetailsPage,
         builder: (context, state) => ManageSubscriptionUserDetailsPage(
-          userData: state.extra! as MockDataList,
+          userData: state.extra! as Subscription,
         ),
       ),
       GoRoute(

@@ -13,6 +13,8 @@ import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dar
 import 'package:flutter_avatar_connex/models/popular_influencer/popular_influencer_response.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/models/step_two_update_influencer_profile/step_two_update_influencer_profile.dart';
+import 'package:flutter_avatar_connex/models/update_profile_image/update_profile_image.dart';
+import 'package:flutter_avatar_connex/models/update_user_interests/update_user_interests.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http_parser/http_parser.dart';
@@ -1004,7 +1006,7 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
       AppLogger.info('RESPONSE: ${response.statusCode}');
       if (response.data != null && response.data!['data'] != null) {
         AppLogger.info('RESPONSE DATA: $response');
-        return response.data as Map<String, dynamic>;
+        return response.data!;
       } else {
         throw Exception(
           'No all stepFiveAddSocialMediaLinksApiCall data received',
@@ -1019,6 +1021,174 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         );
       }
       rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<UpdateUserInterests> getUpdateUserInterests(
+    List<Map<String, dynamic>>? cmsCategoryId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getUpdateUserInterests:: Token available: ${token != null}',
+      );
+      if (token == null) {
+        AppLogger.warning('No token available for getUpdateUserInterests');
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.updateUserInterestsFetch,
+          'variables': {
+            'input': {
+              'interests': cmsCategoryId,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info(
+          'RESPONSE DATA updateUserInterests: ${response.data!['data']}',
+        );
+        final updateUserInterest = UpdateUserInterests.fromJson(
+          response.data!['data'] as Map<String, dynamic>,
+        );
+        AppLogger.info(
+          'RESPONSE DATA getUpdateUserInterests: $updateUserInterest',
+        );
+        return updateUserInterest;
+      } else {
+        throw Exception('No all getUpdateUserInterests data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> getUpdateChatExperience(
+    String chatExperience,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getUpdateChatExperience:: Token available: ${token != null}',
+      );
+      if (token == null) {
+        AppLogger.warning('No token available for getUpdateChatExperience');
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.updateChatExperienceFetch,
+          'variables': {
+            'input': {
+              'chatExperience': chatExperience,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      if (response.data != null && response.data!['data'] != null) {
+        AppLogger.info(
+          'RESPONSE DATA getUpdateChatExperience: ${response.data!['data']}',
+        );
+        return response.data!;
+      } else {
+        throw Exception('No all getUpdateUserInterests data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<UpdateProfileImageGqlResponse> updateFanProfileImage({
+    required String profileImagePath,
+  }) async {
+    final token = await _tokenStorage.getAccessToken();
+    final variables = {
+      'profileImage': profileImagePath, // placeholder for Upload
+    };
+
+    try {
+      Response<Map<String, dynamic>> response;
+
+      final operations = {
+        'query': GraphQlQueries.updateProfileImageFetch,
+        'variables': variables,
+      };
+
+      final map = {
+        '0': ['variables.profileImage'],
+      };
+      final file = await MultipartFile.fromFile(
+        profileImagePath,
+        filename: profileImagePath.split('/').last,
+      );
+      final formData = FormData.fromMap({
+        'operations': jsonEncode(operations),
+        'map': jsonEncode(map),
+        '0': file,
+      });
+
+      response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: formData,
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'multipart/form-data',
+          },
+        ),
+      );
+
+      final data = response.data;
+      AppLogger.info('RESPONSE DATA $response');
+      AppLogger.info('RESPONSE DATA $data');
+      if (data == null && data?['data'] == null) {
+        AppLogger.error(
+          'Update Profile Image service error',
+          'Update Profile',
+        );
+      }
+      final updateUser = UpdateProfileImageGqlResponse.fromJson(data!);
+      AppLogger.info('RESPONSE DATA INSIDE1 $response');
+      return updateUser;
+    } catch (e) {
+      AppLogger.error(
+        'Update Profile Image service error',
+        'Update Profile',
+        e,
+      );
+      rethrow;
     }
   }
 }

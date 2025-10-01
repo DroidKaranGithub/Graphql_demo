@@ -1777,4 +1777,52 @@ mutation Mutation(\$input: AddSocialMediaLinksInput!) {
     }
   }
 }''';
+
+  static const String updateUserInterestsField = 'updateUserInterests';
+  static const String updateUserInterestsFetch = '''
+mutation UpdateUserInterests(\$input: UpdateUserInterestsInput!) {
+  $updateUserInterestsField(input: \$input) {
+    success
+    message
+    user {
+      interests {
+        id
+        name
+        displayName
+        description
+        cms_category_id
+        base64Icon
+        icon
+        active
+      }
+      fullName
+      firstName
+      id
+    }
+  }
+}''';
+
+  static const String updateChatExperienceField = 'updateChatExperience';
+  static const String updateChatExperienceFetch = '''
+mutation UpdateChatExperience(\$input: UpdateChatExperienceInput!) {
+  $updateChatExperienceField(input: \$input) {
+    success
+    message
+    chatExperience
+  }
+}''';
+
+  static const String updateProfileImageField = 'updateProfileImage';
+  static const String updateProfileImageFetch = '''
+mutation UpdateProfileImage(\$profileImage: Upload!) {
+  $updateProfileImageField(profileImage: \$profileImage) {
+    success
+    message
+    imageUrl
+    user {
+      profileImagePath
+      profileImageTimestamp
+    }
+  }
+}''';
 }

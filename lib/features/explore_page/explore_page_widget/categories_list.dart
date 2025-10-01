@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -13,7 +15,7 @@ class CategoriesList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(explorePageViewModelProvider);
-
+    final dashboardVm = ref.watch(dashboardViewModelProvider);
     return ListView.builder(
       padding: EdgeInsets.zero,
       clipBehavior: Clip.none,
@@ -48,13 +50,24 @@ class CategoriesList extends ConsumerWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: () {
-                ref
-                    .read(explorePageViewModelProvider.notifier)
-                    .changeCategoryIndex(
-                      index,
-                      listData?.name ?? '',
-                      listData?.displayName ?? '',
-                    );
+                if (dashboardVm.currentIndex == 0) {
+                  ref
+                      .read(explorePageViewModelProvider.notifier)
+                      .changeCategoryIndex(
+                        index,
+                        listData?.name ?? '',
+                        listData?.displayName ?? '',
+                      );
+                } else if (dashboardVm.currentIndex == 2) {
+                  debugPrint('DASHBOARD INDEX -> ${dashboardVm.currentIndex}');
+                  ref
+                      .read(searchPageViewModelProvider.notifier)
+                      .changeCategoryIndex(
+                        index,
+                        listData?.name ?? '',
+                        listData?.displayName ?? '',
+                      );
+                }
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(

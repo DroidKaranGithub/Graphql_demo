@@ -3,7 +3,6 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_state.dart';
 import 'package:flutter_avatar_connex/models/get_credit_log_history/get_credit_log_history.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
-import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MyCreditPageViewmodel extends StateNotifier<MyCreditPageState> {

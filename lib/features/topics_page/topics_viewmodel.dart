@@ -1,59 +1,197 @@
-import 'package:flutter_avatar_connex/features/topics_page/model/topic_list.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/topics_page/topics_state.dart';
-import 'package:flutter_avatar_connex/utils/image_const.dart';
+import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/services/graphql_service.dart';
+import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class TopicsViewModel extends StateNotifier<TopicsState> {
-  TopicsViewModel() : super(const TopicsState()) {
-    _initializeTopics();
-  }
+  TopicsViewModel(
+    this._graphQLService,
+    this._secureTokenStorageService,
+    this._ref,
+  ) : super(const TopicsState());
+  final GraphQLService _graphQLService;
+  final SecureTokenStorageService _secureTokenStorageService;
+  final Ref _ref;
+  LoginUserData? loginUserData;
 
-  void _initializeTopics() {
-    final initialExploreTopics = <TopicsData>[
-      TopicsData(icons: ImageConst.exerciseLogo, topicName: 'FITNESS'),
-      TopicsData(icons: ImageConst.cottageLogo, topicName: 'HOME'),
-      TopicsData(icons: ImageConst.lifestyleIcons, topicName: 'LIFESTYLE'),
-      TopicsData(icons: ImageConst.brushLogo, topicName: 'ART & CULTURE'),
-      TopicsData(icons: ImageConst.bookLogo, topicName: 'BOOKS'),
-      TopicsData(icons: ImageConst.skilletLogo, topicName: 'COOKING'),
-      TopicsData(icons: ImageConst.dancingLogo, topicName: 'DANCING'),
-      TopicsData(icons: ImageConst.healthLogo, topicName: 'HEALTH'),
-      TopicsData(icons: ImageConst.musicNoteLogo, topicName: 'MUSIC'),
-      TopicsData(icons: ImageConst.cameraLogo, topicName: 'PHOTOGRAPHY'),
-      TopicsData(icons: ImageConst.scienceLogo, topicName: 'SCIENCE'),
-      TopicsData(icons: ImageConst.sportsLogo, topicName: 'SPORTS'),
-    ];
-    state = state.copyWith(exploreTopics: initialExploreTopics);
-  }
-
-  void addToFollowing(TopicsData topic) {
-    if (!state.followingTopics.contains(topic)) {
-      final updatedTopic = topic.copyWith(isFollowing: true);
-      final updatedExplore = state.exploreTopics
-          .where((e) => e.topicName != topic.topicName)
-          .toList();
-      final updatedFollowing = [...state.followingTopics, updatedTopic];
+  Future<void> init() async {
+    loginUserData = await _secureTokenStorageService.getUserData();
+    if (loginUserData != null) {
       state = state.copyWith(
-        followingTopics: updatedFollowing,
-        exploreTopics: updatedExplore,
+        followingInterest: loginUserData!.interests,
+      );
+      await getCategories();
+      AppLogger.info('LOGIN USER DATA: ${loginUserData?.interests!.length}');
+      AppLogger.info(
+        'LOGIN USER DATA State: ${state.followingInterest!.length}',
       );
     }
   }
 
-  void removeFromFollowing(TopicsData topic) {
-    final updatedTopic = topic.copyWith(isFollowing: false);
-    final updatedFollowing = state.followingTopics
-        .where((e) => e.topicName != topic.topicName)
-        .toList();
-    final updatedExplore = [...state.exploreTopics, updatedTopic];
+  void addToFollowing(Category addCatList, BuildContext context) {
     state = state.copyWith(
-      followingTopics: updatedFollowing,
-      exploreTopics: updatedExplore,
+      cmsCateMap: state.followingInterest?.map((item) {
+            return {'cms_category_id': item.cmsCategoryId};
+          }).toList() ??
+          []
+        ..add({
+          'cms_category_id': addCatList.cms_category_id,
+        }),
     );
+    getUpdateUserInerest(
+      state.cmsCateMap,
+      isAdded: true,
+      addCatItem: addCatList,
+      context,
+    );
+  }
+
+  void removeFromFollowing(Interest addCatList, BuildContext context) {
+    AppLogger.info('LOGIN USER cmsCateMap: ${state.cmsCateMap}');
+    state = state.copyWith(
+      cmsCateMap: state.cmsCateMap!
+          .where(
+            (item) => item['cms_category_id'] != addCatList.cmsCategoryId,
+          )
+          .toList(),
+    );
+    getUpdateUserInerest(
+      state.cmsCateMap,
+      context,
+      isAdded: false,
+      addInterestItem: addCatList,
+    );
+  }
+
+  Future<void> getCategories() async {
+    state = state.copyWith(
+      isLoading: true,
+    );
+    try {
+      final response = await _graphQLService.getCategoryList();
+      state = state.copyWith(allCategories: response.getCategories);
+      AppLogger.info('LOGIN USER categories: $response');
+      await Future.delayed(const Duration(seconds: 2), updateList);
+    } catch (e) {
+      AppLogger.error('Error fetching categories: $e');
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+
+  void updateList() {
+    final data = state.allCategories!
+        .where(
+          (category) => (state.followingInterest ?? []).any(
+            (interest) => interest.cmsCategoryId == category.cms_category_id,
+          ),
+        )
+        .toList();
+    debugPrint('LOGIN USER DATA -> ${data.length}');
+    state = state.copyWith(
+      followingInterest: state.followingInterest,
+      exploreCategories: state.allCategories!
+          .where(
+            (category) => !(state.followingInterest ?? []).any(
+              (interest) => interest.cmsCategoryId == category.cms_category_id,
+            ),
+          )
+          .toList(),
+      isLoading: false,
+      cmsCateMap: state.followingInterest?.map((item) {
+            return {'cms_category_id': item.cmsCategoryId};
+          }).toList() ??
+          [],
+    );
+  }
+
+  Future<void> getUpdateUserInerest(
+    List<Map<String, dynamic>>? cmsCateMap,
+    BuildContext context, {
+    required bool isAdded,
+    Category? addCatItem,
+    Interest? addInterestItem,
+  }) async {
+    state = state.copyWith(
+      isAddRemoveTopic: true,
+    );
+    try {
+      final response = await _graphQLService.getUpdateUserInterests(cmsCateMap);
+      AppLogger.info('getUpdateUserInerest UPDATE USER INTEREST -> $response');
+      AppLogger.info(
+        'getUpdateUserInerest -> ${response.updateUserInterests.success}',
+      );
+      if (response.updateUserInterests.success == true) {
+        if (isAdded) {
+          final userInterest = Interest(
+            active: addCatItem!.active,
+            base64Icon: addCatItem.base64Icon,
+            cmsCategoryId: addCatItem.cms_category_id,
+            description: addCatItem.description,
+            displayName: addCatItem.displayName,
+            icon: addCatItem.icon,
+            id: addCatItem.id,
+            name: addCatItem.name,
+          );
+          state = state.copyWith(
+            followingInterest: [
+              ...state.followingInterest ?? [],
+              userInterest,
+            ],
+          );
+        } else {
+          state = state.copyWith(
+            followingInterest: state.followingInterest!
+                .where(
+                  (item) =>
+                      item.cmsCategoryId != addInterestItem!.cmsCategoryId,
+                )
+                .toList(),
+          );
+        }
+      }
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(
+              response.updateUserInterests.message,
+            ),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+      updateList();
+      await _ref.read(dashboardViewModelProvider.notifier).fetchLoginUserData();
+      await _ref
+          .read(explorePageViewModelProvider.notifier)
+          .getUpdateCatListFromTopic();
+      await _ref
+          .read(searchPageViewModelProvider.notifier)
+          .getUpdateCatListFromTopic();
+    } catch (e) {
+      AppLogger.error('Error fetching getUpdateUserInerest: $e');
+    } finally {
+      state = state.copyWith(
+        isAddRemoveTopic: false,
+      );
+    }
   }
 }
 
 final topicsViewModelProvider =
     StateNotifierProvider<TopicsViewModel, TopicsState>((ref) {
-  return TopicsViewModel();
+  final graphQlService = ref.watch(graphqlServiceProvider);
+  final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  return TopicsViewModel(graphQlService, secureTokenStorage, ref)..init();
 });

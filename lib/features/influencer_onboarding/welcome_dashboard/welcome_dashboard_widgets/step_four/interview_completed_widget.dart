@@ -65,7 +65,6 @@ class _InterviewCompletedWidgetState
 
   @override
   Widget build(BuildContext context) {
-    final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       body: Stack(
@@ -114,9 +113,7 @@ class _InterviewCompletedWidgetState
                 // vm.previousSubStep(0);
 
                 // 1) Update onboarding state so the welcome page shows the right step/progress
-                final n =
-                    ref.read(creatorsOnboardingViewmodelProvider.notifier)
-                
+                ref.read(creatorsOnboardingViewmodelProvider.notifier)
                   ..markStepAsCompleted(4)
                   ..goToMainStep(0)
                   ..previousSubStep(0);

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/account_menu_page/widgets/account_menu_item_card.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -17,7 +17,7 @@ class AccountMenuPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final dashBoardState = ref.watch(dashboardViewModelProvider);
+    final user = ref.watch(userProvider);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -36,7 +36,7 @@ class AccountMenuPage extends ConsumerWidget {
           ),
         ),
         title: GestureDetector(
-           behavior: HitTestBehavior.translucent,
+          behavior: HitTestBehavior.translucent,
           onTap: () {
             // context.push(RoutePath.connectSocialNetworkPage);
           },
@@ -60,7 +60,7 @@ class AccountMenuPage extends ConsumerWidget {
           GradientBorderAvatar(
             height: 75,
             width: 75,
-            imageUrl: dashBoardState.loginUserData?.profileImagePath,
+            imageUrl: user?.profileImagePath,
           ),
           const SizedBox(
             height: 10,
@@ -80,7 +80,7 @@ class AccountMenuPage extends ConsumerWidget {
             height: 5,
           ),
           Text(
-            "@${dashBoardState.loginUserData?.firstName ?? ''}",
+            "@${user?.firstName ?? ''}",
             style: size32W700(
               textColor: ColorConst.gradientColor1,
             ),

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -152,6 +153,7 @@ class SecureTokenStorageService {
   // }
 
   Future<LoginUserData> getUserData() async {
+    debugPrint('LOGIN USER DATA WILL UPDATE OR NOT.');
     final jsonString = await _secureStorage.read(key: _userDataKey);
     if (jsonString == null || jsonString.isEmpty) {
       throw StateError('No user data stored');

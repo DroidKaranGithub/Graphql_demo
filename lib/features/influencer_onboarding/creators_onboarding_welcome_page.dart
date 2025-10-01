@@ -118,7 +118,8 @@ class CreatorsOnBoardiningWelcomePage extends ConsumerWidget {
                       if (state.mainStepIndex == 4 && state.subStepIndex == 1)
                         const IntroductoryInterviewWidget(),
 
-                      // if (state.mainStepIndex == 4 && state.subStepIndex == 2)
+                      // if (state.mainStepIndex == 4 &&
+                      // state.subStepIndex == 2)
                       //   const Expanded(
                       //     child: IntroductoryInterviewChatPage(),
                       //   ),

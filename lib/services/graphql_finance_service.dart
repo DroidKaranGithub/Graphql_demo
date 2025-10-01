@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_creators_queries.dart';
 import 'package:flutter_avatar_connex/gql/gql_finance_queries.dart';
+import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
 import 'package:flutter_avatar_connex/models/set_default_payment_method/set_default_payment_method.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -515,6 +516,62 @@ class GraphQlFinanceService {
     } catch (e) {
       AppLogger.error('setDefaultPaymentMethodApiCall error: $e');
       rethrow;
+    }
+  }
+
+  Future<GetMySubscriptions> getMySubscriptionsApiCall() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getMySubscriptionsApiCall:: Token available: ${token != null}',
+      );
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for getCreditLogHistoryApiCall',
+        );
+      }
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlFinanceQueries.getMySubscriptionsFetch,
+          'variable': {
+            'input': {
+              'includeCancelled': true,
+              'limit': 30,
+              'page': 1,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE: $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      final data = response.data;
+      if (data != null && data['data'] != null) {
+        AppLogger.info('RESPONSE INSIDE1: $data');
+        final subData = data['data'] as Map<String, dynamic>;
+        final responseData = GetMySubscriptions.fromJson(
+          subData['getMySubscriptions'] as Map<String, dynamic>,
+        );
+        AppLogger.info('RESPONSE INSIDE2: $responseData');
+        return responseData;
+      } else {
+        throw Exception('No all getCreditLogHistoryApiCall data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
     }
   }
 }
