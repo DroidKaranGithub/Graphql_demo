@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/provider/notification_read_status_provider.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -24,6 +25,8 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(userProvider);
     final myCreditViewModel = ref.watch(myCreditPageViewmodelProvider);
+    final isUnread = ref.watch(notificationReadStatusProvider);
+    debugPrint('Unread? $isUnread');
     return AppBar(
       backgroundColor: ColorConst.appBgColor, // Dark background
       elevation: 0,
@@ -74,12 +77,14 @@ class CustomAppBar extends ConsumerWidget implements PreferredSizeWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 10),
+            // const SizedBox(width: 5),
             IconButton(
               tooltip: LocalizationService.translate('notification_icon'),
               icon: SvgPicture.asset(
-                ImageConst.notificationsUnread,
-                height: 24,
+                isUnread ?? false
+                    ? ImageConst.notificationsUnread
+                    : ImageConst.notificationsReadIcon,
+                height: isUnread ?? false ? 24 : 20,
                 semanticsLabel:
                     LocalizationService.translate('notification_icon'),
               ),

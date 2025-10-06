@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/utils/error_alertdialog_box.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class ManageSubscriptionViewModel
     extends StateNotifier<ManageSubscriptionState> {
@@ -44,6 +45,62 @@ class ManageSubscriptionViewModel
       state = state.copyWith(
         isLoading: false,
       );
+    }
+  }
+
+  Future<void> cancelSubscription(
+    BuildContext context,
+    String subscriptionId,
+  ) async {
+    try {
+      AppLogger.info(
+        'VIEWMODEL RESPONSE DATA $subscriptionId',
+      );
+
+      state = state.copyWith(isLoading: true);
+
+      final response = await _graphQlFinanceService.cancelSubscriptionApiCall(
+        subscriptionId,
+      );
+      AppLogger.info(
+        'VIEWMODEL RESPONSE DATA ${response['cancelSubscription']['success']}',
+      );
+      if (response['cancelSubscription']['success'] == true) {
+        await getMySubscriptions();
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              backgroundColor: Colors.green,
+              duration: const Duration(seconds: 2),
+              content: Text(
+                response['cancelSubscription']['message'].toString(),
+              ),
+            ),
+          );
+          context.pop();
+        }
+      } else {
+        AppLogger.error('Update profile failed', 'Influencer Account');
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              behavior: SnackBarBehavior.floating,
+              duration: Duration(seconds: 3),
+              content: Text(
+                'Update Influencer Profile failed',
+              ),
+            ),
+          );
+        }
+      }
+      state = state.copyWith(isLoading: false);
+    } catch (e) {
+      state = state.copyWith(isLoading: false);
+      AppLogger.error('Update Profile Image error', 'USER', e);
+      rethrow;
+    } finally {
+      state = state.copyWith(isLoading: false);
     }
   }
 }

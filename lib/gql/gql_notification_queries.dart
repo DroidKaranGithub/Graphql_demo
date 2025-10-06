@@ -16,4 +16,9 @@ query GetNotificationList(\$notificationType: [String!], \$limit: Float, \$offse
     }
   }
 }''';
+
+  static const String markAllNotificationsAsReadFetch = '''
+mutation Mutation {
+  markAllNotificationsAsRead
+}''';
 }

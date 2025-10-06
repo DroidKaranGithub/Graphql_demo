@@ -66,17 +66,17 @@ class _TransactionCardSkeleton extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
       ),
       padding: const EdgeInsets.all(16),
-      child: Row(
+      child: const Row(
         children: [
           // small rounded square brand icon
-          const _RoundedSquare(w: 28, h: 28, radius: 6),
-          const SizedBox(width: 12),
+          _RoundedSquare(w: 28, h: 28, radius: 6),
+          SizedBox(width: 12),
 
           // middle: date + masked card text
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 _Bar(w: 160, h: 14), // date: "December 16, 2024"
                 SizedBox(height: 8),
                 _Bar(w: 120, h: 12), // "**** **** **** 0123"
@@ -84,12 +84,12 @@ class _TransactionCardSkeleton extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
 
           // trailing: amount and maybe a tiny chevron
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
-            children: const [
+            children: [
               _Pill(w: 60, h: 20), // "+$2.99"
             ],
           ),

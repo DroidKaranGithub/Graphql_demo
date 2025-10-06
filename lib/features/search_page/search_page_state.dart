@@ -3,9 +3,9 @@ import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favour
     show MyFavoritesInfluencer;
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
     show Influencer, InfluencersAllListResponse;
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart' show Interest;
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart'
+    show Interest;
 import 'package:flutter_avatar_connex/models/popular_influencer/popular_influencer_response.dart';
-
 
 class SearchPageState {
   const SearchPageState({
@@ -94,7 +94,8 @@ class SearchPageState {
           influencersListResponse ?? this.influencersListResponse,
       getInfluencers: getInfluencers ?? this.getInfluencers,
       filterCategoryList: filterCategoryList ?? this.filterCategoryList,
-      isCategoryListLoading: isCategoryListLoading ?? this.isCategoryListLoading,
+      isCategoryListLoading:
+          isCategoryListLoading ?? this.isCategoryListLoading,
     );
   }
 }

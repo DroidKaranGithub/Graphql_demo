@@ -1,171 +1,107 @@
-import 'dart:async';
-import 'dart:io';
-
-import 'package:firebase_core/firebase_core.dart';
+import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/provider/notification_read_status_provider.dart';
+import 'package:flutter_avatar_connex/global_container.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class FirebaseMessagingService {
-  static final FirebaseMessaging _firebaseMessaging =
-      FirebaseMessaging.instance;
+  static final _firebaseMessaging = FirebaseMessaging.instance;
+  static final _localNotifications = FlutterLocalNotificationsPlugin();
 
-  static String? _token;
-  static String? get token => _token;
+  /// Call this from bootstrap()
+  static Future<void> initialize(
+    GlobalKey<NavigatorState> navigatorKey,
+    WidgetRef ref,
+  ) async {
+    // Ask notification permissions (mainly iOS)
+    await _firebaseMessaging.requestPermission();
 
-  /// Initialize Firebase Messaging
-  static Future<void> initialize() async {
-    try {
-      // Initialize Firebase if not already done
-      await Firebase.initializeApp();
+    // Init local notifications
+    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const iOSInit = DarwinInitializationSettings();
+    const initSettings = InitializationSettings(
+      android: androidInit,
+      iOS: iOSInit,
+    );
 
-      // Request permission for iOS
-      if (Platform.isIOS) {
-        await _requestPermissionIOS();
-      }
-
-      // Get the token
-      _token = await _firebaseMessaging.getToken();
-      if (kDebugMode) {
-        print('FCM Token: $_token');
-      }
-
-      // Listen for token refresh
-      _firebaseMessaging.onTokenRefresh.listen((newToken) {
-        _token = newToken;
-        if (kDebugMode) {
-          print('FCM Token refreshed: $newToken');
+    await _localNotifications.initialize(
+      initSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse response) {
+        AppLogger.info(
+          'FIREBASE MESSAGING SERVICE initialize->${response.payload}',
+        );
+        final payload = response.payload;
+        if (payload != null) {
+          _handleNotificationTap(payload, navigatorKey);
         }
-        // Send new token to your server
-        _sendTokenToServer(newToken);
-      });
+      },
+    );
 
-      // Handle foreground messages
-      FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
+    // Foreground notifications
+    FirebaseMessaging.onMessage.listen((message) {
+      _showLocalNotification(message, ref);
+    });
 
-      // Handle background messages
-      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-
-      // Handle notification taps when app is in background/terminated
-      FirebaseMessaging.onMessageOpenedApp.listen(_handleMessageOpenedApp);
-
-      // Handle notification tap when app is terminated and opened by 
-      // notification
-      final initialMessage = await _firebaseMessaging.getInitialMessage();
-      if (initialMessage != null) {
-        _handleMessageOpenedApp(initialMessage);
+    // Terminated state
+    await FirebaseMessaging.instance.getInitialMessage().then((message) {
+      AppLogger.info('FIREBASE MESSAGING SERVICE getInitialMessage->$message');
+      if (message != null) {
+        _handleNotificationTap(message.toString(), navigatorKey);
       }
+    });
 
-      if (kDebugMode) {
-        print('Firebase Messaging initialized successfully');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print('Error initializing Firebase Messaging: $e');
-      }
-    }
+    // Background state
+    FirebaseMessaging.onMessageOpenedApp.listen((message) {
+      _handleNotificationTap(message.toString(), navigatorKey);
+      AppLogger.info('FIREBASE MESSAGING SERVICE listen->$message');
+    });
   }
 
-  /// Request permission for iOS
-  static Future<void> _requestPermissionIOS() async {
-    final settings = await _firebaseMessaging.requestPermission();
+  static void _showLocalNotification(
+    RemoteMessage message,
+    WidgetRef ref,
+  ) {
+    final notification = message.notification;
+    AppLogger.info(
+      'FIREBASE MESSAGING showLocalNotification->${message.notification}',
+    );
+    if (notification == null) return;
+    globalContainer.read(notificationReadStatusProvider.notifier).markUnread();
+    const androidDetails = AndroidNotificationDetails(
+      'default_channel',
+      'General Notifications',
+      importance: Importance.max,
+      priority: Priority.high,
+    );
+    const details = NotificationDetails(android: androidDetails);
 
-    if (kDebugMode) {
-      print('User granted permission: ${settings.authorizationStatus}');
-    }
+    _localNotifications.show(
+      notification.hashCode,
+      notification.title,
+      notification.body,
+      details,
+      payload: message.toString(), // custom key from your FCM payload
+    );
   }
 
-  /// Handle foreground messages
-  static void _handleForegroundMessage(RemoteMessage message) {
-    if (kDebugMode) {
-      print('Handling a foreground message: ${message.messageId}');
-      print('Message data: ${message.data}');
-      print('Message notification: ${message.notification?.title}');
-      print('Message notification: ${message.notification?.body}');
-    }
+  static void _handleNotificationTap(
+    String? route,
+    GlobalKey<NavigatorState> navigatorKey,
+  ) {
+    log('Tapped on notification -> Navigating to $route');
+    // if (route == null || route.isEmpty) return;
+    // log('Tapped on notification -> Navigating to $route');
 
-    // Show in-app notification or handle as needed
-    // You can customize this based on your app's requirements
+    // final context = navigatorKey.currentContext;
+    // if (context != null) {
+    //   context.push(route); // use GoRouter navigation
+    // }
   }
 
-
-  /// Handle notification taps
-  static void _handleMessageOpenedApp(RemoteMessage message) {
-    if (kDebugMode) {
-      print('Message clicked: ${message.messageId}');
-      print('Message data: ${message.data}');
-    }
-
-    // Navigate to specific screen based on message data
-    // You can customize navigation logic here
-  }
-
-  /// Send token to server
-  static Future<void> _sendTokenToServer(String token) async {
-    try {
-      // Implement your API call to send token to your server
-      // Example:
-      // await ApiService.sendFCMToken(token);
-      
-      if (kDebugMode) {
-        print('Token sent to server: $token');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print('Error sending token to server: $e');
-      }
-    }
-  }
-
-  /// Subscribe to topic
-  static Future<void> subscribeToTopic(String topic) async {
-    try {
-      await _firebaseMessaging.subscribeToTopic(topic);
-      if (kDebugMode) {
-        print('Subscribed to topic: $topic');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print('Error subscribing to topic $topic: $e');
-      }
-    }
-  }
-
-  /// Unsubscribe from topic
-  static Future<void> unsubscribeFromTopic(String topic) async {
-    try {
-      await _firebaseMessaging.unsubscribeFromTopic(topic);
-      if (kDebugMode) {
-        print('Unsubscribed from topic: $topic');
-      }
-    } catch (e) {
-      if (kDebugMode) {
-        print('Error unsubscribing from topic $topic: $e');
-      }
-    }
-  }
-
-  /// Get current FCM token
   static Future<String?> getCurrentToken() async {
-    try {
-      return await _firebaseMessaging.getToken();
-    } catch (e) {
-      if (kDebugMode) {
-        print('Error getting FCM token: $e');
-      }
-      return null;
-    }
+    return _firebaseMessaging.getToken();
   }
-}
-
-/// Top-level function for background message handling
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  
-  if (kDebugMode) {
-    print('Handling a background message: ${message.messageId}');
-    print('Message data: ${message.data}');
-  }
-
-  // Handle background message data
-  // This runs in an isolate, so you can't update UI directly
 }

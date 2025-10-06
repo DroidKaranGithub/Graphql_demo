@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/video_consent.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -15,7 +14,6 @@ class VideoConsentAgreementWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     final state = ref.watch(creatorsOnboardingViewmodelProvider);
-    final dashBoardState = ref.watch(dashboardViewModelProvider);
 
     // Trigger camera init if needed
     if (vm.controller == null || !vm.controller!.value.isInitialized) {

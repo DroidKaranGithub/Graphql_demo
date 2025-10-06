@@ -330,7 +330,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                         width: double.infinity,
                         // height: MediaQuery.of(context).size.height/2,
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -426,7 +427,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                                                     decoration: BoxDecoration(
                                                       borderRadius:
                                                           BorderRadius.circular(
-                                                              8),
+                                                        8,
+                                                      ),
                                                       color: state.isLoading
                                                           ? Colors.grey
                                                           : ColorConst
@@ -483,7 +485,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                                                           .withOpacity(0.15),
                                                       borderRadius:
                                                           BorderRadius.circular(
-                                                              8),
+                                                        8,
+                                                      ),
                                                       border: Border.all(
                                                         color: Colors.white
                                                             .withOpacity(0.25),

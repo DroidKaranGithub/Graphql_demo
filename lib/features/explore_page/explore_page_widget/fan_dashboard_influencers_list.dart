@@ -66,10 +66,12 @@ class FanDashboardInfluencersList extends ConsumerWidget {
               mainAxisSpacing: 12,
               childAspectRatio: 0.65,
             ),
-            itemCount: viewModel.popularListData != null &&
-                    viewModel.popularListData!.length >= 4
-                ? 4
-                : viewModel.popularListData?.length,
+            itemCount:
+            //  viewModel.popularListData != null &&
+            //         viewModel.popularListData!.length >= 4
+            //     ? 4
+            //     : 
+                viewModel.popularListData?.length,
             itemBuilder: (context, index) {
               final listData = viewModel.popularListData![index];
               debugPrint(

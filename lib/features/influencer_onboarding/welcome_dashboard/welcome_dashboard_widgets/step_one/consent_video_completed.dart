@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -63,7 +62,6 @@ class _ConsentVideoCompletedState extends ConsumerState<ConsentVideoCompleted>
 
   @override
   Widget build(BuildContext context) {
-    final vm = ref.watch(creatorsOnboardingViewmodelProvider.notifier);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       body: Stack(

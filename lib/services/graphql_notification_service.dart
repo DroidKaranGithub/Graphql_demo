@@ -58,6 +58,45 @@ class GraphQlNotificationService {
       rethrow; // Rethrow to let Dio interceptor handle it
     }
   }
+
+  Future<Map<String, dynamic>> markNotificationReadAPI() async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      final response = await _notificationDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlNotificationQueries.markAllNotificationsAsReadFetch,
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('RESPONSE : $response');
+      AppLogger.info('RESPONSE: ${response.statusCode}');
+      AppLogger.info(
+        'RESPONSE markNotificationReadAPI: ${response.data}',
+      );
+
+      if (response.data != null && response.data!['data'] != null) {
+        final data = response.data!;
+        return data;
+      } else {
+        throw Exception('No markNotificationReadAPI data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
 }
 
 final graphqlNotificationServiceProvider =

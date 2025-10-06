@@ -181,11 +181,11 @@ Subscription _$SubscriptionFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$Subscription {
-  String? get stripeSubscriptionId => throw _privateConstructorUsedError;
-  double? get planAmount => throw _privateConstructorUsedError;
-  List<Transaction>? get transactions => throw _privateConstructorUsedError;
   String? get displayName => throw _privateConstructorUsedError;
+  double? get planAmount => throw _privateConstructorUsedError;
   String? get profileImage => throw _privateConstructorUsedError;
+  String? get stripeSubscriptionId => throw _privateConstructorUsedError;
+  List<Transaction>? get transactions => throw _privateConstructorUsedError;
   String? get username => throw _privateConstructorUsedError;
 
   /// Serializes this Subscription to a JSON map.
@@ -205,11 +205,11 @@ abstract class $SubscriptionCopyWith<$Res> {
       _$SubscriptionCopyWithImpl<$Res, Subscription>;
   @useResult
   $Res call(
-      {String? stripeSubscriptionId,
+      {String? displayName,
       double? planAmount,
-      List<Transaction>? transactions,
-      String? displayName,
       String? profileImage,
+      String? stripeSubscriptionId,
+      List<Transaction>? transactions,
       String? username});
 }
 
@@ -228,34 +228,34 @@ class _$SubscriptionCopyWithImpl<$Res, $Val extends Subscription>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? stripeSubscriptionId = freezed,
-    Object? planAmount = freezed,
-    Object? transactions = freezed,
     Object? displayName = freezed,
+    Object? planAmount = freezed,
     Object? profileImage = freezed,
+    Object? stripeSubscriptionId = freezed,
+    Object? transactions = freezed,
     Object? username = freezed,
   }) {
     return _then(_value.copyWith(
-      stripeSubscriptionId: freezed == stripeSubscriptionId
-          ? _value.stripeSubscriptionId
-          : stripeSubscriptionId // ignore: cast_nullable_to_non_nullable
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
               as String?,
       planAmount: freezed == planAmount
           ? _value.planAmount
           : planAmount // ignore: cast_nullable_to_non_nullable
               as double?,
-      transactions: freezed == transactions
-          ? _value.transactions
-          : transactions // ignore: cast_nullable_to_non_nullable
-              as List<Transaction>?,
-      displayName: freezed == displayName
-          ? _value.displayName
-          : displayName // ignore: cast_nullable_to_non_nullable
-              as String?,
       profileImage: freezed == profileImage
           ? _value.profileImage
           : profileImage // ignore: cast_nullable_to_non_nullable
               as String?,
+      stripeSubscriptionId: freezed == stripeSubscriptionId
+          ? _value.stripeSubscriptionId
+          : stripeSubscriptionId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      transactions: freezed == transactions
+          ? _value.transactions
+          : transactions // ignore: cast_nullable_to_non_nullable
+              as List<Transaction>?,
       username: freezed == username
           ? _value.username
           : username // ignore: cast_nullable_to_non_nullable
@@ -273,11 +273,11 @@ abstract class _$$SubscriptionImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String? stripeSubscriptionId,
+      {String? displayName,
       double? planAmount,
-      List<Transaction>? transactions,
-      String? displayName,
       String? profileImage,
+      String? stripeSubscriptionId,
+      List<Transaction>? transactions,
       String? username});
 }
 
@@ -294,34 +294,34 @@ class __$$SubscriptionImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? stripeSubscriptionId = freezed,
-    Object? planAmount = freezed,
-    Object? transactions = freezed,
     Object? displayName = freezed,
+    Object? planAmount = freezed,
     Object? profileImage = freezed,
+    Object? stripeSubscriptionId = freezed,
+    Object? transactions = freezed,
     Object? username = freezed,
   }) {
     return _then(_$SubscriptionImpl(
-      stripeSubscriptionId: freezed == stripeSubscriptionId
-          ? _value.stripeSubscriptionId
-          : stripeSubscriptionId // ignore: cast_nullable_to_non_nullable
+      displayName: freezed == displayName
+          ? _value.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
               as String?,
       planAmount: freezed == planAmount
           ? _value.planAmount
           : planAmount // ignore: cast_nullable_to_non_nullable
               as double?,
-      transactions: freezed == transactions
-          ? _value._transactions
-          : transactions // ignore: cast_nullable_to_non_nullable
-              as List<Transaction>?,
-      displayName: freezed == displayName
-          ? _value.displayName
-          : displayName // ignore: cast_nullable_to_non_nullable
-              as String?,
       profileImage: freezed == profileImage
           ? _value.profileImage
           : profileImage // ignore: cast_nullable_to_non_nullable
               as String?,
+      stripeSubscriptionId: freezed == stripeSubscriptionId
+          ? _value.stripeSubscriptionId
+          : stripeSubscriptionId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      transactions: freezed == transactions
+          ? _value._transactions
+          : transactions // ignore: cast_nullable_to_non_nullable
+              as List<Transaction>?,
       username: freezed == username
           ? _value.username
           : username // ignore: cast_nullable_to_non_nullable
@@ -334,11 +334,11 @@ class __$$SubscriptionImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$SubscriptionImpl implements _Subscription {
   const _$SubscriptionImpl(
-      {this.stripeSubscriptionId,
+      {this.displayName,
       this.planAmount,
-      final List<Transaction>? transactions,
-      this.displayName,
       this.profileImage,
+      this.stripeSubscriptionId,
+      final List<Transaction>? transactions,
       this.username})
       : _transactions = transactions;
 
@@ -346,9 +346,13 @@ class _$SubscriptionImpl implements _Subscription {
       _$$SubscriptionImplFromJson(json);
 
   @override
-  final String? stripeSubscriptionId;
+  final String? displayName;
   @override
   final double? planAmount;
+  @override
+  final String? profileImage;
+  @override
+  final String? stripeSubscriptionId;
   final List<Transaction>? _transactions;
   @override
   List<Transaction>? get transactions {
@@ -360,15 +364,11 @@ class _$SubscriptionImpl implements _Subscription {
   }
 
   @override
-  final String? displayName;
-  @override
-  final String? profileImage;
-  @override
   final String? username;
 
   @override
   String toString() {
-    return 'Subscription(stripeSubscriptionId: $stripeSubscriptionId, planAmount: $planAmount, transactions: $transactions, displayName: $displayName, profileImage: $profileImage, username: $username)';
+    return 'Subscription(displayName: $displayName, planAmount: $planAmount, profileImage: $profileImage, stripeSubscriptionId: $stripeSubscriptionId, transactions: $transactions, username: $username)';
   }
 
   @override
@@ -376,16 +376,16 @@ class _$SubscriptionImpl implements _Subscription {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SubscriptionImpl &&
-            (identical(other.stripeSubscriptionId, stripeSubscriptionId) ||
-                other.stripeSubscriptionId == stripeSubscriptionId) &&
-            (identical(other.planAmount, planAmount) ||
-                other.planAmount == planAmount) &&
-            const DeepCollectionEquality()
-                .equals(other._transactions, _transactions) &&
             (identical(other.displayName, displayName) ||
                 other.displayName == displayName) &&
+            (identical(other.planAmount, planAmount) ||
+                other.planAmount == planAmount) &&
             (identical(other.profileImage, profileImage) ||
                 other.profileImage == profileImage) &&
+            (identical(other.stripeSubscriptionId, stripeSubscriptionId) ||
+                other.stripeSubscriptionId == stripeSubscriptionId) &&
+            const DeepCollectionEquality()
+                .equals(other._transactions, _transactions) &&
             (identical(other.username, username) ||
                 other.username == username));
   }
@@ -394,11 +394,11 @@ class _$SubscriptionImpl implements _Subscription {
   @override
   int get hashCode => Object.hash(
       runtimeType,
-      stripeSubscriptionId,
-      planAmount,
-      const DeepCollectionEquality().hash(_transactions),
       displayName,
+      planAmount,
       profileImage,
+      stripeSubscriptionId,
+      const DeepCollectionEquality().hash(_transactions),
       username);
 
   /// Create a copy of Subscription
@@ -419,26 +419,26 @@ class _$SubscriptionImpl implements _Subscription {
 
 abstract class _Subscription implements Subscription {
   const factory _Subscription(
-      {final String? stripeSubscriptionId,
+      {final String? displayName,
       final double? planAmount,
-      final List<Transaction>? transactions,
-      final String? displayName,
       final String? profileImage,
+      final String? stripeSubscriptionId,
+      final List<Transaction>? transactions,
       final String? username}) = _$SubscriptionImpl;
 
   factory _Subscription.fromJson(Map<String, dynamic> json) =
       _$SubscriptionImpl.fromJson;
 
   @override
-  String? get stripeSubscriptionId;
+  String? get displayName;
   @override
   double? get planAmount;
   @override
-  List<Transaction>? get transactions;
-  @override
-  String? get displayName;
-  @override
   String? get profileImage;
+  @override
+  String? get stripeSubscriptionId;
+  @override
+  List<Transaction>? get transactions;
   @override
   String? get username;
 
@@ -457,6 +457,7 @@ Transaction _$TransactionFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Transaction {
   double? get amount => throw _privateConstructorUsedError;
+  String? get brandName => throw _privateConstructorUsedError;
   String? get maskedCardNumber => throw _privateConstructorUsedError;
   DateTime? get transactionDate => throw _privateConstructorUsedError;
 
@@ -477,7 +478,10 @@ abstract class $TransactionCopyWith<$Res> {
       _$TransactionCopyWithImpl<$Res, Transaction>;
   @useResult
   $Res call(
-      {double? amount, String? maskedCardNumber, DateTime? transactionDate});
+      {double? amount,
+      String? brandName,
+      String? maskedCardNumber,
+      DateTime? transactionDate});
 }
 
 /// @nodoc
@@ -496,6 +500,7 @@ class _$TransactionCopyWithImpl<$Res, $Val extends Transaction>
   @override
   $Res call({
     Object? amount = freezed,
+    Object? brandName = freezed,
     Object? maskedCardNumber = freezed,
     Object? transactionDate = freezed,
   }) {
@@ -504,6 +509,10 @@ class _$TransactionCopyWithImpl<$Res, $Val extends Transaction>
           ? _value.amount
           : amount // ignore: cast_nullable_to_non_nullable
               as double?,
+      brandName: freezed == brandName
+          ? _value.brandName
+          : brandName // ignore: cast_nullable_to_non_nullable
+              as String?,
       maskedCardNumber: freezed == maskedCardNumber
           ? _value.maskedCardNumber
           : maskedCardNumber // ignore: cast_nullable_to_non_nullable
@@ -525,7 +534,10 @@ abstract class _$$TransactionImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {double? amount, String? maskedCardNumber, DateTime? transactionDate});
+      {double? amount,
+      String? brandName,
+      String? maskedCardNumber,
+      DateTime? transactionDate});
 }
 
 /// @nodoc
@@ -542,6 +554,7 @@ class __$$TransactionImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? amount = freezed,
+    Object? brandName = freezed,
     Object? maskedCardNumber = freezed,
     Object? transactionDate = freezed,
   }) {
@@ -550,6 +563,10 @@ class __$$TransactionImplCopyWithImpl<$Res>
           ? _value.amount
           : amount // ignore: cast_nullable_to_non_nullable
               as double?,
+      brandName: freezed == brandName
+          ? _value.brandName
+          : brandName // ignore: cast_nullable_to_non_nullable
+              as String?,
       maskedCardNumber: freezed == maskedCardNumber
           ? _value.maskedCardNumber
           : maskedCardNumber // ignore: cast_nullable_to_non_nullable
@@ -566,7 +583,10 @@ class __$$TransactionImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TransactionImpl implements _Transaction {
   const _$TransactionImpl(
-      {this.amount, this.maskedCardNumber, this.transactionDate});
+      {this.amount,
+      this.brandName,
+      this.maskedCardNumber,
+      this.transactionDate});
 
   factory _$TransactionImpl.fromJson(Map<String, dynamic> json) =>
       _$$TransactionImplFromJson(json);
@@ -574,13 +594,15 @@ class _$TransactionImpl implements _Transaction {
   @override
   final double? amount;
   @override
+  final String? brandName;
+  @override
   final String? maskedCardNumber;
   @override
   final DateTime? transactionDate;
 
   @override
   String toString() {
-    return 'Transaction(amount: $amount, maskedCardNumber: $maskedCardNumber, transactionDate: $transactionDate)';
+    return 'Transaction(amount: $amount, brandName: $brandName, maskedCardNumber: $maskedCardNumber, transactionDate: $transactionDate)';
   }
 
   @override
@@ -589,6 +611,8 @@ class _$TransactionImpl implements _Transaction {
         (other.runtimeType == runtimeType &&
             other is _$TransactionImpl &&
             (identical(other.amount, amount) || other.amount == amount) &&
+            (identical(other.brandName, brandName) ||
+                other.brandName == brandName) &&
             (identical(other.maskedCardNumber, maskedCardNumber) ||
                 other.maskedCardNumber == maskedCardNumber) &&
             (identical(other.transactionDate, transactionDate) ||
@@ -597,8 +621,8 @@ class _$TransactionImpl implements _Transaction {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, amount, maskedCardNumber, transactionDate);
+  int get hashCode => Object.hash(
+      runtimeType, amount, brandName, maskedCardNumber, transactionDate);
 
   /// Create a copy of Transaction
   /// with the given fields replaced by the non-null parameter values.
@@ -619,6 +643,7 @@ class _$TransactionImpl implements _Transaction {
 abstract class _Transaction implements Transaction {
   const factory _Transaction(
       {final double? amount,
+      final String? brandName,
       final String? maskedCardNumber,
       final DateTime? transactionDate}) = _$TransactionImpl;
 
@@ -627,6 +652,8 @@ abstract class _Transaction implements Transaction {
 
   @override
   double? get amount;
+  @override
+  String? get brandName;
   @override
   String? get maskedCardNumber;
   @override

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_state.dart';
+import 'package:flutter_avatar_connex/features/provider/notification_read_status_provider.dart';
+import 'package:flutter_avatar_connex/global_container.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_notification_service.dart';
 import 'package:flutter_avatar_connex/utils/error_alertdialog_box.dart';
@@ -29,6 +31,35 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
       state = state.copyWith(
         notificationList: response,
       );
+      await getNotificationMarkRead();
+    } catch (e) {
+      AppLogger.error('Error fetching NotificationList: $e');
+      await showDialog<void>(
+        context: navigatorKey.currentContext!,
+        builder: (context) => ErrorAlertDialog(
+          title: 'Notifications',
+          message: e.toString(),
+        ),
+      );
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+
+  Future<void> getNotificationMarkRead() async {
+    try {
+      final response =
+          await _graphQLNotificationService.markNotificationReadAPI();
+      AppLogger.info(
+        'ViewModellll RESPONSE getNotificationMarkRead: ${response['data']}',
+      );
+      if (response['data']['markAllNotificationsAsRead'] == true) {
+        await globalContainer
+            .read(notificationReadStatusProvider.notifier)
+            .markRead();
+      }
     } catch (e) {
       AppLogger.error('Error fetching NotificationList: $e');
       await showDialog<void>(

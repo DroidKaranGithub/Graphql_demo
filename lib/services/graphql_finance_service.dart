@@ -536,7 +536,7 @@ class GraphQlFinanceService {
           'query': GraphQlFinanceQueries.getMySubscriptionsFetch,
           'variable': {
             'input': {
-              'includeCancelled': true,
+              'includeCancelled': false,
               'limit': 30,
               'page': 1,
             },
@@ -562,6 +562,64 @@ class GraphQlFinanceService {
         return responseData;
       } else {
         throw Exception('No all getCreditLogHistoryApiCall data received');
+      }
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Future<Map<String, dynamic>> cancelSubscriptionApiCall(
+    String subscriptionId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'cancelSubscriptionApiCall:: Token available: ${token != null}',
+      );
+      if (token == null) {
+        AppLogger.warning(
+          'No token available for cancelSubscriptionApiCall',
+        );
+      }
+
+      AppLogger.info(
+        'cancelSubscriptionApiCall:: subscriptionId: $subscriptionId',
+      );
+      final response = await _financeDio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlFinanceQueries.cancelSubscriptionFetch,
+          'variables': {
+            'subscriptionId': subscriptionId,
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('cancelSubscriptionApiCall RESPONSE: $response');
+      AppLogger.info(
+        'cancelSubscriptionApiCall RESPONSE: ${response.statusCode}',
+      );
+      final data = response.data;
+      if (data != null && data['data'] != null) {
+        AppLogger.info('cancelSubscriptionApiCall RESPONSE INSIDE1: $data');
+        final subData = data['data'] as Map<String, dynamic>;
+
+        AppLogger.info('cancelSubscriptionApiCall RESPONSE INSIDE2: $subData');
+        return subData;
+      } else {
+        throw Exception('No all cancelSubscriptionApiCall data received');
       }
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');

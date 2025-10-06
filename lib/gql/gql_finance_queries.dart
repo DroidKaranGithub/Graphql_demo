@@ -14,8 +14,6 @@ query $listPaymentMethodField {
     billingPhone
     cardBrand
     cardCountry
-    cardExpMonth
-    cardExpYear
     cardLast4
     createdAt
     customerId
@@ -28,6 +26,9 @@ query $listPaymentMethodField {
     userId
   }
 }''';
+
+    // cardExpMonth
+    // cardExpYear
 
   static const String initiateAddPaymentMethodField =
       'initiateAddPaymentMethod';
@@ -125,8 +126,6 @@ query GetDefaultPaymentMethod {
     billingPhone
     cardBrand
     cardCountry
-    cardExpMonth
-    cardExpYear
     cardLast4
     createdAt
     customerId
@@ -140,9 +139,12 @@ query GetDefaultPaymentMethod {
   }
 }''';
 
+    // cardExpYear
+    // cardExpMonth
+
   static const String createSubscriptionField = 'createSubscription';
   static const String createSubscriptionFetch = '''
-mutation CreateSubscription(\$input: CreateSubscriptionDto!) {
+mutation  (\$input: CreateSubscriptionDto!) {
   $createSubscriptionField(input: \$input) {
     message
     subscription {
@@ -210,8 +212,6 @@ mutation SetDefaultPaymentMethod(\$paymentMethodId: Int!) {
       billingPhone
       cardBrand
       cardCountry
-      cardExpMonth
-      cardExpYear
       cardLast4
       createdAt
       customerId
@@ -227,6 +227,9 @@ mutation SetDefaultPaymentMethod(\$paymentMethodId: Int!) {
   }
 }''';
 
+      // cardExpMonth
+      // cardExpYear
+
   static const String getMySubscriptionsField = 'getMySubscriptions';
   static const String getMySubscriptionsFetch = '''
 query GetMySubscriptions(\$input: GetMySubscriptionsInput) {
@@ -238,11 +241,36 @@ query GetMySubscriptions(\$input: GetMySubscriptionsInput) {
       stripeSubscriptionId
       transactions {
         amount
+        brandName
         maskedCardNumber
         transactionDate
       }
       username
     }
+  }
+}
+''';
+
+  static const String cancelSubscriptionField = 'cancelSubscription';
+  static const String cancelSubscriptionFetch = '''
+mutation CancelSubscription(\$subscriptionId: String!) {
+  $cancelSubscriptionField(subscriptionId: \$subscriptionId) {
+    message
+    subscription {
+      autoRenew
+      createdAt
+      endDate
+      id
+      influencerSubPlanId
+      isActive
+      remainingDays
+      startDate
+      stripeSubscriptionId
+      subscriberUserId
+      subscriptionStatus
+      updatedAt
+    }
+    success
   }
 }
 ''';
