@@ -138,7 +138,7 @@ class AccountEditPage extends ConsumerWidget {
                               color: ColorConst.gradientColor1,
                             ),
                           ),
-                        )
+                        ),
                     ],
                   ),
                 ),

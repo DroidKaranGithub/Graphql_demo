@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/creators_dashboard_custom_app_bar.dart';
 import 'package:flutter_avatar_connex/features/password_update_page/password_update_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -15,6 +15,7 @@ class PasswordSettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final passwordUpdateState = ref.watch(passwordUpdateViewModelProvider);
+
     return Stack(
       children: [
         Scaffold(
@@ -22,39 +23,7 @@ class PasswordSettingsPage extends ConsumerWidget {
           body: SafeArea(
             child: Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SvgPicture.asset(
-                        semanticsLabel: LocalizationService.translate(
-                          'avatar_connex_logo',
-                        ),
-                        ImageConst.newIvatarIcons,
-                      ),
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            semanticsLabel: LocalizationService.translate(
-                              'notification_icon',
-                            ),
-                            ImageConst.notificationsReadIcon,
-                          ),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          const GradientBorderAvatar(
-                            height: 30,
-                            width: 30,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+                const CreatorsDashboardCutsomAppBarWidget(),
                 const SizedBox(
                   height: 10,
                 ),
@@ -113,7 +82,8 @@ class PasswordSettingsPage extends ConsumerWidget {
                       ),
                       _buildPasswordField(
                         hintText: LocalizationService.translate(
-                            'enter_current_password',),
+                          'enter_current_password',
+                        ),
                         onChanged: (value) => ref
                             .read(passwordUpdateViewModelProvider.notifier)
                             .updateCurrentPassword(value),
@@ -145,7 +115,8 @@ class PasswordSettingsPage extends ConsumerWidget {
                       ),
                       _buildPasswordField(
                         hintText: LocalizationService.translate(
-                            'at_least_8_character',),
+                          'at_least_8_character',
+                        ),
                         onChanged: (value) => ref
                             .read(passwordUpdateViewModelProvider.notifier)
                             .updateNewPassword(value),
@@ -176,7 +147,8 @@ class PasswordSettingsPage extends ConsumerWidget {
                       ),
                       _buildPasswordField(
                         hintText: LocalizationService.translate(
-                            'at_least_8_character',),
+                          'at_least_8_character',
+                        ),
                         onChanged: (value) => ref
                             .read(passwordUpdateViewModelProvider.notifier)
                             .updateConfirmPassword(value),

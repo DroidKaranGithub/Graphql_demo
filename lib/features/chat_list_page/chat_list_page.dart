@@ -3,6 +3,7 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/shimmer_effect/chat_list_shimmer.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -139,95 +140,108 @@ Tell me what was your last vacation like? Where did you go? Please answer with a
               ],
             ),
             Expanded(
-              child: ListView.builder(
-                itemCount: filteredList.length,
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    behavior: HitTestBehavior.translucent,
-                    onTap: () {
-                      context.push(
-                        RoutePath.chatPage,
-                        extra: filteredList[index],
-                      );
-                    },
-                    child: Container(
-                      height: 100,
-                      padding: const EdgeInsets.all(20),
-                      margin: const EdgeInsets.only(top: 10),
-                      decoration: const BoxDecoration(
-                        color: ColorConst.cardBgColor,
-                      ),
-                      child: Row(
-                        children: [
-                          GradientBorderAvatar(
-                            height: 60,
-                            width: 60,
-                            imageUrl: filteredList[index].image,
-                          ),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+              child: state.isLoading
+                  ? const ChatListShimmer()
+                  : 
+                          state.getChatRoomList.isEmpty
+                      ? const Center()
+                      : ListView.builder(
+                          itemCount: state.getChatRoomList.length,
+                          itemBuilder: (context, index) {
+                            final chatListData = state.getChatRoomList[index];
+                            return GestureDetector(
+                              behavior: HitTestBehavior.translucent,
+                              onTap: () {
+                                context.push(
+                                  RoutePath.chatPage,
+                                  extra: chatListData,
+                                );
+                              },
+                              child: Container(
+                                height: 100,
+                                padding: const EdgeInsets.all(20),
+                                margin: const EdgeInsets.only(top: 10),
+                                decoration: const BoxDecoration(
+                                  color: ColorConst.cardBgColor,
+                                ),
+                                child: Row(
                                   children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          filteredList[index].name ?? '',
-                                          style: size14W700(
-                                            textColor: Colors.white,
-                                            lineHeight: 1.28,
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          filteredList[index].id ?? '',
-                                          style: size14W500(
-                                            textColor: ColorConst.fontAppColor,
-                                            lineHeight: 1.28,
-                                          ),
-                                        ),
-                                      ],
+                                    GradientBorderAvatar(
+                                      height: 60,
+                                      width: 60,
+                                      imageUrl: chatListData.displayPictureUrl,
                                     ),
-                                    Text(
-                                      filteredList[index].time ?? '',
-                                      style: size14W700(
-                                        textColor: ColorConst.labelColor,
-                                        letterSpacing: 0.28,
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Expanded(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    chatListData.title ??
+                                                        '',
+                                                    style: size14W700(
+                                                      textColor: Colors.white,
+                                                      lineHeight: 1.28,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  Text(
+                                                    chatListData.subtitle ??
+                                                        '',
+                                                    style: size14W500(
+                                                      textColor: ColorConst
+                                                          .fontAppColor,
+                                                      lineHeight: 1.28,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Text(
+                                                filteredList[index].time ?? '',
+                                                style: size14W700(
+                                                  textColor:
+                                                      ColorConst.labelColor,
+                                                  letterSpacing: 0.28,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(
+                                            height: 5,
+                                          ),
+                                          Text(
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            filteredList[index].lastMessage ??
+                                                '',
+                                            style: size14W500(
+                                              textColor: Colors.white
+                                                  .withValues(alpha: 0.5),
+                                              lineHeight: 1.28,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
                                 ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                Text(
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  filteredList[index].lastMessage ?? '',
-                                  style: size14W500(
-                                    textColor:
-                                        Colors.white.withValues(alpha: 0.5),
-                                    lineHeight: 1.28,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
+                              ),
+                            );
+                          },
+                        ),
             ),
           ],
         ),

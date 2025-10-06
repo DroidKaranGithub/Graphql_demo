@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/provider/notification_read_status_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/shimmer_effect/notification_shimmer.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -17,6 +18,10 @@ class NotificationListWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(notificationViewModelProvider);
+    // Trigger markRead every time page loads
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(notificationReadStatusProvider.notifier).markRead();
+    });
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -63,6 +68,9 @@ class NotificationListWidget extends ConsumerWidget {
                               ?.notifications?.length ??
                           0,
                       itemBuilder: (context, index) {
+                        // ref
+                        //     .read(notificationReadStatusProvider.notifier)
+                        //     .markRead();
                         final items = vm.notificationList?.data
                             ?.getNotificationList?.notifications?[index];
                         return Container(

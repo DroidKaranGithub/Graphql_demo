@@ -3,7 +3,7 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/bottom_part_widget.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/creators_dashboard_custom_app_bar.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -77,39 +77,7 @@ Tell me what was your last vacation like? Where did you go? Please answer with a
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 8,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SvgPicture.asset(
-                     semanticsLabel: LocalizationService.translate(
-                          'avatar_connex_logo',
-                        ),
-                    ImageConst.avatarConnexLogo,
-                  ),
-                  Row(
-                    children: [
-                      SvgPicture.asset(
-                        semanticsLabel: LocalizationService.translate(
-                          'notification_icon',
-                        ),
-                        ImageConst.notificationsReadIcon,
-                      ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      const GradientBorderAvatar(
-                        height: 30,
-                        width: 30,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
+            const CreatorsDashboardCutsomAppBarWidget(),
             const SizedBox(
               height: 10,
             ),

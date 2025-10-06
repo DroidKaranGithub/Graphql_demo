@@ -181,6 +181,7 @@ class ImageConst {
   static const myAccountLogo = 'assets/images/icons/my_account_logo.svg';
   static const passwordLogo = 'assets/images/icons/password_logo.svg';
   static const changePasswordLogo = 'assets/images/icons/change_password_logo.svg';
+  static const accountTypeTextLogo = 'assets/images/icons/account_type_text_logo.svg';
   static const billingPayoutsLogo =
       'assets/images/icons/billing_payouts_logo.svg';
   static const mastercardLogo1 = 'assets/images/icons/master_card_logo.png';

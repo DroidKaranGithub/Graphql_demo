@@ -85,7 +85,8 @@ class PopularInfluencerList extends ConsumerWidget {
                                 ),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         listData?.displayName ?? '',

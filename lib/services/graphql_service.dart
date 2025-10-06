@@ -9,6 +9,7 @@ import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
 import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart';
 import 'package:flutter_avatar_connex/models/get_onboarding_progress/get_onboarding_progress.dart';
+import 'package:flutter_avatar_connex/models/influencer_profile_data/influencer_profile_data.dart';
 import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/models/popular_influencer/popular_influencer_response.dart';
 import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
@@ -173,8 +174,8 @@ class GraphQLService {
       );
 
       if (response.data != null && response.data!['data'] != null) {
-        return response.data!['data']['submitAccessibilityFeedback']
-            as Map<String, dynamic>;
+        final subData = response.data!['data'] as Map<String, dynamic>;
+        return subData['submitAccessibilityFeedback'] as Map<String, dynamic>;
       } else {
         throw Exception('Failed to submit accessibility feedback');
       }
@@ -1188,6 +1189,118 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
         'Update Profile',
         e,
       );
+      rethrow;
+    }
+  }
+
+  Future<InfluencerProfileData> getInfluencerByUserIdApiCall(
+    String userId,
+  ) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'getInfluencerByUserId:: Token available: ${token != null}',
+      );
+      if (token == null) {
+        AppLogger.warning('No token available for getInfluencerByUserId');
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.getInfluencerByUserIdFetch,
+          'variables': {
+            'userId': userId,
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      AppLogger.info('get InfluencerByUserID loaded data: ${response.data}');
+      final root = response.data;
+      final graphQLErrors = root?['errors'];
+      if (graphQLErrors != null) {
+        throw Exception('GraphQL errors: $graphQLErrors');
+      }
+      final data = root?['data'] as Map<String, dynamic>?;
+      if (data == null) {
+        throw Exception('Empty GraphQL response for getInfluencerByUserId');
+      }
+      final responseData = InfluencerProfileData.fromJson(data);
+      return responseData;
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (getInfluencerByUserId): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('getInfluencerByUserId error: $e');
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>> updateInfluencerProfileApiCall({
+    required String displayName,
+    required String bio,
+    required String firstName,
+    required String lastName,
+  }) async {
+    try {
+      final token = await _tokenStorage.getAccessToken();
+      AppLogger.info(
+        'updateInfluencerProfile:: Token available: ${token != null}',
+      );
+      if (token == null) {
+        AppLogger.warning('No token available for updateInfluencerProfile');
+      }
+      final response = await _dio.post<Map<String, dynamic>>(
+        '',
+        data: {
+          'query': GraphQlQueries.updateInfluencerProfileFetch,
+          'variables': {
+            'input': {
+              'displayName': displayName,
+              'bio': bio,
+              'firstName': firstName,
+              'lastName': lastName,
+            },
+          },
+        },
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+            if (token != null) 'Authorization': 'Bearer $token',
+          },
+        ),
+      );
+      // AppLogger.info('updateInfluencerProfile loaded data:${response.data}');
+      final root = response.data;
+      final graphQLErrors = root?['errors'];
+      if (graphQLErrors != null) {
+        throw Exception('GraphQL errors: $graphQLErrors');
+      }
+      final data = root?['data'] as Map<String, dynamic>?;
+      if (data == null) {
+        throw Exception('Empty GraphQL response for updateInfluencerProfile');
+      }
+      final responseData =
+          data['updateInfluencerProfile'] as Map<String, dynamic>?;
+      AppLogger.info(
+        'updateInfluencerProfile loaded data return: $responseData',
+      );
+      return responseData!;
+    } on DioException catch (e) {
+      AppLogger.error(
+        'DioException (updateInfluencerProfile): '
+        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      );
+      rethrow;
+    } catch (e) {
+      AppLogger.error('updateInfluencerProfile error: $e');
       rethrow;
     }
   }

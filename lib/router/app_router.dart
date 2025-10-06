@@ -13,6 +13,7 @@ import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_li
 import 'package:flutter_avatar_connex/features/chat_page/chat_page.dart';
 import 'package:flutter_avatar_connex/features/create_my_avatar_pages/create_my_avatar_pages.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/billing_payouts_page/billing_payouts_page.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/change_account_type/change_account_type_settings.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/chat_logs_chat_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/chat_logs_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/creators_dashboard_page.dart';
@@ -24,7 +25,6 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/transactions_p
 import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_page.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_page.dart';
 import 'package:flutter_avatar_connex/features/deleted_chat_page/deleted_chats_page.dart';
-import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/favorites_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/creators_onboarding_welcome_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/connect_social_network.dart';
@@ -62,6 +62,7 @@ import 'package:flutter_avatar_connex/features/video_audio_call_page/video_call_
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/models/get_my_chatrooms/get_my_chatrooms.dart';
 import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
@@ -258,7 +259,7 @@ debugPrint('GoRouter currentPath ----> $currentPath');
       GoRoute(
         path: RoutePath.chatPage,
         builder: (context, state) => ChatPage(
-          chatDataList: state.extra! as ChatDataList,
+          chatDataList: state.extra! as GetMyChatrooms,
         ),
       ),
       GoRoute(
@@ -347,6 +348,11 @@ debugPrint('GoRouter currentPath ----> $currentPath');
         path: RoutePath.consentVideoCompletedPage,
         builder: (context, state) => const ConsentVideoCompleted(),
       ),
+      GoRoute(
+        path: RoutePath.changeAccountTypeInfluencerPage,
+        builder: (context, state) => const ChangeAccountTypeSettings(),
+      ),
+      
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(

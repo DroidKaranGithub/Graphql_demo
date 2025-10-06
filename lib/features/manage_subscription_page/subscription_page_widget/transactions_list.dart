@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
+import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_avatar_connex/widgets/format_date_iso.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
 
 class TransactionsList extends ConsumerWidget {
   const TransactionsList({
@@ -29,6 +32,7 @@ class TransactionsList extends ConsumerWidget {
               itemCount: transactionList.length,
               itemBuilder: (context, index) {
                 final transactionListData = transactionList[index];
+                debugPrint('BRAND NAME -> ${transactionListData.brandName}');
                 return GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () {},
@@ -60,13 +64,17 @@ class TransactionsList extends ConsumerWidget {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          // child: SvgPicture.asset(
-                          //   semanticsLabel: LocalizationService.translate(
-                          //     'payment_card_logo',
-                          //   ),
-                          //   ImageConst.masterCardLogo,
-                          //   height: 22,
-                          // ),
+                          child: SvgPicture.asset(
+                            semanticsLabel: LocalizationService.translate(
+                              'payment_card_logo',
+                            ),
+                            transactionListData.brandName != null &&
+                                    transactionListData.brandName!
+                                        .contains('mastercard')
+                                ? ImageConst.masterCardLogo
+                                : ImageConst.visaCardLogo,
+                            height: 22,
+                          ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(

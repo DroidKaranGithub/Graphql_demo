@@ -168,7 +168,7 @@ Default Payment Method Found: ${listData?.stripePaymentMethodId}''',
                                 ),
                                 const SizedBox(height: 5),
                                 Text(
-                                  listData?.displayName ?? '',
+                                  "**** **** **** ${listData?.cardLast4 ?? ''}",
                                   style: size14W400(
                                     textColor: Colors.white70,
                                     lineHeight: 1.28,

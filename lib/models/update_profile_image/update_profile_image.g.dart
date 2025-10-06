@@ -10,30 +10,30 @@ _$UpdateProfileImageGqlResponseImpl
     _$$UpdateProfileImageGqlResponseImplFromJson(Map<String, dynamic> json) =>
         _$UpdateProfileImageGqlResponseImpl(
           data: UpdateProfileImageData.fromJson(
-              json['data'] as Map<String, dynamic>),
+              json['data'] as Map<String, dynamic>,),
         );
 
 Map<String, dynamic> _$$UpdateProfileImageGqlResponseImplToJson(
-        _$UpdateProfileImageGqlResponseImpl instance) =>
+        _$UpdateProfileImageGqlResponseImpl instance,) =>
     <String, dynamic>{
       'data': instance.data,
     };
 
 _$UpdateProfileImageDataImpl _$$UpdateProfileImageDataImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$UpdateProfileImageDataImpl(
       updateProfileImage: UpdateProfileImage.fromJson(
-          json['updateProfileImage'] as Map<String, dynamic>),
+          json['updateProfileImage'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$UpdateProfileImageDataImplToJson(
-        _$UpdateProfileImageDataImpl instance) =>
+        _$UpdateProfileImageDataImpl instance,) =>
     <String, dynamic>{
       'updateProfileImage': instance.updateProfileImage,
     };
 
 _$UpdateProfileImageImpl _$$UpdateProfileImageImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$UpdateProfileImageImpl(
       success: json['success'] as bool,
       message: json['message'] as String,
@@ -41,11 +41,11 @@ _$UpdateProfileImageImpl _$$UpdateProfileImageImplFromJson(
       user: json['user'] == null
           ? null
           : UpdateProfileImageUser.fromJson(
-              json['user'] as Map<String, dynamic>),
+              json['user'] as Map<String, dynamic>,),
     );
 
 Map<String, dynamic> _$$UpdateProfileImageImplToJson(
-        _$UpdateProfileImageImpl instance) =>
+        _$UpdateProfileImageImpl instance,) =>
     <String, dynamic>{
       'success': instance.success,
       'message': instance.message,
@@ -54,7 +54,7 @@ Map<String, dynamic> _$$UpdateProfileImageImplToJson(
     };
 
 _$UpdateProfileImageUserImpl _$$UpdateProfileImageUserImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$UpdateProfileImageUserImpl(
       profileImagePath: json['profileImagePath'] as String?,
       profileImageTimestamp: json['profileImageTimestamp'] == null
@@ -63,7 +63,7 @@ _$UpdateProfileImageUserImpl _$$UpdateProfileImageUserImplFromJson(
     );
 
 Map<String, dynamic> _$$UpdateProfileImageUserImplToJson(
-        _$UpdateProfileImageUserImpl instance) =>
+        _$UpdateProfileImageUserImpl instance,) =>
     <String, dynamic>{
       'profileImagePath': instance.profileImagePath,
       'profileImageTimestamp':

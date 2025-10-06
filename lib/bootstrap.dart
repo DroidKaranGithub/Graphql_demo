@@ -57,7 +57,8 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseMessagingService.initialize();
+  // Init FCM + local notifications
+  // await FirebaseMessagingService.initialize(navigatorKey);
   final fcmToken = await FirebaseMessagingService.getCurrentToken();
   AppLogger.info('FCM TOKEN -> $fcmToken');
   // Store FCM token securely

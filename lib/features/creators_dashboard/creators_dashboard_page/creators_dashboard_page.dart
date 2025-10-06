@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/bottom_part_widget.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/creators_dashboard_custom_app_bar.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/creators_dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/dashboard_page_widgets/my_avatars_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/dashboard_page_widgets/subscribers_interactions_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/creators_dashboard_page/dashboard_page_widgets/transactions_widget.dart';
-import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -29,52 +29,7 @@ class CreatorsDashboardPage extends ConsumerWidget {
           body: SafeArea(
             child: Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SvgPicture.asset(
-                        semanticsLabel: LocalizationService.translate(
-                          'avatar_connex_logo',
-                        ),
-                        ImageConst.avatarConnexLogo,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          context.push(RoutePath.notification);
-                        },
-                        child: Row(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(5),
-                              child: SvgPicture.asset(
-                                semanticsLabel: LocalizationService.translate(
-                                  'notification_icon',
-                                ),
-                                ImageConst.notificationsReadIcon,
-                              ),
-                            ),
-                            const SizedBox(
-                              width: 10,
-                            ),
-                            GestureDetector(
-                              behavior: HitTestBehavior.translucent,
-                              onTap: () {},
-                              child: GradientBorderAvatar(
-                                height: 30,
-                                width: 30,
-                                imageUrl: state.loginUserData?.profileImagePath,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                const CreatorsDashboardCutsomAppBarWidget(),
                 const SizedBox(
                   height: 10,
                 ),
@@ -437,7 +392,9 @@ class CreatorsDashboardPage extends ConsumerWidget {
                               GestureDetector(
                                 behavior: HitTestBehavior.translucent,
                                 onTap: () {
-                                  context.push(RoutePath.selectAccountRolePage);
+                                  context.push(
+                                    RoutePath.changeAccountTypeInfluencerPage,
+                                  );
                                 },
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(

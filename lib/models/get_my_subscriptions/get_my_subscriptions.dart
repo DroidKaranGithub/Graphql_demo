@@ -16,11 +16,11 @@ class GetMySubscriptions with _$GetMySubscriptions {
 @freezed
 class Subscription with _$Subscription {
   const factory Subscription({
-    String? stripeSubscriptionId,
-    double? planAmount,
-    List<Transaction>? transactions,
     String? displayName,
+    double? planAmount,
     String? profileImage,
+    String? stripeSubscriptionId,
+    List<Transaction>? transactions,
     String? username,
   }) = _Subscription;
 
@@ -32,6 +32,7 @@ class Subscription with _$Subscription {
 class Transaction with _$Transaction {
   const factory Transaction({
     double? amount,
+    String? brandName,
     String? maskedCardNumber,
     DateTime? transactionDate,
   }) = _Transaction;

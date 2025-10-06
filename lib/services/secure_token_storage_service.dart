@@ -18,6 +18,7 @@ class SecureTokenStorageService {
   static const String _refreshTokenKey = 'jwt_refresh_token';
   static const String _tokenExpiryKey = 'jwt_token_expiry';
   static const String _userDataKey = 'user_data';
+  static const String _notificationReadStatusKey = '_notificationReadStatusKey';
 
   /// Store JWT token securely with expiration
   Future<void> storeToken({
@@ -138,20 +139,6 @@ class SecureTokenStorageService {
     }
   }
 
-  /// Retrieve user data
-  // Future<LoginUserData> getUserData() async {
-  //   try {
-  //     final jsonString = await _secureStorage.read(key: _userDataKey);
-
-  //     if (jsonString == null) return null;
-
-  //     return jsonDecode(jsonString) as Map<String, dynamic>;
-  //   } catch (e) {
-  //     log('Error retrieving user data: $e');
-  //     return null;
-  //   }
-  // }
-
   Future<LoginUserData> getUserData() async {
     debugPrint('LOGIN USER DATA WILL UPDATE OR NOT.');
     final jsonString = await _secureStorage.read(key: _userDataKey);
@@ -191,6 +178,31 @@ class SecureTokenStorageService {
     } catch (e) {
       log('Error updating userType: $e');
       rethrow;
+    }
+  }
+
+  /// Store FCM Notification read status
+  Future<void> storeNotificationReadStatus({required bool isNewUnRead}) async {
+    try {
+      await _secureStorage.write(
+        key: _notificationReadStatusKey,
+        value: isNewUnRead.toString(), // convert bool -> String
+      );
+      log('Notification read status stored securely');
+    } catch (e) {
+      log('Error storing notification read status: $e');
+      rethrow;
+    }
+  }
+
+  Future<bool> getNotificationReadStatus() async {
+    try {
+      final value = await _secureStorage.read(key: _notificationReadStatusKey);
+      if (value == null) return false; // default if not set
+      return value.toLowerCase() == 'true'; // convert String -> bool
+    } catch (e) {
+      log('Error reading notification read status: $e');
+      return false;
     }
   }
 

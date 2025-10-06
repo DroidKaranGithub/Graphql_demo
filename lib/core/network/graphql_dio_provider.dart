@@ -136,6 +136,33 @@ final graphqlAvatarDioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(AppInterceptor(ref));
   return dio;
 });
+
+final graphqlChatDioProvider = Provider<Dio>((ref) {
+  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+ 
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: '${AppConfig.instance.apiBaseUrl}/chat/graphql',
+      connectTimeout: const Duration(seconds: 120),
+      receiveTimeout: const Duration(seconds: 300),
+      sendTimeout: const Duration(seconds: 300),
+      headers: {
+        'Connection': 'keep-alive',
+        'Accept': 'application/json',
+      },
+      maxRedirects: 5,
+      followRedirects: true,
+    ),
+  );
+  dio.interceptors.add(AccessTokenInterceptor(ref));
+  dio.interceptors.add(
+    LogInterceptor(
+      responseBody: true,
+    ),
+  );
+  dio.interceptors.add(AppInterceptor(ref));
+  return dio;
+});
  
 
  

@@ -167,6 +167,7 @@ class DescopeService {
           newPassword: newPassword,
           refreshJwt: refreshJwt,
         );
+
         AppLogger.info(
           'CHANGE PASSWORD DESCOPE SERVIEW->',
         );

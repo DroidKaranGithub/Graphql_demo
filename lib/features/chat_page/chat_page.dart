@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
-import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/chat_logs_chat_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/chat_list_widget.dart';
@@ -9,7 +8,9 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widg
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
+import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/models/get_my_chatrooms/get_my_chatrooms.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -22,12 +23,13 @@ class ChatPage extends ConsumerWidget {
     required this.chatDataList,
     super.key,
   });
-  final ChatDataList chatDataList;
+  final GetMyChatrooms chatDataList;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(chatPageViewModelProvider.notifier);
     final state = ref.watch(chatPageViewModelProvider);
+    final myCreditViewModel = ref.watch(myCreditPageViewmodelProvider);
     // final messages =
     //     ref.watch(chatPageViewModelProvider).chatMessages.reversed.toList();
     final isRecording = ref.watch(chatPageViewModelProvider).isRecording;
@@ -56,7 +58,7 @@ class ChatPage extends ConsumerWidget {
                 GradientBorderAvatar(
                   height: 32,
                   width: 32,
-                  imageUrl: chatDataList.image,
+                  imageUrl: chatDataList.displayPictureUrl,
                 ),
                 const SizedBox(
                   width: 5,
@@ -64,14 +66,14 @@ class ChatPage extends ConsumerWidget {
                 Column(
                   children: [
                     Text(
-                      chatDataList.name ?? '',
+                      chatDataList.title ?? '',
                       style: size14W700(
                         textColor: Colors.white,
                         lineHeight: 1.29,
                       ),
                     ),
                     Text(
-                      chatDataList.id ?? '',
+                      chatDataList.subtitle ?? '',
                       style: size14W500(
                         textColor: ColorConst.labelColor,
                         lineHeight: 1.29,
@@ -90,8 +92,8 @@ class ChatPage extends ConsumerWidget {
                     onPressed: () {
                       showCallDialog(
                         context,
-                        chatDataList.name ?? '',
-                        chatDataList.image ?? '',
+                        chatDataList.title ?? '',
+                        chatDataList.subtitle ?? '',
                       );
                     },
                     icon: SvgPicture.asset(
@@ -101,7 +103,7 @@ class ChatPage extends ConsumerWidget {
                     ),
                   ),
                   GestureDetector(
-                     behavior: HitTestBehavior.translucent,
+                    behavior: HitTestBehavior.translucent,
                     onTap: () {
                       context.push(RoutePath.addCredits);
                     },
@@ -119,7 +121,10 @@ class ChatPage extends ConsumerWidget {
                           width: 3,
                         ),
                         Text(
-                          '500',
+                          myCreditViewModel
+                                  .getCreditLogHistory?.remainingCredits
+                                  .toString() ??
+                              '0',
                           style: size14W700(
                             textColor: ColorConst.labelColor,
                             letterSpacing: 0.28,
@@ -344,7 +349,7 @@ class ChatPage extends ConsumerWidget {
         if (state.isSuggestionClick)
           Positioned.fill(
             child: GestureDetector(
-               behavior: HitTestBehavior.translucent,
+              behavior: HitTestBehavior.translucent,
               onTap: () {
                 vm.isSuggestionClicked(isClicked: false);
                 ref.read(selectedMessageProvider.notifier).state = null;
@@ -409,7 +414,7 @@ class ChatPage extends ConsumerWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: GestureDetector(
-                           behavior: HitTestBehavior.translucent,
+                          behavior: HitTestBehavior.translucent,
                           onTap: () {
                             context
                               ..push(
@@ -456,7 +461,7 @@ class ChatPage extends ConsumerWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: GestureDetector(
-                           behavior: HitTestBehavior.translucent,
+                          behavior: HitTestBehavior.translucent,
                           onTap: () {
                             Navigator.of(context).pop();
                           },

@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_page_state.dart';
+import 'package:flutter_avatar_connex/services/graphql_chat_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 class ChatListViewModel extends StateNotifier<ChatListState> {
-  ChatListViewModel() : super(const ChatListState());
+  ChatListViewModel(this._graphQLChatService) : super(const ChatListState());
+
+  final GraphQlChatService _graphQLChatService;
 
   final FocusNode searchFocusNode = FocusNode();
   final TextEditingController searchChatController = TextEditingController();
   DateTimeRange? selectedDateRange;
+
+  Future<void> init() async {
+      await getMyChatRoomList();
+  }
 
   Future<void> pickDateRange(BuildContext context) async {
     final picked = await showDateRangePicker(
@@ -54,6 +62,35 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
     state = state.copyWith(searchText: '', isDateSearch: false);
   }
 
+  Future<void> getMyChatRoomList() async {
+    state = state.copyWith(isLoading: true);
+    try {
+      final response = await _graphQLChatService.getMyChatRoom(
+        role: 'FAN',
+      );
+      if(response.isNotEmpty){
+        state = state.copyWith(getChatRoomList: response,
+        isLoading: false,);
+      }
+      AppLogger.info('ViewModellll RESPONSE getMyChatRoomList: $response');
+    } catch (e) {
+      AppLogger.error('Error fetching MyChatRoomList: $e');
+      // await showDialog<void>(
+      //   context: navigatorKey.currentContext!,
+      //   builder: (context) => ErrorAlertDialog(
+      //     title: 'Notifications',
+      //     message: e.toString(),
+      //   ),
+      // );
+      state = state.copyWith(isLoading: false);
+    } finally {
+      state = state.copyWith(
+        isLoading: false,
+      );
+    }
+  }
+
+
   @override
   void dispose() {
     searchFocusNode.dispose();
@@ -66,5 +103,6 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
 
 final chateViewModelProvider =
     StateNotifierProvider<ChatListViewModel, ChatListState>((ref) {
-  return ChatListViewModel();
+      final graphQLChatService = ref.watch(graphqlChatServiceProvider);
+  return ChatListViewModel(graphQLChatService)..init();
 });
