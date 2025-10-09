@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
 import 'package:flutter_avatar_connex/constants.dart';
-import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credits_widgets/purchases_credits_list.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credits_widgets/usage_credits_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/widgets/credit_balance_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -18,7 +18,6 @@ class MyCreditsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final vm = ref.watch(myCreditPageViewmodelProvider);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -65,8 +64,16 @@ class MyCreditsPage extends ConsumerWidget {
                     ),
                   ],
                 ),
-                Text(
-                  vm.getCreditLogHistory?.remainingCredits.toString() ?? '0',
+                // Text(
+                //   vm.getCreditLogHistory?.remainingCredits.toString() ?? '0',
+                // style: GoogleFonts.urbanist(
+                //   color: ColorConst.fontAppColor,
+                //   fontWeight: FontWeight.w400,
+                //   fontSize: 68,
+                //   height: 0,
+                // ),
+                // ),
+                CreditBalanceText(
                   style: GoogleFonts.urbanist(
                     color: ColorConst.fontAppColor,
                     fontWeight: FontWeight.w400,

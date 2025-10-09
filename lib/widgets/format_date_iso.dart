@@ -13,3 +13,18 @@ String formatDateISO(String inputDate) {
     return '';
   }
 }
+
+String formatMessageDate(DateTime date) {
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final yesterday = today.subtract(const Duration(days: 1));
+  final msgDate = DateTime(date.year, date.month, date.day);
+
+  if (msgDate == today) {
+    return 'Today';
+  } else if (msgDate == yesterday) {
+    return 'Yesterday';
+  } else {
+    return DateFormat('EEE, dd MMM').format(date); // e.g. Sat, 04 Oct
+  }
+}

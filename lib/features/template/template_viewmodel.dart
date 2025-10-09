@@ -42,6 +42,6 @@ class TemplateViewModel extends StateNotifier<TemplateState> {
 
 final templateViewModelProvider =
     StateNotifierProvider<TemplateViewModel, TemplateState>((ref) {
-  final repository = ref.watch(templateRepositoryProvider);
+  final repository = ref.read(templateRepositoryProvider);
   return TemplateViewModel(repository);
 });

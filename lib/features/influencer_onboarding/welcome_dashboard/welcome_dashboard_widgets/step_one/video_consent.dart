@@ -339,7 +339,6 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                             SizedBox(
                               width: double.infinity,
                               height: MediaQuery.sizeOf(context).width * 1.19,
-                              // height: MediaQuery.sizeOf(context).width * 0.99,
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: [
@@ -482,14 +481,18 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                                                     decoration: BoxDecoration(
                                                       color: ColorConst
                                                           .btnBgColor
-                                                          .withOpacity(0.15),
+                                                          .withValues(
+                                                        alpha: 0.15,
+                                                      ),
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                         8,
                                                       ),
                                                       border: Border.all(
                                                         color: Colors.white
-                                                            .withOpacity(0.25),
+                                                            .withValues(
+                                                          alpha: 0.25,
+                                                        ),
                                                       ),
                                                     ),
                                                     child: Center(

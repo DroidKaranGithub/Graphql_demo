@@ -50,6 +50,7 @@ class SubscribeChatAppBar extends ConsumerWidget
               LocalizationService.translate('subscribe'),
               style: size14W700(
                 letterSpacing: 0.2,
+                textColor: Colors.white,
               ),
             ),
           ),

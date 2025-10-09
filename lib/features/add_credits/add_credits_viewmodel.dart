@@ -321,6 +321,6 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
 
 final addCreditsViewModelProvider =
     StateNotifierProvider<AddCreditsViewModel, AddCreditsState>((ref) {
-  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
+  final graphQLFinanceService = ref.read(graphqlFinanceServiceProvider);
   return AddCreditsViewModel(graphQLFinanceService, ref)..init();
 });

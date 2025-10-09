@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 SecureTokenStorageService? tokenStorage;
 final graphqlUserDioProvider = Provider<Dio>((ref) {
-  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  tokenStorage = ref.read(secureTokenStorageServiceProvider);
 
   final dio = Dio(
     BaseOptions(
@@ -33,7 +33,7 @@ final graphqlUserDioProvider = Provider<Dio>((ref) {
 
 
 final graphqlNotificationDioProvider = Provider<Dio>((ref) {
-  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  tokenStorage = ref.read(secureTokenStorageServiceProvider);
 
   final dio = Dio(
     BaseOptions(
@@ -59,7 +59,7 @@ final graphqlNotificationDioProvider = Provider<Dio>((ref) {
 
 
 final graphqlFinanceDioProvider = Provider<Dio>((ref) {
-  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  tokenStorage = ref.read(secureTokenStorageServiceProvider);
 
   final dio = Dio(
     BaseOptions(
@@ -84,7 +84,7 @@ final graphqlFinanceDioProvider = Provider<Dio>((ref) {
 });
 
 final graphqlUploadDioProvider = Provider<Dio>((ref) {
-  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  tokenStorage = ref.read(secureTokenStorageServiceProvider);
 
   final dio = Dio(
     BaseOptions(
@@ -111,7 +111,7 @@ final graphqlUploadDioProvider = Provider<Dio>((ref) {
 });
 
 final graphqlAvatarDioProvider = Provider<Dio>((ref) {
-  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  tokenStorage = ref.read(secureTokenStorageServiceProvider);
  
   final dio = Dio(
     BaseOptions(
@@ -138,7 +138,7 @@ final graphqlAvatarDioProvider = Provider<Dio>((ref) {
 });
 
 final graphqlChatDioProvider = Provider<Dio>((ref) {
-  tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  tokenStorage = ref.read(secureTokenStorageServiceProvider);
  
   final dio = Dio(
     BaseOptions(
@@ -158,6 +158,7 @@ final graphqlChatDioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(
     LogInterceptor(
       responseBody: true,
+      
     ),
   );
   dio.interceptors.add(AppInterceptor(ref));

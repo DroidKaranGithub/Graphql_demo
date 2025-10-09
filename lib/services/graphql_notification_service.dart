@@ -101,8 +101,8 @@ class GraphQlNotificationService {
 
 final graphqlNotificationServiceProvider =
     Provider<GraphQlNotificationService>((ref) {
-  final noticiationDio = ref.watch(graphqlNotificationDioProvider);
-  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final noticiationDio = ref.read(graphqlNotificationDioProvider);
+  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
   return GraphQlNotificationService(
     noticiationDio,
     tokenStorage,

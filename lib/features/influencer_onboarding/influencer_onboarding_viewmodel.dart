@@ -493,6 +493,9 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     focusNode3.dispose();
     focusNode4.dispose();
     focusNode5.dispose();
+    subscriberFocusNode.dispose();
+    displayNameFocusNode.dispose();
+    descriptionFocusNode.dispose();
 
     // Clean up camera controller
     if (controller != null) {
@@ -1043,10 +1046,10 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
 final creatorsOnboardingViewmodelProvider =
     StateNotifierProvider<CreatorsOnboardingViewmodel, CreatorsOnboardingState>(
         (ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
-  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
-  final graphQLAvatarService = ref.watch(graphqlAvatarServiceProvider);
+  final graphQLService = ref.read(graphqlServiceProvider);
+  final secureTokenStorage = ref.read(secureTokenStorageServiceProvider);
+  final graphQLFinanceService = ref.read(graphqlFinanceServiceProvider);
+  final graphQLAvatarService = ref.read(graphqlAvatarServiceProvider);
   final vm = CreatorsOnboardingViewmodel(
     graphQLService,
     secureTokenStorage,

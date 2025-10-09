@@ -527,7 +527,7 @@ class GraphQlFinanceService {
       );
       if (token == null) {
         AppLogger.warning(
-          'No token available for getCreditLogHistoryApiCall',
+          'No token available for getMySubscriptionsApiCall',
         );
       }
       final response = await _financeDio.post<Map<String, dynamic>>(
@@ -536,7 +536,7 @@ class GraphQlFinanceService {
           'query': GraphQlFinanceQueries.getMySubscriptionsFetch,
           'variable': {
             'input': {
-              'includeCancelled': false,
+              'includeCancelled': true,
               'limit': 30,
               'page': 1,
             },
@@ -635,8 +635,8 @@ class GraphQlFinanceService {
 }
 
 final graphqlFinanceServiceProvider = Provider<GraphQlFinanceService>((ref) {
-  final financeDio = ref.watch(graphqlFinanceDioProvider);
-  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final financeDio = ref.read(graphqlFinanceDioProvider);
+  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
   return GraphQlFinanceService(
     financeDio,
     tokenStorage,

@@ -43,6 +43,6 @@ class MyCreditPageViewmodel extends StateNotifier<MyCreditPageState> {
 
 final myCreditPageViewmodelProvider =
     StateNotifierProvider<MyCreditPageViewmodel, MyCreditPageState>((ref) {
-  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
+  final graphQLFinanceService = ref.read(graphqlFinanceServiceProvider);
   return MyCreditPageViewmodel(graphQLFinanceService)..init();
 });

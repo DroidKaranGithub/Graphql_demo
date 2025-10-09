@@ -127,9 +127,8 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
 
 final afterLoginPageViewModelProvider = StateNotifierProvider.autoDispose<
     AfterLoginPageViewModel, AfterLoginPageState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  final secureStorage = ref.watch(secureTokenStorageServiceProvider);
-
+  final graphQLService = ref.read(graphqlServiceProvider);
+  final secureStorage = ref.read(secureTokenStorageServiceProvider);
   final vm = AfterLoginPageViewModel(graphQLService, secureStorage, ref)
     ..init();
   return vm;

@@ -6,14 +6,19 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/permissions/permission_manager.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_state.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/services/graphql_chat_service.dart';
+import 'package:flutter_avatar_connex/services/graphql_subscription_service.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class ChatPageViewmodel extends StateNotifier<ChatPageState> {
-  ChatPageViewmodel() : super(const ChatPageState()) {
-    initRecorder();
+  ChatPageViewmodel(
+    this._graphQLChatService,
+    this._subscriptionService,
+  ) : super(const ChatPageState()) {
+    // initRecorder();
     chatFocusnode.addListener(_handleFocusChange);
   }
 
@@ -327,9 +332,84 @@ Please enable microphone permission in Settings to use voice messages.''',
       });
     }
   }
+
+  @override
+  void dispose() {
+    chatController.dispose();
+    controller1.dispose();
+    chatFocusnode.dispose();
+    focusNode1.dispose();
+    super.dispose();
+  }
+
+  final GraphQlChatService _graphQLChatService; // Dio queries/mutations
+  final GraphQlSubscriptionService _subscriptionService; // Subscriptions
+
+  Future<void> init() async {
+    // await getChatroomMessagesCall();
+  }
+
+  void addMessagetoSend(
+    String message,
+    String chatRoomId,
+  ) {
+    state = state.copyWith(
+      isSubmitted: true,
+      message: message,
+      chatroomId: chatRoomId,
+    );
+  }
+
+  void setResponseTypeAndSendMessage(String responseType) {
+    state = state.copyWith(
+      isSubmitted: false,
+      chatroomId: state.chatroomId,
+      message: state.message,
+      responseType: responseType,
+    );
+    chatController.clear();
+    sendMessage();
+  }
+
+  Future<void> sendMessage() async {
+    try {
+      final response = await _graphQLChatService.sendMessageApiCall(
+        chatroomId: state.chatroomId!,
+        message: state.message!,
+        responseType: state.responseType!,
+      );
+
+      AppLogger.info('ViewModel sendMessageApiCall: ${response.data}');
+    } catch (e) {
+      AppLogger.error('Error fetching MyChatRoomList: $e');
+    } finally {}
+  }
+
+  Future<void> getChatroomMessagesCall({required String chatRoomid}) async {
+    AppLogger.info('ViewModel getChatroomMessagesCall: $chatRoomid');
+    try {
+      final response = await _graphQLChatService.getMyChatRoomMessages(
+        chatroomId: state.chatroomId!,
+      );
+      AppLogger.info('ViewModel getChatroomMessagesCall: $response');
+    } catch (e) {
+      AppLogger.error('Error fetching getChatroomMessagesCall: $e');
+    } finally {}
+  }
+
+  //  void listenToMessages(String chatroomId) {
+  //   _subscriptionService.subscribeMessages(chatroomId).listen((message) {
+  //     if (message != null) {
+  //       final updated = [...state.messages, message];
+  //       state = state.copyWith(messages: updated);
+  //     }
+  //   });
+  // }
 }
 
 final chatPageViewModelProvider =
     StateNotifierProvider<ChatPageViewmodel, ChatPageState>((ref) {
-  return ChatPageViewmodel();
+  final chatService = ref.read(graphqlChatServiceProvider);
+  final subscriptionService = ref.read(graphqlSubscriptionServiceProvider);
+  return ChatPageViewmodel(chatService, subscriptionService);
 });

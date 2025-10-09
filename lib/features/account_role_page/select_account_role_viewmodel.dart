@@ -58,6 +58,6 @@ class SelectAccountRoleViewModel extends StateNotifier<SelectAccountRoleState> {
 final selectAccountTypeViewModelProvider =
     StateNotifierProvider<SelectAccountRoleViewModel, SelectAccountRoleState>(
         (ref) {
-  final graphQL = ref.watch(graphqlServiceProvider);
+  final graphQL = ref.read(graphqlServiceProvider);
   return SelectAccountRoleViewModel(ref, graphQL)..init();
 });

@@ -73,6 +73,6 @@ class FanFavriteViewModel extends StateNotifier<FanFavoritePageState> {
 
 final fanFavriteViewModelProvider =
     StateNotifierProvider<FanFavriteViewModel, FanFavoritePageState>((ref) {
-  final graphQL = ref.watch(graphqlServiceProvider);
+  final graphQL = ref.read(graphqlServiceProvider);
   return FanFavriteViewModel(ref, graphQL)..init();
 });

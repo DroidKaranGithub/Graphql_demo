@@ -12,6 +12,9 @@ class ChatPageState {
     this.recordingSeconds = 0,
     this.hasError = false,
     this.errorMessage,
+    this.chatroomId = '',
+    this.message = '',
+    this.responseType = '',
   });
 
   final List<ChatMessage> chatMessages;
@@ -24,6 +27,9 @@ class ChatPageState {
   final int recordingSeconds;
   final bool hasError;
   final String? errorMessage;
+  final String? chatroomId;
+  final String? message;
+  final String? responseType;
 
   ChatPageState copyWith({
     List<ChatMessage>? chatMessages,
@@ -36,6 +42,9 @@ class ChatPageState {
     int? recordingSeconds,
     bool? hasError,
     String? errorMessage,
+    String? chatroomId,
+    String? message,
+    String? responseType,
   }) {
     return ChatPageState(
       chatMessages: chatMessages ?? this.chatMessages,
@@ -49,6 +58,9 @@ class ChatPageState {
       recordingSeconds: recordingSeconds ?? this.recordingSeconds,
       hasError: hasError ?? this.hasError,
       errorMessage: errorMessage ?? this.errorMessage,
+      chatroomId: chatroomId ?? this.chatroomId,
+      message: message ?? this.message,
+      responseType: responseType ?? this.responseType,
     );
   }
 }

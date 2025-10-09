@@ -203,7 +203,6 @@ class _HeartShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      // `withValues` is experimental; use withOpacity for safety
       highlightColor: Colors.white.withValues(
         alpha: 0.1,
       ),

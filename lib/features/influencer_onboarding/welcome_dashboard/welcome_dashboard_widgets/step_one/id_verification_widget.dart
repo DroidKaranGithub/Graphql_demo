@@ -460,7 +460,6 @@ ${state.photoIdStep1!.lengthSync()}kb''',
         if (state.isLoading)
           Positioned.fill(
             child: AbsorbPointer(
-              absorbing: true,
               child: Container(
                 color: Colors.black45,
                 alignment: Alignment.center,

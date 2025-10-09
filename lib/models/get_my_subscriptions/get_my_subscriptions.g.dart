@@ -7,7 +7,7 @@ part of 'get_my_subscriptions.dart';
 // **************************************************************************
 
 _$GetMySubscriptionsImpl _$$GetMySubscriptionsImplFromJson(
-        Map<String, dynamic> json) =>
+        Map<String, dynamic> json,) =>
     _$GetMySubscriptionsImpl(
       subscriptions: (json['subscriptions'] as List<dynamic>?)
           ?.map((e) => Subscription.fromJson(e as Map<String, dynamic>))
@@ -15,7 +15,7 @@ _$GetMySubscriptionsImpl _$$GetMySubscriptionsImplFromJson(
     );
 
 Map<String, dynamic> _$$GetMySubscriptionsImplToJson(
-        _$GetMySubscriptionsImpl instance) =>
+        _$GetMySubscriptionsImpl instance,) =>
     <String, dynamic>{
       'subscriptions': instance.subscriptions,
     };

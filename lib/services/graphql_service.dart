@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
+import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/gql/gql_queries.dart';
 import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
 import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart';
@@ -25,10 +26,12 @@ class GraphQLService {
   GraphQLService(
     this._dio,
     this._tokenStorage,
+    this._ref,
   );
 
   final Dio _dio;
   final SecureTokenStorageService _tokenStorage;
+  final Ref _ref;
 
   Future<CategoryResponseList> getCategoryList() async {
     try {
@@ -676,6 +679,7 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
       await _tokenStorage.storeUserData(
         user,
       );
+      _ref.read(userProvider.notifier).storeUser = user;
       return user;
     } on DioException catch (e) {
       AppLogger.error(
@@ -1063,7 +1067,7 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
           response.data!['data'] as Map<String, dynamic>,
         );
         AppLogger.info(
-          'RESPONSE DATA getUpdateUserInterests: $updateUserInterest',
+          'RESPONSE DATA getUpdateUserInterests1: $updateUserInterest',
         );
         return updateUserInterest;
       } else {
@@ -1307,10 +1311,11 @@ DioException: status=${e.response?.statusCode}, data=${e.response?.data}''',
 }
 
 final graphqlServiceProvider = Provider<GraphQLService>((ref) {
-  final userDio = ref.watch(graphqlUserDioProvider);
-  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final userDio = ref.read(graphqlUserDioProvider);
+  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
   return GraphQLService(
     userDio,
     tokenStorage,
+    ref,
   );
 });

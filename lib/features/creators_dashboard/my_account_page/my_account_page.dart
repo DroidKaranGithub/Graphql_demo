@@ -4,7 +4,6 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/
 import 'package:flutter_avatar_connex/features/creators_dashboard/common_widget/creators_dashboard_custom_app_bar.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/my_account_page/my_account_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
-import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/features/upload_profile_image/upload_profile_image_helper.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -37,7 +36,6 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
     final myAccountViewModel =
         ref.watch(myAccountPageViewModelProvider.notifier);
     final state = ref.watch(myAccountPageViewModelProvider);
-    final userViewModel = ref.watch(userProvider);
 
     return Stack(
       children: [
@@ -139,8 +137,10 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                                         GradientBorderAvatar(
                                           height: 80,
                                           width: 80,
-                                          imageUrl:
-                                              userViewModel?.profileImagePath,
+                                          imageUrl: myAccountViewModel
+                                                  .loginUserData
+                                                  ?.profileImagePath ??
+                                              '',
                                         ),
                                         Positioned(
                                           top: 24,
@@ -193,9 +193,8 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                               ),
                               TextField(
                                 readOnly: true,
-                                controller: TextEditingController(
-                                  text: '@${userViewModel?.firstName}',
-                                ),
+                                controller:
+                                    myAccountViewModel.userNameController,
                                 style: size14W400(
                                   textColor: ColorConst.labelColor,
                                   lineHeight: 1.28,
@@ -257,6 +256,8 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                                 isReadOnly: false,
                                 enableInteractiveSelection: true,
                                 value: state.displayName,
+                                controller:
+                                    myAccountViewModel.displayNameController,
                                 maxLines: 1,
                                 onChanged: (value) => {
                                   ref
@@ -290,6 +291,7 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                               _buildTextField(
                                 isReadOnly: false,
                                 value: state.bio,
+                                controller: myAccountViewModel.bioController,
                                 enableInteractiveSelection: true,
                                 maxLines: 8,
                                 onChanged: (value) => {
@@ -335,6 +337,8 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                                 isReadOnly: false,
                                 enableInteractiveSelection: true,
                                 value: state.firstName,
+                                controller:
+                                    myAccountViewModel.firstNameController,
                                 maxLines: 1,
                                 onChanged: (value) => {
                                   ref
@@ -368,6 +372,8 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                               _buildTextField(
                                 isReadOnly: false,
                                 enableInteractiveSelection: true,
+                                controller:
+                                    myAccountViewModel.lastNameController,
                                 value: state.lastName,
                                 maxLines: 1,
                                 onChanged: (value) => {
@@ -403,7 +409,10 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                                 isReadOnly: true,
                                 maxLines: 1,
                                 enableInteractiveSelection: false,
-                                value: userViewModel?.email ?? '',
+                                controller: myAccountViewModel.emailController,
+                                value:
+                                    myAccountViewModel.loginUserData?.email ??
+                                        '',
                                 onChanged: (value) {
                                   // ref
                                   //     .read(myAccountPageViewModelProvider.
@@ -436,6 +445,7 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
                                 maxLines: 1,
                                 isReadOnly: true,
                                 enableInteractiveSelection: false,
+                                controller: myAccountViewModel.phoneController,
                                 value: state.phoneNumber,
                                 onChanged: (value) {
                                   //  ref
@@ -573,6 +583,7 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
   Widget _buildTextField({
     required bool isReadOnly,
     required String value,
+    required TextEditingController controller,
     required int maxLines,
     required bool enableInteractiveSelection,
     required void Function(String) onChanged,
@@ -589,10 +600,7 @@ class _MyAccountPageState extends ConsumerState<MyAccountPage> {
           maxLines: maxLines,
           readOnly: isReadOnly,
           inputFormatters: inputFormatters,
-          controller: TextEditingController(text: value)
-            ..selection = TextSelection.fromPosition(
-              TextPosition(offset: value.length),
-            ),
+          controller: controller,
           onChanged: onChanged,
           style: size14W400(
             textColor: Colors.white,

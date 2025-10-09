@@ -159,8 +159,8 @@ Your new password cannot be the same as your current password. Please choose a d
   }
 }
 
-final passwordUpdateViewModelProvider =
-    StateNotifierProvider<PasswordUpdateViewModel, PasswordUpdateState>((ref) {
-  final descopeService = ref.watch(descopeServiceProvider);
+final passwordUpdateViewModelProvider = StateNotifierProvider.autoDispose<
+    PasswordUpdateViewModel, PasswordUpdateState>((ref) {
+  final descopeService = ref.read(descopeServiceProvider);
   return PasswordUpdateViewModel(descopeService);
 });

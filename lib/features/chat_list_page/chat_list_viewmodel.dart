@@ -18,6 +18,7 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
       await getMyChatRoomList();
   }
 
+
   Future<void> pickDateRange(BuildContext context) async {
     final picked = await showDateRangePicker(
       context: context,
@@ -103,6 +104,6 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
 
 final chateViewModelProvider =
     StateNotifierProvider<ChatListViewModel, ChatListState>((ref) {
-      final graphQLChatService = ref.watch(graphqlChatServiceProvider);
+      final graphQLChatService = ref.read(graphqlChatServiceProvider);
   return ChatListViewModel(graphQLChatService)..init();
 });
