@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/my_account_page/my_account_page_state.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
+import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 final myAccountPageViewModelProvider =
     StateNotifierProvider<MyAccountPageViewmodel, MyAccoountPageState>((ref) {
-  final graphQlService = ref.watch(graphqlServiceProvider);
+  final graphQlService = ref.read(graphqlServiceProvider);
   return MyAccountPageViewmodel(
     graphQlService,
     ref,
@@ -24,10 +25,20 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
   final GraphQLService _graphQlService;
   final Ref _ref;
 
+  final userNameController = TextEditingController();
+  final displayNameController = TextEditingController();
+  final bioController = TextEditingController();
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  LoginUserData? loginUserData;
   Future<void> init() async {
     state = state.copyWith(
       isProfileLoading: true,
     );
+    loginUserData = _ref.watch(userProvider);
+    userNameController.text = loginUserData?.firstName ?? '';
     await getInfluencerByUserId();
   }
 
@@ -183,6 +194,18 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
     await updateInfluencerUserProfile(context);
   }
 
+  @override
+  void dispose() {
+    userNameController.dispose();
+    displayNameController.dispose();
+    bioController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
+
   void setProfileImage(String path, BuildContext context) {
     state = state.copyWith(profileImagePath: path);
     updateInfluencerUserProfileImage(context);
@@ -261,7 +284,7 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
       AppLogger.info(
         'VIEWMODEL RESPONSE DATA ${updateProfileResonse['success']}',
       );
-      
+
       if (updateProfileResonse['success'] == true) {
         state = state.copyWith(isProfileLoading: false);
         await getInfluencerByUserId();
@@ -325,6 +348,13 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
           lastName: response.getInfluencerByUserId?.lastName ?? '',
           bio: response.getInfluencerByUserId?.bio ?? '',
         );
+        displayNameController.text =
+            response.getInfluencerByUserId?.displayName ?? '';
+        firstNameController.text =
+            response.getInfluencerByUserId?.firstName ?? '';
+        lastNameController.text =
+            response.getInfluencerByUserId?.lastName ?? '';
+        bioController.text = response.getInfluencerByUserId?.bio ?? '';
       }
     } catch (e) {
       AppLogger.error('InfluencerByUserId error', 'USER', e);

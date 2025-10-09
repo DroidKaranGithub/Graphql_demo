@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/fan_favrite_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscriibe_chat_state.dart';
+import 'package:flutter_avatar_connex/models/create_chatroom/create_chatroom.dart';
 import 'package:flutter_avatar_connex/models/create_subscription/create_subscription.dart';
 import 'package:flutter_avatar_connex/models/get_default_payment_method/get_default_payment_method.dart';
 import 'package:flutter_avatar_connex/models/get_influencer_subscription_plans/get_influencer_subscription_plans.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
+import 'package:flutter_avatar_connex/services/graphql_chat_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -19,11 +23,13 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
   SubscribeChatViewModel(
     this._graphQLService,
     this._graphQLFinanceService,
+    this._graphQLChatService,
     this._ref,
   ) : super(const SubscribeChatState());
 
   final GraphQLService _graphQLService;
   final GraphQlFinanceService _graphQLFinanceService;
+  final GraphQlChatService _graphQLChatService;
   final Ref _ref;
   void changePage({required bool isChanged}) {
     state = state.copyWith(isSubscribePage: isChanged);
@@ -265,15 +271,89 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
   void isTextExpanded({required bool isExpanded}) {
     state = state.copyWith(isExpanded: isExpanded);
   }
+
+  Future<void> getChatroomIdWithMembers(
+    BuildContext context, {
+    required String influencerId,
+  }) async {
+    state = state.copyWith(isLoading: true);
+    AppLogger.info('ViewModel getChatroomIdWithMembers: $influencerId');
+    try {
+      final response =
+          await _graphQLChatService.getChatroomIdWithMembersApiCall(
+        influencerid: influencerId,
+      );
+      AppLogger.info('ViewModel getChatroomIdWithMembers: $response');
+      if (response['getChatroomIdWithMembers'] == null) {
+        if (context.mounted) {
+          await createChatRoom(context, influencerId: influencerId);
+        }
+      } else {
+        _ref.read(dashboardViewModelProvider.notifier).changeIndex(1);
+        await _ref.read(chateViewModelProvider.notifier).getMyChatRoomList();
+        if (context.mounted) {
+          context.pop();
+        }
+      }
+    } catch (e) {
+      state = state.copyWith(isLoading: false);
+      AppLogger.error('Error fetching getChatroomIdWithMembers: $e');
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
+
+  Future<void> createChatRoom(
+    BuildContext context, {
+    required String influencerId,
+  }) async {
+    state = state.copyWith(isLoading: true);
+    AppLogger.info('ViewModel createChatRoom: $influencerId');
+    try {
+      final response = await _graphQLChatService.createChatRoom(
+        influencerid: influencerId,
+      );
+      if (response.status == CreateChatroomStatus.success) {
+        _ref.read(dashboardViewModelProvider.notifier).changeIndex(1);
+        await _ref.read(chateViewModelProvider.notifier).getMyChatRoomList();
+        if (context.mounted) {
+          context.pop();
+        }
+      } else if (response.status == CreateChatroomStatus.failed) {
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(
+              response.error?.message ??
+                  'Something went wrong, please try again',
+              style: size16W600(
+                textColor: Colors.white,
+              ),
+            ),
+            backgroundColor: ColorConst.appBgColor,
+          ),
+        );
+      }
+      AppLogger.info('ViewModel createChatRoom: $response');
+    } catch (e) {
+      state = state.copyWith(isLoading: false);
+      AppLogger.error('Error fetching getChatroomIdWithMembers: $e');
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
+  }
 }
 
 final subscribeChatViewModelProvider =
     StateNotifierProvider<SubscribeChatViewModel, SubscribeChatState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  final graphQLFinanceService = ref.watch(graphqlFinanceServiceProvider);
+  final graphQLService = ref.read(graphqlServiceProvider);
+  final graphQLFinanceService = ref.read(graphqlFinanceServiceProvider);
+  final graphQLChatService = ref.read(graphqlChatServiceProvider);
   return SubscribeChatViewModel(
     graphQLService,
     graphQLFinanceService,
+    graphQLChatService,
     ref,
   );
 });

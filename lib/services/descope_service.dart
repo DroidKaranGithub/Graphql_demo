@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
 import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
@@ -16,11 +17,13 @@ class DescopeService {
     this._userRegistrationRepository,
     this._tokenStorage,
     this._graphQLService,
+    this._ref,
   );
 
   final UserRegistrationRepository _userRegistrationRepository;
   final SecureTokenStorageService _tokenStorage;
   final GraphQLService _graphQLService;
+  final Ref _ref;
 
   bool get isLoggedIn =>
       Descope.sessionManager.session?.refreshToken.jwt != null;
@@ -146,7 +149,10 @@ class DescopeService {
 
     // Clear stored tokens on logout
     await _tokenStorage.clearTokens();
-
+    // ✅ Clear user provider state
+    _ref.read(userProvider.notifier).clearUser();
+    // (Optional) dispose provider cache if you use autoDispose
+    _ref.invalidate(userProvider);
     if (context.mounted) {
       context.go(RoutePath.onboarding);
     }
@@ -209,14 +215,15 @@ class DescopeService {
 
 final descopeServiceProvider = Provider<DescopeService>((ref) {
   final userRegistrationRepository =
-      ref.watch(userRegistrationRepositoryProvider);
-  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
-  final graphQlService = ref.watch(
+      ref.read(userRegistrationRepositoryProvider);
+  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
+  final graphQlService = ref.read(
     graphqlServiceProvider,
   );
   return DescopeService(
     userRegistrationRepository,
     tokenStorage,
     graphQlService,
+    ref,
   );
 });

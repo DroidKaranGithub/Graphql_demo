@@ -30,10 +30,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         // Send token to your server
-        sendRegistrationToServer(token)
+        sendRegistrationToServer()
     }
 
-    private fun sendRegistrationToServer(token: String?) {
+    private fun sendRegistrationToServer() {
         // Send token to your app server
         // This should be implemented based on your backend API
     }

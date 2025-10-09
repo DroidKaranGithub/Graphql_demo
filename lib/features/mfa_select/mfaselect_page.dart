@@ -132,7 +132,9 @@ class MFASelectPage extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFF663CA6).withOpacity(0.3),
+                color: const Color(0xFF663CA6).withValues(
+                  alpha: 0.3,
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(

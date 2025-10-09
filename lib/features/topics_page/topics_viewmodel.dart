@@ -190,8 +190,8 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
 }
 
 final topicsViewModelProvider =
-    StateNotifierProvider<TopicsViewModel, TopicsState>((ref) {
-  final graphQlService = ref.watch(graphqlServiceProvider);
-  final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
+    StateNotifierProvider.autoDispose<TopicsViewModel, TopicsState>((ref) {
+  final graphQlService = ref.read(graphqlServiceProvider);
+  final secureTokenStorage = ref.read(secureTokenStorageServiceProvider);
   return TopicsViewModel(graphQlService, secureTokenStorage, ref)..init();
 });

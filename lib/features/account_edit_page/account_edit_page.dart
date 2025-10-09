@@ -164,9 +164,7 @@ class AccountEditPage extends ConsumerWidget {
             ),
             TextField(
               readOnly: true,
-              controller: TextEditingController(
-                text: accountEditState.userName,
-              ),
+              controller: accountEditViewModel.userNameController,
               style: size14W400(
                 textColor: ColorConst.labelColor,
                 lineHeight: 1.28,
@@ -236,6 +234,7 @@ class AccountEditPage extends ConsumerWidget {
             _buildTextField(
               isReadOnly: false,
               value: accountEditState.displayName,
+              controller: accountEditViewModel.displayNameController,
               onChanged: (value) => ref
                   .read(accountEditViewModelProvider.notifier)
                   .updateDisplayName(value),
@@ -268,6 +267,7 @@ class AccountEditPage extends ConsumerWidget {
             _buildTextField(
               isReadOnly: true,
               value: accountEditState.email,
+              controller: accountEditViewModel.emailNameController,
               onChanged: (value) => ref
                   .read(accountEditViewModelProvider.notifier)
                   .updateEmail(value),
@@ -300,6 +300,7 @@ class AccountEditPage extends ConsumerWidget {
             _buildTextField(
               isReadOnly: false,
               value: accountEditState.phoneNumber,
+              controller: accountEditViewModel.phoneNumberNameController,
               onChanged: (value) => ref
                   .read(accountEditViewModelProvider.notifier)
                   .updatePhoneNumber(value),
@@ -392,6 +393,7 @@ class AccountEditPage extends ConsumerWidget {
   Widget _buildTextField({
     required bool isReadOnly,
     required String value,
+    required TextEditingController controller,
     required void Function(String) onChanged,
     bool hasError = false,
     String? errorText,
@@ -403,10 +405,7 @@ class AccountEditPage extends ConsumerWidget {
         TextField(
           readOnly: isReadOnly,
           inputFormatters: inputFormatters,
-          controller: TextEditingController(text: value)
-            ..selection = TextSelection.fromPosition(
-              TextPosition(offset: value.length),
-            ),
+          controller: controller,
           onChanged: onChanged,
           style: size14W400(
             textColor: Colors.white,

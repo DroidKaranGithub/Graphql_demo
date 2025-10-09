@@ -350,8 +350,8 @@ final explorePageViewModelProvider =
   // Rebuild when login/logout/refresh happens
   ref.watch(tokenVersionProvider);
 
-  final graphQL = ref.watch(graphqlServiceProvider);
-  final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final graphQL = ref.read(graphqlServiceProvider);
+  final secureTokenStorage = ref.read(secureTokenStorageServiceProvider);
   final vm = ExplorePageViewModel(graphQL, secureTokenStorage);
 
   // Kick off fetch on creation (use microtask to avoid “setState during build”)

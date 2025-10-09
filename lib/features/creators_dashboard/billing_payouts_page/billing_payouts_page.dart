@@ -552,13 +552,14 @@ class BillingAndPayoutsPage extends ConsumerWidget {
   Widget buildTextField({
     required String hint,
     String? text,
+    TextEditingController? controller,
     IconData? suffixIcon,
     IconData? prefixIcon,
     Color? suffixIconColor,
     Color? prefixIconColor,
   }) {
     return TextField(
-      controller: TextEditingController(text: text ?? ''),
+      controller: controller,
       style: size14W400(
         textColor: Colors.white,
         lineHeight: 1.29,

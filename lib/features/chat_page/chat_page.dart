@@ -2,34 +2,50 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/chat_page/widgets/message_type_selection_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/chat_logs_chat_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/chat_list_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/slide_to_cancel_shimmer.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
-import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/models/get_my_chatrooms/get_my_chatrooms.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_avatar_connex/widgets/credit_balance_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class ChatPage extends ConsumerWidget {
+class ChatPage extends ConsumerStatefulWidget {
   const ChatPage({
     required this.chatDataList,
     super.key,
   });
   final GetMyChatrooms chatDataList;
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _ChatPageState();
+}
+
+class _ChatPageState extends ConsumerState<ChatPage> {
+  @override
+  void initState() {
+    super.initState();
+    // run once after first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(chatPageViewModelProvider.notifier).getChatroomMessagesCall(
+            chatRoomid: widget.chatDataList.id!,
+          );
+    });
+  }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
+    // ✅ Trigger API call once when this page is opened
     final vm = ref.watch(chatPageViewModelProvider.notifier);
     final state = ref.watch(chatPageViewModelProvider);
-    final myCreditViewModel = ref.watch(myCreditPageViewmodelProvider);
     // final messages =
     //     ref.watch(chatPageViewModelProvider).chatMessages.reversed.toList();
     final isRecording = ref.watch(chatPageViewModelProvider).isRecording;
@@ -58,22 +74,23 @@ class ChatPage extends ConsumerWidget {
                 GradientBorderAvatar(
                   height: 32,
                   width: 32,
-                  imageUrl: chatDataList.displayPictureUrl,
+                  imageUrl: widget.chatDataList.displayPictureUrl,
                 ),
                 const SizedBox(
                   width: 5,
                 ),
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      chatDataList.title ?? '',
+                      widget.chatDataList.title ?? '',
                       style: size14W700(
                         textColor: Colors.white,
                         lineHeight: 1.29,
                       ),
                     ),
                     Text(
-                      chatDataList.subtitle ?? '',
+                      widget.chatDataList.subtitle ?? '',
                       style: size14W500(
                         textColor: ColorConst.labelColor,
                         lineHeight: 1.29,
@@ -92,8 +109,8 @@ class ChatPage extends ConsumerWidget {
                     onPressed: () {
                       showCallDialog(
                         context,
-                        chatDataList.title ?? '',
-                        chatDataList.subtitle ?? '',
+                        widget.chatDataList.title ?? '',
+                        widget.chatDataList.subtitle ?? '',
                       );
                     },
                     icon: SvgPicture.asset(
@@ -120,16 +137,20 @@ class ChatPage extends ConsumerWidget {
                         const SizedBox(
                           width: 3,
                         ),
-                        Text(
-                          myCreditViewModel
-                                  .getCreditLogHistory?.remainingCredits
-                                  .toString() ??
-                              '0',
-                          style: size14W700(
+                        CreditBalanceText(style: size14W700(
                             textColor: ColorConst.labelColor,
                             letterSpacing: 0.28,
-                          ),
-                        ),
+                          ),),
+                        // Text(
+                        //   myCreditViewModel
+                        //           .getCreditLogHistory?.remainingCredits
+                        //           .toString() ??
+                        //       '0',
+                        //   style: size14W700(
+                        //     textColor: ColorConst.labelColor,
+                        //     letterSpacing: 0.28,
+                        //   ),
+                        // ),
                         const SizedBox(
                           width: 8,
                         ),
@@ -218,6 +239,7 @@ class ChatPage extends ConsumerWidget {
                             child: TextField(
                               controller: vm.chatController,
                               focusNode: vm.chatFocusnode,
+                              textCapitalization: TextCapitalization.sentences,
                               maxLines: 5,
                               minLines: 1,
                               textInputAction: TextInputAction.send,
@@ -226,12 +248,17 @@ class ChatPage extends ConsumerWidget {
                               },
                               onSubmitted: (value) {
                                 if (value.isNotEmpty) {
-                                  vm.addMessage(
-                                    value,
-                                    messageType: 'text',
-                                    isSender: true,
-                                    isFlagged: false,
+                                  vm.addMessagetoSend(
+                                    vm.chatController.text.trim(),
+                                    widget.chatDataList.id!,
                                   );
+                                  FocusScope.of(context).unfocus();
+                                  // vm.addMessage(
+                                  //   value,
+                                  //   messageType: 'text',
+                                  //   isSender: true,
+                                  //   isFlagged: false,
+                                  // );
                                 }
                               },
                               decoration: InputDecoration(
@@ -282,12 +309,19 @@ class ChatPage extends ConsumerWidget {
                                             onTap: () {
                                               if (vm.chatController.text
                                                   .isNotEmpty) {
-                                                vm.addMessage(
+                                                vm.addMessagetoSend(
                                                   vm.chatController.text.trim(),
-                                                  messageType: 'text',
-                                                  isSender: true,
-                                                  isFlagged: false,
+                                                  widget.chatDataList.id!,
                                                 );
+                                                FocusScope.of(context)
+                                                    .unfocus();
+                                                // vm.addMessage(
+                                                //   vm.chatController
+                                                // .text.trim(),
+                                                //   messageType: 'TEXT',
+                                                //   isSender: true,
+                                                //   isFlagged: false,
+                                                // );
                                               }
                                             },
                                             child: SvgPicture.asset(
@@ -362,6 +396,19 @@ class ChatPage extends ConsumerWidget {
               ),
             ),
           ),
+        if (state.isSubmitted)
+          Positioned(
+            bottom: 100,
+            right: 10,
+            child: GestureDetector(
+              onTap: () {
+                debugPrint('OUT SIDE');
+              },
+              child: SelectMessageTypeWidget(
+                name: widget.chatDataList.title!,
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -419,7 +466,7 @@ class ChatPage extends ConsumerWidget {
                             context
                               ..push(
                                 RoutePath.videoCallPage,
-                                extra: chatDataList,
+                                extra: widget.chatDataList,
                               )
                               ..pop();
                           },

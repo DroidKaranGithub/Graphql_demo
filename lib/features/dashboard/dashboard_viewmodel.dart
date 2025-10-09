@@ -54,7 +54,7 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
 final dashboardViewModelProvider =
     StateNotifierProvider.autoDispose<DashBoardViewModel, DashBoardState>(
         (ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
+  final graphQLService = ref.read(graphqlServiceProvider);
   final vm = DashBoardViewModel(graphQLService, ref)..init();
   return vm;
 });

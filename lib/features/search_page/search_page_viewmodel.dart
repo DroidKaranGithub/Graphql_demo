@@ -311,8 +311,8 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
 
 final searchPageViewModelProvider =
     StateNotifierProvider<SearchPageViewModel, SearchPageState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  final secureTokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final graphQLService = ref.read(graphqlServiceProvider);
+  final secureTokenStorage = ref.read(secureTokenStorageServiceProvider);
   return SearchPageViewModel(
     graphQLService,
     secureTokenStorage,

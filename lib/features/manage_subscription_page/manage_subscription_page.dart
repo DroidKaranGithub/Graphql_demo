@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscribed_user_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -11,6 +12,12 @@ class ManageSubscriptionPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // ✅ Trigger API call once when this page is opened
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref
+          .read(manageSubscriptionViewModelProvider.notifier)
+          .getMySubscriptions();
+    });
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(

@@ -164,7 +164,13 @@ class CreatorsInfoPage extends ConsumerWidget {
                   onPressed: () {
                     ref
                         .read(subscribeChatViewModelProvider.notifier)
-                        .changePage(isChanged: true);
+                        .getChatroomIdWithMembers(
+                          context,
+                          influencerId: listData.id!,
+                        );
+                    // ref
+                    //     .read(subscribeChatViewModelProvider.notifier)
+                    //     .changePage(isChanged: true);
                   },
                   text: LocalizationService.translate('chat_now'),
                   useGradient: true,

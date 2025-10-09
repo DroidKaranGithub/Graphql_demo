@@ -106,9 +106,9 @@ class CreatorsDashboardViewmodel extends StateNotifier<CreatorsDashboardState> {
 final creatorsDashboardViewmodelProvider =
     StateNotifierProvider<CreatorsDashboardViewmodel, CreatorsDashboardState>(
         (ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
-  final financeGraphQlService = ref.watch(graphqlFinanceServiceProvider);
-  final secureStorageService = ref.watch(secureTokenStorageServiceProvider);
+  final graphQLService = ref.read(graphqlServiceProvider);
+  final financeGraphQlService = ref.read(graphqlFinanceServiceProvider);
+  final secureStorageService = ref.read(secureTokenStorageServiceProvider);
   return CreatorsDashboardViewmodel(
     graphQLService,
     financeGraphQlService,

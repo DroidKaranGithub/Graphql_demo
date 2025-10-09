@@ -80,6 +80,6 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
 final notificationViewModelProvider =
     StateNotifierProvider<NotificationViewModel, NotificationState>((ref) {
   final graphQLNotificationService =
-      ref.watch(graphqlNotificationServiceProvider);
+      ref.read(graphqlNotificationServiceProvider);
   return NotificationViewModel(graphQLNotificationService)..init();
 });

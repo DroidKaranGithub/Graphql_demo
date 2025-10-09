@@ -85,7 +85,8 @@ class SignUpNewPage extends ConsumerWidget {
                               right: 24,
                               child: SvgPicture.asset(
                                 semanticsLabel: LocalizationService.translate(
-                                    'add_photo_icon',),
+                                  'add_photo_icon',
+                                ),
                                 ImageConst.addAPhotoIcon,
                               ),
                             ),
@@ -112,6 +113,7 @@ class SignUpNewPage extends ConsumerWidget {
                 ),
                 _buildTextField(
                   value: vm.firstName,
+                  controller: state.firstNameController,
                   onChanged: state.updateFirstName,
                   hasError: vm.hasFirstNameValidationError,
                   errorText: vm.firstNameError,
@@ -139,6 +141,7 @@ class SignUpNewPage extends ConsumerWidget {
                 ),
                 _buildTextField(
                   value: vm.lastName,
+                  controller: state.lastNameController,
                   onChanged: state.updateLastName,
                   hasError: vm.hasLastNameValidationError,
                   errorText: vm.lastNameError,
@@ -215,7 +218,7 @@ class SignUpNewPage extends ConsumerWidget {
                   ),
                 const Spacer(),
                 GestureDetector(
-                   behavior: HitTestBehavior.translucent,
+                  behavior: HitTestBehavior.translucent,
                   onTap: () {
                     state.registerUser(context);
                   },
@@ -267,6 +270,7 @@ class SignUpNewPage extends ConsumerWidget {
 
   Widget _buildTextField({
     required String value,
+    required TextEditingController controller,
     required void Function(String) onChanged,
     bool hasError = false,
     String? errorText,
@@ -277,10 +281,7 @@ class SignUpNewPage extends ConsumerWidget {
       children: [
         TextField(
           inputFormatters: inputFormatters,
-          controller: TextEditingController(text: value)
-            ..selection = TextSelection.fromPosition(
-              TextPosition(offset: value.length),
-            ),
+          controller: controller,
           onChanged: onChanged,
           style: size14W400(
             textColor: Colors.white,

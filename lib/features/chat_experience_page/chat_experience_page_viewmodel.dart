@@ -101,7 +101,7 @@ class ChatExperienceViewModel extends StateNotifier<ChatExperienceState> {
 
 final chatExperienceViewModelProvider =
     StateNotifierProvider<ChatExperienceViewModel, ChatExperienceState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
+  final graphQLService = ref.read(graphqlServiceProvider);
   return ChatExperienceViewModel(ref, graphQLService)..init();
 });
 

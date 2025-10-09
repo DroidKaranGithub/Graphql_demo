@@ -36,10 +36,16 @@ class CreatorsDashboardCutsomAppBarWidget extends ConsumerWidget {
               const SizedBox(
                 width: 10,
               ),
-              GradientBorderAvatar(
-                height: 30,
-                width: 30,
-                imageUrl: userViewModel?.profileImagePath,
+              GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTap: () {
+                  // ref.read(descopeServiceProvider).logout(context);
+                },
+                child: GradientBorderAvatar(
+                  height: 30,
+                  width: 30,
+                  imageUrl: userViewModel?.profileImagePath,
+                ),
               ),
             ],
           ),

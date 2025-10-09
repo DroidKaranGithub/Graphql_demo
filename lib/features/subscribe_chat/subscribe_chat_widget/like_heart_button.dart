@@ -71,7 +71,6 @@ class _HeartShell extends StatelessWidget {
     return CircleAvatar(
       backgroundColor: Colors.white30,
       child: IconButton(
-        // `withValues` is experimental; use withOpacity for safety
         highlightColor: Colors.white.withValues(
           alpha: 0.1,
         ),

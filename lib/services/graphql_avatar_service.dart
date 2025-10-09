@@ -52,8 +52,8 @@ class GraphQlAvatarService {
 }
 
 final graphqlAvatarServiceProvider = Provider<GraphQlAvatarService>((ref) {
-  final avatarDio = ref.watch(graphqlAvatarDioProvider);
-  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final avatarDio = ref.read(graphqlAvatarDioProvider);
+  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
   return GraphQlAvatarService(
     avatarDio,
     tokenStorage,

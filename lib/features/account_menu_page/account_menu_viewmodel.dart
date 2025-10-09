@@ -17,7 +17,6 @@ class AccountMenuViewModel extends StateNotifier<void> {
   Future<void> init() async {
     loginUserData =
         await _ref.watch(secureTokenStorageServiceProvider).getUserData();
-
         debugPrint('LOGIN USER DATA WILL UPDATE OR NOT.');
   }
 

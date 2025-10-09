@@ -8,9 +8,6 @@ class CategoriesListShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final base = Colors.white.withOpacity(0.08);
-    // final highlight = Colors.white.withOpacity(0.20);
-
     return Shimmer.fromColors(
       baseColor: Colors.white.withValues(alpha: 0.18),
       highlightColor: Colors.white.withValues(alpha: 0.45),

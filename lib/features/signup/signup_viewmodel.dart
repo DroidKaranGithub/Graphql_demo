@@ -56,6 +56,7 @@ class SignupViewModel extends StateNotifier<SignupState> {
       firstName: firstName,
       firstNameError: firstNameError,
     );
+    firstNameController.text = firstName;
   }
 
   void updateLastName(String lastName) {
@@ -64,6 +65,7 @@ class SignupViewModel extends StateNotifier<SignupState> {
       lastName: lastName,
       lastNameError: lastNameError,
     );
+    lastNameController.text = lastName;
   }
 
   void updateEmail(String email) {
@@ -257,12 +259,18 @@ class SignupViewModel extends StateNotifier<SignupState> {
       );
     }
   }
+  @override
+  void dispose() {
+   firstNameController.dispose();
+   lastNameController.dispose();
+    super.dispose();
+  }
 }
 
 final signupViewModelProvider =
-    StateNotifierProvider<SignupViewModel, SignupState>((ref) {
-  final graphQL = ref.watch(graphqlServiceProvider);
+    StateNotifierProvider.autoDispose<SignupViewModel, SignupState>((ref) {
+  final graphQL = ref.read(graphqlServiceProvider);
   final userRegistrationRepository =
-      ref.watch(userRegistrationRepositoryProvider);
+      ref.read(userRegistrationRepositoryProvider);
   return SignupViewModel(graphQL, userRegistrationRepository)..init();
 });

@@ -17,7 +17,7 @@ _$GetMyChatroomsImpl _$$GetMyChatroomsImplFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$$GetMyChatroomsImplToJson(
-        _$GetMyChatroomsImpl instance) =>
+        _$GetMyChatroomsImpl instance,) =>
     <String, dynamic>{
       'displayPictureBlobPath': instance.displayPictureBlobPath,
       'displayPictureUrl': instance.displayPictureUrl,

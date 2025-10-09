@@ -23,6 +23,9 @@ class ManageSubscriptionViewModel
   }
 
   Future<void> getMySubscriptions() async {
+    state = state.copyWith(
+      isLoading: true,
+    );
     try {
       final response = await _graphQlFinanceService.getMySubscriptionsApiCall();
       AppLogger.info('ViewModel RESPONSE getMySubscriptions 1: $response');
@@ -105,9 +108,8 @@ class ManageSubscriptionViewModel
   }
 }
 
-final manageSubscriptionViewModelProvider =
-    StateNotifierProvider<ManageSubscriptionViewModel, ManageSubscriptionState>(
-        (ref) {
-  final graphQlFinanceService = ref.watch(graphqlFinanceServiceProvider);
-  return ManageSubscriptionViewModel(graphQlFinanceService)..init();
+final manageSubscriptionViewModelProvider = StateNotifierProvider.autoDispose<
+    ManageSubscriptionViewModel, ManageSubscriptionState>((ref) {
+  final graphQlFinanceService = ref.read(graphqlFinanceServiceProvider);
+  return ManageSubscriptionViewModel(graphQlFinanceService);
 });

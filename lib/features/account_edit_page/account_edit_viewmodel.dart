@@ -14,6 +14,7 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
 
   final GraphQLService _graphQLService;
   final Ref _ref;
+  final userNameController = TextEditingController();
   final displayNameController = TextEditingController();
   final emailNameController = TextEditingController();
   final phoneNumberNameController = TextEditingController();
@@ -30,7 +31,21 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
         email: loginUserData?.email ?? '',
         phoneNumber: loginUserData?.phoneNumber ?? '',
       );
+      userNameController.text = '@${loginUserData?.firstName}';
+      displayNameController.text =
+          '''${loginUserData?.firstName} ${loginUserData?.lastName}''';
+      emailNameController.text = loginUserData?.email ?? '';
+      phoneNumberNameController.text = loginUserData?.phoneNumber ?? '';
     }
+  }
+
+  @override
+  void dispose() {
+    userNameController.dispose();
+    displayNameController.dispose();
+    emailNameController.dispose();
+    phoneNumberNameController.dispose();
+    super.dispose();
   }
 
   void initializeData({
@@ -193,7 +208,7 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
 
 final accountEditViewModelProvider =
     StateNotifierProvider<AccountEditViewModel, AccountEditState>((ref) {
-  final graphQLService = ref.watch(graphqlServiceProvider);
+  final graphQLService = ref.read(graphqlServiceProvider);
 
   return AccountEditViewModel(
     ref,

@@ -200,8 +200,8 @@ class UserRegistrationService {
 
 final userRegistrationServiceProvider =
     Provider<UserRegistrationService>((ref) {
-  final dio = ref.watch(graphqlUserDioProvider);
+  final dio = ref.read(graphqlUserDioProvider);
 
-  final tokenStorage = ref.watch(secureTokenStorageServiceProvider);
+  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
   return UserRegistrationService(dio, tokenStorage);
 });
