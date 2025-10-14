@@ -176,7 +176,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           behavior: SnackBarBehavior.floating,
-          content: Text('Payment successful!'),
+          content: Text('Payment method added successful!'),
         ),
       );
       await fetchListOfPaymentMethods();

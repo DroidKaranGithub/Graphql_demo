@@ -1,8 +1,11 @@
 import 'dart:ui';
 
+import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
+import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,6 +92,13 @@ class OnboardingPage extends ConsumerWidget {
                       child: CommonButton(
                         text: LocalizationService.translate('log_in'),
                         onPressed: () => vm.startDescopeFlow(context),
+                        // onPressed: () {
+                        //   Navigator.push(context, MaterialPageRoute(
+                        //     builder: (context) {
+                        //     return  DescopeLoginScreen();
+                        //     },
+                        //   ));
+                        // },
                         backgroundColor:
                             const Color(0x1AFFFFFF), // #FFFFFF1A - 10% white
                         buttonKey: const Key('login_button'),
@@ -194,3 +204,50 @@ class OnboardingPage extends ConsumerWidget {
     );
   }
 }
+
+// class DescopeLoginScreen extends StatelessWidget {
+//   const DescopeLoginScreen({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       body: Center(
+//         child: DescopeFlowView(
+//           config: DescopeFlowConfig(
+//             url: AppConfig.instance.descopeFlowUrl,
+//           ),
+//           callbacks: DescopeFlowCallbacks(
+//             onSuccess: (authResponse) {
+//               final session =
+//                   DescopeSession.fromAuthenticationResponse(authResponse);
+
+//               AppLogger.auth('Descope authentication successful');
+//               AppLogger.debug('User: ${authResponse.user.name}', 'DESCOPE');
+//               AppLogger.debug(
+//                 'First auth: ${authResponse.isFirstAuthentication}',
+//                 'DESCOPE',
+//               );
+//               AppLogger.debug(
+//                 'Session JWT: ${session.sessionToken.jwt}',
+//                 'DESCOPE',
+//               );
+
+//               // ✅ You can now navigate, store token, etc.
+//               Navigator.pushReplacementNamed(context, '/home');
+//             },
+//             onError: (error) {
+//               AppLogger.error(
+//                 'Descope flow failed',
+//                 'DESCOPE',
+//                 error,
+//               );
+//               ScaffoldMessenger.of(context).showSnackBar(
+//                 SnackBar(content: Text('Login failed: $error')),
+//               );
+//             },
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }

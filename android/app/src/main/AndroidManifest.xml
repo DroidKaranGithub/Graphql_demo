@@ -38,7 +38,7 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="false"
         android:theme="@style/Theme.AppCompat.NoActionBar">
         <activity
             android:name=".MainActivity"
@@ -91,12 +91,13 @@
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="@string/default_notification_channel_id" />
 
-            <intent-filter>
+    </application>
+</manifest>
+
+
+ <!-- <intent-filter>
   <action android:name="android.intent.action.VIEW"/>
   <category android:name="android.intent.category.DEFAULT"/>
   <category android:name="android.intent.category.BROWSABLE"/>
-  <!-- Custom scheme for the bounce -->
   <data android:scheme="myapp" android:host="auth" android:path="/ig" />
-</intent-filter>
-    </application>
-</manifest>
+</intent-filter> -->

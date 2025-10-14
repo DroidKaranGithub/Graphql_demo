@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:camera/camera.dart';
+import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:tiktok_sdk_login_share/tiktok_sdk_login_share.dart';
@@ -928,6 +930,89 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       }
     } catch (e) {
       throw Exception('Error during Facebook login: $e');
+    }
+  }
+
+  Future<void> connectInstagram() async {
+    const clientId = '1146984964030521';
+    const clientSecret = '488fbc60a7bafb60f67e54537b44ccdb';
+    const redirectUri =
+        'https://socialsizzle.herokuapp.com/auth/'; // Must match what you set in the Instagram Developer Dashboard
+
+    final dio = Dio();
+
+    // final authUrl = 'https://api.instagram.com/oauth/authorize'
+    //     '?client_id=$clientId'
+    //     '&redirect_uri=$redirectUri'
+    //     '&scope=user_profile'
+    //     '&response_type=code';
+
+    const authUrl = '''
+https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=1146984964030521&redirect_uri=https://localhost:3000/api/oauth/instagram/callback&response_type=code&scope=instagram_business_basic%2Cinstagram_business_manage_messages%2Cinstagram_business_manage_comments%2Cinstagram_business_content_publish%2Cinstagram_business_manage_insights''';
+
+    try {
+      // 1️⃣ Open Instagram OAuth screen
+      final result = await FlutterWebAuth2.authenticate(
+        url: authUrl,
+        callbackUrlScheme: 'myapp',
+      );
+
+      // 2️⃣ Extract authorization code
+      final code = Uri.parse(result).queryParameters['code'];
+      if (code == null) {
+        throw Exception('No authorization code received from Instagram');
+      }
+
+      AppLogger.debug('Instagram Auth Code: $code', 'Instagram');
+
+      // 3️⃣ Exchange authorization code for access token
+      final tokenResponse = await dio.post<Map<String, dynamic>>(
+        'https://api.instagram.com/oauth/access_token',
+        data: {
+          'client_id': clientId,
+          'client_secret': clientSecret,
+          'grant_type': 'authorization_code',
+          'redirect_uri': redirectUri,
+          'code': code,
+        },
+        options: Options(
+          contentType: Headers.formUrlEncodedContentType,
+        ),
+      );
+
+      final tokenData = tokenResponse.data;
+      final accessToken = tokenData?['access_token'];
+      final userId = tokenData?['user_id'];
+
+      if (accessToken == null || userId == null) {
+        throw Exception('Failed to retrieve access token or user ID');
+      }
+
+      AppLogger.debug('Instagram Access Token: $accessToken', 'Instagram');
+      AppLogger.debug('Instagram User ID: $userId', 'Instagram');
+
+      // 4️⃣ Fetch user info using Graph API
+      final userResponse = await dio.get<Map<String, dynamic>>(
+        'https://graph.instagram.com/$userId',
+        queryParameters: {
+          'fields': 'id,username',
+          'access_token': accessToken,
+        },
+      );
+
+      final user = userResponse.data;
+      final username = user?['username'];
+      final profileUrl = 'https://instagram.com/$username';
+
+      AppLogger.debug('Instagram Username: $username', 'Instagram');
+      AppLogger.debug('Instagram Profile URL: $profileUrl', 'Instagram');
+
+      // 5️⃣ Link to your backend (like you did with Facebook)
+      await socialMediaLinkConnectApi('instagram', profileUrl);
+
+      AppLogger.info('✅ Instagram linked successfully');
+    } catch (e, st) {
+      AppLogger.error('Instagram login failed. $e', 'Instagram $st');
     }
   }
 

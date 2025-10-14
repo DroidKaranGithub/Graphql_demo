@@ -38,7 +38,8 @@ class AccountMenuPage extends ConsumerWidget {
         title: GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () {
-            // context.push(RoutePath.connectSocialNetworkPage);
+            debugPrint('ICON CLICKED');
+            context.push(RoutePath.connectSocialNetworkPage);
           },
           child: SvgPicture.asset(
             ImageConst.newAppBarIconLogo,

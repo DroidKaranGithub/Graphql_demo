@@ -265,8 +265,6 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
         active
       }
       chatExperience
-      createdAt
-      updatedAt
       fan {
         id
         userId
@@ -292,10 +290,7 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
             size
             blobPath
           }
-          uploadedAt
-          updatedAt
         }
-        updatedAt
       }
       influencer {
         id
@@ -308,16 +303,12 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
         bio
         isVerified
         status
-        createdAt
-        updatedAt
         is_liked
         socialMediaLinks {
           id
           influencerId
           platform
           linkOrHandler
-          createdAt
-          updatedAt
         }
         imageAssets {
           id
@@ -327,9 +318,6 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
           alt
           originalFilename
           contentType
-          uploadedAt
-          createdAt
-          updatedAt
           variants {
             assetId
             label
@@ -346,8 +334,6 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
           userId
           videoUrl
           videoType
-          createdAt
-          updatedAt
         }
       }
       imageAssets {
@@ -368,9 +354,6 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
           size
           blobPath
         }
-        uploadedAt
-        createdAt
-        updatedAt
       }
     }
     firstName
@@ -382,16 +365,12 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
     isVerified
     status
     agencyId
-    createdAt
-    updatedAt
     is_liked
     socialMediaLinks {
       id
       influencerId
       platform
       linkOrHandler
-      createdAt
-      updatedAt
     }
     imageAssets {
       id
@@ -411,16 +390,12 @@ query GetInfluencers(\$pagination: PaginationInput, \$categories: [String]) {
         size
         blobPath
       }
-      uploadedAt
-      updatedAt
     }
     videoAssets {
       id
       userId
       videoUrl
       videoType
-      createdAt
-      updatedAt
     }
   }
 }''';

@@ -100,7 +100,7 @@ class FanDashboardCategoryWiseInfluencersList extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      listData?.displayName ?? '',
+                                      listData?.user?.fullName ?? '',
                                       style: size14W700(
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
@@ -138,7 +138,8 @@ class FanDashboardCategoryWiseInfluencersList extends ConsumerWidget {
                           Positioned.fill(
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12),
-                              child: listData!.imageAssets!.isNotEmpty &&
+                              child: listData!.imageAssets != null &&
+                                      listData.imageAssets!.isNotEmpty &&
                                       isValidImageUrl(
                                         listData.imageAssets?[0].imageUrl,
                                       )

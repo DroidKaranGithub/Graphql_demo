@@ -97,7 +97,7 @@
 		<dict>
 		<key>CFBundleURLSchemes</key>
 		<array>
-			<string>fb1891295461727612</string>
+			<string>fb1327998912187766</string>
 			<string>awx4r37r21wokzzb</string>
 		</array>
 		</dict>
@@ -105,9 +105,9 @@
 	<key>TikTokClientKey</key>
 	<string>awx4r37r21wokzzb</string>
 	<key>FacebookAppID</key>
-	<string>1891295461727612</string>
+	<string>1327998912187766</string>
 	<key>FacebookClientToken</key>
-	<string>8549f8bd38fdeb64077475d1345fd4f9</string>
+	<string>ea31369659f78daa437b171009cd95ce</string>
 	<key>FacebookDisplayName</key>
 	<string>iVatar</string>
 	<key>LSApplicationQueriesSchemes</key>

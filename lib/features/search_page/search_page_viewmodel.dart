@@ -79,13 +79,13 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
       displayName: 'ALL',
     );
 
-    const favoritesCategory = Interest(
-      id: '1', // pick an id that won't collide with backend ids
-      name: 'My Favorites',
-      description: 'My Favorites',
-      active: true,
-      displayName: 'My Favorites',
-    );
+    // const favoritesCategory = Interest(
+    //   id: '1', // pick an id that won't collide with backend ids
+    //   name: 'My Favorites',
+    //   description: 'My Favorites',
+    //   active: true,
+    //   displayName: 'My Favorites',
+    // );
     debugPrint('LOGIN USER DATA -> $loginUserData');
     debugPrint('LOGIN USER DATA length-> ${loginUserData!.interests!.length}');
     if (loginUserData != null &&
@@ -93,7 +93,7 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
             loginUserData!.interests!.isNotEmpty)) {
       final updatedList = [
         allCategory,
-        favoritesCategory,
+        // favoritesCategory,
         ...?loginUserData!.interests,
       ];
       state = state.copyWith(
@@ -102,7 +102,7 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
     } else {
       final updatedList = [
         allCategory,
-        favoritesCategory,
+        // favoritesCategory,
         // ...?response.getCategories,
       ];
       state = state.copyWith(
@@ -179,9 +179,11 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
       selectedCategoryName: selectedCategory,
       selectedCategoryDisplayName: selectedCategoryName,
     );
-    if (index == 1) {
-      getFanFavouriteInfluencersApiCall();
-    } else if (index == 0) {
+    // if (index == 1) {
+    //   getFanFavouriteInfluencersApiCall();
+    // } 
+    // else
+     if (index == 0) {
       fetchPopularInfluencersAndStore();
     } else {
       geetInfluencers();

@@ -67,10 +67,10 @@ class FanDashboardInfluencersList extends ConsumerWidget {
               childAspectRatio: 0.65,
             ),
             itemCount:
-            //  viewModel.popularListData != null &&
-            //         viewModel.popularListData!.length >= 4
-            //     ? 4
-            //     : 
+                //  viewModel.popularListData != null &&
+                //         viewModel.popularListData!.length >= 4
+                //     ? 4
+                //     :
                 viewModel.popularListData?.length,
             itemBuilder: (context, index) {
               final listData = viewModel.popularListData![index];
@@ -106,7 +106,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      listData.displayName ?? '',
+                                      listData.user?.fullName ?? '',
                                       style: size14W700(
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
