@@ -137,9 +137,10 @@ class SearchPage extends ConsumerWidget {
                   else
                     state.selectedCategoryDisplayName == 'ALL'
                         ? const PopularInfluencerList()
-                        : state.selectedCategoryIndex == 1
-                            ? const MyFavoriteSearchList()
-                            : const FanSearchCategoryWiseInfluencersList(),
+                        : const FanSearchCategoryWiseInfluencersList(),
+                  // : state.selectedCategoryIndex == 1
+                  //     ? const MyFavoriteSearchList()
+                  //     : const FanSearchCategoryWiseInfluencersList(),
                   const SizedBox(
                     height: 20,
                   ),

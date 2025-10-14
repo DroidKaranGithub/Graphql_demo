@@ -4,6 +4,7 @@ import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
+import 'package:flutter_instagram_api/flutter_instagram_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -61,7 +62,7 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                             ),
                           ),
                           GestureDetector(
-                             behavior: HitTestBehavior.translucent,
+                            behavior: HitTestBehavior.translucent,
                             onTap: () {
                               context.pop();
                             },
@@ -168,24 +169,66 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                                           ),
                                         ],
                                       ),
-                                      Container(
-                                        width: 90,
-                                        height: 35,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          gradient: const LinearGradient(
-                                            colors: [
-                                              ColorConst.gradientColor1,
-                                              ColorConst.gradientColor2,
-                                            ],
+                                      GestureDetector(
+                                        behavior: HitTestBehavior.translucent,
+                                        onTap: () async {
+                                          await viewModel.connectInstagram();
+                                          // FlutterInstagramApi.login(
+                                          //   context,
+                                          //   instaConfig: InstaConfig(
+                                          //     instaUrl:
+                                          //         'ttps://www.instagram.com/oauth/authorize?force_reauth=true&client_id=1146984964030521&redirect_uri=https://localhost:3000/api/oauth/instagram/callback&response_type=code&scope=instagram_business_basic%2Cinstagram_business_manage_messages%2Cinstagram_business_manage_comments%2Cinstagram_business_content_publish%2Cinstagram_business_manage_insights',
+                                          //     clientId: '1146984964030521',
+                                          //     clientSecret:
+                                          //         '488fbc60a7bafb60f67e54537b44ccdb',
+                                          //   ),
+                                          //   userData: (data) {
+                                          //     debugPrint('User Data:');
+                                          //     debugPrint(
+                                          //       'User ID: ${data.userId}',
+                                          //     );
+                                          //     debugPrint('ID: ${data.id}');
+                                          //     debugPrint('Name: ${data.name}');
+                                          //     debugPrint(
+                                          //       'Username: ${data.username}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Account Type: ${data.accountType}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Followers Count: ${data.followersCount}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Follows Count: ${data.followsCount}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Media Count: ${data.mediaCount}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Profile Picture URL: ${data.profilePictureUrl}',
+                                          //     );
+                                          //   },
+                                          // );
+                                        },
+                                        child: Container(
+                                          width: 90,
+                                          height: 35,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            gradient: const LinearGradient(
+                                              colors: [
+                                                ColorConst.gradientColor1,
+                                                ColorConst.gradientColor2,
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            'Connect',
-                                            style: size14W700(
-                                              textColor: Colors.white,
+                                          child: Center(
+                                            child: Text(
+                                              'Connect',
+                                              style: size14W700(
+                                                textColor: Colors.white,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -225,7 +268,7 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                                         ],
                                       ),
                                       GestureDetector(
-                                         behavior: HitTestBehavior.translucent,
+                                        behavior: HitTestBehavior.translucent,
                                         onTap: () async {
                                           await viewModel.connectTikTok();
                                         },
@@ -287,7 +330,7 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                                         ],
                                       ),
                                       GestureDetector(
-                                         behavior: HitTestBehavior.translucent,
+                                        behavior: HitTestBehavior.translucent,
                                         onTap: () async {
                                           await viewModel.connectFacebook();
                                         },

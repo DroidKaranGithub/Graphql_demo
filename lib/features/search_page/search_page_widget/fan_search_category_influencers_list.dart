@@ -141,7 +141,8 @@ class FanSearchCategoryWiseInfluencersList extends ConsumerWidget {
                             Positioned.fill(
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(12),
-                                child: listData!.imageAssets!.isNotEmpty &&
+                                child: listData!.imageAssets != null &&
+                                        listData.imageAssets!.isNotEmpty &&
                                         isValidImageUrl(
                                           listData.imageAssets?[0].imageUrl,
                                         )

@@ -72,14 +72,14 @@ class SearchCategoriesList extends ConsumerWidget {
                       Image.memory(
                         base64Decode(listData!.base64Icon!),
                       ),
-                    if (index == 1)
-                      const Padding(
-                        padding: EdgeInsets.only(right: 10),
-                        child: Icon(
-                          Icons.favorite,
-                          color: ColorConst.gradientColor1,
-                        ),
-                      ),
+                    // if (index == 1)
+                    //   const Padding(
+                    //     padding: EdgeInsets.only(right: 10),
+                    //     child: Icon(
+                    //       Icons.favorite,
+                    //       color: ColorConst.gradientColor1,
+                    //     ),
+                    //   ),
                     if (index != 0 && listData?.base64Icon != null)
                       const SizedBox(width: 10),
                     Text(
