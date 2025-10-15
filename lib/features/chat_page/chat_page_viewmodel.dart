@@ -335,10 +335,20 @@ Please enable microphone permission in Settings to use voice messages.''',
 
   @override
   void dispose() {
+    // Remove listeners first
+    chatFocusnode.removeListener(_handleFocusChange);
+    // Dispose all controllers and focus nodes
     chatController.dispose();
     controller1.dispose();
+    scrollController.dispose();
     chatFocusnode.dispose();
     focusNode1.dispose();
+    // Dispose audio recorder and timers
+    try {
+      disposeRecorder();
+    } catch (e) {
+      AppLogger.error('Error while disposing recorder', 'CHAT', e);
+    }
     super.dispose();
   }
 

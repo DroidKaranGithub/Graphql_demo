@@ -23,15 +23,14 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
   }
 
   Future<void> getNotificationList() async {
+    state = state.copyWith(isLoading: true);
     try {
-      final response = await _graphQLNotificationService.getNotificationList(
-        limit: 20,
+      final result = await _graphQLNotificationService.getNotificationList(
+        
       );
-      AppLogger.info('ViewModellll RESPONSE getNotificationList: $response');
       state = state.copyWith(
-        notificationList: response,
+        newNotificationList: result?.getNotificationList.notifications ?? [],
       );
-      await getNotificationMarkRead();
     } catch (e) {
       AppLogger.error('Error fetching NotificationList: $e');
       await showDialog<void>(
@@ -42,11 +41,35 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
         ),
       );
     } finally {
-      state = state.copyWith(
-        isLoading: false,
-      );
+      state = state.copyWith(isLoading: false);
     }
   }
+
+  // Future<void> getNotificationList() async {
+  //   try {
+  //     final response = await _graphQLNotificationService.getNotificationList(
+  //       limit: 20,
+  //     );
+  //     AppLogger.info('ViewModellll RESPONSE getNotificationList: $response');
+  //     state = state.copyWith(
+  //       notificationList: response,
+  //     );
+  //     await getNotificationMarkRead();
+  //   } catch (e) {
+  //     AppLogger.error('Error fetching NotificationList: $e');
+  //     await showDialog<void>(
+  //       context: navigatorKey.currentContext!,
+  //       builder: (context) => ErrorAlertDialog(
+  //         title: 'Notifications',
+  //         message: e.toString(),
+  //       ),
+  //     );
+  //   } finally {
+  //     state = state.copyWith(
+  //       isLoading: false,
+  //     );
+  //   }
+  // }
 
   Future<void> getNotificationMarkRead() async {
     try {
@@ -78,7 +101,7 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
 }
 
 final notificationViewModelProvider =
-    StateNotifierProvider<NotificationViewModel, NotificationState>((ref) {
+    StateNotifierProvider.autoDispose<NotificationViewModel, NotificationState>((ref) {
   final graphQLNotificationService =
       ref.read(graphqlNotificationServiceProvider);
   return NotificationViewModel(graphQLNotificationService)..init();

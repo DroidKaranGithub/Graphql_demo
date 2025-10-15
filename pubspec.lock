@@ -808,13 +808,29 @@ packages:
     source: hosted
     version: "6.3.2"
   gql:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: gql
       sha256: "67c32325eb55c15f526f0f5e7d8b38a463dbff2ec3c2e046be4a1a95f0dc93d1"
       url: "https://pub.dev"
     source: hosted
     version: "1.0.1"
+  gql_code_builder:
+    dependency: transitive
+    description:
+      name: gql_code_builder
+      sha256: ce60e637b7b5250bebd6a136e5fd784bc94b860ecdcb745163ce27201023816e
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.13.1"
+  gql_code_builder_serializers:
+    dependency: transitive
+    description:
+      name: gql_code_builder_serializers
+      sha256: ad8554da95de9f218c744518fcb55b6f94ffde4659aa50479eaae05855645877
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0+1"
   gql_dedupe_link:
     dependency: transitive
     description:
@@ -832,7 +848,7 @@ packages:
     source: hosted
     version: "1.0.1"
   gql_exec:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: gql_exec
       sha256: "394944626fae900f1d34343ecf2d62e44eb984826189c8979d305f0ae5846e38"
@@ -863,6 +879,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.1"
+  gql_tristate_value:
+    dependency: transitive
+    description:
+      name: gql_tristate_value
+      sha256: "2fdf2b9364bb2164fe7d23696d6128e8f76660941521a4851a4c19a2983422f5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
   graphql:
     dependency: transitive
     description:
@@ -871,6 +895,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.2.2"
+  graphql_codegen:
+    dependency: "direct main"
+    description:
+      name: graphql_codegen
+      sha256: "8765d3fcda5215c64e969c97fa1ae5f4d9ad4f99c62bcf0ed50cd52c8bb271aa"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   graphql_flutter:
     dependency: "direct main"
     description:
@@ -1364,6 +1396,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.0"
+  recase:
+    dependency: transitive
+    description:
+      name: recase
+      sha256: e4eb4ec2dcdee52dcf99cb4ceabaffc631d7424ee55e56f280bc039737f89213
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.1.0"
   riverpod:
     dependency: transitive
     description:
@@ -1376,10 +1416,10 @@ packages:
     dependency: transitive
     description:
       name: rxdart
-      sha256: "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962"
+      sha256: "0c7c0cedd93788d996e33041ffecda924cc54389199cde4e6a34b440f50044cb"
       url: "https://pub.dev"
     source: hosted
-    version: "0.28.0"
+    version: "0.27.7"
   screen_protector:
     dependency: "direct main"
     description:

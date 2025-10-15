@@ -1,0 +1,23 @@
+query GetNotificationList(
+  $notificationType: [String!]
+  $limit: Float
+  $offset: Float
+) {
+  getNotificationList(
+    notificationType: $notificationType
+    limit: $limit
+    offset: $offset
+  ) {
+    notifications {
+      createdAt
+      eventId
+      eventName
+      eventType
+      id
+      message
+      readStatus
+      timePeriod
+      title
+    }
+  }
+}

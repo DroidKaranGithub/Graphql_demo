@@ -1,0 +1,27 @@
+targets:
+  $default:
+    builders:
+      graphql_codegen:
+        options:
+          # Path to your downloaded GraphQL schema file
+          schema: lib/feature/notification_page/graphql/schema.graphql
+          # Folder where all your .graphql queries are defined
+          queries_glob: lib/feature/notification_page/graphql/queries/*.graphql
+          # The output file that will contain all auto-generated classes and query documents
+          output: lib/feature/notification_page/graphql/graphql_api.graphql.dart
+          # Automatically generate toJson/fromJson helpers for models
+          add_json_serializable: true
+          # Generates helper utilities for easier use in your services
+          generate_helpers: true
+          # Use consistent naming across all generated files and fields
+          naming_convention:
+            enum_values: change_case.snake_case
+            type_names: change_case.pascal_case
+            field_names: change_case.camel_case
+
+          # This ensures generated classes are grouped by query type paths
+          naming_scheme: pathedWithTypes
+          # Ensures null-safe JSON (avoids runtime crashes on missing fields)
+          null_safe: true
+          # Useful if schema changes often (keeps diff cleaner)
+          format_output: true

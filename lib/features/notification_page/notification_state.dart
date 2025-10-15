@@ -1,22 +1,24 @@
-import 'package:flutter_avatar_connex/models/get_notification/get_notification_response.dart';
+import 'package:flutter_avatar_connex/features/notification_page/graphql/queries/get_notification_list.graphql.dart';
 
 class NotificationState {
   const NotificationState({
     this.isLoading = false,
-    this.notificationList,
+    this.newNotificationList = const [],
     this.errorMessage = '',
   });
   final bool isLoading;
-  final GetNotificationResponse? notificationList; // Adjust type as needed
+  final List<Query$GetNotificationList$getNotificationList$notifications>?
+      newNotificationList; // Adjust type as needed
   final String errorMessage;
   NotificationState copyWith({
     bool? isLoading,
-    GetNotificationResponse? notificationList,
+    List<Query$GetNotificationList$getNotificationList$notifications>?
+        newNotificationList,
     String? errorMessage,
   }) {
     return NotificationState(
       isLoading: isLoading ?? this.isLoading,
-      notificationList: notificationList ?? this.notificationList,
+      newNotificationList: newNotificationList ?? this.newNotificationList,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
