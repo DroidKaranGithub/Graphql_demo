@@ -1,17 +1,20 @@
-import 'package:flutter_avatar_connex/features/notification_page/graphql/schema.graphql.dart';
+import '../../graphql_schema/schema.graphql.dart';
+import 'dart:async';
+import 'package:flutter/widgets.dart' as widgets;
 import 'package:gql/ast.dart';
+import 'package:graphql/client.dart' as graphql;
+import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
 
 class Variables$Query$GetNotificationList {
   factory Variables$Query$GetNotificationList({
     List<String>? notificationType,
     double? limit,
     double? offset,
-  }) =>
-      Variables$Query$GetNotificationList._({
-        if (notificationType != null) 'notificationType': notificationType,
-        if (limit != null) 'limit': limit,
-        if (offset != null) 'offset': offset,
-      });
+  }) => Variables$Query$GetNotificationList._({
+    if (notificationType != null) r'notificationType': notificationType,
+    if (limit != null) r'limit': limit,
+    if (offset != null) r'offset': offset,
+  });
 
   Variables$Query$GetNotificationList._(this._$data);
 
@@ -22,7 +25,7 @@ class Variables$Query$GetNotificationList {
     if (data.containsKey('notificationType')) {
       final l$notificationType = data['notificationType'];
       result$data['notificationType'] = (l$notificationType as List<dynamic>?)
-          ?.map((e) => e as String)
+          ?.map((e) => (e as String))
           .toList();
     }
     if (data.containsKey('limit')) {
@@ -39,18 +42,19 @@ class Variables$Query$GetNotificationList {
   Map<String, dynamic> _$data;
 
   List<String>? get notificationType =>
-      _$data['notificationType'] as List<String>?;
+      (_$data['notificationType'] as List<String>?);
 
-  double? get limit => _$data['limit'] as double?;
+  double? get limit => (_$data['limit'] as double?);
 
-  double? get offset => _$data['offset'] as double?;
+  double? get offset => (_$data['offset'] as double?);
 
   Map<String, dynamic> toJson() {
     final result$data = <String, dynamic>{};
     if (_$data.containsKey('notificationType')) {
       final l$notificationType = notificationType;
-      result$data['notificationType'] =
-          l$notificationType?.map((e) => e).toList();
+      result$data['notificationType'] = l$notificationType
+          ?.map((e) => e)
+          .toList();
     }
     if (_$data.containsKey('limit')) {
       final l$limit = limit;
@@ -64,9 +68,9 @@ class Variables$Query$GetNotificationList {
   }
 
   CopyWith$Variables$Query$GetNotificationList<
-          Variables$Query$GetNotificationList>
-      get copyWith =>
-          CopyWith$Variables$Query$GetNotificationList(this, (i) => i);
+    Variables$Query$GetNotificationList
+  >
+  get copyWith => CopyWith$Variables$Query$GetNotificationList(this, (i) => i);
 
   @override
   bool operator ==(Object other) {
@@ -87,7 +91,7 @@ class Variables$Query$GetNotificationList {
       if (l$notificationType.length != lOther$notificationType.length) {
         return false;
       }
-      for (var i = 0; i < l$notificationType.length; i++) {
+      for (int i = 0; i < l$notificationType.length; i++) {
         final l$notificationType$entry = l$notificationType[i];
         final lOther$notificationType$entry = lOther$notificationType[i];
         if (l$notificationType$entry != lOther$notificationType$entry) {
@@ -122,14 +126,13 @@ class Variables$Query$GetNotificationList {
     final l$limit = limit;
     final l$offset = offset;
     return Object.hashAll([
-      if (_$data.containsKey('notificationType'))
-        l$notificationType == null
-            ? null
-            : Object.hashAll(l$notificationType.map((v) => v))
-      else
-        const {},
-      if (_$data.containsKey('limit')) l$limit else const {},
-      if (_$data.containsKey('offset')) l$offset else const {},
+      _$data.containsKey('notificationType')
+          ? l$notificationType == null
+                ? null
+                : Object.hashAll(l$notificationType.map((v) => v))
+          : const {},
+      _$data.containsKey('limit') ? l$limit : const {},
+      _$data.containsKey('offset') ? l$offset : const {},
     ]);
   }
 }
@@ -160,16 +163,15 @@ class _CopyWithImpl$Variables$Query$GetNotificationList<TRes>
     Object? notificationType = _undefined,
     Object? limit = _undefined,
     Object? offset = _undefined,
-  }) =>
-      _then(
-        Variables$Query$GetNotificationList._({
-          ..._instance._$data,
-          if (notificationType != _undefined)
-            'notificationType': (notificationType as List<String>?),
-          if (limit != _undefined) 'limit': (limit as double?),
-          if (offset != _undefined) 'offset': (offset as double?),
-        }),
-      );
+  }) => _then(
+    Variables$Query$GetNotificationList._({
+      ..._instance._$data,
+      if (notificationType != _undefined)
+        'notificationType': (notificationType as List<String>?),
+      if (limit != _undefined) 'limit': (limit as double?),
+      if (offset != _undefined) 'offset': (offset as double?),
+    }),
+  );
 }
 
 class _CopyWithStubImpl$Variables$Query$GetNotificationList<TRes>
@@ -193,9 +195,9 @@ class Query$GetNotificationList {
     return Query$GetNotificationList(
       getNotificationList:
           Query$GetNotificationList$getNotificationList.fromJson(
-        l$getNotificationList as Map<String, dynamic>,
-      ),
-      $__typename: l$$__typename as String,
+            (l$getNotificationList as Map<String, dynamic>),
+          ),
+      $__typename: (l$$__typename as String),
     );
   }
 
@@ -204,12 +206,12 @@ class Query$GetNotificationList {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final resultData = <String, dynamic>{};
+    final _resultData = <String, dynamic>{};
     final l$getNotificationList = getNotificationList;
-    resultData['getNotificationList'] = l$getNotificationList.toJson();
+    _resultData['getNotificationList'] = l$getNotificationList.toJson();
     final l$$__typename = $__typename;
-    resultData['__typename'] = l$$__typename;
-    return resultData;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
   }
 
   @override
@@ -262,7 +264,7 @@ abstract class CopyWith$Query$GetNotificationList<TRes> {
     String? $__typename,
   });
   CopyWith$Query$GetNotificationList$getNotificationList<TRes>
-      get getNotificationList;
+  get getNotificationList;
 }
 
 class _CopyWithImpl$Query$GetNotificationList<TRes>
@@ -278,22 +280,21 @@ class _CopyWithImpl$Query$GetNotificationList<TRes>
   TRes call({
     Object? getNotificationList = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(
-        Query$GetNotificationList(
-          getNotificationList:
-              getNotificationList == _undefined || getNotificationList == null
-                  ? _instance.getNotificationList
-                  : (getNotificationList
-                      as Query$GetNotificationList$getNotificationList),
-          $__typename: $__typename == _undefined || $__typename == null
-              ? _instance.$__typename
-              : ($__typename as String),
-        ),
-      );
+  }) => _then(
+    Query$GetNotificationList(
+      getNotificationList:
+          getNotificationList == _undefined || getNotificationList == null
+          ? _instance.getNotificationList
+          : (getNotificationList
+                as Query$GetNotificationList$getNotificationList),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   CopyWith$Query$GetNotificationList$getNotificationList<TRes>
-      get getNotificationList {
+  get getNotificationList {
     final local$getNotificationList = _instance.getNotificationList;
     return CopyWith$Query$GetNotificationList$getNotificationList(
       local$getNotificationList,
@@ -311,12 +312,11 @@ class _CopyWithStubImpl$Query$GetNotificationList<TRes>
   call({
     Query$GetNotificationList$getNotificationList? getNotificationList,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
   CopyWith$Query$GetNotificationList$getNotificationList<TRes>
-      get getNotificationList =>
-          CopyWith$Query$GetNotificationList$getNotificationList.stub(_res);
+  get getNotificationList =>
+      CopyWith$Query$GetNotificationList$getNotificationList.stub(_res);
 }
 
 const documentNodeQueryGetNotificationList = DocumentNode(
@@ -335,22 +335,27 @@ const documentNodeQueryGetNotificationList = DocumentNode(
             isNonNull: false,
           ),
           defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
         VariableDefinitionNode(
           variable: VariableNode(name: NameNode(value: 'limit')),
-          type: NamedTypeNode(name: NameNode(value: 'Float')),
+          type: NamedTypeNode(name: NameNode(value: 'Float'), isNonNull: false),
           defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
         VariableDefinitionNode(
           variable: VariableNode(name: NameNode(value: 'offset')),
-          type: NamedTypeNode(name: NameNode(value: 'Float')),
+          type: NamedTypeNode(name: NameNode(value: 'Float'), isNonNull: false),
           defaultValue: DefaultValueNode(value: null),
+          directives: [],
         ),
       ],
+      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'getNotificationList'),
+            alias: null,
             arguments: [
               ArgumentNode(
                 name: NameNode(value: 'notificationType'),
@@ -365,59 +370,274 @@ const documentNodeQueryGetNotificationList = DocumentNode(
                 value: VariableNode(name: NameNode(value: 'offset')),
               ),
             ],
+            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'notifications'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
                       FieldNode(
                         name: NameNode(value: 'createdAt'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'eventId'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'eventName'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'eventType'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'id'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'message'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'readStatus'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'timePeriod'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'title'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
                       ),
                     ],
                   ),
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
           ),
         ],
       ),
     ),
   ],
 );
+Query$GetNotificationList _parserFn$Query$GetNotificationList(
+  Map<String, dynamic> data,
+) => Query$GetNotificationList.fromJson(data);
+typedef OnQueryComplete$Query$GetNotificationList =
+    FutureOr<void> Function(Map<String, dynamic>?, Query$GetNotificationList?);
+
+class Options$Query$GetNotificationList
+    extends graphql.QueryOptions<Query$GetNotificationList> {
+  Options$Query$GetNotificationList({
+    String? operationName,
+    Variables$Query$GetNotificationList? variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$GetNotificationList? typedOptimisticResult,
+    Duration? pollInterval,
+    graphql.Context? context,
+    OnQueryComplete$Query$GetNotificationList? onComplete,
+    graphql.OnQueryError? onError,
+  }) : onCompleteWithParsed = onComplete,
+       super(
+         variables: variables?.toJson() ?? {},
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         pollInterval: pollInterval,
+         context: context,
+         onComplete: onComplete == null
+             ? null
+             : (data) => onComplete(
+                 data,
+                 data == null
+                     ? null
+                     : _parserFn$Query$GetNotificationList(data),
+               ),
+         onError: onError,
+         document: documentNodeQueryGetNotificationList,
+         parserFn: _parserFn$Query$GetNotificationList,
+       );
+
+  final OnQueryComplete$Query$GetNotificationList? onCompleteWithParsed;
+
+  @override
+  List<Object?> get properties => [
+    ...super.onComplete == null
+        ? super.properties
+        : super.properties.where((property) => property != onComplete),
+    onCompleteWithParsed,
+  ];
+}
+
+class WatchOptions$Query$GetNotificationList
+    extends graphql.WatchQueryOptions<Query$GetNotificationList> {
+  WatchOptions$Query$GetNotificationList({
+    String? operationName,
+    Variables$Query$GetNotificationList? variables,
+    graphql.FetchPolicy? fetchPolicy,
+    graphql.ErrorPolicy? errorPolicy,
+    graphql.CacheRereadPolicy? cacheRereadPolicy,
+    Object? optimisticResult,
+    Query$GetNotificationList? typedOptimisticResult,
+    graphql.Context? context,
+    Duration? pollInterval,
+    bool? eagerlyFetchResults,
+    bool carryForwardDataOnException = true,
+    bool fetchResults = false,
+  }) : super(
+         variables: variables?.toJson() ?? {},
+         operationName: operationName,
+         fetchPolicy: fetchPolicy,
+         errorPolicy: errorPolicy,
+         cacheRereadPolicy: cacheRereadPolicy,
+         optimisticResult: optimisticResult ?? typedOptimisticResult?.toJson(),
+         context: context,
+         document: documentNodeQueryGetNotificationList,
+         pollInterval: pollInterval,
+         eagerlyFetchResults: eagerlyFetchResults,
+         carryForwardDataOnException: carryForwardDataOnException,
+         fetchResults: fetchResults,
+         parserFn: _parserFn$Query$GetNotificationList,
+       );
+}
+
+class FetchMoreOptions$Query$GetNotificationList
+    extends graphql.FetchMoreOptions {
+  FetchMoreOptions$Query$GetNotificationList({
+    required graphql.UpdateQuery updateQuery,
+    Variables$Query$GetNotificationList? variables,
+  }) : super(
+         updateQuery: updateQuery,
+         variables: variables?.toJson() ?? {},
+         document: documentNodeQueryGetNotificationList,
+       );
+}
+
+extension ClientExtension$Query$GetNotificationList on graphql.GraphQLClient {
+  Future<graphql.QueryResult<Query$GetNotificationList>>
+  query$GetNotificationList([
+    Options$Query$GetNotificationList? options,
+  ]) async => await this.query(options ?? Options$Query$GetNotificationList());
+
+  graphql.ObservableQuery<Query$GetNotificationList>
+  watchQuery$GetNotificationList([
+    WatchOptions$Query$GetNotificationList? options,
+  ]) => this.watchQuery(options ?? WatchOptions$Query$GetNotificationList());
+
+  void writeQuery$GetNotificationList({
+    required Query$GetNotificationList data,
+    Variables$Query$GetNotificationList? variables,
+    bool broadcast = true,
+  }) => this.writeQuery(
+    graphql.Request(
+      operation: graphql.Operation(
+        document: documentNodeQueryGetNotificationList,
+      ),
+      variables: variables?.toJson() ?? const {},
+    ),
+    data: data.toJson(),
+    broadcast: broadcast,
+  );
+
+  Query$GetNotificationList? readQuery$GetNotificationList({
+    Variables$Query$GetNotificationList? variables,
+    bool optimistic = true,
+  }) {
+    final result = this.readQuery(
+      graphql.Request(
+        operation: graphql.Operation(
+          document: documentNodeQueryGetNotificationList,
+        ),
+        variables: variables?.toJson() ?? const {},
+      ),
+      optimistic: optimistic,
+    );
+    return result == null ? null : Query$GetNotificationList.fromJson(result);
+  }
+}
+
+graphql_flutter.QueryHookResult<Query$GetNotificationList>
+useQuery$GetNotificationList([Options$Query$GetNotificationList? options]) =>
+    graphql_flutter.useQuery(options ?? Options$Query$GetNotificationList());
+graphql.ObservableQuery<Query$GetNotificationList>
+useWatchQuery$GetNotificationList([
+  WatchOptions$Query$GetNotificationList? options,
+]) => graphql_flutter.useWatchQuery(
+  options ?? WatchOptions$Query$GetNotificationList(),
+);
+
+class Query$GetNotificationList$Widget
+    extends graphql_flutter.Query<Query$GetNotificationList> {
+  Query$GetNotificationList$Widget({
+    widgets.Key? key,
+    Options$Query$GetNotificationList? options,
+    required graphql_flutter.QueryBuilder<Query$GetNotificationList> builder,
+  }) : super(
+         key: key,
+         options: options ?? Options$Query$GetNotificationList(),
+         builder: builder,
+       );
+}
 
 class Query$GetNotificationList$getNotificationList {
   Query$GetNotificationList$getNotificationList({
@@ -433,29 +653,30 @@ class Query$GetNotificationList$getNotificationList {
     return Query$GetNotificationList$getNotificationList(
       notifications: (l$notifications as List<dynamic>)
           .map(
-            (e) => Query$GetNotificationList$getNotificationList$notifications
-                .fromJson(
-              e as Map<String, dynamic>,
-            ),
+            (e) =>
+                Query$GetNotificationList$getNotificationList$notifications.fromJson(
+                  (e as Map<String, dynamic>),
+                ),
           )
           .toList(),
-      $__typename: l$$__typename as String,
+      $__typename: (l$$__typename as String),
     );
   }
 
   final List<Query$GetNotificationList$getNotificationList$notifications>
-      notifications;
+  notifications;
 
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final resultData = <String, dynamic>{};
+    final _resultData = <String, dynamic>{};
     final l$notifications = notifications;
-    resultData['notifications'] =
-        l$notifications.map((e) => e.toJson()).toList();
+    _resultData['notifications'] = l$notifications
+        .map((e) => e.toJson())
+        .toList();
     final l$$__typename = $__typename;
-    resultData['__typename'] = l$$__typename;
-    return resultData;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
   }
 
   @override
@@ -482,7 +703,7 @@ class Query$GetNotificationList$getNotificationList {
     if (l$notifications.length != lOther$notifications.length) {
       return false;
     }
-    for (var i = 0; i < l$notifications.length; i++) {
+    for (int i = 0; i < l$notifications.length; i++) {
       final l$notifications$entry = l$notifications[i];
       final lOther$notifications$entry = lOther$notifications[i];
       if (l$notifications$entry != lOther$notifications$entry) {
@@ -501,9 +722,10 @@ class Query$GetNotificationList$getNotificationList {
 extension UtilityExtension$Query$GetNotificationList$getNotificationList
     on Query$GetNotificationList$getNotificationList {
   CopyWith$Query$GetNotificationList$getNotificationList<
-          Query$GetNotificationList$getNotificationList>
-      get copyWith => CopyWith$Query$GetNotificationList$getNotificationList(
-          this, (i) => i);
+    Query$GetNotificationList$getNotificationList
+  >
+  get copyWith =>
+      CopyWith$Query$GetNotificationList$getNotificationList(this, (i) => i);
 }
 
 abstract class CopyWith$Query$GetNotificationList$getNotificationList<TRes> {
@@ -518,16 +740,19 @@ abstract class CopyWith$Query$GetNotificationList$getNotificationList<TRes> {
 
   TRes call({
     List<Query$GetNotificationList$getNotificationList$notifications>?
-        notifications,
+    notifications,
     String? $__typename,
   });
   TRes notifications(
     Iterable<Query$GetNotificationList$getNotificationList$notifications>
-        Function(
+    Function(
       Iterable<
-          CopyWith$Query$GetNotificationList$getNotificationList$notifications<
-              Query$GetNotificationList$getNotificationList$notifications>>,
-    ) fn,
+        CopyWith$Query$GetNotificationList$getNotificationList$notifications<
+          Query$GetNotificationList$getNotificationList$notifications
+        >
+      >,
+    )
+    _fn,
   );
 }
 
@@ -547,54 +772,56 @@ class _CopyWithImpl$Query$GetNotificationList$getNotificationList<TRes>
   TRes call({
     Object? notifications = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(
-        Query$GetNotificationList$getNotificationList(
-          notifications: notifications == _undefined || notifications == null
-              ? _instance.notifications
-              : (notifications as List<
-                  Query$GetNotificationList$getNotificationList$notifications>),
-          $__typename: $__typename == _undefined || $__typename == null
-              ? _instance.$__typename
-              : ($__typename as String),
-        ),
-      );
+  }) => _then(
+    Query$GetNotificationList$getNotificationList(
+      notifications: notifications == _undefined || notifications == null
+          ? _instance.notifications
+          : (notifications
+                as List<
+                  Query$GetNotificationList$getNotificationList$notifications
+                >),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 
   TRes notifications(
     Iterable<Query$GetNotificationList$getNotificationList$notifications>
-        Function(
+    Function(
       Iterable<
-          CopyWith$Query$GetNotificationList$getNotificationList$notifications<
-              Query$GetNotificationList$getNotificationList$notifications>>,
-    ) fn,
-  ) =>
-      call(
-        notifications: fn(
-          _instance.notifications.map(
-            (e) =>
-                CopyWith$Query$GetNotificationList$getNotificationList$notifications(
+        CopyWith$Query$GetNotificationList$getNotificationList$notifications<
+          Query$GetNotificationList$getNotificationList$notifications
+        >
+      >,
+    )
+    _fn,
+  ) => call(
+    notifications: _fn(
+      _instance.notifications.map(
+        (e) =>
+            CopyWith$Query$GetNotificationList$getNotificationList$notifications(
               e,
               (i) => i,
             ),
-          ),
-        ).toList(),
-      );
+      ),
+    ).toList(),
+  );
 }
 
 class _CopyWithStubImpl$Query$GetNotificationList$getNotificationList<TRes>
     implements CopyWith$Query$GetNotificationList$getNotificationList<TRes> {
   _CopyWithStubImpl$Query$GetNotificationList$getNotificationList(this._res);
 
-  final TRes _res;
+  TRes _res;
 
   call({
     List<Query$GetNotificationList$getNotificationList$notifications>?
-        notifications,
+    notifications,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 
-  notifications(fn) => _res;
+  notifications(_fn) => _res;
 }
 
 class Query$GetNotificationList$getNotificationList$notifications {
@@ -625,16 +852,16 @@ class Query$GetNotificationList$getNotificationList$notifications {
     final l$title = json['title'];
     final l$$__typename = json['__typename'];
     return Query$GetNotificationList$getNotificationList$notifications(
-      createdAt: l$createdAt as String,
-      eventId: l$eventId as String,
-      eventName: l$eventName as String,
-      eventType: l$eventType as String,
-      id: l$id as String,
-      message: l$message as String,
-      readStatus: fromJson$Enum$ReadStatus(l$readStatus as String),
-      timePeriod: l$timePeriod as String,
-      title: l$title as String,
-      $__typename: l$$__typename as String,
+      createdAt: (l$createdAt as String),
+      eventId: (l$eventId as String),
+      eventName: (l$eventName as String),
+      eventType: (l$eventType as String),
+      id: (l$id as String),
+      message: (l$message as String),
+      readStatus: fromJson$Enum$ReadStatus((l$readStatus as String)),
+      timePeriod: (l$timePeriod as String),
+      title: (l$title as String),
+      $__typename: (l$$__typename as String),
     );
   }
 
@@ -659,28 +886,28 @@ class Query$GetNotificationList$getNotificationList$notifications {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final resultData = <String, dynamic>{};
+    final _resultData = <String, dynamic>{};
     final l$createdAt = createdAt;
-    resultData['createdAt'] = l$createdAt;
+    _resultData['createdAt'] = l$createdAt;
     final l$eventId = eventId;
-    resultData['eventId'] = l$eventId;
+    _resultData['eventId'] = l$eventId;
     final l$eventName = eventName;
-    resultData['eventName'] = l$eventName;
+    _resultData['eventName'] = l$eventName;
     final l$eventType = eventType;
-    resultData['eventType'] = l$eventType;
+    _resultData['eventType'] = l$eventType;
     final l$id = id;
-    resultData['id'] = l$id;
+    _resultData['id'] = l$id;
     final l$message = message;
-    resultData['message'] = l$message;
+    _resultData['message'] = l$message;
     final l$readStatus = readStatus;
-    resultData['readStatus'] = toJson$Enum$ReadStatus(l$readStatus);
+    _resultData['readStatus'] = toJson$Enum$ReadStatus(l$readStatus);
     final l$timePeriod = timePeriod;
-    resultData['timePeriod'] = l$timePeriod;
+    _resultData['timePeriod'] = l$timePeriod;
     final l$title = title;
-    resultData['title'] = l$title;
+    _resultData['title'] = l$title;
     final l$$__typename = $__typename;
-    resultData['__typename'] = l$$__typename;
-    return resultData;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
   }
 
   @override
@@ -775,20 +1002,22 @@ class Query$GetNotificationList$getNotificationList$notifications {
 extension UtilityExtension$Query$GetNotificationList$getNotificationList$notifications
     on Query$GetNotificationList$getNotificationList$notifications {
   CopyWith$Query$GetNotificationList$getNotificationList$notifications<
-          Query$GetNotificationList$getNotificationList$notifications>
-      get copyWith =>
-          CopyWith$Query$GetNotificationList$getNotificationList$notifications(
-            this,
-            (i) => i,
-          );
+    Query$GetNotificationList$getNotificationList$notifications
+  >
+  get copyWith =>
+      CopyWith$Query$GetNotificationList$getNotificationList$notifications(
+        this,
+        (i) => i,
+      );
 }
 
 abstract class CopyWith$Query$GetNotificationList$getNotificationList$notifications<
-    TRes> {
+  TRes
+> {
   factory CopyWith$Query$GetNotificationList$getNotificationList$notifications(
     Query$GetNotificationList$getNotificationList$notifications instance,
     TRes Function(Query$GetNotificationList$getNotificationList$notifications)
-        then,
+    then,
   ) = _CopyWithImpl$Query$GetNotificationList$getNotificationList$notifications;
 
   factory CopyWith$Query$GetNotificationList$getNotificationList$notifications.stub(
@@ -810,10 +1039,12 @@ abstract class CopyWith$Query$GetNotificationList$getNotificationList$notificati
 }
 
 class _CopyWithImpl$Query$GetNotificationList$getNotificationList$notifications<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Query$GetNotificationList$getNotificationList$notifications<
-            TRes> {
+          TRes
+        > {
   _CopyWithImpl$Query$GetNotificationList$getNotificationList$notifications(
     this._instance,
     this._then,
@@ -823,7 +1054,8 @@ class _CopyWithImpl$Query$GetNotificationList$getNotificationList$notifications<
 
   final TRes Function(
     Query$GetNotificationList$getNotificationList$notifications,
-  ) _then;
+  )
+  _then;
 
   static const _undefined = <dynamic, dynamic>{};
 
@@ -838,46 +1070,47 @@ class _CopyWithImpl$Query$GetNotificationList$getNotificationList$notifications<
     Object? timePeriod = _undefined,
     Object? title = _undefined,
     Object? $__typename = _undefined,
-  }) =>
-      _then(
-        Query$GetNotificationList$getNotificationList$notifications(
-          createdAt: createdAt == _undefined || createdAt == null
-              ? _instance.createdAt
-              : (createdAt as String),
-          eventId: eventId == _undefined || eventId == null
-              ? _instance.eventId
-              : (eventId as String),
-          eventName: eventName == _undefined || eventName == null
-              ? _instance.eventName
-              : (eventName as String),
-          eventType: eventType == _undefined || eventType == null
-              ? _instance.eventType
-              : (eventType as String),
-          id: id == _undefined || id == null ? _instance.id : (id as String),
-          message: message == _undefined || message == null
-              ? _instance.message
-              : (message as String),
-          readStatus: readStatus == _undefined || readStatus == null
-              ? _instance.readStatus
-              : (readStatus as Enum$ReadStatus),
-          timePeriod: timePeriod == _undefined || timePeriod == null
-              ? _instance.timePeriod
-              : (timePeriod as String),
-          title: title == _undefined || title == null
-              ? _instance.title
-              : (title as String),
-          $__typename: $__typename == _undefined || $__typename == null
-              ? _instance.$__typename
-              : ($__typename as String),
-        ),
-      );
+  }) => _then(
+    Query$GetNotificationList$getNotificationList$notifications(
+      createdAt: createdAt == _undefined || createdAt == null
+          ? _instance.createdAt
+          : (createdAt as String),
+      eventId: eventId == _undefined || eventId == null
+          ? _instance.eventId
+          : (eventId as String),
+      eventName: eventName == _undefined || eventName == null
+          ? _instance.eventName
+          : (eventName as String),
+      eventType: eventType == _undefined || eventType == null
+          ? _instance.eventType
+          : (eventType as String),
+      id: id == _undefined || id == null ? _instance.id : (id as String),
+      message: message == _undefined || message == null
+          ? _instance.message
+          : (message as String),
+      readStatus: readStatus == _undefined || readStatus == null
+          ? _instance.readStatus
+          : (readStatus as Enum$ReadStatus),
+      timePeriod: timePeriod == _undefined || timePeriod == null
+          ? _instance.timePeriod
+          : (timePeriod as String),
+      title: title == _undefined || title == null
+          ? _instance.title
+          : (title as String),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
 }
 
 class _CopyWithStubImpl$Query$GetNotificationList$getNotificationList$notifications<
-        TRes>
+  TRes
+>
     implements
         CopyWith$Query$GetNotificationList$getNotificationList$notifications<
-            TRes> {
+          TRes
+        > {
   _CopyWithStubImpl$Query$GetNotificationList$getNotificationList$notifications(
     this._res,
   );
@@ -895,6 +1128,5 @@ class _CopyWithStubImpl$Query$GetNotificationList$getNotificationList$notificati
     String? timePeriod,
     String? title,
     String? $__typename,
-  }) =>
-      _res;
+  }) => _res;
 }

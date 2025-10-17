@@ -1,0 +1,18 @@
+query GetMySubscriptions {
+  getMySubscriptions {
+    subscriptions {
+      displayName
+      influencerId
+      planAmount
+      profileImage
+      stripeSubscriptionId
+      transactions {
+        amount
+        brandName
+        maskedCardNumber
+        transactionDate
+      }
+      username
+    }
+  }
+}

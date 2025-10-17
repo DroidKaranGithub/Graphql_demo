@@ -1,0 +1,36 @@
+# Scalars
+scalar ID
+scalar String
+scalar Int
+scalar Boolean
+scalar Float
+scalar DateTime
+
+# Transaction type
+type Transaction {
+  amount: Float!
+  brandName: String!
+  maskedCardNumber: String!
+  transactionDate: DateTime!
+}
+
+# Subscription type
+type Subscription {
+  displayName: String!
+  influencerId: ID!
+  planAmount: Float!
+  profileImage: String!
+  stripeSubscriptionId: String!
+  transactions: [Transaction!]!
+  username: String!
+}
+
+# Response type
+type SubscriptionListResponse {
+  subscriptions: [Subscription!]!
+}
+
+# Root Query
+type Query {
+  getMySubscriptions: SubscriptionListResponse!
+}
