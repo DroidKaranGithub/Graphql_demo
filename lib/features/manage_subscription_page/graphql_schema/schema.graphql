@@ -1,36 +1,32 @@
-# Scalars
-scalar ID
-scalar String
-scalar Int
-scalar Boolean
-scalar Float
 scalar DateTime
 
-# Transaction type
-type Transaction {
-  amount: Float!
-  brandName: String!
-  maskedCardNumber: String!
-  transactionDate: DateTime!
+type Query {
+  getMySubscriptions(input: GetMySubscriptionsInput): MySubscriptionsResponse
 }
 
-# Subscription type
-type Subscription {
-  displayName: String!
-  influencerId: ID!
-  planAmount: Float!
-  profileImage: String!
-  stripeSubscriptionId: String!
-  transactions: [Transaction!]!
-  username: String!
+input GetMySubscriptionsInput {
+  includeCancelled: Boolean
+  limit: Int
+  page: Int
 }
 
-# Response type
-type SubscriptionListResponse {
+type MySubscriptionsResponse {
   subscriptions: [Subscription!]!
 }
 
-# Root Query
-type Query {
-  getMySubscriptions: SubscriptionListResponse!
+type Subscription {
+  displayName: String
+  influencerId: ID
+  planAmount: Float
+  profileImage: String
+  stripeSubscriptionId: String
+  transactions: [SubscriptionTransaction!]!
+  username: String
+}
+
+type SubscriptionTransaction {
+  amount: Float
+  brandName: String
+  maskedCardNumber: String
+  transactionDate: DateTime
 }
