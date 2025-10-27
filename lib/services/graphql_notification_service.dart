@@ -23,8 +23,6 @@ class GraphQlNotificationService {
   }) async {
     final variables = Variables$Query$GetNotificationList(
       limit: limit,
-      offset: null,
-      notificationType: null,
     );
 
     final options = QueryOptions(

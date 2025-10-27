@@ -1,4 +1,4 @@
-import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_categories_list.graphql.dart';
 
 class SignupState {
   const SignupState({
@@ -10,7 +10,7 @@ class SignupState {
     this.emailError = '',
     this.passwordError = '',
     this.confirmPasswordError = '',
-    this.categoryList,
+    this.newCategoryList,
     this.selectedCategories,
     this.selectedCategoriesIndex,
     this.firstName = '',
@@ -28,7 +28,7 @@ class SignupState {
   final String emailError;
   final String passwordError;
   final String confirmPasswordError;
-  final CategoryResponseList? categoryList;
+  final Query$GetCategories? newCategoryList;
   final List<String>? selectedCategories;
   final List<int>? selectedCategoriesIndex;
   final String firstName;
@@ -52,7 +52,7 @@ class SignupState {
     String? emailError,
     String? passwordError,
     String? confirmPasswordError,
-    CategoryResponseList? categoryList,
+    Query$GetCategories? newCategoryList,
     List<String>? selectedCategories,
     List<int>? selectedCategoriesIndex,
     String? firstName,
@@ -70,7 +70,7 @@ class SignupState {
       emailError: emailError ?? this.emailError,
       passwordError: passwordError ?? this.passwordError,
       confirmPasswordError: confirmPasswordError ?? this.confirmPasswordError,
-      categoryList: categoryList ?? this.categoryList,
+      newCategoryList: newCategoryList ?? this.newCategoryList,
       selectedCategories: selectedCategories ?? this.selectedCategories,
       firstName: firstName ?? this.firstName,
       lastName: lastName ?? this.lastName,

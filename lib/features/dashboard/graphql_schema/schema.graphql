@@ -1,0 +1,109 @@
+# Scalars
+scalar ID
+scalar String
+scalar Int
+scalar Boolean
+scalar Float
+scalar DateTime
+
+type Query {
+  me: User
+}
+
+type User {
+  id: ID!
+  firstName: String
+  lastName: String
+  fullName: String
+  email: String
+  phoneNumber: String
+  userType: String
+  status: String
+  isEmailVerified: Boolean
+  isPhoneNumberVerified: Boolean
+  isTwoFactorEnabled: Boolean
+  profileImagePath: String
+  profileImageTimestamp: String
+  ciamUserId: ID
+  influencerId: ID
+  fanId: ID
+  chatExperience: String
+  interests: [Interest!]
+  createdAt: String
+  updatedAt: String
+  fan: Fan
+  influencer: Influencer
+  imageAssets: [ImageAsset!]
+}
+
+type Interest {
+  id: ID
+  name: String
+  displayName: String
+  description: String
+  cms_category_id: String
+  base64Icon: String
+  icon: String
+  active: Boolean
+}
+
+type Fan {
+  id: ID
+  userId: ID
+  name: String
+  username: String
+  status: String
+  profileImage: String
+  imageAssets: [ImageAsset!]
+  createdAt: String
+  updatedAt: String
+}
+
+type Influencer {
+  id: ID
+  userId: ID
+  firstName: String
+  lastName: String
+  username: String
+  phoneNumber: String
+  displayName: String
+  bio: String
+  isVerified: Boolean
+  status: String
+  createdAt: String
+  updatedAt: String
+  is_liked: Boolean
+  socialMediaLinks: [SocialMediaLink!]
+  imageAssets: [ImageAsset!]
+  videoAssets: [VideoAsset!]
+}
+
+type SocialMediaLink {
+  id: ID
+  influencerId: ID
+  platform: String
+  linkOrHandler: String
+  createdAt: String
+  updatedAt: String
+}
+
+type ImageAsset {
+  id: ID
+  userId: ID
+  imageUrl: String
+  imageType: String
+  alt: String
+  originalFilename: String
+  contentType: String
+  uploadedAt: String
+  updatedAt: String
+}
+
+type VideoAsset {
+  id: ID
+  userId: ID
+  videoUrl: String
+  videoType: String
+  createdAt: String
+  updatedAt: String
+}

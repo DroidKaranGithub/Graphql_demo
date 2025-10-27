@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart'
     show secureTokenStorageServiceProvider;
@@ -13,7 +13,7 @@ class AccountMenuViewModel extends StateNotifier<void> {
 
   final DescopeService _descopeService;
   final Ref _ref;
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
   Future<void> init() async {
     loginUserData =
         await _ref.watch(secureTokenStorageServiceProvider).getUserData();

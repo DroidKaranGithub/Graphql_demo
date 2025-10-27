@@ -391,7 +391,8 @@ ${state.photoIdStep1!.lengthSync()}kb''',
                           if (state.selfieWithId == null ||
                               state.photoIdStep1 == null) return;
 
-                          final userId = dashBoardState.loginUserData?.id;
+                          final userId =
+                              dashBoardState.newLoginUserData?.id;
                           if (userId == null) return;
 
                           final resp = await vm.uploadPhotoIds(
@@ -403,9 +404,12 @@ ${state.photoIdStep1!.lengthSync()}kb''',
                           if (!context.mounted) return;
 
                           if (resp['error'] != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              behavior: SnackBarBehavior.floating,
-                                content: Text(resp['error'].toString()),),);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                behavior: SnackBarBehavior.floating,
+                                content: Text(resp['error'].toString()),
+                              ),
+                            );
                             return;
                           }
 

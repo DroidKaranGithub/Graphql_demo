@@ -1,5 +1,5 @@
-query GetMySubscriptions {
-  getMySubscriptions {
+query GetMySubscriptions($input: GetMySubscriptionsInput) {
+  getMySubscriptions(input: $input) {
     subscriptions {
       displayName
       influencerId

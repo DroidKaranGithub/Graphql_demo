@@ -12,8 +12,10 @@ class CreditBalanceText extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final credits = ref.watch(
-      myCreditPageViewmodelProvider
-          .select((s) => s.getCreditLogHistory?.remainingCredits),
+      myCreditPageViewmodelProvider.select(
+        (s) =>
+            s.getCreditLogHistoryResponse?.getCreditLogHistory.remainingCredits,
+      ),
     );
     return Text(
       credits?.toString() ?? '0',

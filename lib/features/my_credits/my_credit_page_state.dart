@@ -1,21 +1,22 @@
-import 'package:flutter_avatar_connex/models/get_credit_log_history/get_credit_log_history.dart';
+import 'package:flutter_avatar_connex/features/my_credits/graphql/queries/get_credit_log_history.graphql.dart';
 
 class MyCreditPageState {
   const MyCreditPageState({
     this.isLoading = false,
-    this.getCreditLogHistory,
+    this.getCreditLogHistoryResponse,
   });
 
   final bool isLoading;
-  final GetCreditLogHistory? getCreditLogHistory;
+  final Query$GetCreditLogHistory? getCreditLogHistoryResponse;
 
   MyCreditPageState copyWith({
     bool? isLoading,
-    GetCreditLogHistory? getCreditLogHistory,
+    Query$GetCreditLogHistory? getCreditLogHistoryResponse,
   }) {
     return MyCreditPageState(
       isLoading: isLoading ?? this.isLoading,
-      getCreditLogHistory: getCreditLogHistory ?? this.getCreditLogHistory,
+      getCreditLogHistoryResponse:
+          getCreditLogHistoryResponse ?? this.getCreditLogHistoryResponse,
     );
   }
 }

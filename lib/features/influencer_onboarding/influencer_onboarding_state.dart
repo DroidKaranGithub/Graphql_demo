@@ -1,7 +1,7 @@
 import 'dart:io';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:video_player/video_player.dart';
 
 class CreatorsOnboardingState {
@@ -55,7 +55,7 @@ class CreatorsOnboardingState {
   final String? consentMessage;
   final bool isProgressApiLoading;
   final File? photoIdStep1;
-  final LoginUserData? loginUserData;
+  final Query$Me$me? loginUserData;
 
   CreatorsOnboardingState copyWith({
     File? photoId,
@@ -84,7 +84,7 @@ class CreatorsOnboardingState {
     String? consentMessage,
     bool? isProgressApiLoading,
     File? photoIdStep1,
-    LoginUserData? loginUserData,
+    Query$Me$me? loginUserData,
   }) {
     return CreatorsOnboardingState(
       photoId: clearPhotoId ? null : (photoId ?? this.photoId),

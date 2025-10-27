@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/provider/token_version_provider.dart';
 import 'package:flutter_avatar_connex/models/dashboard_influencer_list/dashboard_influencer_list.dart';
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
     hide Interest;
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -85,7 +85,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
   final GraphQLService _graphQLService;
   final SecureTokenStorageService _secureTokenStorage;
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
   Future<void> init() async {
     // Add a small delay to ensure token is fully available
     state = state.copyWith(
@@ -111,7 +111,11 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
   Future<void> getCategories() async {
     try {
-      await _graphQLService.getCategoryList();
+      AppLogger.info('Viewmodel getCategoryList:-> calling');
+      final response = await _graphQLService.getCategoryList();
+      AppLogger.info(
+        'Viewmodel getCategoryList:-> data: ${response?.getCategories.length}',
+      );
       //    const allCategory = Interest(
       //   id: '0',
       //   name: 'ALL',
@@ -144,7 +148,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
 
   Future<void> getUpdateCatList() async {
     // Add a dummy "ALL" category at the beginning
-    const allCategory = Interest(
+    final allCategory = Query$Me$me$interests(
       id: '0',
       name: 'ALL',
       description: 'All categories',
@@ -152,7 +156,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       displayName: 'ALL',
     );
 
-    const favoritesCategory = Interest(
+    final favoritesCategory = Query$Me$me$interests(
       id: '1', // pick an id that won't collide with backend ids
       name: 'My Favorites',
       description: 'My Favorites',
@@ -160,7 +164,9 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       displayName: 'My Favorites',
     );
     debugPrint('LOGIN USER DATA -> $loginUserData');
-    debugPrint('LOGIN USER DATA length-> ${loginUserData!.interests!.length}');
+    debugPrint(
+      'LOGIN USER DATA length-> ${loginUserData!.interests!.length}',
+    );
     if (loginUserData != null &&
         (loginUserData!.interests != null &&
             loginUserData!.interests!.isNotEmpty)) {
@@ -168,7 +174,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         allCategory,
         favoritesCategory,
         ...?loginUserData!.interests,
-      ];
+      ] ;
       state = state.copyWith(
         filterCategoryList: updatedList,
       );

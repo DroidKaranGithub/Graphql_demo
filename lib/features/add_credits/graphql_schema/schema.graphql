@@ -1,0 +1,59 @@
+# Scalars
+scalar ID
+scalar String
+scalar Int
+scalar Boolean
+scalar Float
+scalar DateTime
+
+# Payment Method type
+type PaymentMethod {
+  id: ID!
+  billingAddressCity: String
+  billingAddressCountry: String
+  billingAddressLine1: String
+  billingAddressLine2: String
+  billingAddressPostalCode: String
+  billingAddressState: String
+  billingEmail: String
+  billingName: String
+  billingPhone: String
+  cardBrand: String
+  cardCountry: String
+  cardLast4: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  customerId: Int!
+  displayName: String!
+  isActive: Boolean!
+  isDefault: Boolean!
+  stripePaymentMethodId: String!
+  userId: ID!
+}
+
+# Credit Plan type
+type CreditPlan {
+  id: ID!
+  name: String!
+  description: String!
+  price: Float!
+  credits: Int!
+  active: Boolean!
+  isPublished: Boolean!
+  starCount: Int!
+  trial: Boolean!
+  stripeProductId: String!
+  cmsdocumentId: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  publishedAt: DateTime
+}
+
+# Root Query
+type Query {
+  # Returns a list of user's saved payment methods
+  listPaymentMethods: [PaymentMethod!]!
+
+  # Returns a list of available credit plans
+  listCreditPlans: [CreditPlan!]!
+}

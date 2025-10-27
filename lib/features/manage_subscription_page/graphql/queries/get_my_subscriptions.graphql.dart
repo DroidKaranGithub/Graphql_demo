@@ -1,12 +1,124 @@
 import 'dart:async';
+
 import 'package:flutter/widgets.dart' as widgets;
+import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql_schema/schema.graphql.dart';
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
 
+class Variables$Query$GetMySubscriptions {
+  factory Variables$Query$GetMySubscriptions({
+    InputGetMySubscriptionsInput? input,
+  }) => Variables$Query$GetMySubscriptions._({
+    if (input != null) r'input': input,
+  });
+
+  Variables$Query$GetMySubscriptions._(this._$data);
+
+  factory Variables$Query$GetMySubscriptions.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('input')) {
+      final l$input = data['input'];
+      result$data['input'] = l$input == null
+          ? null
+          : InputGetMySubscriptionsInput.fromJson(
+              (l$input as Map<String, dynamic>),
+            );
+    }
+    return Variables$Query$GetMySubscriptions._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  InputGetMySubscriptionsInput? get input =>
+      (_$data['input'] as InputGetMySubscriptionsInput?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('input')) {
+      final l$input = input;
+      result$data['input'] = l$input?.toJson();
+    }
+    return result$data;
+  }
+
+  CopyWith$Variables$Query$GetMySubscriptions<
+    Variables$Query$GetMySubscriptions
+  >
+  get copyWith => CopyWith$Variables$Query$GetMySubscriptions(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Query$GetMySubscriptions ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$input = input;
+    final lOther$input = other.input;
+    if (_$data.containsKey('input') != other._$data.containsKey('input')) {
+      return false;
+    }
+    if (l$input != lOther$input) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$input = input;
+    return Object.hashAll([_$data.containsKey('input') ? l$input : const {}]);
+  }
+}
+
+abstract class CopyWith$Variables$Query$GetMySubscriptions<TRes> {
+  factory CopyWith$Variables$Query$GetMySubscriptions(
+    Variables$Query$GetMySubscriptions instance,
+    TRes Function(Variables$Query$GetMySubscriptions) then,
+  ) = _CopyWithImpl$Variables$Query$GetMySubscriptions;
+
+  factory CopyWith$Variables$Query$GetMySubscriptions.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Query$GetMySubscriptions;
+
+  TRes call({InputGetMySubscriptionsInput? input});
+}
+
+class _CopyWithImpl$Variables$Query$GetMySubscriptions<TRes>
+    implements CopyWith$Variables$Query$GetMySubscriptions<TRes> {
+  _CopyWithImpl$Variables$Query$GetMySubscriptions(this._instance, this._then);
+
+  final Variables$Query$GetMySubscriptions _instance;
+
+  final TRes Function(Variables$Query$GetMySubscriptions) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? input = _undefined}) => _then(
+    Variables$Query$GetMySubscriptions._({
+      ..._instance._$data,
+      if (input != _undefined)
+        'input': (input as InputGetMySubscriptionsInput?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Query$GetMySubscriptions<TRes>
+    implements CopyWith$Variables$Query$GetMySubscriptions<TRes> {
+  _CopyWithStubImpl$Variables$Query$GetMySubscriptions(this._res);
+
+  TRes _res;
+
+  call({InputGetMySubscriptionsInput? input}) => _res;
+}
+
 class Query$GetMySubscriptions {
   Query$GetMySubscriptions({
-    required this.getMySubscriptions,
+    this.getMySubscriptions,
     this.$__typename = 'Query',
   });
 
@@ -14,21 +126,23 @@ class Query$GetMySubscriptions {
     final l$getMySubscriptions = json['getMySubscriptions'];
     final l$$__typename = json['__typename'];
     return Query$GetMySubscriptions(
-      getMySubscriptions: Query$GetMySubscriptions$getMySubscriptions.fromJson(
-        (l$getMySubscriptions as Map<String, dynamic>),
-      ),
+      getMySubscriptions: l$getMySubscriptions == null
+          ? null
+          : Query$GetMySubscriptions$getMySubscriptions.fromJson(
+              (l$getMySubscriptions as Map<String, dynamic>),
+            ),
       $__typename: (l$$__typename as String),
     );
   }
 
-  final Query$GetMySubscriptions$getMySubscriptions getMySubscriptions;
+  final Query$GetMySubscriptions$getMySubscriptions? getMySubscriptions;
 
   final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$getMySubscriptions = getMySubscriptions;
-    _resultData['getMySubscriptions'] = l$getMySubscriptions.toJson();
+    _resultData['getMySubscriptions'] = l$getMySubscriptions?.toJson();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -102,10 +216,10 @@ class _CopyWithImpl$Query$GetMySubscriptions<TRes>
     Object? $__typename = _undefined,
   }) => _then(
     Query$GetMySubscriptions(
-      getMySubscriptions:
-          getMySubscriptions == _undefined || getMySubscriptions == null
+      getMySubscriptions: getMySubscriptions == _undefined
           ? _instance.getMySubscriptions
-          : (getMySubscriptions as Query$GetMySubscriptions$getMySubscriptions),
+          : (getMySubscriptions
+                as Query$GetMySubscriptions$getMySubscriptions?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
@@ -115,10 +229,14 @@ class _CopyWithImpl$Query$GetMySubscriptions<TRes>
   CopyWith$Query$GetMySubscriptions$getMySubscriptions<TRes>
   get getMySubscriptions {
     final local$getMySubscriptions = _instance.getMySubscriptions;
-    return CopyWith$Query$GetMySubscriptions$getMySubscriptions(
-      local$getMySubscriptions,
-      (e) => call(getMySubscriptions: e),
-    );
+    return local$getMySubscriptions == null
+        ? CopyWith$Query$GetMySubscriptions$getMySubscriptions.stub(
+            _then(_instance),
+          )
+        : CopyWith$Query$GetMySubscriptions$getMySubscriptions(
+            local$getMySubscriptions,
+            (e) => call(getMySubscriptions: e),
+          );
   }
 }
 
@@ -143,14 +261,29 @@ const documentNodeQueryGetMySubscriptions = DocumentNode(
     OperationDefinitionNode(
       type: OperationType.query,
       name: NameNode(value: 'GetMySubscriptions'),
-      variableDefinitions: [],
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'input')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'GetMySubscriptionsInput'),
+            isNonNull: false,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
       directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'getMySubscriptions'),
             alias: null,
-            arguments: [],
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'input'),
+                value: VariableNode(name: NameNode(value: 'input')),
+              ),
+            ],
             directives: [],
             selectionSet: SelectionSetNode(
               selections: [
@@ -290,6 +423,7 @@ class Options$Query$GetMySubscriptions
     extends graphql.QueryOptions<Query$GetMySubscriptions> {
   Options$Query$GetMySubscriptions({
     String? operationName,
+    Variables$Query$GetMySubscriptions? variables,
     graphql.FetchPolicy? fetchPolicy,
     graphql.ErrorPolicy? errorPolicy,
     graphql.CacheRereadPolicy? cacheRereadPolicy,
@@ -301,6 +435,7 @@ class Options$Query$GetMySubscriptions
     graphql.OnQueryError? onError,
   }) : onCompleteWithParsed = onComplete,
        super(
+         variables: variables?.toJson() ?? {},
          operationName: operationName,
          fetchPolicy: fetchPolicy,
          errorPolicy: errorPolicy,
@@ -334,6 +469,7 @@ class WatchOptions$Query$GetMySubscriptions
     extends graphql.WatchQueryOptions<Query$GetMySubscriptions> {
   WatchOptions$Query$GetMySubscriptions({
     String? operationName,
+    Variables$Query$GetMySubscriptions? variables,
     graphql.FetchPolicy? fetchPolicy,
     graphql.ErrorPolicy? errorPolicy,
     graphql.CacheRereadPolicy? cacheRereadPolicy,
@@ -345,6 +481,7 @@ class WatchOptions$Query$GetMySubscriptions
     bool carryForwardDataOnException = true,
     bool fetchResults = false,
   }) : super(
+         variables: variables?.toJson() ?? {},
          operationName: operationName,
          fetchPolicy: fetchPolicy,
          errorPolicy: errorPolicy,
@@ -364,8 +501,10 @@ class FetchMoreOptions$Query$GetMySubscriptions
     extends graphql.FetchMoreOptions {
   FetchMoreOptions$Query$GetMySubscriptions({
     required graphql.UpdateQuery updateQuery,
+    Variables$Query$GetMySubscriptions? variables,
   }) : super(
          updateQuery: updateQuery,
+         variables: variables?.toJson() ?? {},
          document: documentNodeQueryGetMySubscriptions,
        );
 }
@@ -382,18 +521,21 @@ extension ClientExtension$Query$GetMySubscriptions on graphql.GraphQLClient {
 
   void writeQuery$GetMySubscriptions({
     required Query$GetMySubscriptions data,
+    Variables$Query$GetMySubscriptions? variables,
     bool broadcast = true,
   }) => this.writeQuery(
     graphql.Request(
       operation: graphql.Operation(
         document: documentNodeQueryGetMySubscriptions,
       ),
+      variables: variables?.toJson() ?? const {},
     ),
     data: data.toJson(),
     broadcast: broadcast,
   );
 
   Query$GetMySubscriptions? readQuery$GetMySubscriptions({
+    Variables$Query$GetMySubscriptions? variables,
     bool optimistic = true,
   }) {
     final result = this.readQuery(
@@ -401,6 +543,7 @@ extension ClientExtension$Query$GetMySubscriptions on graphql.GraphQLClient {
         operation: graphql.Operation(
           document: documentNodeQueryGetMySubscriptions,
         ),
+        variables: variables?.toJson() ?? const {},
       ),
       optimistic: optimistic,
     );
@@ -434,7 +577,7 @@ class Query$GetMySubscriptions$Widget
 class Query$GetMySubscriptions$getMySubscriptions {
   Query$GetMySubscriptions$getMySubscriptions({
     required this.subscriptions,
-    this.$__typename = 'SubscriptionListResponse',
+    this.$__typename = 'MySubscriptionsResponse',
   });
 
   factory Query$GetMySubscriptions$getMySubscriptions.fromJson(
@@ -617,13 +760,13 @@ class _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions<TRes>
 
 class Query$GetMySubscriptions$getMySubscriptions$subscriptions {
   Query$GetMySubscriptions$getMySubscriptions$subscriptions({
-    required this.displayName,
-    required this.influencerId,
-    required this.planAmount,
-    required this.profileImage,
-    required this.stripeSubscriptionId,
+    this.displayName,
+    this.influencerId,
+    this.planAmount,
+    this.profileImage,
+    this.stripeSubscriptionId,
     required this.transactions,
-    required this.username,
+    this.username,
     this.$__typename = 'Subscription',
   });
 
@@ -639,11 +782,11 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions {
     final l$username = json['username'];
     final l$$__typename = json['__typename'];
     return Query$GetMySubscriptions$getMySubscriptions$subscriptions(
-      displayName: (l$displayName as String),
-      influencerId: (l$influencerId as String),
-      planAmount: (l$planAmount as num).toDouble(),
-      profileImage: (l$profileImage as String),
-      stripeSubscriptionId: (l$stripeSubscriptionId as String),
+      displayName: (l$displayName as String?),
+      influencerId: (l$influencerId as String?),
+      planAmount: (l$planAmount as num?)?.toDouble(),
+      profileImage: (l$profileImage as String?),
+      stripeSubscriptionId: (l$stripeSubscriptionId as String?),
       transactions: (l$transactions as List<dynamic>)
           .map(
             (e) =>
@@ -652,27 +795,27 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions {
                 ),
           )
           .toList(),
-      username: (l$username as String),
+      username: (l$username as String?),
       $__typename: (l$$__typename as String),
     );
   }
 
-  final String displayName;
+  final String? displayName;
 
-  final String influencerId;
+  final String? influencerId;
 
-  final double planAmount;
+  final double? planAmount;
 
-  final String profileImage;
+  final String? profileImage;
 
-  final String stripeSubscriptionId;
+  final String? stripeSubscriptionId;
 
   final List<
     Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions
   >
   transactions;
 
-  final String username;
+  final String? username;
 
   final String $__typename;
 
@@ -864,31 +1007,30 @@ class _CopyWithImpl$Query$GetMySubscriptions$getMySubscriptions$subscriptions<
     Object? $__typename = _undefined,
   }) => _then(
     Query$GetMySubscriptions$getMySubscriptions$subscriptions(
-      displayName: displayName == _undefined || displayName == null
+      displayName: displayName == _undefined
           ? _instance.displayName
-          : (displayName as String),
-      influencerId: influencerId == _undefined || influencerId == null
+          : (displayName as String?),
+      influencerId: influencerId == _undefined
           ? _instance.influencerId
-          : (influencerId as String),
-      planAmount: planAmount == _undefined || planAmount == null
+          : (influencerId as String?),
+      planAmount: planAmount == _undefined
           ? _instance.planAmount
-          : (planAmount as double),
-      profileImage: profileImage == _undefined || profileImage == null
+          : (planAmount as double?),
+      profileImage: profileImage == _undefined
           ? _instance.profileImage
-          : (profileImage as String),
-      stripeSubscriptionId:
-          stripeSubscriptionId == _undefined || stripeSubscriptionId == null
+          : (profileImage as String?),
+      stripeSubscriptionId: stripeSubscriptionId == _undefined
           ? _instance.stripeSubscriptionId
-          : (stripeSubscriptionId as String),
+          : (stripeSubscriptionId as String?),
       transactions: transactions == _undefined || transactions == null
           ? _instance.transactions
           : (transactions
                 as List<
                   Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions
                 >),
-      username: username == _undefined || username == null
+      username: username == _undefined
           ? _instance.username
-          : (username as String),
+          : (username as String?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
@@ -952,11 +1094,11 @@ class _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions$subscription
 
 class Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions {
   Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions({
-    required this.amount,
-    required this.brandName,
-    required this.maskedCardNumber,
-    required this.transactionDate,
-    this.$__typename = 'Transaction',
+    this.amount,
+    this.brandName,
+    this.maskedCardNumber,
+    this.transactionDate,
+    this.$__typename = 'SubscriptionTransaction',
   });
 
   factory Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions.fromJson(
@@ -968,21 +1110,21 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions {
     final l$transactionDate = json['transactionDate'];
     final l$$__typename = json['__typename'];
     return Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions(
-      amount: (l$amount as num).toDouble(),
-      brandName: (l$brandName as String),
-      maskedCardNumber: (l$maskedCardNumber as String),
-      transactionDate: (l$transactionDate as String),
+      amount: (l$amount as num?)?.toDouble(),
+      brandName: (l$brandName as String?),
+      maskedCardNumber: (l$maskedCardNumber as String?),
+      transactionDate: (l$transactionDate as String?),
       $__typename: (l$$__typename as String),
     );
   }
 
-  final double amount;
+  final double? amount;
 
-  final String brandName;
+  final String? brandName;
 
-  final String maskedCardNumber;
+  final String? maskedCardNumber;
 
-  final String transactionDate;
+  final String? transactionDate;
 
   final String $__typename;
 
@@ -1123,19 +1265,16 @@ class _CopyWithImpl$Query$GetMySubscriptions$getMySubscriptions$subscriptions$tr
     Object? $__typename = _undefined,
   }) => _then(
     Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions(
-      amount: amount == _undefined || amount == null
-          ? _instance.amount
-          : (amount as double),
-      brandName: brandName == _undefined || brandName == null
+      amount: amount == _undefined ? _instance.amount : (amount as double?),
+      brandName: brandName == _undefined
           ? _instance.brandName
-          : (brandName as String),
-      maskedCardNumber:
-          maskedCardNumber == _undefined || maskedCardNumber == null
+          : (brandName as String?),
+      maskedCardNumber: maskedCardNumber == _undefined
           ? _instance.maskedCardNumber
-          : (maskedCardNumber as String),
-      transactionDate: transactionDate == _undefined || transactionDate == null
+          : (maskedCardNumber as String?),
+      transactionDate: transactionDate == _undefined
           ? _instance.transactionDate
-          : (transactionDate as String),
+          : (transactionDate as String?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),

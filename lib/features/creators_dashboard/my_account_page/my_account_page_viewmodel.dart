@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/my_account_page/my_account_page_state.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,7 +32,7 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
   final lastNameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
   Future<void> init() async {
     state = state.copyWith(
       isProfileLoading: true,

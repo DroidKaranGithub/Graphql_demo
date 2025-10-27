@@ -1,11 +1,8 @@
 import 'dart:ui';
 
-import 'package:descope/descope.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/common_button.dart';
-import 'package:flutter_avatar_connex/config/app_config.dart';
 import 'package:flutter_avatar_connex/constants.dart';
-import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/onboarding/onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

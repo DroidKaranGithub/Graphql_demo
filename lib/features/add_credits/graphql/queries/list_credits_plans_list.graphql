@@ -1,0 +1,18 @@
+query ListCreditPlans {
+  listCreditPlans {
+    active
+    cmsdocumentId
+    createdAt
+    credits
+    description
+    id
+    isPublished
+    name
+    price
+    publishedAt
+    starCount
+    stripeProductId
+    trial
+    updatedAt
+  }
+}

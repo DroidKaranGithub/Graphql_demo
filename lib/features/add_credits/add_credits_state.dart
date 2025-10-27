@@ -1,8 +1,9 @@
 import 'dart:ui';
 
-import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/list_credits_plans_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/list_payment_methods_list.graphql.dart';
+
 import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
-import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
 
 class AddCreditsState {
   const AddCreditsState({
@@ -12,12 +13,12 @@ class AddCreditsState {
     this.dragPosition = 0.0,
     this.selectedPaymentCardIndex = -1,
     this.isLoading = false,
+    this.isCreditsLoading = false,
     this.isAddNewCardLoading = false,
-    this.creditPlansResponse =
-        const ListCreditPlansResponse(listCreditPlans: []),
+    this.newCreditPlansResponse,
     this.initiateAddPaymentMethodResponse,
-    this.listPaymentMethodsResponse,
-    this.creditPlan,
+    this.newListPaymentMethodsResponse,
+    this.newCreditPlan,
     this.paymentMethodId,
     this.tapPosition,
   });
@@ -27,12 +28,15 @@ class AddCreditsState {
   final bool isConfirmed;
   final double dragPosition;
   final int selectedPaymentCardIndex;
-  final ListCreditPlansResponse creditPlansResponse;
+  final List<Query$ListCreditPlans$listCreditPlans>? newCreditPlansResponse;
   final bool isLoading;
+  final bool isCreditsLoading;
   final bool isAddNewCardLoading;
   final InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse;
-  final ListPaymentMethodsResponse? listPaymentMethodsResponse;
-  final CreditPlan? creditPlan;
+  final List<Query$ListPaymentMethods$listPaymentMethods>?
+      newListPaymentMethodsResponse;
+
+  final Query$ListCreditPlans$listCreditPlans? newCreditPlan;
   final String? paymentMethodId;
   final Offset? tapPosition;
 
@@ -42,12 +46,14 @@ class AddCreditsState {
     bool? isConfirmed,
     double? dragPosition,
     int? selectedPaymentCardIndex,
-    ListCreditPlansResponse? creditPlansResponse,
+    List<Query$ListCreditPlans$listCreditPlans>? newCreditPlansResponse,
     bool? isLoading,
+    bool? isCreditsLoading,
     bool? isAddNewCardLoading,
     InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse,
-    ListPaymentMethodsResponse? listPaymentMethodsResponse,
-    CreditPlan? creditPlan,
+    List<Query$ListPaymentMethods$listPaymentMethods>?
+        newListPaymentMethodsResponse,
+    Query$ListCreditPlans$listCreditPlans? newCreditPlan,
     String? paymentMethodId,
     Offset? tapPosition,
   }) {
@@ -58,16 +64,18 @@ class AddCreditsState {
       dragPosition: dragPosition ?? this.dragPosition,
       selectedPaymentCardIndex:
           selectedPaymentCardIndex ?? this.selectedPaymentCardIndex,
-      creditPlansResponse: creditPlansResponse ?? this.creditPlansResponse,
+      newCreditPlansResponse:
+          newCreditPlansResponse ?? this.newCreditPlansResponse,
       isLoading: isLoading ?? this.isLoading,
+      isCreditsLoading: isCreditsLoading ?? this.isCreditsLoading,
       initiateAddPaymentMethodResponse: initiateAddPaymentMethodResponse ??
           this.initiateAddPaymentMethodResponse,
-      listPaymentMethodsResponse:
-          listPaymentMethodsResponse ?? this.listPaymentMethodsResponse,
-      creditPlan: creditPlan ?? this.creditPlan,
+      newCreditPlan: newCreditPlan ?? this.newCreditPlan,
       paymentMethodId: paymentMethodId ?? this.paymentMethodId,
       isAddNewCardLoading: isAddNewCardLoading ?? this.isAddNewCardLoading,
       tapPosition: tapPosition ?? this.tapPosition,
+      newListPaymentMethodsResponse:
+          newListPaymentMethodsResponse ?? this.newListPaymentMethodsResponse,
     );
   }
 }

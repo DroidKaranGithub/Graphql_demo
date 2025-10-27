@@ -7,7 +7,6 @@ import 'package:flutter_avatar_connex/core/permissions/permission_manager.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_state.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/services/graphql_chat_service.dart';
-import 'package:flutter_avatar_connex/services/graphql_subscription_service.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sound/flutter_sound.dart';
@@ -16,7 +15,6 @@ import 'package:permission_handler/permission_handler.dart';
 class ChatPageViewmodel extends StateNotifier<ChatPageState> {
   ChatPageViewmodel(
     this._graphQLChatService,
-    this._subscriptionService,
   ) : super(const ChatPageState()) {
     // initRecorder();
     chatFocusnode.addListener(_handleFocusChange);
@@ -353,7 +351,6 @@ Please enable microphone permission in Settings to use voice messages.''',
   }
 
   final GraphQlChatService _graphQLChatService; // Dio queries/mutations
-  final GraphQlSubscriptionService _subscriptionService; // Subscriptions
 
   Future<void> init() async {
     // await getChatroomMessagesCall();
@@ -420,6 +417,5 @@ Please enable microphone permission in Settings to use voice messages.''',
 final chatPageViewModelProvider =
     StateNotifierProvider<ChatPageViewmodel, ChatPageState>((ref) {
   final chatService = ref.read(graphqlChatServiceProvider);
-  final subscriptionService = ref.read(graphqlSubscriptionServiceProvider);
-  return ChatPageViewmodel(chatService, subscriptionService);
+  return ChatPageViewmodel(chatService,);
 });

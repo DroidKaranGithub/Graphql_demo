@@ -1,10 +1,9 @@
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart'
     show MyFavoritesInfluencer;
 import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
     show Influencer, InfluencersAllListResponse;
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart'
-    show Interest;
 import 'package:flutter_avatar_connex/models/popular_influencer/popular_influencer_response.dart';
 
 class SearchPageState {
@@ -47,7 +46,7 @@ class SearchPageState {
   final List<MyFavoritesInfluencer>? favoriteInfluencers;
   final InfluencersAllListResponse? influencersListResponse;
   final List<Influencer>? getInfluencers;
-  final List<Interest>? filterCategoryList;
+  final List<Query$Me$me$interests>? filterCategoryList;
 
   SearchPageState copyWith({
     List<MockDataList>? popularList,
@@ -68,7 +67,7 @@ class SearchPageState {
     List<MyFavoritesInfluencer>? favoriteInfluencers,
     InfluencersAllListResponse? influencersListResponse,
     List<Influencer>? getInfluencers,
-    List<Interest>? filterCategoryList,
+    List<Query$Me$me$interests>? filterCategoryList,
   }) {
     return SearchPageState(
       popularList: popularList ?? this.popularList,

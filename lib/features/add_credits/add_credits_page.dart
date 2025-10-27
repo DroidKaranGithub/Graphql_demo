@@ -15,9 +15,6 @@ class AddCreditsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final vm = ref.watch(addCreditsViewModelProvider);
-    final isCreditsLoading = vm.isLoading == true ||
-        (vm.creditPlansResponse.listCreditPlans == null) ||
-        (vm.creditPlansResponse.listCreditPlans?.isEmpty ?? true);
     return Scaffold(
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
@@ -175,8 +172,24 @@ class AddCreditsPage extends ConsumerWidget {
           const SizedBox(
             height: 10,
           ),
-          if (isCreditsLoading)
+          if (vm.isCreditsLoading)
             const CreditsListShimmer()
+          else if (vm.newCreditPlansResponse == null ||
+              vm.newCreditPlansResponse!.isEmpty)
+            Visibility(
+              visible: !vm.isLoading,
+              child: Align(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 20),
+                  child: Text(
+                    'No credits list found.',
+                    style: size16W400(
+                      textColor: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            )
           else
             const CreditsList(),
         ],

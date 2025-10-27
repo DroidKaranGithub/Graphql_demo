@@ -1,0 +1,11 @@
+query GetCategories {
+  getCategories {
+    id
+    name
+    displayName
+    description
+    cms_category_id
+    base64Icon
+    active
+  }
+}

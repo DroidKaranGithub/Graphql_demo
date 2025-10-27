@@ -170,12 +170,12 @@ class SignUpNewPage extends ConsumerWidget {
                 if (vm.isCaegoryLoading)
                   const Center(child: CircularProgressIndicator()),
                 if (!vm.isCaegoryLoading &&
-                    vm.categoryList?.getCategories != null &&
-                    (vm.categoryList?.getCategories?.isNotEmpty ?? true))
+                    vm.newCategoryList?.getCategories != null &&
+                    (vm.newCategoryList?.getCategories.isNotEmpty ?? true))
                   Wrap(
                     spacing: 12,
                     runSpacing: 5,
-                    children: vm.categoryList!.getCategories!.map((cat) {
+                    children: vm.newCategoryList!.getCategories.map((cat) {
                       return ChoiceChip(
                         showCheckmark: false,
                         backgroundColor: vm.selectedCategories != null &&
@@ -192,7 +192,7 @@ class SignUpNewPage extends ConsumerWidget {
                             ),
                           ),
                         ),
-                        label: Text(cat.displayName ?? ''),
+                        label: Text(cat.displayName),
                         selected: vm.selectedCategories != null &&
                             vm.selectedCategories!.contains(
                               cat.id,
@@ -210,7 +210,7 @@ class SignUpNewPage extends ConsumerWidget {
                         ),
                         onSelected: (_) {
                           state.selectUnselectCat(
-                            cat.id ?? '',
+                            cat.id,
                           );
                         },
                       );

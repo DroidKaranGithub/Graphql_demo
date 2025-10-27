@@ -1,14 +1,14 @@
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final userProvider =
-    StateNotifierProvider<UserController, LoginUserData?>((ref) {
+    StateNotifierProvider<UserController, Query$Me$me?>((ref) {
   return UserController(ref.watch(secureTokenStorageServiceProvider)).._init();
 });
 
-class UserController extends StateNotifier<LoginUserData?> {
+class UserController extends StateNotifier<Query$Me$me?> {
   UserController(this._storage) : super(null);
 
   final SecureTokenStorageService _storage;
@@ -32,8 +32,8 @@ class UserController extends StateNotifier<LoginUserData?> {
   }
 
   // With this:
-  LoginUserData get storeUser => state!;
-  set storeUser(LoginUserData user) {
+  Query$Me$me get storeUser => state!;
+  set storeUser(Query$Me$me user) {
     state = user;
   }
 

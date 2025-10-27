@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_state.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,7 +19,7 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
   final emailNameController = TextEditingController();
   final phoneNumberNameController = TextEditingController();
 
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
   Future<void> init() async {
     loginUserData = await _ref.watch(userProvider);
     if (loginUserData != null && loginUserData!.interests != null) {

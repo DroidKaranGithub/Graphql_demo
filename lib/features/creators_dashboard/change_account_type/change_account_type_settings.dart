@@ -126,12 +126,12 @@ You are a fan of influencers, artists, and talents.''',
                   onTap: () async {
                     final userdata = await viewmodel.getUserData();
                     debugPrint(
-                      'UserData--->${userdata.userType}',
+                      'UserData--->${userdata?.userType}',
                     );
                     debugPrint(
                       'UserData--->${vm.title}',
                     );
-                    if (userdata.userType != vm.title!.toUpperCase()) {
+                    if (userdata?.userType != vm.title!.toUpperCase()) {
                       final response = await ref
                           .read(selectAccountTypeViewModelProvider.notifier)
                           .updateUserType(vm.title!.toUpperCase());

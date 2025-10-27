@@ -14,7 +14,7 @@ class SelectAccountRoleViewModel extends StateNotifier<SelectAccountRoleState> {
   final Ref _ref;
   final GraphQLService _graphQLService;
   void init() {
-    _ref.read(dashboardViewModelProvider).loginUserData?.userType ==
+    _ref.read(dashboardViewModelProvider).newLoginUserData?.userType ==
             'FAN'
         ? setTitle('Fan')
         : setTitle('Influencer');

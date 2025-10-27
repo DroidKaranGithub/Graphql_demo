@@ -105,7 +105,7 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
     }
 
     Future<void> onUpload() async {
-      final userId = dashBoardState.loginUserData?.id;
+      final userId = dashBoardState.newLoginUserData?.id;
       if (userId == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -402,7 +402,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                                       switchInCurve: Curves.easeOut,
                                       switchOutCurve: Curves.easeIn,
                                       child: state.isRecordingStop
-                                          // === after recording: show your buttons
+                                          // === after recording: show you
+                                          //r buttons
                                           //in same place ===
                                           ? Column(
                                               key: const ValueKey('actions'),

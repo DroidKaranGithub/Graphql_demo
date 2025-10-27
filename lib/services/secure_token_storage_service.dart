@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -128,7 +128,7 @@ class SecureTokenStorageService {
   }
 
   /// Store user data securely
-  Future<void> storeUserData(LoginUserData userData) async {
+  Future<void> storeUserData(Query$Me$me userData) async {
     try {
       final jsonString = jsonEncode(userData);
       await _secureStorage.write(key: _userDataKey, value: jsonString);
@@ -139,7 +139,7 @@ class SecureTokenStorageService {
     }
   }
 
-  Future<LoginUserData> getUserData() async {
+  Future<Query$Me$me?> getUserData() async {
     debugPrint('LOGIN USER DATA WILL UPDATE OR NOT.');
     final jsonString = await _secureStorage.read(key: _userDataKey);
     if (jsonString == null || jsonString.isEmpty) {
@@ -147,7 +147,7 @@ class SecureTokenStorageService {
     }
     try {
       final map = jsonDecode(jsonString) as Map<String, dynamic>;
-      return LoginUserData.fromJson(map);
+      return Query$Me$me.fromJson(map);
     } catch (e) {
       log('Error parsing user data: $e');
       throw const FormatException('Corrupt user data');
@@ -165,7 +165,7 @@ class SecureTokenStorageService {
 
       // Step 2: Parse into model
       final map = jsonDecode(jsonString) as Map<String, dynamic>;
-      final currentUser = LoginUserData.fromJson(map);
+      final currentUser = Query$Me$me.fromJson(map);
 
       // Step 3: Update userType
       final updatedUser = currentUser.copyWith(userType: newUserType);

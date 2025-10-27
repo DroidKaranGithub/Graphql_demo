@@ -1,0 +1,19 @@
+# Standard GraphQL scalars are used; you do not need to declare them unless you use custom types.
+
+enum ChatroomMemberRole {
+  FAN
+  INFLUENCER
+}
+
+type Query {
+  getMyChatrooms(roles: [ChatroomMemberRole!]!): [Chatroom!]!
+}
+
+type Chatroom {
+  id: ID!
+  displayPictureBlobPath: String
+  displayPictureUrl: String
+  organizerId: ID
+  subtitle: String
+  title: String
+}

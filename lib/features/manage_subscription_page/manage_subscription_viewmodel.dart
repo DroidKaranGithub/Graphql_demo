@@ -23,33 +23,55 @@ class ManageSubscriptionViewModel
   }
 
   Future<void> getMySubscriptions() async {
-    state = state.copyWith(
-      isLoading: true,
-    );
+    state = state.copyWith(isLoading: true);
     try {
-      final response = await _graphQlFinanceService.getMySubscriptionsApiCall();
-      AppLogger.info('ViewModel RESPONSE getMySubscriptions 1: $response');
+      final result = await _graphQlFinanceService.getMySubscriptions();
+
       state = state.copyWith(
-        subscriptionList: response.subscriptions,
-      );
-      AppLogger.info(
-        'ViewModel RESPONSE getMySubscriptions 2: ${state.subscriptionList}',
+        newSubscriptionList: result?.getMySubscriptions.subscriptions ?? [],
       );
     } catch (e) {
-      AppLogger.error('Error fetching MySubscriptionsList: $e');
+      AppLogger.error('Error fetching subscriptions: $e');
       await showDialog<void>(
         context: navigatorKey.currentContext!,
         builder: (context) => ErrorAlertDialog(
-          title: 'My Subscriptions',
+          title: 'Subscriptions',
           message: e.toString(),
         ),
       );
     } finally {
-      state = state.copyWith(
-        isLoading: false,
-      );
+      state = state.copyWith(isLoading: false);
     }
   }
+
+  // Future<void> getMySubscriptions() async {
+  //   state = state.copyWith(
+  //     isLoading: true,
+  //   );
+  //   try {
+  //     final response = await _graphQlFinanceService.getMySubscriptionsApiCall();
+  //     AppLogger.info('ViewModel RESPONSE getMySubscriptions 1: $response');
+  //     state = state.copyWith(
+  //       subscriptionList: response.subscriptions,
+  //     );
+  //     AppLogger.info(
+  //       'ViewModel RESPONSE getMySubscriptions 2: ${state.subscriptionList}',
+  //     );
+  //   } catch (e) {
+  //     AppLogger.error('Error fetching MySubscriptionsList: $e');
+  //     await showDialog<void>(
+  //       context: navigatorKey.currentContext!,
+  //       builder: (context) => ErrorAlertDialog(
+  //         title: 'My Subscriptions',
+  //         message: e.toString(),
+  //       ),
+  //     );
+  //   } finally {
+  //     state = state.copyWith(
+  //       isLoading: false,
+  //     );
+  //   }
+  // }
 
   Future<void> cancelSubscription(
     BuildContext context,

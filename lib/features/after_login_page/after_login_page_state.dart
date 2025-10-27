@@ -1,21 +1,21 @@
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 
 class AfterLoginPageState {
   const AfterLoginPageState({
     this.isLoading = false,
-    this.loginUserData,
+    this.newLoginUserData,
   });
 
   final bool isLoading;
-  final LoginUserData? loginUserData;
+  final Query$Me$me? newLoginUserData;
 
   AfterLoginPageState copyWith({
     bool? isLoading,
-    LoginUserData? loginUserData,
+    Query$Me$me? newLoginUserData,
   }) {
     return AfterLoginPageState(
       isLoading: isLoading ?? this.isLoading,
-      loginUserData: loginUserData ?? this.loginUserData,
+      newLoginUserData: newLoginUserData ?? this.newLoginUserData,
     );
   }
 }

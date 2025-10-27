@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_categories_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/topics_page/topics_state.dart';
-import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +19,7 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
   final GraphQLService _graphQLService;
   final SecureTokenStorageService _secureTokenStorageService;
   final Ref _ref;
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
 
   Future<void> init() async {
     loginUserData = await _secureTokenStorageService.getUserData();
@@ -35,10 +35,13 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
     }
   }
 
-  void addToFollowing(Category addCatList, BuildContext context) {
+  void addToFollowing(
+    Query$GetCategories$getCategories addCatList,
+    BuildContext context,
+  ) {
     state = state.copyWith(
       cmsCateMap: state.followingInterest?.map((item) {
-            return {'cms_category_id': item.cmsCategoryId};
+            return {'cms_category_id': item.cms_category_id};
           }).toList() ??
           []
         ..add({
@@ -53,12 +56,15 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
     );
   }
 
-  void removeFromFollowing(Interest addCatList, BuildContext context) {
+  void removeFromFollowing(
+    Query$Me$me$interests addCatList,
+    BuildContext context,
+  ) {
     AppLogger.info('LOGIN USER cmsCateMap: ${state.cmsCateMap}');
     state = state.copyWith(
       cmsCateMap: state.cmsCateMap!
           .where(
-            (item) => item['cms_category_id'] != addCatList.cmsCategoryId,
+            (item) => item['cms_category_id'] != addCatList.cms_category_id,
           )
           .toList(),
     );
@@ -76,8 +82,8 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
     );
     try {
       final response = await _graphQLService.getCategoryList();
-      state = state.copyWith(allCategories: response.getCategories);
-      AppLogger.info('LOGIN USER categories: $response');
+      state = state.copyWith(allCategoriesGraphQL: response?.getCategories);
+      AppLogger.info('getCategoryList categories: $response');
       await Future.delayed(const Duration(seconds: 2), updateList);
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
@@ -89,26 +95,27 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
   }
 
   void updateList() {
-    final data = state.allCategories!
+    final data = state.allCategoriesGraphQL!
         .where(
           (category) => (state.followingInterest ?? []).any(
-            (interest) => interest.cmsCategoryId == category.cms_category_id,
+            (interest) => interest.cms_category_id == category.cms_category_id,
           ),
         )
         .toList();
     debugPrint('LOGIN USER DATA -> ${data.length}');
     state = state.copyWith(
       followingInterest: state.followingInterest,
-      exploreCategories: state.allCategories!
+      exploreCategories: state.allCategoriesGraphQL!
           .where(
             (category) => !(state.followingInterest ?? []).any(
-              (interest) => interest.cmsCategoryId == category.cms_category_id,
+              (interest) =>
+                  interest.cms_category_id == category.cms_category_id,
             ),
           )
           .toList(),
       isLoading: false,
       cmsCateMap: state.followingInterest?.map((item) {
-            return {'cms_category_id': item.cmsCategoryId};
+            return {'cms_category_id': item.cms_category_id};
           }).toList() ??
           [],
     );
@@ -118,8 +125,8 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
     List<Map<String, dynamic>>? cmsCateMap,
     BuildContext context, {
     required bool isAdded,
-    Category? addCatItem,
-    Interest? addInterestItem,
+    Query$GetCategories$getCategories? addCatItem,
+    Query$Me$me$interests? addInterestItem,
   }) async {
     state = state.copyWith(
       isAddRemoveTopic: true,
@@ -132,13 +139,13 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
       );
       if (response.updateUserInterests.success == true) {
         if (isAdded) {
-          final userInterest = Interest(
+          final userInterest = Query$Me$me$interests(
             active: addCatItem!.active,
             base64Icon: addCatItem.base64Icon,
-            cmsCategoryId: addCatItem.cms_category_id,
+            cms_category_id: addCatItem.cms_category_id,
             description: addCatItem.description,
             displayName: addCatItem.displayName,
-            icon: addCatItem.icon,
+            icon: addCatItem.base64Icon,
             id: addCatItem.id,
             name: addCatItem.name,
           );
@@ -153,7 +160,7 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
             followingInterest: state.followingInterest!
                 .where(
                   (item) =>
-                      item.cmsCategoryId != addInterestItem!.cmsCategoryId,
+                      item.cms_category_id != addInterestItem!.cms_category_id,
                 )
                 .toList(),
           );

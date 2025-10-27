@@ -4,7 +4,12 @@
 modules=(
   "notification_page"
   "manage_subscription_page"
-  "profile_page"
+  "add_credits"
+  "my_credits"
+  "topics_page"
+  "explore_page"
+  "dashboard"
+  "chat_list_page"
   "settings_page"
   "payment_page"
   "analytics_page"

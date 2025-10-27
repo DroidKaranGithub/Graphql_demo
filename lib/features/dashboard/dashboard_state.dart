@@ -1,21 +1,21 @@
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 
 class DashBoardState {
   const DashBoardState({
     this.currentIndex = 0,
-    this.loginUserData,
+    this.newLoginUserData,
   });
 
   final int currentIndex;
-  final LoginUserData? loginUserData;
+  final Query$Me$me? newLoginUserData;
 
   DashBoardState copyWith({
     int? currentIndex,
-    LoginUserData? loginUserData,
+    Query$Me$me? newLoginUserData,
   }) {
     return DashBoardState(
       currentIndex: currentIndex ?? this.currentIndex,
-      loginUserData: loginUserData ?? this.loginUserData,
+      newLoginUserData: newLoginUserData ?? this.newLoginUserData,
     );
   }
 }

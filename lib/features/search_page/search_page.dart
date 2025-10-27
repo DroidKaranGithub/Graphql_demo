@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/fan_search_category_influencers_list.dart';
-import 'package:flutter_avatar_connex/features/search_page/search_page_widget/my_favorite_search_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/popular_influencer_list.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_widget/search_categories_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
