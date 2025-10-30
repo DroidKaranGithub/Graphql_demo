@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql_schema/schema.graphql.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,6 +45,10 @@ class SelectMessageTypeWidget extends ConsumerWidget {
                       GestureDetector(
                         onTap: () {
                           debugPrint('Video Reply');
+                          // vm.setResponseTypeAndSendMessage(
+                          //   context,
+                          //   Enum$ResponseType.VIDEO,
+                          // );
                         },
                         child: TextRadiusContainer(
                           name: name,
@@ -57,6 +62,10 @@ class SelectMessageTypeWidget extends ConsumerWidget {
                       GestureDetector(
                         onTap: () {
                           debugPrint('Audio Reply');
+                          // vm.setResponseTypeAndSendMessage(
+                          //   context,
+                          //   Enum$ResponseType.AUDIO,
+                          // );
                         },
                         child: TextRadiusContainer(
                           name: name,
@@ -70,7 +79,10 @@ class SelectMessageTypeWidget extends ConsumerWidget {
                       GestureDetector(
                         onTap: () {
                           debugPrint('Text Reply');
-                          vm.setResponseTypeAndSendMessage('TEXT');
+                          vm.setResponseTypeAndSendMessage(
+                            context,
+                            Enum$ResponseType.TEXT,
+                          );
                         },
                         child: TextRadiusContainer(
                           name: name,

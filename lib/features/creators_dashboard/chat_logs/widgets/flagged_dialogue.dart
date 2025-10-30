@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/get_chatroom_messages_list.graphql.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,12 +11,12 @@ class FlaggedDialog extends ConsumerWidget {
     required this.message,
     super.key,
   });
-  final ChatMessage message;
+  final Query$GetChatroomMessages$getChatroomMessages message;
   final int index;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final vm = ref.read(chatPageViewModelProvider.notifier);
+    // final vm = ref.read(chatPageViewModelProvider.notifier);
     return Dialog(
       child: Container(
         padding: const EdgeInsets.all(1),
@@ -57,12 +56,12 @@ class FlaggedDialog extends ConsumerWidget {
                 behavior: HitTestBehavior.translucent,
                 onTap: () {
                   debugPrint(
-                    'Flagging message: ${message.message} at index: $index',
+                    'Flagging message: ${message.text} at index: $index',
                   );
-                  vm.updateMessageFlag(
-                    index: index,
-                    isFlagged: true,
-                  );
+                  // vm.updateMessageFlag(
+                  //   index: index,
+                  //   isFlagged: true,
+                  // );
                   context.pop();
                 },
                 child: Container(

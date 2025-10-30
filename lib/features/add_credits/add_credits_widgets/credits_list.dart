@@ -23,9 +23,9 @@ class CreditsList extends ConsumerWidget {
           crossAxisSpacing: 8,
           mainAxisSpacing: 8,
         ),
-        itemCount: vm.creditPlansResponse.listCreditPlans?.length,
+        itemCount: vm.newCreditPlansResponse?.length,
         itemBuilder: (context, index) {
-          final planData = vm.creditPlansResponse.listCreditPlans?[index];
+          final planData = vm.newCreditPlansResponse?[index];
           return GestureDetector(
             behavior: HitTestBehavior.translucent,
             onTap: () {
@@ -73,7 +73,7 @@ class CreditsList extends ConsumerWidget {
                       width: 24,
                     ),
                     Text(
-                      planData?.credits?.toString() ?? '0',
+                      planData?.credits.toString() ?? '0',
                       style: size32W600(
                         textColor: Colors.white,
                         lineHeight: 1.5,
@@ -93,7 +93,7 @@ class CreditsList extends ConsumerWidget {
                       ),
                     ),
                     Text(
-                      '\$ ${planData?.price?.toStringAsFixed(2)}',
+                      '\$ ${planData?.price.toStringAsFixed(2)}',
                       style: size20W500(
                         textColor: Colors.white,
                         lineHeight: 1.6,

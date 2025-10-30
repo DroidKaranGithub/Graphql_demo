@@ -1,0 +1,18 @@
+query GetMySubscriptions($input: GetMySubscriptionsInput) {
+  getMySubscriptions(input: $input) {
+    subscriptions {
+      displayName
+      influencerId
+      planAmount
+      profileImage
+      stripeSubscriptionId
+      transactions {
+        amount
+        brandName
+        maskedCardNumber
+        transactionDate
+      }
+      username
+    }
+  }
+}

@@ -1,0 +1,10 @@
+query GetMyChatrooms($roles: [ChatroomMemberRole!]!) {
+  getMyChatrooms(roles: $roles) {
+    displayPictureBlobPath
+    displayPictureUrl
+    id
+    organizerId
+    subtitle
+    title
+  }
+}

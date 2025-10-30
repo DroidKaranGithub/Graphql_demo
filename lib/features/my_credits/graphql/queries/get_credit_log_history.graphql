@@ -1,0 +1,18 @@
+query GetCreditLogHistory {
+  getCreditLogHistory {
+    logs {
+      amount
+      chatSessionId
+      createdAt
+      creditsChanged
+      currency
+      description
+      id
+      logType
+      remainingCredits
+      transactionId
+      userId
+    }
+    remainingCredits
+  }
+}

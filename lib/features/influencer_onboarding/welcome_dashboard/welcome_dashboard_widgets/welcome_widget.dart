@@ -177,7 +177,7 @@ class _WelcomeWidgetState extends ConsumerState<WelcomeWidget> {
                       final userdata =
                           await secureTokenStorageViewModel.getUserData();
                       debugPrint(
-                        'UserData--->${userdata.ciamUserId}',
+                        'UserData--->${userdata?.ciamUserId}',
                       );
                       if (context.mounted) {
                         final steps = await ref
@@ -185,7 +185,7 @@ class _WelcomeWidgetState extends ConsumerState<WelcomeWidget> {
                               creatorsOnboardingViewmodelProvider.notifier,
                             )
                             .fetchOnboardingProgress(
-                              userId: userdata.ciamUserId.toString(),
+                              userId: userdata!.ciamUserId.toString(),
                               context,
                             );
 

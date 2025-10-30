@@ -1,4 +1,5 @@
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
+
 
 class CreatorsDashboardState {
   const CreatorsDashboardState({
@@ -15,7 +16,7 @@ class CreatorsDashboardState {
   final bool issSubCount;
   final bool isInteraction;
   final bool isTransaction;
-  final LoginUserData? loginUserData;
+  final Query$Me$me? loginUserData;
   final int? totalSubscribers;
 
   CreatorsDashboardState copyWith({
@@ -24,7 +25,7 @@ class CreatorsDashboardState {
     bool? issSubCount,
     bool? isInteraction,
     bool? isTransaction,
-    LoginUserData? loginUserData,
+    Query$Me$me? loginUserData,
     int? totalSubscribers,
   }) {
     return CreatorsDashboardState(

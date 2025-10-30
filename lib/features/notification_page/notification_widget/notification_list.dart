@@ -64,15 +64,12 @@ class NotificationListWidget extends ConsumerWidget {
                   //   )
                   : ListView.builder(
                       shrinkWrap: true,
-                      itemCount: vm.notificationList?.data?.getNotificationList
-                              ?.notifications?.length ??
-                          0,
+                      itemCount: vm.newNotificationList?.length ?? 0,
                       itemBuilder: (context, index) {
                         // ref
                         //     .read(notificationReadStatusProvider.notifier)
                         //     .markRead();
-                        final items = vm.notificationList?.data
-                            ?.getNotificationList?.notifications?[index];
+                        final items = vm.newNotificationList?[index];
                         return Container(
                           margin: const EdgeInsets.only(top: 10),
                           padding: const EdgeInsets.all(16),

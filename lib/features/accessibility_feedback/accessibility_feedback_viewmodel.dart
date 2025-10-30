@@ -1,17 +1,16 @@
 import 'package:flutter_avatar_connex/features/accessibility_feedback/accessibility_feedback_state.dart';
-import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final accessibilityFeedbackViewModelProvider = StateNotifierProvider<
         AccessibilityFeedbackViewModel, AccessibilityFeedbackState>(
-    (ref) => AccessibilityFeedbackViewModel(ref.read(graphqlServiceProvider)),);
+    (ref) => AccessibilityFeedbackViewModel(),);
 
 class AccessibilityFeedbackViewModel
     extends StateNotifier<AccessibilityFeedbackState> {
-  AccessibilityFeedbackViewModel(this._graphqlService)
+  AccessibilityFeedbackViewModel()
       : super(const AccessibilityFeedbackState());
 
-  final GraphQLService _graphqlService;
+
 
   void updateIssueType(String type) {
     state = state.copyWith(issueType: type);
@@ -84,24 +83,24 @@ class AccessibilityFeedbackViewModel
     );
 
     try {
-      final result = await _graphqlService.submitAccessibilityFeedback(
-        issueType: state.issueType,
-        description: state.description,
-        assistiveTechnology: state.assistiveTechnology.isNotEmpty
-            ? state.assistiveTechnology
-            : null,
-        severity: state.severity,
-        deviceInfo: state.deviceInfo,
-        email: state.email.isNotEmpty ? state.email : null,
-      );
+//       final result = await _graphqlService.submitAccessibilityFeedback(
+//         issueType: state.issueType,
+//         description: state.description,
+//         assistiveTechnology: state.assistiveTechnology.isNotEmpty
+//             ? state.assistiveTechnology
+//             : null,
+//         severity: state.severity,
+//         deviceInfo: state.deviceInfo,
+//         email: state.email.isNotEmpty ? state.email : null,
+//       );
 
-      final ticketId = result['ticketId'] ?? 'N/A';
-      state = state.copyWith(
-        isLoading: false,
-        successMessage: '''
-Your accessibility feedback has been submitted successfully! '''
-            'Reference ID: $ticketId. Thank you for helping us improve!',
-      );
+//       final ticketId = result['ticketId'] ?? 'N/A';
+//       state = state.copyWith(
+//         isLoading: false,
+//         successMessage: '''
+// Your accessibility feedback has been submitted successfully! '''
+//             'Reference ID: $ticketId. Thank you for helping us improve!',
+//       );
     } catch (e) {
       state = state.copyWith(
         isLoading: false,

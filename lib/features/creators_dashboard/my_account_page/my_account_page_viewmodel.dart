@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/my_account_page/my_account_page_state.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,7 +32,7 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
   final lastNameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = TextEditingController();
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
   Future<void> init() async {
     state = state.copyWith(
       isProfileLoading: true,
@@ -217,10 +217,10 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
       final updateProfileResonse = await _graphQlService.updateFanProfileImage(
         profileImagePath: state.profileImagePath,
       );
-      if (updateProfileResonse.data.updateProfileImage.success == true) {
+      if (updateProfileResonse?.updateProfileImage?.success ?? false) {
         AppLogger.info('VIEWMODEL RESPONSE DATA $updateProfileResonse');
         await _ref.read(userProvider.notifier).updateProfileImage(
-              updateProfileResonse.data.updateProfileImage.imageUrl!,
+              updateProfileResonse!.updateProfileImage!.imageUrl!,
             );
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -261,19 +261,7 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
   Future<void> updateInfluencerUserProfile(BuildContext context) async {
     try {
       state = state.copyWith(isProfileLoading: true);
-      // final refreshJwt = Descope.sessionManager.session?.refreshToken.jwt;
-      // final emailId = Descope.sessionManager.session?.user.email;
-      // // try {
-      // //   final emailUpdate = await Descope.otp.updateEmail(
-      // //     email: 'richard_borison5@yopmail.com',
-      // //     loginId: emailId!,
-      // //     refreshJwt: refreshJwt!,
-      // //   );
-      // //   debugPrint('Success initiating email update: $emailUpdate');
-      // // } catch (e) {
-      // //   debugPrint('Error initiating email update: $e');
-      // //   rethrow;
-      // // }
+
       final updateProfileResonse =
           await _graphQlService.updateInfluencerProfileApiCall(
         displayName: state.displayName,
@@ -282,10 +270,10 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
         lastName: state.lastName,
       );
       AppLogger.info(
-        'VIEWMODEL RESPONSE DATA ${updateProfileResonse['success']}',
+        'VIEWMODEL RESPONSE DATA $updateProfileResonse',
       );
 
-      if (updateProfileResonse['success'] == true) {
+      if (updateProfileResonse?.updateInfluencerProfile?.success ?? false) {
         state = state.copyWith(isProfileLoading: false);
         await getInfluencerByUserId();
         if (context.mounted) {
@@ -338,23 +326,23 @@ class MyAccountPageViewmodel extends StateNotifier<MyAccoountPageState> {
         'View Model InfluencerByUserId loaded ----> $response',
       );
       state = state.copyWith(
-        influencerProfileData: response,
+        influencerProfileData: response?.getInfluencerByUserId,
         isProfileLoading: false,
       );
-      if (response.getInfluencerByUserId != null) {
+      if (response?.getInfluencerByUserId != null) {
         initializeData(
-          displayName: response.getInfluencerByUserId?.displayName ?? '',
-          firstName: response.getInfluencerByUserId?.firstName ?? '',
-          lastName: response.getInfluencerByUserId?.lastName ?? '',
-          bio: response.getInfluencerByUserId?.bio ?? '',
+          displayName: response?.getInfluencerByUserId?.displayName ?? '',
+          firstName: response?.getInfluencerByUserId?.firstName ?? '',
+          lastName: response?.getInfluencerByUserId?.lastName ?? '',
+          bio: response?.getInfluencerByUserId?.bio ?? '',
         );
         displayNameController.text =
-            response.getInfluencerByUserId?.displayName ?? '';
+            response?.getInfluencerByUserId?.displayName ?? '';
         firstNameController.text =
-            response.getInfluencerByUserId?.firstName ?? '';
+            response?.getInfluencerByUserId?.firstName ?? '';
         lastNameController.text =
-            response.getInfluencerByUserId?.lastName ?? '';
-        bioController.text = response.getInfluencerByUserId?.bio ?? '';
+            response?.getInfluencerByUserId?.lastName ?? '';
+        bioController.text = response?.getInfluencerByUserId?.bio ?? '';
       }
     } catch (e) {
       AppLogger.error('InfluencerByUserId error', 'USER', e);

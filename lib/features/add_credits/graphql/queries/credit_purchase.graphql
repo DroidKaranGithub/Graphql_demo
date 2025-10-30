@@ -1,0 +1,6 @@
+mutation CreditPurchase($input: CreditPurchaseInput!) {
+  creditPurchase(input: $input) {
+    status
+    transactionId
+  }
+}

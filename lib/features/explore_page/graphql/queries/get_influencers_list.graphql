@@ -1,0 +1,23 @@
+query GetInfluencers($pagination: PaginationInput, $categories: [String]) {
+  getInfluencers(pagination: $pagination, categories: $categories) {
+    id
+    firstName
+    displayName
+    username
+    lastName
+    bio
+    imageAssets {
+      id
+      imageUrl
+    }
+    isVerified
+    is_liked
+    phoneNumber
+    status
+    user {
+      fullName
+      profileImagePath
+      id
+    }
+  }
+}

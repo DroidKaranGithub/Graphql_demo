@@ -42,9 +42,8 @@ class PaymentMethodsList extends ConsumerWidget {
           const SizedBox(height: 10),
           if (vm.isLoading)
             const PaymentMethodListShimmer()
-          else if (vm.listPaymentMethodsResponse?.data.listPaymentMethods ==
-                  null ||
-              vm.listPaymentMethodsResponse!.data.listPaymentMethods.isEmpty)
+          else if (vm.newListPaymentMethodsResponse == null ||
+              vm.newListPaymentMethodsResponse!.isEmpty)
             Visibility(
               visible: !vm.isLoading,
               child: Align(
@@ -64,13 +63,10 @@ class PaymentMethodsList extends ConsumerWidget {
               padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
-              itemCount:
-                  vm.listPaymentMethodsResponse?.data.listPaymentMethods.length,
+              itemCount: vm.newListPaymentMethodsResponse?.length,
               itemBuilder: (context, index) {
-                final listData = vm
-                    .listPaymentMethodsResponse?.data.listPaymentMethods[index];
-                if (vm.listPaymentMethodsResponse?.data
-                        .listPaymentMethods[index].isDefault ??
+                final listData = vm.newListPaymentMethodsResponse?[index];
+                if (vm.newListPaymentMethodsResponse?[index].isDefault ??
                     false) {
                   debugPrint(
                     '''
@@ -102,17 +98,17 @@ Default Payment Method Found: ${listData?.stripePaymentMethodId}''',
                     behavior: HitTestBehavior.translucent,
                     onTapDown: state.storeTapPosition,
                     onLongPress: () {
-                      _showContextMenu(context, ref, int.parse(listData!.id!));
+                      _showContextMenu(context, ref, int.parse(listData!.id));
                     },
                     onTap: () {
                       ref.read(addCreditsViewModelProvider.notifier)
                         ..changePaymentCardIndex(index)
                         ..selectedCreditPaymentMethodId(
-                          listData!.stripePaymentMethodId!,
+                          listData!.stripePaymentMethodId,
                         );
 
                       debugPrint(
-                        'ON TAP -> ${listData.stripePaymentMethodId!}',
+                        'ON TAP -> ${listData.stripePaymentMethodId}',
                       );
                       // if (onTap! && index == 2) {
                       //   context.push(RoutePath.addCardPage);

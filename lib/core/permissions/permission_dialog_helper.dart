@@ -299,7 +299,12 @@ This app needs several permissions to provide the full chat experience:\n\n'''
     // Handle denied permissions
     if (result.hasAnyPermanentlyDenied) {
       final messages = result.deniedPermissionMessages;
-     
+      if (!context.mounted) {
+        return ChatPermissionDialogResult(
+        success: false,
+        result: result,
+      );
+      }
       final openSettings = await showPermanentlyDeniedDialog(
         context,
         title: 'Permissions Required',

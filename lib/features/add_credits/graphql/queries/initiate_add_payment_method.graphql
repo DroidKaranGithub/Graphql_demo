@@ -1,0 +1,37 @@
+mutation InitiateAddPaymentMethod {
+  initiateAddPaymentMethod {
+    clientSecret
+    customer {
+      createdAt
+      id
+      paymentMethods {
+        billingAddressCity
+        billingAddressCountry
+        billingAddressLine1
+        billingAddressLine2
+        billingAddressPostalCode
+        billingAddressState
+        billingEmail
+        billingName
+        billingPhone
+        cardBrand
+        cardCountry
+        cardLast4
+        createdAt
+        customerId
+        displayName
+        id
+        isActive
+        isDefault
+        stripePaymentMethodId
+        updatedAt
+        userId
+      }
+      stripeCustomerId
+      updatedAt
+      userId
+    }
+    message
+    success
+  }
+}

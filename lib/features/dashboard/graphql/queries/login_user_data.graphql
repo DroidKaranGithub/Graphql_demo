@@ -1,0 +1,108 @@
+query Me {
+  me {
+    id
+    firstName
+    lastName
+    fullName
+    email
+    phoneNumber
+    userType
+    status
+    isEmailVerified
+    isPhoneNumberVerified
+    isTwoFactorEnabled
+    profileImagePath
+    profileImageTimestamp
+    ciamUserId
+    influencerId
+    fanId
+    chatExperience
+    interests {
+      id
+      name
+      displayName
+      description
+      cms_category_id
+      base64Icon
+      icon
+      active
+    }
+    chatExperience
+    createdAt
+    updatedAt
+    fan {
+      id
+      userId
+      name
+      username
+      status
+      profileImage
+      imageAssets {
+        id
+        userId
+        imageUrl
+        imageType
+        alt
+        originalFilename
+        contentType
+        uploadedAt
+        updatedAt
+      }
+      createdAt
+      updatedAt
+    }
+    influencer {
+      id
+      userId
+      firstName
+      lastName
+      username
+      phoneNumber
+      displayName
+      bio
+      isVerified
+      status
+      createdAt
+      updatedAt
+      is_liked
+      socialMediaLinks {
+        id
+        influencerId
+        platform
+        linkOrHandler
+        createdAt
+        updatedAt
+      }
+      imageAssets {
+        id
+        userId
+        imageUrl
+        imageType
+        alt
+        originalFilename
+        contentType
+        uploadedAt
+        updatedAt
+      }
+      videoAssets {
+        id
+        userId
+        videoUrl
+        videoType
+        createdAt
+        updatedAt
+      }
+    }
+    imageAssets {
+      id
+      userId
+      imageUrl
+      imageType
+      alt
+      originalFilename
+      contentType
+      uploadedAt
+      updatedAt
+    }
+  }
+}

@@ -1,0 +1,12 @@
+query GetUserInterests {
+  getUserInterests {
+    id
+    name
+    displayName
+    description
+    cms_category_id
+    base64Icon
+    icon
+    active
+  }
+}

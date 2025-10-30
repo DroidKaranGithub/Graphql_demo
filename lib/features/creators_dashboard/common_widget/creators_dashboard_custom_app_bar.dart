@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
+import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
@@ -39,7 +40,7 @@ class CreatorsDashboardCutsomAppBarWidget extends ConsumerWidget {
               GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () {
-                  // ref.read(descopeServiceProvider).logout(context);
+                  ref.read(descopeServiceProvider).logout(context);
                 },
                 child: GradientBorderAvatar(
                   height: 30,

@@ -1,0 +1,44 @@
+# Scalars
+scalar ID
+scalar String
+scalar Int
+scalar Boolean
+scalar DateTime
+
+# Enum for read status
+enum ReadStatus {
+  READ
+  UNREAD
+}
+
+# Notification type
+type Notification {
+  id: ID!
+  title: String!
+  message: String!
+  createdAt: DateTime!
+  eventType: String!
+  eventId: String!
+  eventName: String!
+  timePeriod: String!
+  readStatus: ReadStatus!
+}
+
+# Response type
+type NotificationListResponse {
+  notifications: [Notification!]!
+}
+
+# Root Query
+type Query {
+  getNotificationList(
+    limit: Int
+    notificationType: [String!]
+    offset: Int
+  ): NotificationListResponse!
+}
+
+type Mutation {
+  markAllNotificationsAsRead: Boolean!
+}
+

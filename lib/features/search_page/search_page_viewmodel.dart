@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
+import 'package:flutter_avatar_connex/features/search_page/map_popular_to_get_influencer.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_state.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
-    hide Interest;
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,7 +19,7 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
   final SecureTokenStorageService _secureTokenStorage;
   final FocusNode searchFocusNode = FocusNode();
   final TextEditingController searchController = TextEditingController();
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
   Future<void> init() async {
     state = state.copyWith(
       isCategoryListLoading: true,
@@ -39,26 +38,6 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
   Future<void> getCategories() async {
     try {
       await _graphQLService.getCategoryList();
-      //    const allCategory = Interest(
-      //   id: '0',
-      //   name: 'ALL',
-      //   description: 'All categories',
-      //   active: true,
-      //   displayName: 'ALL',
-      // );
-
-      // const favoritesCategory = Interest(
-      //   id: '1', // pick an id that won't collide with backend ids
-      //   name: 'My Favorites',
-      //   description: 'My Favorites',
-      //   active: true,
-      //   displayName: 'My Favorites',
-      // );
-      // final updatedList = [
-      //     allCategory,
-      //     favoritesCategory,
-      //     ...?response.getCategories,
-      //   ];
       await getUpdateCatList();
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
@@ -71,7 +50,7 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
 
   Future<void> getUpdateCatList() async {
     // Add a dummy "ALL" category at the beginning
-    const allCategory = Interest(
+    final allCategory = Query$Me$me$interests(
       id: '0',
       name: 'ALL',
       description: 'All categories',
@@ -87,7 +66,9 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
     //   displayName: 'My Favorites',
     // );
     debugPrint('LOGIN USER DATA -> $loginUserData');
-    debugPrint('LOGIN USER DATA length-> ${loginUserData!.interests!.length}');
+    debugPrint(
+      'LOGIN USER DATA length-> ${loginUserData!.interests!.length}',
+    );
     if (loginUserData != null &&
         (loginUserData!.interests != null &&
             loginUserData!.interests!.isNotEmpty)) {
@@ -181,9 +162,9 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
     );
     // if (index == 1) {
     //   getFanFavouriteInfluencersApiCall();
-    // } 
+    // }
     // else
-     if (index == 0) {
+    if (index == 0) {
       fetchPopularInfluencersAndStore();
     } else {
       geetInfluencers();
@@ -197,11 +178,11 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
     try {
       final response = await _graphQLService.getFanFavouriteInfluencers();
       AppLogger.info(
-        'Viewmodel fetching FanFavouriteInfluencers  list: $response',
+        'Viewmodel fetching FanFavouriteInfluencers list: $response',
       );
       state = state.copyWith(
         favoriteInfluencers:
-            response.data?.fanFavouriteInfluencers?.influencers ?? [],
+            response?.fanFavouriteInfluencers.influencers ?? [],
       );
       AppLogger.info(
         'Viewmodel FanFavouriteInfluencers  list: $response',
@@ -220,22 +201,17 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
       isPopularLoading: true,
     );
     try {
-      final response = await _graphQLService.getAllInfluencersList(
+      final response = await _graphQLService.getInfluencersList(
         1,
         state.selectedCategoryName,
       );
       AppLogger.info(
         'Viewmodel fetching inluencers list: $response',
       );
-      final getInfluencersAllListResponse = InfluencersAllListResponse.fromJson(
-        response,
-      );
-      AppLogger.info(
-        'Viewmodel fetching inluencers list: $getInfluencersAllListResponse',
-      );
+
       state = state.copyWith(
-        influencersListResponse: getInfluencersAllListResponse,
-        getInfluencers: getInfluencersAllListResponse.data?.getInfluencers,
+        influencersListResponse: response,
+        getInfluencers: response?.getInfluencers,
       );
       state = state.copyWith(
         isPopularLoading: false,
@@ -254,11 +230,6 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
     int limit = 30,
     bool forceRefresh = false,
   }) async {
-    final hasData = state.popularInfluencersListResponse?.data
-            ?.popularInfluencers?.influencers?.isNotEmpty ??
-        false;
-    if (hasData && !forceRefresh) return;
-
     state = state.copyWith(
       isPopularLoading: true,
     );
@@ -270,11 +241,15 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
         categories: state.selectedCategoryName,
       );
 
-      final pagination = res.data?.popularInfluencers?.pagination;
-
+      final pagination = res?.popularInfluencers?.pagination;
       state = state.copyWith(
         isPopularLoading: false,
         popularInfluencersListResponse: res,
+        getInfluencers: res?.popularInfluencers?.influencers
+            ?.map(
+              mapPopularToGetInfluencer,
+            )
+            .toList(),
         popularPagination: pagination,
       );
     } catch (e, st) {
@@ -285,30 +260,13 @@ class SearchPageViewModel extends StateNotifier<SearchPageState> {
       );
     }
   }
-   Future<void> getUpdateCatListFromTopic() async {
+
+  Future<void> getUpdateCatListFromTopic() async {
     loginUserData = await _secureTokenStorage.getUserData();
     if (loginUserData != null && loginUserData!.interests != null) {
       await getUpdateCatList();
     }
   }
-
-
-  // void changeCategoryIndex(
-  //   int index,
-  //   String selectedCategory,
-  //   String selectedCategoryName,
-  // ) {
-  //   debugPrint('SELECTED CAT -> $selectedCategory');
-
-  //   state = state.copyWith(
-  //     popularList: state.popularList,
-  //     selectedCategoryIndex: index,
-  //     selectedCategoryName: selectedCategory,
-  //     selectedCategoryDisplayName: selectedCategoryName,
-  //   );
-
-  //   fetchPopularInfluencersAndStore();
-  // }
 }
 
 final searchPageViewModelProvider =

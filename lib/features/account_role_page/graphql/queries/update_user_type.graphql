@@ -1,0 +1,6 @@
+mutation UpdateUserType($userType: UserType!) {
+  updateUserType(userType: $userType) {
+    success
+    message
+  }
+}

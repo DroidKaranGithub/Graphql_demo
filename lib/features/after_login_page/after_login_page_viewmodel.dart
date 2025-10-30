@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/after_login_page/after_login_page_state.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
@@ -25,21 +25,33 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
   final SecureTokenStorageService _secureStorage;
   Future<void> init() async {
     await fetchLoginUserData();
+    final fcmToken = await _secureStorage.getFcmToken();
+    if (fcmToken != null) {
+      final registerUserDevice =
+          await _graphQLService.registerUserDeviceApiCall(
+        deviceId: fcmToken,
+      );
+      if (registerUserDevice?.registerUserDevice.success ?? false) {
+        AppLogger.auth('Device registered successfully');
+      } else {
+        AppLogger.error('Device Registration failed', 'DESCOPE');
+      }
+    }
   }
 
-  Future<LoginUserData> fetchLoginUserData() async {
+  Future<Query$Me$me?> fetchLoginUserData() async {
     try {
       AppLogger.info('Fetching login user data…', 'USER');
 
       final response = await _graphQLService.fetchLoginUserData();
 
       AppLogger.info(
-        'Login user loaded (id=${response.ciamUserId ?? 'null'})',
+        'Login user loaded (id=${response?.me?.ciamUserId ?? 'null'})',
         'USER',
       );
-      state = state.copyWith(loginUserData: response);
+      state = state.copyWith(newLoginUserData: response?.me);
       debugPrint('Login user loaded ----> $response');
-      return response;
+      return response?.me;
     } catch (e) {
       AppLogger.error('fetchLoginUserDataVM error', 'USER', e);
       ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
@@ -66,10 +78,11 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
     try {
       final resp = await _graphQLService.getOnboardingProgress(userId: userId);
       AppLogger.info('fetchOnboardingProgress response -> $resp', 'ONBOARD');
-      if (resp.success != true) {
+      if (resp?.getOnboardingProgress.success != true) {
         if (context.mounted) {
-          if (resp.message != null &&
-              resp.message!.contains('Influencer not found')) {
+          if (resp?.getOnboardingProgress.message != null &&
+              resp!.getOnboardingProgress.message
+                  .contains('Influencer not found')) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 behavior: SnackBarBehavior.floating,
@@ -82,13 +95,14 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
             context.go(RoutePath.dashBoard);
           }
         }
-        throw Exception(resp.message ?? 'Failed to get onboarding progress.');
+        throw Exception(resp?.getOnboardingProgress.message ??
+            'Failed to get onboarding progress.',);
       }
-      final prog =
-          resp.progress ?? (throw Exception('Missing progress payload.'));
+      final prog = resp?.getOnboardingProgress.progress ??
+          (throw Exception('Missing progress payload.'));
 
-      final completed = prog.completedSteps ?? const <int>[];
-      final pct = (prog.completionPercentage ?? 0).clamp(0, 100) / 100.0;
+      final completed = prog.completedSteps;
+      final pct = prog.completionPercentage.clamp(0, 100) / 100.0;
       _ref
           .read(creatorsOnboardingViewmodelProvider.notifier)
           .updateCompletedSteps(completed);

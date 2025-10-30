@@ -31,8 +31,11 @@ class PurchasesCreditsList extends ConsumerWidget {
               height: 10,
             ),
             if (vm.isLoading == false &&
-                (vm.getCreditLogHistory == null ||
-                    vm.getCreditLogHistory!.logs!.isEmpty))
+                (vm.getCreditLogHistoryResponse == null ||
+                    vm.getCreditLogHistoryResponse?.getCreditLogHistory.logs ==
+                        null ||
+                    vm.getCreditLogHistoryResponse!.getCreditLogHistory.logs
+                        .isEmpty))
               Center(
                 child: Text(
                   LocalizationService.translate(
@@ -50,9 +53,12 @@ class PurchasesCreditsList extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 70),
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: vm.getCreditLogHistory?.logs?.length ?? 0,
+                itemCount: vm.getCreditLogHistoryResponse?.getCreditLogHistory
+                        .logs.length ??
+                    0,
                 itemBuilder: (context, index) {
-                  final creditsLogData = vm.getCreditLogHistory?.logs?[index];
+                  final creditsLogData = vm.getCreditLogHistoryResponse
+                      ?.getCreditLogHistory.logs[index];
                   return Container(
                     margin: const EdgeInsets.symmetric(
                       vertical: 5,
@@ -70,7 +76,7 @@ class PurchasesCreditsList extends ConsumerWidget {
                           children: [
                             Text(
                               formattedDate(
-                                creditsLogData!.createdAt.toString(),
+                                creditsLogData!.createdAt,
                                 'MMM dd, yyyy',
                               ),
                               style: size14W400(
@@ -81,7 +87,7 @@ class PurchasesCreditsList extends ConsumerWidget {
                             ),
                             Text(
                               formateTime(
-                                creditsLogData.createdAt.toString(),
+                                creditsLogData.createdAt,
                                 'h:mm a',
                               ),
                               style: size10W400(

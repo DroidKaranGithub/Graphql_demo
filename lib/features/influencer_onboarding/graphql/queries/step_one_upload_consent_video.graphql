@@ -1,0 +1,7 @@
+ mutation StepOneUploadConsentVideo($file: Upload) {
+  stepOneUploadConsentVideo(file: $file) {
+    fileUrl
+    message
+    success
+  }
+}

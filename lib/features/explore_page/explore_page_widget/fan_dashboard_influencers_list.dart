@@ -75,7 +75,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
             itemBuilder: (context, index) {
               final listData = viewModel.popularListData![index];
               debugPrint(
-                'NAME:-> ${listData.displayName} Is Liked:-> ${listData.isLiked}',
+                'NAME-> ${listData.displayName}IsLiked:-> ${listData.is_liked}',
               );
               return GestureDetector(
                 behavior: HitTestBehavior.translucent,
@@ -107,6 +107,8 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                   children: [
                                     Text(
                                       listData.user?.fullName ?? '',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: size14W700(
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
@@ -117,6 +119,8 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                     ),
                                     Text(
                                       "@${listData.username ?? ''}",
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: size14W500(
                                         lineHeight: 1.28,
                                       ),
@@ -180,7 +184,7 @@ class FanDashboardInfluencersList extends ConsumerWidget {
                                     ),
                             ),
                           ),
-                          if (listData.isLiked ?? false)
+                          if (listData.is_liked ?? false)
                             const Positioned(
                               right: 8,
                               top: 8,

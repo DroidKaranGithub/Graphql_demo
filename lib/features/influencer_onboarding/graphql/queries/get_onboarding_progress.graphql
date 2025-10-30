@@ -1,0 +1,31 @@
+query GetOnboardingProgress($userId: ID!) {
+  getOnboardingProgress(userId: $userId) {
+    success
+    message
+    progress {
+      influencerId
+      currentStep
+      status
+      completedSteps
+      totalSteps
+      completionPercentage
+      lastCompletedAt
+      questionnaireAnswers {
+        id
+        influencerId
+        questionId
+        answer
+        createdAt
+        updatedAt
+      }
+      interviewSessions {
+        id
+        influencerId
+        interviewChatId
+        createdAt
+        updatedAt
+      }
+    }
+  }
+  
+}

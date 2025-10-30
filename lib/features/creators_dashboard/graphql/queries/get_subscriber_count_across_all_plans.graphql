@@ -1,0 +1,5 @@
+query GetSubscriberCountAcrossAllPlans($influencerId: String!) {
+  getSubscriberCountAcrossAllPlans(influencerId: $influencerId) {
+    totalSubscribers
+  }
+}

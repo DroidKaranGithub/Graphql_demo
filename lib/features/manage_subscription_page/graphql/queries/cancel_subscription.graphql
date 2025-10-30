@@ -1,0 +1,20 @@
+mutation CancelSubscription($subscriptionId: String!) {
+  cancelSubscription(subscriptionId: $subscriptionId) {
+    message
+    subscription {
+      autoRenew
+      createdAt
+      endDate
+      id
+      influencerSubPlanId
+      isActive
+      remainingDays
+      startDate
+      stripeSubscriptionId
+      subscriberUserId
+      subscriptionStatus
+      updatedAt
+    }
+    success
+  }
+}

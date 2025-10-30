@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql/queries/get_my_subscriptions.graphql.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -13,7 +13,9 @@ class TransactionsList extends ConsumerWidget {
     required this.transactionList,
     super.key,
   });
-  final List<Transaction> transactionList;
+  final List<
+          Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions>
+      transactionList;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

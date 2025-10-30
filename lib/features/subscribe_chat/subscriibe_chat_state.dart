@@ -1,4 +1,4 @@
-import 'package:flutter_avatar_connex/models/get_influencer_subscription_plans/get_influencer_subscription_plans.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql/queries/get_influencer_subscription_plans.graphql.dart';
 
 class SubscribeChatState {
   const SubscribeChatState({
@@ -18,8 +18,9 @@ class SubscribeChatState {
   final bool isConfirmed;
   final double dragPosition;
   final bool isLoading;
-  final GetInfluencerSubscriptionPlans? getInfluencerSubscriptionPlans;
-  final InfluencerSubscriptionPlan? influencerSubscriptionPlan;
+  final Query$GetInfluencerSubscriptionPlans? getInfluencerSubscriptionPlans;
+  final Query$GetInfluencerSubscriptionPlans$getInfluencerSubscriptionPlans?
+      influencerSubscriptionPlan;
   final String? stripePaymentMethodId;
   final String? influencerSubPlanId;
 
@@ -29,8 +30,9 @@ class SubscribeChatState {
     bool? isConfirmed,
     double? dragPosition,
     bool? isLoading,
-    GetInfluencerSubscriptionPlans? getInfluencerSubscriptionPlans,
-    InfluencerSubscriptionPlan? influencerSubscriptionPlan,
+    Query$GetInfluencerSubscriptionPlans? getInfluencerSubscriptionPlans,
+    Query$GetInfluencerSubscriptionPlans$getInfluencerSubscriptionPlans?
+        influencerSubscriptionPlan,
     String? stripePaymentMethodId,
     String? influencerSubPlanId,
   }) {

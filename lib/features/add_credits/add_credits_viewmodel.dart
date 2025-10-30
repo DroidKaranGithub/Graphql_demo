@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/add_credits/add_credits_state.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/list_credits_plans_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
-import 'package:flutter_avatar_connex/models/credit_plans_response/list_credit_plans.dart';
-import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
-import 'package:flutter_avatar_connex/models/list_payment_methods_response/list_payment_methods_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,8 +18,15 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   final Ref _ref;
 
   Future<void> init() async {
-    await fetchListOfPaymentMethods();
-    await getCreditListPlans();
+    state = state.copyWith(
+      isCreditsLoading: true,
+      isLoading: true,
+      isAddNewCardLoading: state.isAddNewCardLoading,
+    );
+    await Future.microtask(() async {
+      await fetchListOfPaymentMethods();
+      await getCreditListPlans();
+    });
   }
 
   void changeIndex(int index) {
@@ -32,8 +37,10 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     state = state.copyWith(paymentMethodId: paymentMethodId);
   }
 
-  void selectedCreditPlan(CreditPlan selectedCreditPlan) {
-    state = state.copyWith(creditPlan: selectedCreditPlan);
+  void selectedCreditPlan(
+    Query$ListCreditPlans$listCreditPlans selectedCreditPlan,
+  ) {
+    state = state.copyWith(newCreditPlan: selectedCreditPlan);
   }
 
   void changePage({required bool isChanged}) {
@@ -73,20 +80,17 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
   }
 
   Future<void> getCreditListPlans() async {
-    state = state.copyWith(
-      isLoading: true,
-    );
     try {
       final response = await _graphQLFinanceService.getCreditsListPlans();
-      final creditPlansResponse = ListCreditPlansResponse.fromJson(response);
+
       state = state.copyWith(
-        creditPlansResponse: creditPlansResponse,
+        newCreditPlansResponse: response?.listCreditPlans,
       );
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
     } finally {
       state = state.copyWith(
-        isLoading: false,
+        isCreditsLoading: false,
       );
     }
   }
@@ -99,12 +103,8 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       final response =
           await _graphQLFinanceService.getInitiateAddPaymentMethod();
 
-      final initiateAddPaymentMethodResponse =
-          InitiateAddPaymentMethodResponse.fromJson(
-        response['data'] as Map<String, dynamic>,
-      );
       state = state.copyWith(
-        initiateAddPaymentMethodResponse: initiateAddPaymentMethodResponse,
+        initiateAddPaymentMethodResponse: response,
       );
 
       if (!context.mounted) return;
@@ -131,7 +131,7 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
           setupIntentClientSecret: clientSecret,
-          merchantDisplayName: 'IVatar Connex',
+          merchantDisplayName: 'IVatar',
           customerId: customerId,
           billingDetails: const BillingDetails(
             address: Address(
@@ -193,36 +193,24 @@ class AddCreditsViewModel extends StateNotifier<AddCreditsState> {
     try {
       final response = await _graphQLFinanceService.getListPaymentMethods();
       debugPrint('List Payment Methods Response : $response');
-      final listPaymentMethodsResponse = ListPaymentMethodsResponse.fromJson(
-        response,
-      );
-      state = state.copyWith(
-        listPaymentMethodsResponse: listPaymentMethodsResponse,
-        paymentMethodId: listPaymentMethodsResponse.data.listPaymentMethods
-                .firstWhere(
-                  (method) => method.isDefault ?? false,
-                  orElse: () =>
-                      listPaymentMethodsResponse.data.listPaymentMethods.first,
-                )
-                .stripePaymentMethodId ??
-            state.paymentMethodId,
-      );
+      if (response?.listPaymentMethods == null ||
+          response!.listPaymentMethods.isEmpty) {
+        AppLogger.error('No payment methods found.');
+      } else {
+        state = state.copyWith(
+          newListPaymentMethodsResponse: response.listPaymentMethods,
+          paymentMethodId: response.listPaymentMethods
+              .firstWhere(
+                (method) => method.isDefault,
+                orElse: () => response.listPaymentMethods.first,
+              )
+              .stripePaymentMethodId,
+        );
+      }
       debugPrint(
         '''
 List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodId}''',
       );
-
-      //     listPaymentMethodsResponse.data.listPaymentMethods.map((method) {
-      //       debugPrint('List Payment Methods Response isDefault:
-      // ${method.isDefault},
-      // id: ${method.stripePaymentMethodId}');
-      //   if (method.isDefault ?? false) {
-      //     state = state.copyWith(
-      //       paymentMethodId: method.stripePaymentMethodId,
-      //     );
-
-      //   }
-      // });
     } catch (e) {
       AppLogger.error('Error fetching initiatePaymentMethod: $e');
     } finally {
@@ -240,31 +228,13 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
     state = state.copyWith(
       isAddNewCardLoading: true,
     );
-
     try {
       final response =
           await _graphQLFinanceService.setDefaultPaymentMethodApiCall(
         paymentMethodId,
       );
       debugPrint('setDefaultPaymentMethod Response: $response');
-      // Manually update the payment methods list instead of refetching
-      final updatedPaymentMethods = state
-          .listPaymentMethodsResponse?.data.listPaymentMethods
-          .map((method) {
-        if (method.id == paymentMethodId.toString()) {
-          return method.copyWith(isDefault: true);
-        } else {
-          return method.copyWith(isDefault: false);
-        }
-      }).toList();
-      state = state.copyWith(
-        listPaymentMethodsResponse: state.listPaymentMethodsResponse?.copyWith(
-          data: state.listPaymentMethodsResponse!.data.copyWith(
-            listPaymentMethods: updatedPaymentMethods!,
-          ),
-        ),
-        isAddNewCardLoading: state.isAddNewCardLoading,
-      );
+      await fetchListOfPaymentMethods();
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -272,7 +242,7 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
           backgroundColor: ColorConst.appBarBgColor,
           behavior: SnackBarBehavior.floating,
           content: Text(
-            response.message ?? '',
+            response?.setDefaultPaymentMethod?.message ?? '',
           ),
         ),
       );
@@ -291,7 +261,7 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
     );
     try {
       final response = await _graphQLFinanceService.creditPurchaseApiCall(
-        state.creditPlan!.id!,
+        state.newCreditPlan!.id,
         state.paymentMethodId!,
       );
       debugPrint('creditPurchase Response: $response');
@@ -304,7 +274,7 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
         selectedIndex: -1,
         dragPosition: 0,
       );
-      if (response['data']['creditPurchase']['status'] == 'succeeded') {
+      if (response?.creditPurchase?.status == 'succeeded') {
         if (context.mounted) {
           await context.push(RoutePath.paymentSuccess);
         }
@@ -320,7 +290,8 @@ List Payment Methods Response listPaymentMethodsResponse: ${state.paymentMethodI
 }
 
 final addCreditsViewModelProvider =
-    StateNotifierProvider<AddCreditsViewModel, AddCreditsState>((ref) {
+    StateNotifierProvider.autoDispose<AddCreditsViewModel, AddCreditsState>(
+        (ref) {
   final graphQLFinanceService = ref.read(graphqlFinanceServiceProvider);
   return AddCreditsViewModel(graphQLFinanceService, ref)..init();
 });

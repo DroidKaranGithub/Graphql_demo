@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_state.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_categories_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/my_credits/my_credit_page_viewmodel.dart';
-import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,25 +25,23 @@ class DashBoardViewModel extends StateNotifier<DashBoardState> {
     state = state.copyWith(currentIndex: index);
   }
 
-  Future<CategoryResponseList> getCategoryList() async {
+  Future<Query$GetCategories?> getCategoryList() async {
     return _graphQLService.getCategoryList();
   }
 
-  Future<LoginUserData> fetchLoginUserData() async {
+  Future<Query$Me$me?> fetchLoginUserData() async {
     try {
-      AppLogger.info('Fetching login user data…', 'USER');
+     AppLogger.info('Fetching login user data…', 'USER');
 
       final response = await _graphQLService.fetchLoginUserData();
 
       AppLogger.info(
-        'Login user loaded (id=${response.ciamUserId ?? 'null'})',
+        'Login user loaded (id=${response?.me?.ciamUserId ?? 'null'})',
         'USER',
       );
-
-      state = state.copyWith(loginUserData: response);
+      state = state.copyWith(newLoginUserData: response?.me);
       debugPrint('Login user loaded ----> $response');
-
-      return response;
+      return response?.me;
     } catch (e) {
       AppLogger.error('fetchLoginUserDataVM error', 'USER', e);
       rethrow;

@@ -67,7 +67,7 @@ class AccountEditAvatarBorder extends StatelessWidget {
                     ),
                   )
                 : Image.asset(
-                    imageUrl ?? ImageConst.userImagePlaceHolderPng,
+                    ImageConst.userImagePlaceHolderPng,
                     fit: BoxFit.cover,
                   ),
           ),

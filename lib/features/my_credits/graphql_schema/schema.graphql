@@ -1,0 +1,40 @@
+# Scalars
+scalar ID
+scalar String
+scalar Int
+scalar Float
+scalar Boolean
+scalar DateTime
+
+# Enum for the type of log
+enum CreditLogType {
+  PURCHASE
+  USAGE
+  REFUND
+}
+
+# Type representing a single credit log entry
+type CreditLog {
+  id: ID!
+  userId: ID!
+  amount: Float!
+  currency: String!
+  creditsChanged: Int!
+  remainingCredits: Int!
+  description: String!
+  logType: CreditLogType!
+  transactionId: String!
+  chatSessionId: String
+  createdAt: DateTime!
+}
+
+# Wrapper type for the query response
+type CreditLogHistory {
+  logs: [CreditLog!]!
+  remainingCredits: Int!
+}
+
+# Root Query
+type Query {
+  getCreditLogHistory: CreditLogHistory!
+}

@@ -1,0 +1,24 @@
+query FanFavouriteInfluencers {
+  fanFavouriteInfluencers {
+    success
+    message
+    pagination {
+      page
+      limit
+      totalItems
+      totalPages
+      hasNextPage
+      hasPreviousPage
+    }
+    influencers {
+      id
+      firstName
+      lastName
+      username
+      displayName
+      bio
+      displayImage
+      profilePicture
+    }
+  }
+}

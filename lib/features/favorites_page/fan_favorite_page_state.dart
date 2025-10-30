@@ -1,4 +1,4 @@
-import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/fan_favourite_influencers.graphql.dart';
 
 class FanFavoritePageState {
   const FanFavoritePageState({
@@ -7,11 +7,13 @@ class FanFavoritePageState {
   });
 
   final bool isLoading;
-  final List<MyFavoritesInfluencer>? favoriteInfluencers;
+  final List<Query$FanFavouriteInfluencers$fanFavouriteInfluencers$influencers>?
+      favoriteInfluencers;
 
   FanFavoritePageState copyWith({
     bool? isLoading,
-    List<MyFavoritesInfluencer>? favoriteInfluencers,
+    List<Query$FanFavouriteInfluencers$fanFavouriteInfluencers$influencers>?
+        favoriteInfluencers,
   }) {
     return FanFavoritePageState(
       isLoading: isLoading ?? this.isLoading,

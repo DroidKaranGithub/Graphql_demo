@@ -17,7 +17,7 @@ class ChatListPage extends ConsumerWidget {
     final state = ref.watch(chateViewModelProvider);
 
     // ✅ Filtering based on search text
-    final filteredList = state.getChatRoomList.where((item) {
+    final filteredList = state.newGetChatRoomList?.where((item) {
       final lowerQuery = state.searchText.toLowerCase();
       final nameMatch = item.title?.toLowerCase().contains(lowerQuery) ?? false;
       final name1Match =
@@ -88,19 +88,20 @@ class ChatListPage extends ConsumerWidget {
             Expanded(
               child: state.isLoading
                   ? const ChatListShimmer()
-                  : state.getChatRoomList.isEmpty
-                      ?  Center(
-                  child: Text(
-                    'No Chats found',
-                    style: size18W700(
-                      textColor: Colors.white,
-                    ),
-                  ),
-                )
+                  : state.newGetChatRoomList == null ||
+                          state.newGetChatRoomList!.isEmpty
+                      ? Center(
+                          child: Text(
+                            'No Chats found',
+                            style: size18W700(
+                              textColor: Colors.white,
+                            ),
+                          ),
+                        )
                       : ListView.builder(
-                          itemCount: filteredList.length,
+                          itemCount: filteredList?.length,
                           itemBuilder: (context, index) {
-                            final chatListData = filteredList[index];
+                            final chatListData = filteredList?[index];
                             return GestureDetector(
                               behavior: HitTestBehavior.translucent,
                               onTap: () {
@@ -121,7 +122,7 @@ class ChatListPage extends ConsumerWidget {
                                     GradientBorderAvatar(
                                       height: 60,
                                       width: 60,
-                                      imageUrl: chatListData.displayPictureUrl,
+                                      imageUrl: chatListData?.displayPictureUrl,
                                     ),
                                     const SizedBox(
                                       width: 10,
@@ -141,7 +142,7 @@ class ChatListPage extends ConsumerWidget {
                                                 child: Row(
                                                   children: [
                                                     Text(
-                                                      chatListData.title ?? '',
+                                                      chatListData?.title ?? '',
                                                       style: size14W700(
                                                         textColor: Colors.white,
                                                         lineHeight: 1.28,
@@ -178,7 +179,7 @@ class ChatListPage extends ConsumerWidget {
                                             height: 5,
                                           ),
                                           Text(
-                                            "@${chatListData.subtitle ?? ''}",
+                                            "@${chatListData?.subtitle ?? ''}",
                                             style: size14W500(
                                               textColor:
                                                   ColorConst.fontAppColor,

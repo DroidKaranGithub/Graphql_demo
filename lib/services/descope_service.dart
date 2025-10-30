@@ -5,24 +5,19 @@ import 'package:flutter_avatar_connex/constants.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/repositories/user/user_registration_repository.dart';
-import 'package:flutter_avatar_connex/repositories/user/user_registration_repository_impl.dart';
-import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class DescopeService {
   DescopeService(
-    this._userRegistrationRepository,
     this._tokenStorage,
-    this._graphQLService,
+
     this._ref,
   );
 
-  final UserRegistrationRepository _userRegistrationRepository;
   final SecureTokenStorageService _tokenStorage;
-  final GraphQLService _graphQLService;
+
   final Ref _ref;
 
   bool get isLoggedIn =>
@@ -104,28 +99,7 @@ class DescopeService {
           context.go(RoutePath.signUpNewPage);
         }
         return;
-        // final registrationResult =
-        //     await _userRegistrationRepository.registerDescopeUser(
-        //   descopeUser: authResponse.user,
-        //   isFirstAuthentication: authResponse.isFirstAuthentication,
-        //   sessionJwt: session.sessionJwt,
-        // );
-
-        // if (registrationResult['success'] == true) {
-        //   AppLogger.auth('User registered successfully');
-        // } else {
-        //   AppLogger.error('Registration failed', 'DESCOPE');
-        // }
       }
-      final fcmToken = await _tokenStorage.getFcmToken();
-
-      if (fcmToken != null) {
-        await _graphQLService.registerUserDeviceApiCall(
-          deviceId: fcmToken,
-        );
-      }
-
-      // (auth): Handle registration API failure
       if (context.mounted) {
         context.go(RoutePath.afterLoginPage);
       }
@@ -214,16 +188,11 @@ class DescopeService {
 }
 
 final descopeServiceProvider = Provider<DescopeService>((ref) {
-  final userRegistrationRepository =
-      ref.read(userRegistrationRepositoryProvider);
+
   final tokenStorage = ref.read(secureTokenStorageServiceProvider);
-  final graphQlService = ref.read(
-    graphqlServiceProvider,
-  );
+
   return DescopeService(
-    userRegistrationRepository,
     tokenStorage,
-    graphQlService,
     ref,
   );
 });

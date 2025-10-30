@@ -31,7 +31,6 @@ final graphqlUserDioProvider = Provider<Dio>((ref) {
   return dio;
 });
 
-
 final graphqlNotificationDioProvider = Provider<Dio>((ref) {
   tokenStorage = ref.read(secureTokenStorageServiceProvider);
 
@@ -57,7 +56,6 @@ final graphqlNotificationDioProvider = Provider<Dio>((ref) {
   return dio;
 });
 
-
 final graphqlFinanceDioProvider = Provider<Dio>((ref) {
   tokenStorage = ref.read(secureTokenStorageServiceProvider);
 
@@ -69,6 +67,7 @@ final graphqlFinanceDioProvider = Provider<Dio>((ref) {
       sendTimeout: const Duration(seconds: 60),
       headers: {
         'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${tokenStorage?.getAccessToken()}',
       },
     ),
   );
@@ -112,7 +111,7 @@ final graphqlUploadDioProvider = Provider<Dio>((ref) {
 
 final graphqlAvatarDioProvider = Provider<Dio>((ref) {
   tokenStorage = ref.read(secureTokenStorageServiceProvider);
- 
+
   final dio = Dio(
     BaseOptions(
       baseUrl: '${AppConfig.instance.apiBaseUrl}/avatar/graphql',
@@ -139,7 +138,7 @@ final graphqlAvatarDioProvider = Provider<Dio>((ref) {
 
 final graphqlChatDioProvider = Provider<Dio>((ref) {
   tokenStorage = ref.read(secureTokenStorageServiceProvider);
- 
+
   final dio = Dio(
     BaseOptions(
       baseUrl: '${AppConfig.instance.apiBaseUrl}/chat/graphql',
@@ -158,7 +157,6 @@ final graphqlChatDioProvider = Provider<Dio>((ref) {
   dio.interceptors.add(
     LogInterceptor(
       responseBody: true,
-      
     ),
   );
   dio.interceptors.add(AppInterceptor(ref));

@@ -8,10 +8,13 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/create_consent.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/create_influencer_subscription_plan.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/step_four_upload_introductory_interview.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/step_three_upload_personality_questionnaire.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/step_two_upload_avatar_videos.graphql.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_state.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
-import 'package:flutter_avatar_connex/models/create_consent/create_consent.dart';
-import 'package:flutter_avatar_connex/models/step_three_personality_questionnaire/step_three_personality_questionnaire.dart';
 import 'package:flutter_avatar_connex/services/graphql_avatar_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
@@ -77,6 +80,30 @@ class CreatorsOnboardingViewmodel
     await initVideoPlayer();
     final loginUserData = await _secureTokenStorage.getUserData();
     state = state.copyWith(loginUserData: loginUserData);
+    await fetchOnboardingStepData();
+  }
+
+  @override
+  void dispose() {
+    controller1.dispose();
+    controller2.dispose();
+    controller3.dispose();
+    controller4.dispose();
+    controller5.dispose();
+    chatController.dispose();
+    subscriberController.dispose();
+    displayNameController.dispose();
+    descriptionController.dispose();
+    scrollController.dispose();
+    focusNode1.dispose();
+    focusNode2.dispose();
+    focusNode3.dispose();
+    focusNode4.dispose();
+    focusNode5.dispose();
+    subscriberFocusNode.dispose();
+    displayNameFocusNode.dispose();
+    descriptionFocusNode.dispose();
+    super.dispose();
   }
 
   void selectFileClick() {
@@ -134,13 +161,8 @@ class CreatorsOnboardingViewmodel
       //  Read file into memory
       final bytes = await File(picked.path).readAsBytes();
       try {
-        // If the file really is a PNG/JPG/etc., this succeeds.
-        // If the file is corrupted or not really an image, it throws.
         await decodeImage(bytes);
       } catch (_) {
-        // If decoding fails, it means the user picked something that looks
-        // like an image file but isn’t valid.
-        // In that case, a SnackBar is shown to warn the user.
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -152,10 +174,8 @@ class CreatorsOnboardingViewmodel
         return;
       }
 
-      state = state.copyWith(
-        photoId: File(picked.path),
-        progress: 0.5,
-      );
+      _setStep2Image(File(picked.path));
+      state = state.copyWith(progress: 0.5);
     } catch (e) {
       AppLogger.error('pickImageFromGallery error', 'IMAGE', e);
       if (context.mounted) {
@@ -167,6 +187,13 @@ class CreatorsOnboardingViewmodel
         );
       }
     }
+  }
+
+  void _setStep2Image(File f) {
+    state = state.copyWith(
+      step2ProfileImageFile: f,
+      step2ProfileImagePath: f.path,
+    );
   }
 
   Future<ui.Image> decodeImage(List<int> bytes) {
@@ -183,7 +210,6 @@ class CreatorsOnboardingViewmodel
       source: ImageSource.gallery,
     );
     if (selfieWithIdfile != null) {
-      // 如果兩張照片都已上傳，則標記步驟1為完成
       final updatedCompletedSteps = List<int>.from(state.completedSteps);
       if (state.photoId != null && !updatedCompletedSteps.contains(1)) {
         updatedCompletedSteps.add(1);
@@ -294,8 +320,6 @@ class CreatorsOnboardingViewmodel
       return;
     }
     try {
-      // Note: Camera plugin handles its own temp file creation
-      // We'll validate and secure the file after recording stops
       await controller!.startVideoRecording();
       state = state.copyWith(
         isRecording: true,
@@ -340,10 +364,6 @@ class CreatorsOnboardingViewmodel
           videoPlayerController.value.isPlaying) {
         await videoPlayerController.pause();
       }
-
-      // if (videoPlayerController.value.isInitialized) {
-      //   await videoPlayerController.dispose();
-      // }
     } catch (e) {
       AppLogger.error('Error stopping video playback', 'VIDEO', e);
     }
@@ -387,8 +407,7 @@ class CreatorsOnboardingViewmodel
   Future<File?> compressVideo(File file) async {
     final info = await VideoCompress.compressVideo(
       file.path,
-      quality:
-          VideoQuality.MediumQuality, // Or try LowQuality if still too large
+      quality: VideoQuality.MediumQuality,
     );
     return info?.file;
   }
@@ -424,14 +443,15 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         userId,
         compressedVideo.path,
       );
-      if (response['stepOneUploadConsentVideo']['success'] != true) {
-        throw Exception('Video upload failed: ${response['message']}');
+      if (response?.stepOneUploadConsentVideo.success ?? false) {
+        throw Exception(
+            'Video upload: ${response?.stepOneUploadConsentVideo.message}',);
       } else {
         await stopPalying();
         nextSubStep(2);
         AppLogger.debug('Video uploaded successfully', 'VIDEO');
       }
-      return response;
+      return response! as Map<String, dynamic>;
     } catch (e) {
       // Error handling code (as you wrote)
       final errorMessage = e.toString();
@@ -444,7 +464,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         isRecordingStop: false,
         isLoading: false,
       );
-      await VideoCompress.cancelCompression(); // Clean up background tasks
+      await VideoCompress.cancelCompression();
     }
   }
 
@@ -455,24 +475,23 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
   ) async {
     state = state.copyWith(isLoading: true);
     try {
-      // Check if both files are provided
-
-      // Call upload function in your GraphQL service
       final response = await _graphQLService.uploadPhotoIds(
         influencerId,
         govtIdFile.path,
         selfieWithGovtIdFile.path,
       );
 
-      if (response['stepOneUploadPhotoIds']['success'] != true) {
-        throw Exception('Photo ID upload failed: ${response['message']}');
+      if (response?.stepOneUploadPhotoIds.success ?? false) {
+        throw Exception(
+          'Photo ID upload: ${response?.stepOneUploadPhotoIds.message}',
+        );
       } else {
         AppLogger.debug('Photo IDs uploaded successfully', 'PHOTO_IDS');
       }
       markStepAsCompleted(1);
       goToMainStep(0);
       previousSubStep(0);
-      return response;
+      return response! as Map<String, dynamic>;
     } catch (e) {
       final errorMessage = e.toString();
       AppLogger.error(errorMessage, 'PHOTO_IDS', e);
@@ -499,7 +518,6 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     displayNameFocusNode.dispose();
     descriptionFocusNode.dispose();
 
-    // Clean up camera controller
     if (controller != null) {
       controller!.dispose();
     }
@@ -525,7 +543,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     controller5.clear();
   }
 
-  Future<StepThreeUploadPersonalityQuestionnaire>
+  Future<Mutation$StepThreeUploadPersonalityQuestionnaire?>
       submitPersonalityQuestionnaireStep3() async {
     final answers = <String>[
       controller1.text.trim(),
@@ -546,68 +564,45 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       final result = await _graphQLService.uploadPersonalityQuestionnaire(
         answers: answers,
       );
-
-      final payload = result.data.stepThreeUploadPersonalityQuestionnaire;
-
-      if (payload.success) {
-        AppLogger.info(
-          'Step 3 submitted: ${payload.message} (code: ${payload.statusCode})',
-          'STEP3',
+      if (result?.stepThreeUploadPersonalityQuestionnaire.success ?? false) {
+        throw Exception(
+          'step3: ${result?.stepThreeUploadPersonalityQuestionnaire.message}',
         );
-
-        markStepAsCompleted(3);
-        goToMainStep(0);
-        previousSubStep(0);
-        return payload;
       } else {
-        throw Exception(payload.message);
+        AppLogger.debug('step3 questions completed successfully', 'STEP3');
       }
+      markStepAsCompleted(3);
+      goToMainStep(0);
+      previousSubStep(0);
+      return result;
     } catch (e) {
-      AppLogger.error(
-        'Step 3 submit failed',
-        'STEP3',
-        e,
-      );
-      rethrow;
+      final errorMessage = e.toString();
+      AppLogger.error(errorMessage, '', e);
     } finally {
       state = state.copyWith(isLoading: false);
     }
+    return null;
   }
 
-  Future<void> submitStepTwoAndGoNext() async {
-    final displayName = displayNameController.text.trim();
-    final bio = descriptionController.text.trim();
-
-    // if (displayName.isEmpty) {
-    //   throw Exception('Display name is required.');
-    // }
-
-    final input = <String, dynamic>{
-      'displayName': displayName,
-      if (bio.isNotEmpty) 'bio': bio,
-    };
-
+  Future<void> submitStepTwoAndGoNext(File displayImage) async {
     state = state.copyWith(isLoading: true);
 
     try {
       final res = await _graphQLService.stepTwoUpdateInfluencerProfile(
-        input: input,
-        displayImage: state.photoId,
+        displayNameController.text.trim(),
+        descriptionController.text.trim(),
+        displayImage.path,
       );
 
-      if (!res.success) {
-        throw Exception(res.message);
+      if (res!.stepTwoUpdateInfluencerProfile.success) {
+        nextSubStep(2);
+        // throw Exception(res.stepTwoUpdateInfluencerProfile.message);
+      } else {
+        AppLogger.debug('step2Updated successfully', 'step2');
       }
-
-      final completed = List<int>.from(state.completedSteps);
-      if (!completed.contains(2)) completed.add(2);
-
-      state = state.copyWith(
-        completedSteps: completed,
-        progress: 1,
-      );
-
-      nextSubStep(2);
+    } catch (e) {
+      final errorMessage = e.toString();
+      AppLogger.error(errorMessage, 'PHOTO_IDS', e);
     } finally {
       state = state.copyWith(isLoading: false);
     }
@@ -663,7 +658,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
 
   static const int _kMaxBytes = 10 * 1000 * 1000;
 
-  Future<Map<String, dynamic>> uploadStepTwoVideos() async {
+  Future<Mutation$StepTwoUploadAvatarVideos?> uploadStepTwoVideos() async {
     final selected = state.videos.where((v) => v.file.path != null).toList();
     if (selected.isEmpty) throw Exception('Please select at least one video.');
 
@@ -689,7 +684,7 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
 
       if (files.isEmpty) throw Exception('No valid files to upload.');
       final resp =
-          await _graphQLService.stepTwoUploadAvatarVideos(files: files);
+          await _graphQLService.stepTwoUploadAvatarVideos(filePaths: files);
 
       state = state.copyWith(
         isLoading: false,
@@ -751,36 +746,21 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     state = state.copyWith(videos: const [], isFileSelectClick: false);
   }
 
-  Future<Map<String, dynamic>> createSubscriptionPlan() async {
+  Future<Mutation$CreateInfluencerSubscriptionPlan>
+      createSubscriptionPlan() async {
     final rawText = subscriberController.text.trim();
-    if (rawText.isEmpty) {
-      throw Exception('Please enter a subscription price.');
-    }
-
-    double? parseAmount(String s) {
-      final cleaned = s.replaceAll(RegExp(r'[^0-9\.\-]'), '');
-      return double.tryParse(cleaned);
-    }
-
-    final amount = parseAmount(rawText);
-    if (amount == null) {
-      throw Exception('Please enter a valid numeric price.');
-    }
-    if (amount <= 0) {
-      throw Exception('Price must be greater than zero.');
-    }
 
     state = state.copyWith(isLoading: true);
     try {
       final result =
           await _graphQLFinanceService.createInfluencerSubscriptionPlanRaw(
-        planAmount: amount,
+        rawText as int,
       );
 
-      final success = result['success'] == true;
+      final success = result!.createInfluencerSubscriptionPlan.success == true;
       if (!success) {
         throw Exception(
-          result['message']?.toString() ?? 'Failed to create plan.',
+          result.createInfluencerSubscriptionPlan.message,
         );
       }
       markStepAsCompleted(2);
@@ -804,10 +784,10 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     try {
       final resp = await _graphQLService.getOnboardingProgress(userId: userId);
       AppLogger.info('fetchOnboardingProgress response -> $resp', 'ONBOARD');
-      if (resp.success != true) {
+      if (resp!.getOnboardingProgress.success != true) {
         if (context.mounted) {
-          if (resp.message != null &&
-              resp.message!.contains('Influencer not found')) {
+          if (resp.getOnboardingProgress.message
+              .contains('Influencer not found')) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 behavior: SnackBarBehavior.floating,
@@ -819,13 +799,13 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
             );
           }
         }
-        throw Exception(resp.message ?? 'Failed to get onboarding progress.');
+        throw Exception(resp.getOnboardingProgress.message);
       }
-      final prog =
-          resp.progress ?? (throw Exception('Missing progress payload.'));
+      final prog = resp.getOnboardingProgress.progress ??
+          (throw Exception('Missing progress payload.'));
 
-      final completed = prog.completedSteps ?? const <int>[];
-      final pct = (prog.completionPercentage ?? 0).clamp(0, 100) / 100.0;
+      final completed = prog.completedSteps;
+      final pct = prog.completionPercentage.clamp(0, 100) / 100.0;
 
       state = state.copyWith(
         completedSteps: completed,
@@ -849,7 +829,8 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     }
   }
 
-  Future<Map<String, dynamic>> submitIntroductoryInterviewStep4({
+  Future<Mutation$StepFourUploadIntroductoryInterview>
+      submitIntroductoryInterviewStep4({
     required String chatId,
   }) async {
     state = state.copyWith(isLoading: true);
@@ -857,11 +838,12 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
       AppLogger.info('Submitting Step 4 (chatId=$chatId)…', 'STEP4');
 
       final result = await _graphQLService.stepFourUploadIntroductoryInterview(
-        chatId: chatId,
+        chatId,
       );
 
-      final success = result['success'] == true;
-      final message = result['message']?.toString() ?? '';
+      final success =
+          result!.stepFourUploadIntroductoryInterview.success == true;
+      final message = result.stepFourUploadIntroductoryInterview.message;
 
       if (!success) {
         throw Exception(message.isEmpty ? 'Step 4 failed' : message);
@@ -879,26 +861,21 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
     }
   }
 
-  Future<CreateConsent> createConsent() async {
+  Future<Mutation$CreateConsent?> createConsent() async {
     if (state.isConsentLoading) {
       return Future.error('Already loading consent');
     }
     state = state.copyWith(isConsentLoading: true);
     try {
       final result = await _graphQLAvatarService.createConsent();
-      final data = result.createConsent;
+      if (result != null) {
+        state = state.copyWith(
+          consentId: result.createConsent?.consentId,
+          consentText: result.createConsent?.consentText,
+          consentMessage: result.createConsent?.message,
+        );
+      }
 
-      final name = controller1.text.trim();
-      final templated = data.consentText.contains('[state name]')
-          ? data.consentText
-              .replaceAll('[state name]', name.isEmpty ? '[your name]' : name)
-          : data.consentText;
-
-      state = state.copyWith(
-        consentId: data.consentId,
-        consentText: templated,
-        consentMessage: data.message,
-      );
       return result;
     } catch (e, st) {
       AppLogger.error('createConsent failed: $e', 'CONSENT', st);
@@ -920,10 +897,10 @@ Compressed video is still too large (${fileSizeMB.toStringAsFixed(2)} MB). Pleas
         final profileLink = userData['link'] as String?;
         AppLogger.debug('Facebook access Profile Url: ${userData['link']}');
         if (profileLink != null && profileLink.isNotEmpty) {
-          await socialMediaLinkConnectApi(
-            'facebook',
-            profileLink,
-          );
+          // await socialMediaLinkConnectApi(
+          //   'facebook',
+          //   profileLink,
+          // );
         }
       } else {
         throw Exception('Facebook login failed: ${result.message}');
@@ -1008,7 +985,7 @@ https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=1146984964
       AppLogger.debug('Instagram Profile URL: $profileUrl', 'Instagram');
 
       // 5️⃣ Link to your backend (like you did with Facebook)
-      await socialMediaLinkConnectApi('instagram', profileUrl);
+      // await socialMediaLinkConnectApi('instagram', profileUrl);
 
       AppLogger.info('✅ Instagram linked successfully');
     } catch (e, st) {
@@ -1016,29 +993,29 @@ https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=1146984964
     }
   }
 
-  Future<Map<String, dynamic>> socialMediaLinkConnectApi(
-    String platform,
-    String linkOrHandler,
-  ) async {
-    state = state.copyWith(isSocialMediaLinkLoading: true);
-    try {
-      final result = await _graphQLService.stepFiveAddSocialMediaLinksApiCall(
-        platform,
-        linkOrHandler,
-      );
+  // Future<Map<String, dynamic>> socialMediaLinkConnectApi(
+  //   String platform,
+  //   String linkOrHandler,
+  // ) async {
+  //   state = state.copyWith(isSocialMediaLinkLoading: true);
+  //   try {
+  //     final result = await _graphQLService.stepFiveAddSocialMediaLinksApiCall(
+  //       platform,
+  //       linkOrHandler,
+  //     );
 
-      return result;
-    } catch (e, st) {
-      AppLogger.error(
-        'createConsent failed: $e',
-        'socialMediaLinkConnectApi',
-        st,
-      );
-      rethrow;
-    } finally {
-      state = state.copyWith(isSocialMediaLinkLoading: false);
-    }
-  }
+  //     return result;
+  //   } catch (e, st) {
+  //     AppLogger.error(
+  //       'createConsent failed: $e',
+  //       'socialMediaLinkConnectApi',
+  //       st,
+  //     );
+  //     rethrow;
+  //   } finally {
+  //     state = state.copyWith(isSocialMediaLinkLoading: false);
+  //   }
+  // }
 
   // TikTok Connection
   Future<void> connectTikTok() async {
@@ -1120,6 +1097,61 @@ https://www.instagram.com/oauth/authorize?force_reauth=true&client_id=1146984964
           ),
         );
       }
+    }
+  }
+
+  Future<void> fetchOnboardingStepData() async {
+    state = state.copyWith(isLoading: true);
+    try {
+      final data = await _graphQLService.fetchOnboardingStepData();
+
+      // Rebuild the completed steps set for this payload
+      final completedSet = <int>{...state.completedSteps};
+      if (data != null) {
+        if ((data.getOnboardingStepData?.STEP1?.govtId?.isNotEmpty ?? false) ||
+            (data.getOnboardingStepData?.STEP2?.bio?.isNotEmpty ?? false) ||
+            (data.getOnboardingStepData?.STEP2?.profileImageUrl?.isNotEmpty ??
+                false) ||
+            (data.getOnboardingStepData?.STEP2?.avatarVideoUrls?.isNotEmpty ??
+                false)) {
+          // Prefill UI fields when available
+          if (displayNameController.text.isEmpty &&
+              (data.getOnboardingStepData?.STEP2?.displayName?.isNotEmpty ??
+                  false)) {
+            displayNameController.text =
+                data.getOnboardingStepData?.STEP2?.displayName ?? '';
+          }
+          if (descriptionController.text.isEmpty &&
+              (data.getOnboardingStepData?.STEP2?.bio?.isNotEmpty ?? false)) {
+            descriptionController.text =
+                data.getOnboardingStepData?.STEP2?.bio ?? '';
+          }
+        }
+        if (data.getOnboardingStepData?.STEP3?.answers?.isNotEmpty ?? false) {
+          completedSet.add(3);
+        }
+        if (data.getOnboardingStepData?.STEP4?.chatId?.isNotEmpty ?? false) {
+          completedSet.add(4);
+        }
+        if (data.getOnboardingStepData?.STEP5?.socialMediaLinks?.isNotEmpty ??
+            false) {
+          completedSet.add(5);
+        }
+
+        // Write state first so the UI has the server data
+        state = state.copyWith(
+          onboardingStepData: data,
+          completedSteps: (completedSet.toList()..sort()),
+          isLoading: false,
+        );
+      }
+
+      // Then hydrate any URLs -> local files so your fields get paths
+      // await _hydrateStep1LocalFiles();
+      // await _hydrateStep2LocalFiles();
+    } catch (e) {
+      state = state.copyWith(isLoading: false);
+      rethrow;
     }
   }
 

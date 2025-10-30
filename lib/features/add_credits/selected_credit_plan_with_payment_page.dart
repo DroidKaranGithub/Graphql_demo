@@ -85,7 +85,7 @@ class SelectedCreditPlanWithPaymentMethodPage extends ConsumerWidget {
                             const SizedBox(height: 2),
                             Text(
                               semanticsLabel: 'Credits number',
-                              '${vm.creditPlan?.credits} Credits',
+                              '${vm.newCreditPlan?.credits} Credits',
                               style: size18W700(
                                 textColor: Colors.white,
                                 letterSpacing: 0.28,
@@ -93,7 +93,7 @@ class SelectedCreditPlanWithPaymentMethodPage extends ConsumerWidget {
                             ),
                             const SizedBox(height: 5),
                             Text(
-                              '\$${vm.creditPlan?.price} (Tax included)',
+                              '\$${vm.newCreditPlan?.price} (Tax included)',
                               style: size14W400(
                                 textColor: Colors.white70,
                                 lineHeight: 1.28,
@@ -133,7 +133,7 @@ class SelectedCreditPlanWithPaymentMethodPage extends ConsumerWidget {
                 if (vm.isPaymentMethodPage == true)
                   SlideConfirmButton(
                     confirmedText: 'Purchase in progress',
-                    initialText: 'Slide to Pay \$${vm.creditPlan?.price}',
+                    initialText: 'Slide to Pay \$${vm.newCreditPlan?.price}',
                     onConfirm: () {
                       if (!vm.isAddNewCardLoading) {
                         ref

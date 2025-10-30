@@ -1,0 +1,12 @@
+mutation UpdateUserInterests($input: UpdateUserInterestsInput!) {
+  updateUserInterests(input: $input) {
+    success
+    message
+    user {
+      id
+      fullName
+      firstName
+      lastName
+    }
+  }
+}

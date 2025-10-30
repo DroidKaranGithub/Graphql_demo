@@ -1,0 +1,97 @@
+query GetInfluencerByUserId($userId: ID!) {
+  getInfluencerByUserId(userId: $userId) {
+    id
+    userId
+    user {
+      id
+      firstName
+      lastName
+      fullName
+      email
+      phoneNumber
+      userType
+      status
+      isEmailVerified
+      isPhoneNumberVerified
+      isTwoFactorEnabled
+      profileImagePath
+      ciamUserId
+      chatExperience
+      influencer {
+        id
+        userId
+        firstName
+        lastName
+        username
+        phoneNumber
+        displayName
+        bio
+        isVerified
+        status
+        is_liked
+        socialMediaLinks {
+          id
+          influencerId
+          platform
+          linkOrHandler
+        }
+        imageAssets {
+          id
+          userId
+          imageUrl
+          imageType
+          alt
+          originalFilename
+          contentType
+        }
+        videoAssets {
+          id
+          userId
+          videoUrl
+          videoType
+        }
+      }
+      imageAssets {
+        id
+        userId
+        imageUrl
+        imageType
+        alt
+        originalFilename
+        contentType
+      }
+      fanId
+      influencerId
+    }
+    firstName
+    lastName
+    username
+    phoneNumber
+    displayName
+    bio
+    isVerified
+    status
+    is_liked
+    socialMediaLinks {
+      id
+      influencerId
+      platform
+      linkOrHandler
+    }
+    imageAssets {
+      id
+      userId
+      imageUrl
+      imageType
+      alt
+      originalFilename
+      contentType
+    }
+    videoAssets {
+      id
+      userId
+      videoUrl
+      videoType
+    }
+  }
+}

@@ -1,0 +1,24 @@
+query GetOnboardingStepData {
+  getOnboardingStepData {
+    STEP1 {
+      consentVideoUrl
+      govtId
+      selfieWithGovtIdUrl
+    }
+    STEP2 {
+      bio
+      displayName
+      avatarVideoUrls
+      profileImageUrl
+    }
+    STEP3 {
+      answers
+    }
+    STEP4 {
+      chatId
+    }
+    STEP5 {
+      socialMediaLinks
+    }
+  }
+}

@@ -1,0 +1,7 @@
+mutation StepThreeUploadPersonalityQuestionnaire($input: StepThreeInput!) {
+  stepThreeUploadPersonalityQuestionnaire(input: $input) {
+    success
+    message
+    statusCode
+  }
+}   

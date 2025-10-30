@@ -16,8 +16,8 @@ class AfterLoginPage extends ConsumerWidget {
     ref.listen<AfterLoginPageState>(
       afterLoginPageViewModelProvider,
       (previous, next) {
-        final loginData = next.loginUserData;
-        if (previous?.loginUserData == null &&
+        final loginData = next.newLoginUserData;
+        if (previous?.newLoginUserData == null &&
             loginData != null &&
             context.mounted) {
           if (loginData.userType == 'INFLUENCER') {

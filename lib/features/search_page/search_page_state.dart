@@ -1,11 +1,8 @@
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/fan_favourite_influencers.graphql.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
-import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart'
-    show MyFavoritesInfluencer;
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
-    show Influencer, InfluencersAllListResponse;
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart'
-    show Interest;
-import 'package:flutter_avatar_connex/models/popular_influencer/popular_influencer_response.dart';
+import 'package:flutter_avatar_connex/features/search_page/graphql/queries/popular_influencers_list.graphql.dart';
 
 class SearchPageState {
   const SearchPageState({
@@ -38,16 +35,18 @@ class SearchPageState {
   final int searchPageIndex;
   final bool isPopularLoading;
   final String? popularError;
-  final PopularInfluencerResponse? popularInfluencersListResponse;
-  final Pagination? popularPagination;
+  final Query$PopularInfluencers? popularInfluencersListResponse;
+  final Query$PopularInfluencers$popularInfluencers$pagination?
+      popularPagination;
   final int selectedPopularInfluencerIndex;
   final String? selectedCategoryName;
   final int selectedCategoryIndex;
   final String? selectedCategoryDisplayName;
-  final List<MyFavoritesInfluencer>? favoriteInfluencers;
-  final InfluencersAllListResponse? influencersListResponse;
-  final List<Influencer>? getInfluencers;
-  final List<Interest>? filterCategoryList;
+  final List<Query$FanFavouriteInfluencers$fanFavouriteInfluencers$influencers>?
+      favoriteInfluencers;
+  final Query$GetInfluencers? influencersListResponse;
+  final List<Query$GetInfluencers$getInfluencers>? getInfluencers;
+  final List<Query$Me$me$interests>? filterCategoryList;
 
   SearchPageState copyWith({
     List<MockDataList>? popularList,
@@ -60,15 +59,16 @@ class SearchPageState {
     int? searchPageIndex,
     bool? isPopularLoading,
     String? popularError,
-    PopularInfluencerResponse? popularInfluencersListResponse,
-    Pagination? popularPagination,
+    Query$PopularInfluencers? popularInfluencersListResponse,
+    Query$PopularInfluencers$popularInfluencers$pagination? popularPagination,
     int? selectedPopularInfluencerIndex,
     String? selectedCategoryName,
     String? selectedCategoryDisplayName,
-    List<MyFavoritesInfluencer>? favoriteInfluencers,
-    InfluencersAllListResponse? influencersListResponse,
-    List<Influencer>? getInfluencers,
-    List<Interest>? filterCategoryList,
+    List<Query$FanFavouriteInfluencers$fanFavouriteInfluencers$influencers>?
+        favoriteInfluencers,
+    Query$GetInfluencers? influencersListResponse,
+    List<Query$GetInfluencers$getInfluencers>? getInfluencers,
+    List<Query$Me$me$interests>? filterCategoryList,
   }) {
     return SearchPageState(
       popularList: popularList ?? this.popularList,

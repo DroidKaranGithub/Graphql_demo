@@ -221,8 +221,8 @@ class _SubscriptionPricingState extends ConsumerState<SubscriptionPricing> {
                                               behavior:
                                                   SnackBarBehavior.floating,
                                               content: Text(
-                                                res['message']?.toString() ??
-                                                    'Success',
+                                                res.createInfluencerSubscriptionPlan
+                                                    .message,
                                               ),
                                             ),
                                           );

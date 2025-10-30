@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_categories_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/topics_page/topics_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/shimmer_effect/topics_shimmer.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -165,8 +165,8 @@ class TopicsPage extends ConsumerWidget {
     required bool isFollowed,
     required IconData actionIcon,
     required VoidCallback onTap,
-    Category? exploreTopic,
-    Interest? followingTopic,
+    Query$GetCategories$getCategories? exploreTopic,
+    Query$Me$me$interests? followingTopic,
   }) {
     return Container(
       margin: const EdgeInsets.symmetric(

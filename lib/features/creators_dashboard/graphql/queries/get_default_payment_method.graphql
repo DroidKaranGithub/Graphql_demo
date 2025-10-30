@@ -1,0 +1,25 @@
+query GetDefaultPaymentMethod {
+  getDefaultPaymentMethod {
+    billingAddressCity
+    billingAddressCountry
+    billingAddressLine1
+    billingAddressLine2
+    billingAddressPostalCode
+    billingAddressState
+    billingEmail
+    billingName
+    billingPhone
+    cardBrand
+    cardCountry
+    cardLast4
+    createdAt
+    customerId
+    displayName
+    id
+    isActive
+    isDefault
+    stripePaymentMethodId
+    updatedAt
+    userId
+  }
+}

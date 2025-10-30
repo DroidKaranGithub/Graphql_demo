@@ -15,9 +15,8 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
   DateTimeRange? selectedDateRange;
 
   Future<void> init() async {
-      await getMyChatRoomList();
+    await getMyChatRoomList();
   }
-
 
   Future<void> pickDateRange(BuildContext context) async {
     final picked = await showDateRangePicker(
@@ -69,20 +68,20 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
       final response = await _graphQLChatService.getMyChatRoom(
         role: 'FAN',
       );
-      if(response.isNotEmpty){
-        state = state.copyWith(getChatRoomList: response,
-        isLoading: false,);
+      if (response?.getMyChatrooms != null) {
+        state = state.copyWith(
+          newGetChatRoomList: response?.getMyChatrooms,
+          isLoading: false,
+        );
       }
-      AppLogger.info('ViewModellll RESPONSE getMyChatRoomList: $response');
+      AppLogger.info(
+        'ViewModel getMyChatRoomList: ${state.newGetChatRoomList?.length}',
+      );
+       AppLogger.info(
+        'ViewModel getMyChatRoomList: ${state.newGetChatRoomList?[0].title}',
+      );
     } catch (e) {
       AppLogger.error('Error fetching MyChatRoomList: $e');
-      // await showDialog<void>(
-      //   context: navigatorKey.currentContext!,
-      //   builder: (context) => ErrorAlertDialog(
-      //     title: 'Notifications',
-      //     message: e.toString(),
-      //   ),
-      // );
       state = state.copyWith(isLoading: false);
     } finally {
       state = state.copyWith(
@@ -90,7 +89,6 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
       );
     }
   }
-
 
   @override
   void dispose() {
@@ -104,6 +102,6 @@ class ChatListViewModel extends StateNotifier<ChatListState> {
 
 final chateViewModelProvider =
     StateNotifierProvider<ChatListViewModel, ChatListState>((ref) {
-      final graphQLChatService = ref.read(graphqlChatServiceProvider);
+  final graphQLChatService = ref.read(graphqlChatServiceProvider);
   return ChatListViewModel(graphQLChatService)..init();
 });

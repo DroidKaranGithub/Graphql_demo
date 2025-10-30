@@ -1,0 +1,72 @@
+# Scalars
+scalar ID
+scalar String
+scalar Boolean
+scalar DateTime
+scalar JSON
+
+# Icon type (for CMS icons stored as JSON)
+type Icon {
+  id: Int
+  documentId: String
+  name: String
+  alternativeText: String
+  caption: String
+  width: Int
+  height: Int
+  formats: JSON
+  hash: String
+  ext: String
+  mime: String
+  size: Float
+  url: String
+  previewUrl: String
+  provider: String
+  provider_metadata: JSON
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+# UserInterest type
+type UserInterest {
+  id: ID!
+  name: String!
+  displayName: String!
+  description: String
+  cms_category_id: String
+  base64Icon: String
+  icon: Icon
+  active: Boolean
+}
+
+# Root Query
+type Query {
+  getUserInterests: [UserInterest!]!
+}
+
+input UpdateUserInterestsInput {
+  interests: [InterestInput!]!
+}
+
+input InterestInput {
+  cms_category_id: ID!
+}
+
+type User {
+  id: ID!
+  fullName: String!
+  firstName: String!
+  lastName: String!
+}
+
+type UpdateUserInterestsPayload {
+  success: Boolean!
+  message: String
+  user: User
+}
+
+type Mutation {
+  updateUserInterests(input: UpdateUserInterestsInput!): UpdateUserInterestsPayload!
+}
+

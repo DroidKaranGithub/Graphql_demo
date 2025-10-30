@@ -65,7 +65,7 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
     }
     if (state.isRecording && (_timer == null || !_timer!.isActive)) {
       _startTimer();
-    } else if (!state.isRecording && _timer?.isActive == true) {
+    } else if (!state.isRecording && (_timer?.isActive ?? false)) {
       _stopTimer();
     }
     if (state.isRecordingStop && !state.isRecording) {
@@ -104,8 +104,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
       }
     }
 
-    Future<void> onUpload() async {
-      final userId = dashBoardState.loginUserData?.id;
+    Future<void> onUpload(BuildContext context) async {
+      final userId = dashBoardState.newLoginUserData?.id;
       if (userId == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -126,12 +126,15 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
         await context.push(RoutePath.consentVideoCompletedPage);
       }
       if (resp['error'] != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            behavior: SnackBarBehavior.floating,
-            content: Text(resp['error'].toString()),
-          ),
-        );
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              content: Text(resp['error'].toString()),
+            ),
+          );
+        }
+
         return;
       }
     }
@@ -402,7 +405,8 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                                       switchInCurve: Curves.easeOut,
                                       switchOutCurve: Curves.easeIn,
                                       child: state.isRecordingStop
-                                          // === after recording: show your buttons
+                                          // === after recording: show you
+                                          //r buttons
                                           //in same place ===
                                           ? Column(
                                               key: const ValueKey('actions'),
@@ -415,9 +419,9 @@ class _VideoConsentWidgetState extends ConsumerState<VideoConsentWidget> {
                                                   onTap: () {
                                                     state.videoPlayerController!
                                                         .pause();
-                                                    state.isLoading
-                                                        ? null
-                                                        : onUpload();
+                                                    if (!state.isLoading) {
+                                                      onUpload(context);
+                                                    }
                                                     debugPrint('click');
                                                   },
                                                   child: Container(
@@ -644,22 +648,20 @@ class _TimerChipState extends State<_TimerChip>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          FadeTransition(
-            opacity: _blink.drive(Tween(begin: 0.3, end: 1)),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FadeTransition(
+          opacity: _blink.drive(Tween(begin: 0.3, end: 1)),
+        ),
+        const SizedBox(width: 8),
+        Text(
+          widget.text,
+          style: size16W600(
+            textColor: Colors.white,
           ),
-          const SizedBox(width: 8),
-          Text(
-            widget.text,
-            style: size16W600(
-              textColor: Colors.white,
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -726,7 +728,7 @@ class RecordButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ring2Inset = 8.0;
+    const ring2Inset = 8.0;
     final innerInset = recording ? recordingInnerInset : idleInnerInset;
 
     return GestureDetector(

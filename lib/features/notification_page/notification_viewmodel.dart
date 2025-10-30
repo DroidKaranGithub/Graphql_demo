@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/notification_page/notification_state.dart';
-import 'package:flutter_avatar_connex/features/provider/notification_read_status_provider.dart';
-import 'package:flutter_avatar_connex/global_container.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
 import 'package:flutter_avatar_connex/services/graphql_notification_service.dart';
 import 'package:flutter_avatar_connex/utils/error_alertdialog_box.dart';
@@ -23,15 +21,12 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
   }
 
   Future<void> getNotificationList() async {
+    state = state.copyWith(isLoading: true);
     try {
-      final response = await _graphQLNotificationService.getNotificationList(
-        limit: 20,
-      );
-      AppLogger.info('ViewModellll RESPONSE getNotificationList: $response');
+      final result = await _graphQLNotificationService.getNotificationList();
       state = state.copyWith(
-        notificationList: response,
+        newNotificationList: result?.getNotificationList.notifications ?? [],
       );
-      await getNotificationMarkRead();
     } catch (e) {
       AppLogger.error('Error fetching NotificationList: $e');
       await showDialog<void>(
@@ -42,9 +37,7 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
         ),
       );
     } finally {
-      state = state.copyWith(
-        isLoading: false,
-      );
+      state = state.copyWith(isLoading: false);
     }
   }
 
@@ -53,13 +46,13 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
       final response =
           await _graphQLNotificationService.markNotificationReadAPI();
       AppLogger.info(
-        'ViewModellll RESPONSE getNotificationMarkRead: ${response['data']}',
+        'ViewModel RESPONSE getNotificationMarkRead: $response',
       );
-      if (response['data']['markAllNotificationsAsRead'] == true) {
-        await globalContainer
-            .read(notificationReadStatusProvider.notifier)
-            .markRead();
-      }
+      // if (response?.markAllNotificationsAsRead ?? false) {
+      //   await globalContainer
+      //       .read(notificationReadStatusProvider.notifier)
+      //       .markRead();
+      // }
     } catch (e) {
       AppLogger.error('Error fetching NotificationList: $e');
       await showDialog<void>(
@@ -78,7 +71,8 @@ class NotificationViewModel extends StateNotifier<NotificationState> {
 }
 
 final notificationViewModelProvider =
-    StateNotifierProvider<NotificationViewModel, NotificationState>((ref) {
+    StateNotifierProvider.autoDispose<NotificationViewModel, NotificationState>(
+        (ref) {
   final graphQLNotificationService =
       ref.read(graphqlNotificationServiceProvider);
   return NotificationViewModel(graphQLNotificationService)..init();

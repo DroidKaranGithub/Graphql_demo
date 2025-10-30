@@ -249,7 +249,7 @@ class SignupViewModel extends StateNotifier<SignupState> {
     try {
       final response = await _graphQLService.getCategoryList();
       state = state.copyWith(
-        categoryList: response,
+        newCategoryList: response,
       );
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
@@ -259,10 +259,11 @@ class SignupViewModel extends StateNotifier<SignupState> {
       );
     }
   }
+
   @override
   void dispose() {
-   firstNameController.dispose();
-   lastNameController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
     super.dispose();
   }
 }

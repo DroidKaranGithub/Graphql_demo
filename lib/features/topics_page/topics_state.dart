@@ -1,12 +1,12 @@
-import 'package:flutter_avatar_connex/models/category_response_list/category_response_list.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart'
-    show Interest;
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_categories_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/topics_page/graphql_schema/schema.graphql.dart';
 
 class TopicsState {
   const TopicsState({
     this.isLoading = false,
     this.isAddRemoveTopic = false,
-    this.allCategories,
+    this.allCategoriesGraphQL,
     this.exploreCategories,
     this.followingInterest,
     this.cmsCateMap,
@@ -14,23 +14,23 @@ class TopicsState {
 
   final bool isLoading;
   final bool isAddRemoveTopic;
-  final List<Category>? allCategories;
-  final List<Category>? exploreCategories;
-  final List<Interest>? followingInterest;
-  final List<Map<String, String?>>? cmsCateMap;
+  final List<Query$GetCategories$getCategories>? allCategoriesGraphQL;
+  final List<Query$GetCategories$getCategories>? exploreCategories;
+  final List<Query$Me$me$interests>? followingInterest;
+  final List<Input$InterestInput>? cmsCateMap;
 
   TopicsState copyWith({
     bool? isLoading,
     bool? isAddRemoveTopic,
-    List<Category>? allCategories,
-    List<Category>? exploreCategories,
-    List<Interest>? followingInterest,
-    List<Map<String, String?>>? cmsCateMap,
+    List<Query$GetCategories$getCategories>? allCategoriesGraphQL,
+    List<Query$GetCategories$getCategories>? exploreCategories,
+    List<Query$Me$me$interests>? followingInterest,
+    List<Input$InterestInput>? cmsCateMap,
   }) {
     return TopicsState(
       isLoading: isLoading ?? this.isLoading,
       isAddRemoveTopic: isAddRemoveTopic ?? this.isAddRemoveTopic,
-      allCategories: allCategories ?? this.allCategories,
+      allCategoriesGraphQL: allCategoriesGraphQL ?? this.allCategoriesGraphQL,
       exploreCategories: exploreCategories ?? this.exploreCategories,
       followingInterest: followingInterest ?? this.followingInterest,
       cmsCateMap: cmsCateMap ?? this.cmsCateMap,

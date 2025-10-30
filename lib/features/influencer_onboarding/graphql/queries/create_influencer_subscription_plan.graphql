@@ -1,0 +1,20 @@
+mutation CreateInfluencerSubscriptionPlan($input: CreateInfluencerSubscriptionPlanInput!) {
+  createInfluencerSubscriptionPlan(input: $input) {
+    message
+    plan {
+      active
+      createdAt
+      id
+      influencerId
+      planAmount
+      planCurrency
+      planFrequency
+      planName
+     
+      stripePriceId
+      subscriptionPlanId
+      updatedAt
+    }
+    success
+  }
+}

@@ -1,0 +1,11 @@
+mutation CreateChatroom($createChatroomRequest: CreateChatroomRequest!) {
+  createChatroom(createChatroomRequest: $createChatroomRequest) {
+    error {
+      code
+      httpStatus
+      message
+    }
+    id
+    status
+  }
+}

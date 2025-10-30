@@ -1,0 +1,182 @@
+scalar Upload
+
+input StepThreeInput {
+  answers: [String!]!
+}
+
+input UpdateInfluencerInput {
+  displayName: String
+  bio: String
+}
+
+input StepFourInput {
+  chatId: String!
+}
+
+input CreateInfluencerSubscriptionPlanInput {
+  active: Boolean!
+  planAmount: Int!
+  planCurrency: String!       
+  planFrequency: String!      
+  subscriptionPlanId: Int!
+}
+
+type Query {
+  getOnboardingProgress(userId: ID!): GetOnboardingProgressResponse!
+  getOnboardingStepData: OnboardingStepData
+}
+
+type OnboardingStepData {
+  STEP1: Step1
+  STEP2: Step2
+  STEP3: Step3
+  STEP4: Step4
+  STEP5: Step5
+}
+
+type Step1 {
+  consentVideoUrl: String
+  selfieWithGovtIdUrl: String
+  govtId: String
+}
+
+type Step2 {
+  bio: String
+  displayName: String
+  avatarVideoUrls: [String]
+  profileImageUrl: String
+}
+
+type Step3 {
+  answers: [String]
+}
+
+type Step4 {
+  chatId: ID
+}
+
+type Step5 {
+  socialMediaLinks: [String]
+}
+
+type GetOnboardingProgressResponse {
+  success: Boolean!
+  message: String!
+  progress: OnboardingProgress
+}
+type OnboardingProgress {
+  influencerId: ID!
+  currentStep: Int!
+  status: String!
+  completedSteps: [Int!]!
+  totalSteps: Int!
+  completionPercentage: Int!
+  lastCompletedAt: String
+  questionnaireAnswers: [QuestionnaireAnswer!]!
+  interviewSessions: [InterviewSession!]!
+}
+type QuestionnaireAnswer {
+  id: ID!
+  influencerId: ID!
+  questionId: ID!
+  answer: String
+  createdAt: String
+  updatedAt: String
+}
+
+type InterviewSession {
+  id: ID!
+  influencerId: ID!
+  interviewChatId: String!
+  createdAt: String
+  updatedAt: String
+}
+
+type Mutation {
+  stepOneUploadConsentVideo(file: Upload!): StepOneUploadConsentVideoResponse!
+  stepOneUploadPhotoIds(
+    govtId: Upload
+    selfieWithGovtId: Upload
+  ): StepOneUploadPhotoIdsResponse!
+  stepThreeUploadPersonalityQuestionnaire(
+    input: StepThreeInput!
+  ): StepThreeUploadPersonalityQuestionnaireResponse!
+  stepTwoUpdateInfluencerProfile(
+    input: UpdateInfluencerInput!
+    displayImage: Upload
+  ): StepTwoUpdateInfluencerProfileResponse!
+  stepTwoUploadAvatarVideos(files: [Upload]): StepTwoUploadAvatarVideosResponse!
+  stepFourUploadIntroductoryInterview(
+    input: StepFourInput!
+  ): StepFourUploadIntroductoryInterviewResponse!
+  createInfluencerSubscriptionPlan(
+    input: CreateInfluencerSubscriptionPlanInput!
+  ): CreateInfluencerSubscriptionPlanResponse!
+
+  createConsent(input: CreateConsentInput!): ConsentResponse
+}
+
+input CreateConsentInput {
+  language: String!
+}
+
+type ConsentResponse {
+  consentId: ID
+  consentText: String
+  message: String
+}
+
+
+type StepOneUploadConsentVideoResponse {
+  success: Boolean!
+  message: String!
+  fileUrl: String
+}
+
+type StepOneUploadPhotoIdsResponse {
+  success: Boolean!
+  message: String!
+}
+
+type StepThreeUploadPersonalityQuestionnaireResponse {
+  success: Boolean!
+  message: String!
+  statusCode: Int!
+}
+type StepTwoUpdateInfluencerProfileResponse {
+  success: Boolean!
+  message: String!
+}
+type StepTwoUploadAvatarVideosResponse {
+  success: Boolean!
+  message: String!
+  fileUrl: [String]
+}
+type StepFourUploadIntroductoryInterviewResponse {
+  success: Boolean!
+  message: String!
+  statusCode: Int!
+}
+type CreateInfluencerSubscriptionPlanResponse {
+  message: String!
+  plan: InfluencerSubscriptionPlan
+  success: Boolean!
+}
+type InfluencerSubscriptionPlan {
+  id: ID!
+  influencerId: ID!
+  planName: String
+  planAmount: Int!
+  planCurrency: String!
+  planFrequency: String!
+  subscriptionPlanId: Int!
+  stripePriceId: String
+  active: Boolean!
+  createdAt: String
+  updatedAt: String
+}
+
+
+
+
+

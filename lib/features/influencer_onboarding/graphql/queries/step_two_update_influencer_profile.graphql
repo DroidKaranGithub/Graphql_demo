@@ -1,0 +1,6 @@
+mutation StepTwoUpdateInfluencerProfile($input: UpdateInfluencerInput!, $displayImage: Upload) {
+  stepTwoUpdateInfluencerProfile(input: $input, displayImage: $displayImage) {
+    success
+    message
+  }
+}

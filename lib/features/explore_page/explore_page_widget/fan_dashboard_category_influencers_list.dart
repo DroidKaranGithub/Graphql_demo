@@ -43,14 +43,16 @@ class FanDashboardCategoryWiseInfluencersList extends ConsumerWidget {
           height: 10,
         ),
         if (viewModel.influencersListResponse == null ||
-            viewModel.influencersListResponse!.data!.getInfluencers!.isEmpty)
-          Center(
-            child: Text(
-              LocalizationService.translate(
-                'no_influencers_found',
-              ),
-              style: size18W700(
-                textColor: Colors.white,
+            viewModel.influencersListResponse!.getInfluencers!.isEmpty)
+          SizedBox.expand(
+            child: Center(
+              child: Text(
+                LocalizationService.translate(
+                  'no_influencers_found',
+                ),
+                style: size18W700(
+                  textColor: Colors.white,
+                ),
               ),
             ),
           )
@@ -64,13 +66,12 @@ class FanDashboardCategoryWiseInfluencersList extends ConsumerWidget {
               mainAxisSpacing: 12,
               childAspectRatio: 0.65,
             ),
-            itemCount: viewModel
-                    .influencersListResponse?.data?.getInfluencers?.length ??
-                0,
+            itemCount:
+                viewModel.influencersListResponse?.getInfluencers?.length ?? 0,
             itemBuilder: (context, index) {
               if (viewModel.selectedCategoryDisplayName! == 'ALL') {}
-              final listData = viewModel
-                  .influencersListResponse?.data?.getInfluencers?[index];
+              final listData =
+                  viewModel.influencersListResponse?.getInfluencers?[index];
               return GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () {
@@ -105,12 +106,16 @@ class FanDashboardCategoryWiseInfluencersList extends ConsumerWidget {
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
                                       ),
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
                                     ),
                                     const SizedBox(
                                       height: 4,
                                     ),
                                     Text(
                                       listData?.username ?? '',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: size14W500(
                                         lineHeight: 1.28,
                                       ),
@@ -175,7 +180,7 @@ class FanDashboardCategoryWiseInfluencersList extends ConsumerWidget {
                                     ),
                             ),
                           ),
-                          if (listData.isLiked ?? false)
+                          if (listData.is_liked ?? false)
                             const Positioned(
                               right: 8,
                               top: 8,

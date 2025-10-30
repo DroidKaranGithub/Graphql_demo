@@ -21,18 +21,8 @@ class AccountEditPage extends ConsumerWidget {
     final accountEditViewModel =
         ref.watch(accountEditViewModelProvider.notifier);
     final accountEditState = ref.watch(accountEditViewModelProvider);
-    // Initialize data on first build
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   if (accountEditState.displayName.isEmpty) {
-    //     ref.read(accountEditViewModelProvider.notifier).initializeData(
-    //       displayName:
-    //           '''${dashboardState.loginUserData?.firstName} ${dashboardState.loginUserData?.lastName}''',
-    //       email: dashboardState.loginUserData?.email ?? '',
-    //       phoneNumber: dashboardState.loginUserData?.phoneNumber ?? '',
-    //     );
-    //   }
-    // });
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: ColorConst.appBgColor,
       appBar: AppBar(
         backgroundColor: ColorConst.appBgColor,
@@ -60,259 +50,252 @@ class AccountEditPage extends ConsumerWidget {
             letterSpacing: 0.2,
           ),
         ),
-        // title: SvgPicture.asset(
-        //   ImageConst.appBarLogo,
-        // ),
-        // actions: [
-        // Padding(
-        //   padding: const EdgeInsets.all(8),
-        //   child: Text(
-        //     'Done',
-        //     style: size14W700(
-        //       textColor: ColorConst.lineBgColor,
-        //       letterSpacing: 0.2,
-        //     ),
-        //   ),
-        // ),
-        // ],
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 20,
-          horizontal: 16,
-        ),
+         padding: const EdgeInsets.symmetric(
+                  vertical: 20,
+                  horizontal: 16,
+                ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // SvgPicture.asset(ImageConst.accountIcon),
-            const SizedBox(
-              height: 20,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                GestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  onTap: () async {
-                    final source = await showPickImageSheet(context);
-                    if (source == null) return;
-                    final xfile = await ImagePicker().pickImage(
-                      source: source,
-                      maxWidth: 1600,
-                      maxHeight: 1600,
-                      imageQuality: 90,
-                    );
-                    if (xfile != null && context.mounted) {
-                      accountEditViewModel.setProfileImage(
-                        xfile.path,
-                        context,
-                      );
-                    }
-                  },
-                  child: Stack(
-                    children: [
-                      AccountEditAvatarBorder(
-                        height: 80,
-                        width: 80,
-                        imageUrl: accountEditState.profileImagePath,
-                      ),
-                      Positioned(
-                        top: 24,
-                        bottom: 24,
-                        left: 24,
-                        right: 24,
-                        child: SvgPicture.asset(
-                          semanticsLabel: LocalizationService.translate(
-                            'add_photo_icon',
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        GestureDetector(
+                          behavior: HitTestBehavior.translucent,
+                          onTap: () async {
+                            final source = await showPickImageSheet(context);
+                            if (source == null) return;
+                            final xfile = await ImagePicker().pickImage(
+                              source: source,
+                              maxWidth: 1600,
+                              maxHeight: 1600,
+                              imageQuality: 90,
+                            );
+                            if (xfile != null && context.mounted) {
+                              accountEditViewModel.setProfileImage(
+                                xfile.path,
+                                context,
+                              );
+                            }
+                          },
+                          child: Stack(
+                            children: [
+                              AccountEditAvatarBorder(
+                                height: 80,
+                                width: 80,
+                                imageUrl: accountEditState.profileImagePath,
+                              ),
+                              Positioned(
+                                top: 24,
+                                bottom: 24,
+                                left: 24,
+                                right: 24,
+                                child: SvgPicture.asset(
+                                  semanticsLabel: LocalizationService.translate(
+                                    'add_photo_icon',
+                                  ),
+                                  ImageConst.addAPhotoIcon,
+                                ),
+                              ),
+                              if (accountEditState.isLoading)
+                                Container(
+                                  color: Colors.transparent,
+                                  width: 80,
+                                  height: 80,
+                                  child: const Center(
+                                    child: CircularProgressIndicator(
+                                      color: ColorConst.gradientColor1,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
-                          ImageConst.addAPhotoIcon,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      semanticsLabel: LocalizationService.translate(
+                        'Username',
+                      ),
+                      LocalizationService.translate(
+                        'Username',
+                      ),
+                      style: size14W700(
+                        textColor: Colors.white,
+                        lineHeight: 1.29,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    TextField(
+                      readOnly: true,
+                      controller: accountEditViewModel.userNameController,
+                      style: size14W400(
+                        textColor: ColorConst.labelColor,
+                        lineHeight: 1.28,
+                        letterSpacing: 0.2,
+                      ),
+                      decoration: InputDecoration(
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16,
+                          horizontal: 12,
+                        ),
+                        filled: true,
+                        fillColor: Colors.transparent,
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: ColorConst.gradientColor1,
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: ColorConst.gradientColor1,
+                          ),
+                        ),
+                        suffixIcon: const Icon(
+                          Icons.check_circle_outline,
+                          color: ColorConst.gradientColor1,
                         ),
                       ),
-                      if (accountEditState.isLoading)
-                        Container(
-                          color: Colors.transparent,
-                          width: 80,
-                          height: 80,
-                          child: const Center(
-                            child: CircularProgressIndicator(
-                              color: ColorConst.gradientColor1,
-                            ),
-                          ),
+                    ),
+                    const SizedBox(
+                      height: 3,
+                    ),
+                    Text(
+                      semanticsLabel: LocalizationService.translate(
+                        'username_cannot_change',
+                      ),
+                      LocalizationService.translate(
+                        'username_cannot_change',
+                      ),
+                      style: size14W400(
+                        textColor: Colors.white.withValues(
+                          alpha: 0.5,
                         ),
-                    ],
-                  ),
+                        lineHeight: 1.29,
+                        letterSpacing: 0.2,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    Text(
+                      semanticsLabel: LocalizationService.translate(
+                        'display_name',
+                      ),
+                      LocalizationService.translate(
+                        'display_name',
+                      ),
+                      style: size14W700(
+                        textColor: Colors.white,
+                        lineHeight: 1.29,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    _buildTextField(
+                      isReadOnly: false,
+                      value: accountEditState.displayName,
+                      controller: accountEditViewModel.displayNameController,
+                      onChanged: (value) => ref
+                          .read(accountEditViewModelProvider.notifier)
+                          .updateDisplayName(value),
+                      hasError: accountEditState.hasDisplayNameValidationError,
+                      errorText: accountEditState.displayNameError,
+                      inputFormatters: [
+                        // limit to 0-50 characters
+                        MinLengthTextInputFormatter(0),
+                        LengthLimitingTextInputFormatter(50),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      semanticsLabel: LocalizationService.translate(
+                        'email',
+                      ),
+                      LocalizationService.translate(
+                        'email',
+                      ),
+                      style: size14W700(
+                        textColor: Colors.white,
+                        lineHeight: 1.29,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    _buildTextField(
+                      isReadOnly: true,
+                      value: accountEditState.email,
+                      controller: accountEditViewModel.emailNameController,
+                      onChanged: (value) => ref
+                          .read(accountEditViewModelProvider.notifier)
+                          .updateEmail(value),
+                      hasError: accountEditState.hasEmailValidationError,
+                      errorText: accountEditState.emailError,
+                      inputFormatters: [
+                        // limit to 5-254 characters
+                        MinLengthTextInputFormatter(5),
+                        LengthLimitingTextInputFormatter(254),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Text(
+                      semanticsLabel: LocalizationService.translate(
+                        'phone_number',
+                      ),
+                      LocalizationService.translate(
+                        'phone_number',
+                      ),
+                      style: size14W700(
+                        textColor: Colors.white,
+                        lineHeight: 1.29,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    _buildTextField(
+                      isReadOnly: false,
+                      value: accountEditState.phoneNumber,
+                      controller:
+                          accountEditViewModel.phoneNumberNameController,
+                      onChanged: (value) => ref
+                          .read(accountEditViewModelProvider.notifier)
+                          .updatePhoneNumber(value),
+                      hasError: accountEditState.hasPhoneNumberValidationError,
+                      errorText: accountEditState.phoneNumberError,
+                      inputFormatters: [
+                        // limit to 7 - 15 characters
+                        MinLengthTextInputFormatter(7),
+                        LengthLimitingTextInputFormatter(15),
+                      ],
+                    ),
+                    // const Spacer(),
+                  ],
                 ),
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              semanticsLabel: LocalizationService.translate(
-                'Username',
-              ),
-              LocalizationService.translate(
-                'Username',
-              ),
-              style: size14W700(
-                textColor: Colors.white,
-                lineHeight: 1.29,
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
-            TextField(
-              readOnly: true,
-              controller: accountEditViewModel.userNameController,
-              style: size14W400(
-                textColor: ColorConst.labelColor,
-                lineHeight: 1.28,
-                letterSpacing: 0.2,
-              ),
-              decoration: InputDecoration(
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 16,
-                  horizontal: 12,
-                ),
-                filled: true,
-                fillColor: Colors.transparent,
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.gradientColor1,
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: ColorConst.gradientColor1,
-                  ),
-                ),
-                suffixIcon: const Icon(
-                  Icons.check_circle_outline,
-                  color: ColorConst.gradientColor1,
-                ),
-              ),
-            ),
-            const SizedBox(
-              height: 3,
-            ),
-            Text(
-              semanticsLabel: LocalizationService.translate(
-                'username_cannot_change',
-              ),
-              LocalizationService.translate(
-                'username_cannot_change',
-              ),
-              style: size14W400(
-                textColor: Colors.white.withValues(
-                  alpha: 0.5,
-                ),
-                lineHeight: 1.29,
-                letterSpacing: 0.2,
-              ),
-            ),
-            const SizedBox(
-              height: 30,
-            ),
-            Text(
-              semanticsLabel: LocalizationService.translate(
-                'display_name',
-              ),
-              LocalizationService.translate(
-                'display_name',
-              ),
-              style: size14W700(
-                textColor: Colors.white,
-                lineHeight: 1.29,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            _buildTextField(
-              isReadOnly: false,
-              value: accountEditState.displayName,
-              controller: accountEditViewModel.displayNameController,
-              onChanged: (value) => ref
-                  .read(accountEditViewModelProvider.notifier)
-                  .updateDisplayName(value),
-              hasError: accountEditState.hasDisplayNameValidationError,
-              errorText: accountEditState.displayNameError,
-              inputFormatters: [
-                // limit to 0-50 characters
-                MinLengthTextInputFormatter(0),
-                LengthLimitingTextInputFormatter(50),
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              semanticsLabel: LocalizationService.translate(
-                'email',
-              ),
-              LocalizationService.translate(
-                'email',
-              ),
-              style: size14W700(
-                textColor: Colors.white,
-                lineHeight: 1.29,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            _buildTextField(
-              isReadOnly: true,
-              value: accountEditState.email,
-              controller: accountEditViewModel.emailNameController,
-              onChanged: (value) => ref
-                  .read(accountEditViewModelProvider.notifier)
-                  .updateEmail(value),
-              hasError: accountEditState.hasEmailValidationError,
-              errorText: accountEditState.emailError,
-              inputFormatters: [
-                // limit to 5-254 characters
-                MinLengthTextInputFormatter(5),
-                LengthLimitingTextInputFormatter(254),
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              semanticsLabel: LocalizationService.translate(
-                'phone_number',
-              ),
-              LocalizationService.translate(
-                'phone_number',
-              ),
-              style: size14W700(
-                textColor: Colors.white,
-                lineHeight: 1.29,
-              ),
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            _buildTextField(
-              isReadOnly: false,
-              value: accountEditState.phoneNumber,
-              controller: accountEditViewModel.phoneNumberNameController,
-              onChanged: (value) => ref
-                  .read(accountEditViewModelProvider.notifier)
-                  .updatePhoneNumber(value),
-              hasError: accountEditState.hasPhoneNumberValidationError,
-              errorText: accountEditState.phoneNumberError,
-              inputFormatters: [
-                // limit to 7 - 15 characters
-                MinLengthTextInputFormatter(7),
-                LengthLimitingTextInputFormatter(15),
-              ],
-            ),
-            const Spacer(),
             GestureDetector(
               behavior: HitTestBehavior.translucent,
               onTap: accountEditState.isLoading
@@ -321,7 +304,7 @@ class AccountEditPage extends ConsumerWidget {
                       final viewModel =
                           ref.read(accountEditViewModelProvider.notifier);
                       final result = await viewModel.saveAccountInfo(context);
-
+        
                       if (result && context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
@@ -366,24 +349,6 @@ class AccountEditPage extends ConsumerWidget {
                 ),
               ),
             ),
-            // Row(
-            //   children: [
-            //     const Icon(
-            //       Icons.logout_outlined,
-            //       color: ColorConst.logoutIconTextColor,
-            //     ),
-            //     const SizedBox(
-            //       width: 10,
-            //     ),
-            //     Text(
-            //       'Log Out',
-            //       style: size14W700(
-            //         textColor: ColorConst.logoutIconTextColor,
-            //         lineHeight: 1.29,
-            //       ),
-            //     ),
-            //   ],
-            // ),
           ],
         ),
       ),

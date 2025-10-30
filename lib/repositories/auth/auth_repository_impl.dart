@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/network/dio_provider.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/repositories/auth/auth_repository.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +47,7 @@ class AuthRepositoryImpl implements AuthRepository {
           expiresAt: DateTime.now().add(const Duration(hours: 24)),
         );
         
-        final userData = LoginUserData.fromJson(data);
+        final userData = Query$Me$me.fromJson(data);
         // Store user data securely
         await _tokenStorage.storeUserData(userData);
         
@@ -136,7 +136,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   /// Get stored user data
-  Future<LoginUserData> getStoredUserData() async {
+  Future<Query$Me$me?> getStoredUserData() async {
     return _tokenStorage.getUserData();
   }
 

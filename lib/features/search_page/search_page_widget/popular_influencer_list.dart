@@ -31,7 +31,7 @@ class PopularInfluencerList extends ConsumerWidget {
           const SizedBox(
             height: 10,
           ),
-          if (vm.popularInfluencersListResponse?.data?.popularInfluencers
+          if (vm.popularInfluencersListResponse?.popularInfluencers
                   ?.influencers ==
               null)
             Center(
@@ -54,11 +54,9 @@ class PopularInfluencerList extends ConsumerWidget {
                 mainAxisSpacing: 12,
                 childAspectRatio: 0.65,
               ),
-              itemCount: vm.popularInfluencersListResponse?.data
-                  ?.popularInfluencers?.influencers?.length,
+              itemCount: vm.getInfluencers?.length,
               itemBuilder: (context, index) {
-                final listData = vm.popularInfluencersListResponse?.data
-                    ?.popularInfluencers?.influencers?[index];
+                final listData = vm.getInfluencers?[index];
                 return GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
@@ -164,7 +162,7 @@ class PopularInfluencerList extends ConsumerWidget {
                                       ),
                               ),
                             ),
-                            if (listData.isLiked ?? false)
+                            if (listData.is_liked ?? false)
                               const Positioned(
                                 right: 8,
                                 top: 8,

@@ -1,0 +1,4 @@
+type Mutation {
+  fanFavouriteInfluencer(influencerId: ID!): Boolean!
+  fanUnFavouriteInfluencer(influencerId: ID!): Boolean!
+}

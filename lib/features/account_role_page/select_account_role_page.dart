@@ -135,17 +135,17 @@ You are a fan of influencers, artists, and talents.''',
                   onTap: () async {
                     final userdata = await viewmodel.getUserData();
                     debugPrint(
-                      'UserData--->${userdata.userType}',
+                      'UserData--->${userdata?.userType}',
                     );
                     debugPrint(
                       'UserData--->${vm.title}',
                     );
-                    if (userdata.userType != vm.title!.toUpperCase()) {
+                    if (userdata?.userType != vm.title!.toUpperCase()) {
                       final response = await ref
                           .read(selectAccountTypeViewModelProvider.notifier)
                           .updateUserType(vm.title!.toUpperCase());
                       debugPrint('User type updated response--->$response');
-                      if (response['success'] == true) {
+                      if (response?.updateUserType?.success ?? false) {
                         await viewmodel.updateUserType(vm.title!.toUpperCase());
                         if (vm.title!.toUpperCase() == 'INFLUENCER') {
                           if (context.mounted) {
@@ -154,7 +154,7 @@ You are a fan of influencers, artists, and talents.''',
                                   creatorsOnboardingViewmodelProvider.notifier,
                                 )
                                 .fetchOnboardingProgress(
-                                  userId: userdata.ciamUserId.toString(),
+                                  userId: userdata!.ciamUserId.toString(),
                                   context,
                                 );
 

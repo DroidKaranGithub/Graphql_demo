@@ -1,0 +1,53 @@
+scalar DateTime
+
+type Query {
+  getMySubscriptions(input: GetMySubscriptionsInput): MySubscriptionsResponse
+}
+
+input GetMySubscriptionsInput {
+  includeCancelled: Boolean
+  limit: Int
+  page: Int
+}
+
+type MySubscriptionsResponse {
+  subscriptions: [Subscription!]!
+}
+
+type Subscription {
+  id: ID!
+  displayName: String
+  influencerId: ID
+  planAmount: Float
+  profileImage: String
+  stripeSubscriptionId: String
+  transactions: [SubscriptionTransaction!]!
+  username: String
+  autoRenew: Boolean
+  createdAt: DateTime
+  endDate: DateTime
+  isActive: Boolean
+  remainingDays: Int
+  startDate: DateTime
+  subscriberUserId: ID
+  subscriptionStatus: String
+  updatedAt: DateTime
+  influencerSubPlanId: ID
+}
+
+type SubscriptionTransaction {
+  amount: Float
+  brandName: String
+  maskedCardNumber: String
+  transactionDate: DateTime
+}
+
+type CancelSubscriptionPayload {
+  message: String
+  subscription: Subscription
+  success: Boolean!
+}
+
+type Mutation {
+  cancelSubscription(subscriptionId: String!): CancelSubscriptionPayload!
+}

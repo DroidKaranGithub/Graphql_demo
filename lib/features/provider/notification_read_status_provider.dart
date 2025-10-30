@@ -13,7 +13,9 @@ final notificationReadStatusProvider =
 });
 
 class NotificationReadStatusController extends StateNotifier<bool?> {
-  NotificationReadStatusController(this._storage) : super(null) {
+  NotificationReadStatusController(
+    this._storage,
+  ) : super(null) {
     _init();
   }
 

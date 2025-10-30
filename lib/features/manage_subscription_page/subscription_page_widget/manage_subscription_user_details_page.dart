@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql/queries/get_my_subscriptions.graphql.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/transactions_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,7 +14,7 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
     required this.userData,
     super.key,
   });
-  final Subscription userData;
+  final Query$GetMySubscriptions$getMySubscriptions$subscriptions userData;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -159,7 +159,7 @@ class ManageSubscriptionUserDetailsPage extends ConsumerWidget {
                   height: 10,
                 ),
                 TransactionsList(
-                  transactionList: userData.transactions ?? [],
+                  transactionList: userData.transactions,
                 ),
               ],
             ),

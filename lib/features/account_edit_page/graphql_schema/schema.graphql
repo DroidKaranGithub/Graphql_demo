@@ -1,0 +1,23 @@
+scalar ID
+scalar String
+scalar DateTime
+scalar Upload
+
+type Mutation {
+  updateProfileImage(profileImage: Upload!): UpdateProfileImagePayload
+}
+
+type UpdateProfileImagePayload {
+  success: Boolean
+  message: String
+  imageUrl: String
+  user: User
+}
+
+type User {
+  id: ID
+  email: String
+  fullName: String
+  firstName: String
+  profileImagePath: String
+}

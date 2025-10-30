@@ -23,52 +23,73 @@ class ManageSubscriptionViewModel
   }
 
   Future<void> getMySubscriptions() async {
-    state = state.copyWith(
-      isLoading: true,
-    );
+    state = state.copyWith(isLoading: true);
     try {
-      final response = await _graphQlFinanceService.getMySubscriptionsApiCall();
-      AppLogger.info('ViewModel RESPONSE getMySubscriptions 1: $response');
-      state = state.copyWith(
-        subscriptionList: response.subscriptions,
-      );
+      final result = await _graphQlFinanceService.getMySubscriptions();
       AppLogger.info(
-        'ViewModel RESPONSE getMySubscriptions 2: ${state.subscriptionList}',
+          'Viewmodel getMySubscriptions: ${result?.getMySubscriptions?.subscriptions.length}',);
+      state = state.copyWith(
+        newSubscriptionList: result?.getMySubscriptions?.subscriptions ?? [],
       );
     } catch (e) {
-      AppLogger.error('Error fetching MySubscriptionsList: $e');
+      AppLogger.error('Error fetching subscriptions: $e');
       await showDialog<void>(
         context: navigatorKey.currentContext!,
         builder: (context) => ErrorAlertDialog(
-          title: 'My Subscriptions',
+          title: 'Subscriptions',
           message: e.toString(),
         ),
       );
     } finally {
-      state = state.copyWith(
-        isLoading: false,
-      );
+      state = state.copyWith(isLoading: false);
     }
   }
+
+  // Future<void> getMySubscriptions() async {
+  //   state = state.copyWith(
+  //     isLoading: true,
+  //   );
+  //   try {
+  //     final response = await _graphQlFinanceService.getMySubscriptionsApiCall();
+  //     AppLogger.info('ViewModel RESPONSE getMySubscriptions 1: $response');
+  //     state = state.copyWith(
+  //       subscriptionList: response.subscriptions,
+  //     );
+  //     AppLogger.info(
+  //       'ViewModel RESPONSE getMySubscriptions 2: ${state.subscriptionList}',
+  //     );
+  //   } catch (e) {
+  //     AppLogger.error('Error fetching MySubscriptionsList: $e');
+  //     await showDialog<void>(
+  //       context: navigatorKey.currentContext!,
+  //       builder: (context) => ErrorAlertDialog(
+  //         title: 'My Subscriptions',
+  //         message: e.toString(),
+  //       ),
+  //     );
+  //   } finally {
+  //     state = state.copyWith(
+  //       isLoading: false,
+  //     );
+  //   }
+  // }
 
   Future<void> cancelSubscription(
     BuildContext context,
     String subscriptionId,
   ) async {
+    state = state.copyWith(isLoading: true);
     try {
       AppLogger.info(
-        'VIEWMODEL RESPONSE DATA $subscriptionId',
+        'VIEWMODEL subscriptionId $subscriptionId',
       );
-
-      state = state.copyWith(isLoading: true);
-
       final response = await _graphQlFinanceService.cancelSubscriptionApiCall(
         subscriptionId,
       );
       AppLogger.info(
-        'VIEWMODEL RESPONSE DATA ${response['cancelSubscription']['success']}',
+        'VIEWMODEL cancelSubscription ${response?.cancelSubscription.success}',
       );
-      if (response['cancelSubscription']['success'] == true) {
+      if (response?.cancelSubscription.success ?? false) {
         await getMySubscriptions();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -77,7 +98,8 @@ class ManageSubscriptionViewModel
               backgroundColor: Colors.green,
               duration: const Duration(seconds: 2),
               content: Text(
-                response['cancelSubscription']['message'].toString(),
+                response?.cancelSubscription.message ??
+                    'Subscription cancelled successfully',
               ),
             ),
           );
@@ -91,13 +113,12 @@ class ManageSubscriptionViewModel
               behavior: SnackBarBehavior.floating,
               duration: Duration(seconds: 3),
               content: Text(
-                'Update Influencer Profile failed',
+                'Cancel subscription request failed',
               ),
             ),
           );
         }
       }
-      state = state.copyWith(isLoading: false);
     } catch (e) {
       state = state.copyWith(isLoading: false);
       AppLogger.error('Update Profile Image error', 'USER', e);

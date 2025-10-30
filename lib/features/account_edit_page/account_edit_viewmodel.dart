@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/account_edit_page/account_edit_state.dart';
+import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/provider/user_provider.dart';
-import 'package:flutter_avatar_connex/models/login_user_data/login_user_data.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,8 +19,9 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
   final emailNameController = TextEditingController();
   final phoneNumberNameController = TextEditingController();
 
-  LoginUserData? loginUserData;
+  Query$Me$me? loginUserData;
   Future<void> init() async {
+    _ref.keepAlive();
     loginUserData = await _ref.watch(userProvider);
     if (loginUserData != null && loginUserData!.interests != null) {
       initializeData(
@@ -41,6 +42,7 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
 
   @override
   void dispose() {
+    AppLogger.info('AccountEditViewModel disposed');
     userNameController.dispose();
     displayNameController.dispose();
     emailNameController.dispose();
@@ -160,23 +162,30 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
 
   Future<bool> updateFanUserProfileImage(BuildContext context) async {
     try {
+      if (!mounted) return false;
       state = state.copyWith(isLoading: true);
       final updateProfileResonse = await _graphQLService.updateFanProfileImage(
         profileImagePath: state.profileImagePath,
       );
-      if (updateProfileResonse.data.updateProfileImage.success == true) {
-        AppLogger.info('VIEWMODEL RESPONSE DATA $updateProfileResonse');
-        await _ref.read(userProvider.notifier).updateProfileImage(
-              updateProfileResonse.data.updateProfileImage.imageUrl!,
-            );
+      if (updateProfileResonse?.updateProfileImage?.success ?? false) {
+        AppLogger.info(
+          'VIEWMODEL RESPONSE DATA ${updateProfileResonse?.updateProfileImage}',
+        );
+        if (context.mounted) {
+          await _ref.read(userProvider.notifier).updateProfileImage(
+                updateProfileResonse!.updateProfileImage!.imageUrl!,
+              );
+        }
+
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               behavior: SnackBarBehavior.floating,
               backgroundColor: Colors.green,
-              duration: Duration(seconds: 3),
+              duration: const Duration(seconds: 3),
               content: Text(
-                'Profile image updated successfully',
+                updateProfileResonse?.updateProfileImage?.message ??
+                    'Profile image updated successfully',
               ),
             ),
           );
@@ -185,29 +194,35 @@ class AccountEditViewModel extends StateNotifier<AccountEditState> {
         AppLogger.error('Update Profile Image failed', 'DESCOPE');
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
+            SnackBar(
               behavior: SnackBarBehavior.floating,
-              duration: Duration(seconds: 3),
+              duration: const Duration(seconds: 3),
               content: Text(
-                'Update profile image failed',
+                updateProfileResonse?.updateProfileImage?.message ??
+                    'Update profile image failed',
               ),
             ),
           );
         }
       }
+      if (!mounted) return false;
       state = state.copyWith(isLoading: false);
       // For now, always return true for demo
       return true;
     } catch (e) {
-      state = state.copyWith(isLoading: false);
       AppLogger.error('Update Profile Image error', 'USER', e);
       rethrow;
+    } finally {
+      if (mounted) {
+        state = state.copyWith(isLoading: false);
+      }
     }
   }
 }
 
 final accountEditViewModelProvider =
-    StateNotifierProvider<AccountEditViewModel, AccountEditState>((ref) {
+    StateNotifierProvider.autoDispose<AccountEditViewModel, AccountEditState>(
+        (ref) {
   final graphQLService = ref.read(graphqlServiceProvider);
 
   return AccountEditViewModel(

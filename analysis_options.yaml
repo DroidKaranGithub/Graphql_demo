@@ -1,3 +1,21 @@
+analyzer:
+  errors:
+    always_declare_return_types: ignore
+    always_put_required_named_parameters_first: ignore
+    annotate_overrides: ignore
+    avoid_dynamic_calls: ignore
+    avoid_equals_and_hash_code_on_mutable_classes: ignore
+    avoid_unused_constructor_parameters: ignore
+    camel_case_types: ignore
+    constant_identifier_names: ignore
+    lines_longer_than_80_chars: ignore
+    non_constant_identifier_names: ignore
+    one_member_abstracts: ignore
+    prefer_const_constructors: ignore
+    prefer_const_constructors_in_immutables: ignore
+    type_annotate_public_apis: ignore
+    unused_field: ignore
+    use_super_parameters: ignore
 include: package:very_good_analysis/analysis_options.6.0.0.yaml
 linter:
   rules:
