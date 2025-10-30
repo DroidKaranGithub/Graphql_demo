@@ -1,0 +1,24 @@
+query GetInfluencerSubscriptionPlans($influencerId: String!) {
+  getInfluencerSubscriptionPlans(influencerId: $influencerId) {
+    active
+    createdAt
+    id
+    influencerId
+    planAmount
+    planCurrency
+    planFrequency
+    planName
+    stripePriceId
+    subscriptionPlanId
+    updatedAt
+    planTemplate {
+      name
+      planAmount
+      planCurrency
+      planFrequency
+      id
+      strapiDocumentId
+      active
+    }
+  }
+}

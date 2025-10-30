@@ -17,7 +17,8 @@ class ManageSubscribedUserList extends ConsumerWidget {
     return Expanded(
       child: viewModel.isLoading
           ? const ManageSubscriptionsShimmer()
-          : viewModel.subscriptionList.isEmpty
+          : viewModel.newSubscriptionList == null ||
+                  viewModel.newSubscriptionList!.isEmpty
               ? Center(
                   child: Text(
                     'No Subscrition found',
@@ -27,9 +28,9 @@ class ManageSubscribedUserList extends ConsumerWidget {
                   ),
                 )
               : ListView.builder(
-                  itemCount: viewModel.subscriptionList.length,
+                  itemCount: viewModel.newSubscriptionList?.length,
                   itemBuilder: (context, index) {
-                    final listData = viewModel.subscriptionList[index];
+                    final listData = viewModel.newSubscriptionList?[index];
                     return GestureDetector(
                       behavior: HitTestBehavior.translucent,
                       onTap: () {
@@ -58,7 +59,7 @@ class ManageSubscribedUserList extends ConsumerWidget {
                                 GradientBorderAvatar(
                                   height: 60,
                                   width: 60,
-                                  imageUrl: listData.profileImage,
+                                  imageUrl: listData?.profileImage,
                                 ),
                                 const SizedBox(
                                   width: 10,
@@ -68,7 +69,7 @@ class ManageSubscribedUserList extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      listData.displayName ?? '',
+                                      listData?.displayName ?? '',
                                       style: size14W700(
                                         textColor: Colors.white,
                                         lineHeight: 1.28,
@@ -78,7 +79,7 @@ class ManageSubscribedUserList extends ConsumerWidget {
                                       height: 5,
                                     ),
                                     Text(
-                                      listData.username ?? '',
+                                      listData?.username ?? '',
                                       style: size14W500(
                                         textColor: ColorConst.fontAppColor,
                                         lineHeight: 1.28,
@@ -91,7 +92,7 @@ class ManageSubscribedUserList extends ConsumerWidget {
                             Row(
                               children: [
                                 Text(
-                                  "\$${listData.planAmount?.toStringAsFixed(2) ?? ''}/mo.",
+                                  "\$${listData?.planAmount?.toStringAsFixed(2) ?? ''}/mo.",
                                   style: size14W700(
                                     textColor: ColorConst.fontAppColor,
                                     letterSpacing: 0.2,

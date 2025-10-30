@@ -1,0 +1,20 @@
+enum ChatExperience {
+  TEXT
+  AUDIO
+  VIDEO
+  MIX
+}
+
+input UpdateChatExperienceInput {
+  chatExperience: ChatExperience!
+}
+
+type UpdateChatExperiencePayload {
+  success: Boolean!
+  message: String
+  chatExperience: ChatExperience!
+}
+
+type Mutation {
+  updateChatExperience(input: UpdateChatExperienceInput!): UpdateChatExperiencePayload!
+}

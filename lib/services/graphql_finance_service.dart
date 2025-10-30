@@ -1,27 +1,31 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_client.dart';
-import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/credit_purchase.graphql.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/get_payment_method.graphql.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/initiate_add_payment_method.graphql.dart';
 import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/list_credits_plans_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/list_payment_methods_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/set_default_payment_method.graphql.dart';
+import 'package:flutter_avatar_connex/features/add_credits/graphql_schema/schema.graphql.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/graphql/queries/get_subscriber_count_across_all_plans.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/create_influencer_subscription_plan.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql_schema/schema.graphql.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql/queries/cancel_subscription.graphql.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql/queries/get_my_subscriptions.graphql.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql_schema/schema.graphql.dart';
 import 'package:flutter_avatar_connex/features/my_credits/graphql/queries/get_credit_log_history.graphql.dart';
-import 'package:flutter_avatar_connex/gql/gql_creators_queries.dart';
-import 'package:flutter_avatar_connex/gql/gql_finance_queries.dart';
-import 'package:flutter_avatar_connex/models/set_default_payment_method/set_default_payment_method.dart';
-import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql/queries/create_subscription.graphql.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql/queries/get_influencer_subscription_plans.graphql.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql_schema/schema.graphql.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class GraphQlFinanceService {
   GraphQlFinanceService(
-    this._financeDio,
-    this._tokenStorage,
     this._client,
   );
   final GraphQLClient _client;
-  final Dio _financeDio;
-  final SecureTokenStorageService _tokenStorage;
 
   Future<Query$ListCreditPlans?> getCreditsListPlans() async {
     try {
@@ -29,16 +33,15 @@ class GraphQlFinanceService {
         document: documentNodeQueryListCreditPlans,
         fetchPolicy: FetchPolicy.networkOnly,
       );
-      // Execute query
       final result = await _client.query(options);
       AppLogger.error('getCreditsListPlans:->result  $result');
-      // Handle GraphQL errors
+
       if (result.hasException) {
         throw Exception(result.exception.toString());
       }
       final data = result.data;
       if (data == null) return null;
-      // Convert raw data to typed model
+
       AppLogger.error('getCreditsListPlans:-> data $data');
       return Query$ListCreditPlans.fromJson(data);
     } catch (e) {
@@ -53,71 +56,32 @@ class GraphQlFinanceService {
     }
   }
 
-  // Future<Map<String, dynamic>> getCreditsListPlans() async {
-  //   try {
-  //     final token = await _tokenStorage.getAccessToken();
-  //     final response = await _financeDio.post<Map<String, dynamic>>(
-  //       '',
-  //       data: {
-  //         'query': GraphQlFinanceQueries.creditsListPlansFetch,
-  //       },
-  //       options: Options(
-  //         headers: {
-  //           'Content-Type': 'application/json',
-  //           if (token != null) 'Authorization': 'Bearer $token',
-  //         },
-  //       ),
-  //     );
-  //     AppLogger.info('RESPONSE: $response');
-  //     AppLogger.info('RESPONSE: ${response.statusCode}');
-  //     if (response.data != null && response.data!['data'] != null) {
-  //       return response.data!['data'] as Map<String, dynamic>;
-  //     } else {
-  //       throw Exception('No Credits List Plans data received');
-  //     }
-  //   } catch (e) {
-  //     AppLogger.error('GraphQL Service Error: $e');
-  //     if (e is DioException) {
-  //       AppLogger.error(
-  //         'DioException details: Status=${e.response?.statusCode}, '
-  //         'Data=${e.response?.data}',
-  //       );
-  //     }
-  //     rethrow; // Rethrow to let Dio interceptor handle it
-  //   }
-  // }
-
-  Future<Map<String, dynamic>> getSubscriberCountAcrossAllPlans(
+  Future<Query$GetSubscriberCountAcrossAllPlans?>
+      getSubscriberCountAcrossAllPlans(
     String influencerId,
   ) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'getSubscriberCountAcrossAllPlans:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for getSubscriberCountAcrossAllPlans',
-        );
-      }
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': CreatorsGraphQlQueries.getSubscriberCountAcrossAllPlansFetch,
-          'variables': {
-            'influencerId': influencerId,
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.query$GetSubscriberCountAcrossAllPlans(
+        Options$Query$GetSubscriberCountAcrossAllPlans(
+          variables: Variables$Query$GetSubscriberCountAcrossAllPlans(
+            influencerId: influencerId,
+          ),
         ),
       );
-      AppLogger.info('RESPONSE: $response');
-      AppLogger.info('RESPONSE: ${response.statusCode}');
-      return response.data!;
+      AppLogger.info(
+        'getSubscriberCountAcrossAllPlans:: result: $result',
+      );
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
+      }
+      final data = result.data;
+      if (data == null) return null;
+
+      AppLogger.info(
+        'getSubscriberCountAcrossAllPlans:: data: $data',
+      );
+
+      return Query$GetSubscriberCountAcrossAllPlans.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -130,34 +94,25 @@ class GraphQlFinanceService {
     }
   }
 
-  Future<Map<String, dynamic>> getInitiateAddPaymentMethod() async {
+  Future<Mutation$InitiateAddPaymentMethod?>
+      getInitiateAddPaymentMethod() async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'getInitiateAddPaymentMethod:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning('No token available for getAllInfluencersList');
-      }
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlFinanceQueries.initiateAddPaymentMethodFetch,
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate(
+        Options$Mutation$InitiateAddPaymentMethod(
+          fetchPolicy: FetchPolicy.networkOnly,
         ),
       );
-      AppLogger.info('RESPONSE: $response');
-      AppLogger.info('RESPONSE: ${response.statusCode}');
-      if (response.data != null && response.data!['data'] != null) {
-        return response.data ?? {};
-      } else {
-        throw Exception('No all InitiateAddPaymentMethod data received');
+      AppLogger.info('getInitiateAddPaymentMethod:->result  $result');
+
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+
+      final data = result.data;
+      if (data == null) return null;
+
+      AppLogger.info('getInitiateAddPaymentMethod:-> data $data');
+      return Mutation$InitiateAddPaymentMethod.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -172,22 +127,21 @@ class GraphQlFinanceService {
 
   Future<Query$ListPaymentMethods?> getListPaymentMethods() async {
     try {
-      // Build query options
       final options = QueryOptions(
         document: documentNodeQueryListPaymentMethods,
         fetchPolicy: FetchPolicy.networkOnly,
       );
 
-      // Execute query
       final result = await _client.query(options);
       AppLogger.error('getListPaymentMethods:->result  $result');
-      // Handle GraphQL errors
+
       if (result.hasException) {
         throw Exception(result.exception.toString());
       }
 
       final data = result.data;
       if (data == null) return null;
+
       AppLogger.error('getListPaymentMethods:-> data $data');
       return Query$ListPaymentMethods.fromJson(data);
     } catch (e) {
@@ -202,39 +156,29 @@ class GraphQlFinanceService {
     }
   }
 
-  Future<Map<String, dynamic>> getInfluencerSubscriptionPlans(
+  Future<Query$GetInfluencerSubscriptionPlans?> getInfluencerSubscriptionPlans(
     String influencerId,
   ) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'getInfluencerSubscriptionPlans:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for getInfluencerSubscriptionPlans',
-        );
-      }
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlFinanceQueries.influencerSubscriptionPlansFetch,
-          'variables': {'influencerId': influencerId},
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.query$GetInfluencerSubscriptionPlans(
+        Options$Query$GetInfluencerSubscriptionPlans(
+          variables: Variables$Query$GetInfluencerSubscriptionPlans(
+            influencerId: influencerId,
+          ),
         ),
       );
-      AppLogger.info('RESPONSE: $response');
-      AppLogger.info('RESPONSE: ${response.statusCode}');
-      if (response.data != null && response.data!['data'] != null) {
-        return response.data!;
-      } else {
-        throw Exception('No all getInfluencerSubscriptionPlans data received');
+
+      AppLogger.info('getInfluencerSubscriptionPlans:->result  $result');
+
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+
+      final data = result.data;
+      if (data == null) return null;
+
+      AppLogger.info('getInfluencerSubscriptionPlans:-> data $data');
+      return Query$GetInfluencerSubscriptionPlans.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -248,93 +192,56 @@ class GraphQlFinanceService {
   }
 
   // subscription Plan
-  Future<Map<String, dynamic>> createInfluencerSubscriptionPlanRaw({
-    required double planAmount,
-  }) async {
+  Future<Mutation$CreateInfluencerSubscriptionPlan?>
+      createInfluencerSubscriptionPlanRaw(
+    int planAmount,
+  ) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      final payload = <String, dynamic>{
-        'query': GraphQlFinanceQueries.createInfluencerSubscriptionPlanFetch,
-        'variables': <String, dynamic>{
-          'input': <String, dynamic>{
-            'active': true,
-            'planAmount': planAmount,
-            'planCurrency': 'USD',
-            'planFrequency': 'monthly',
-            'subscriptionPlanId': 2,
-          },
-        },
-      };
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: payload,
-        options: Options(
-          headers: <String, String>{
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate$CreateInfluencerSubscriptionPlan(
+        Options$Mutation$CreateInfluencerSubscriptionPlan(
+          variables: Variables$Mutation$CreateInfluencerSubscriptionPlan(
+            input: Input$CreateInfluencerSubscriptionPlanInput(
+              active: true,
+              planAmount: planAmount,
+              planCurrency: 'USD',
+              planFrequency: 'monthly',
+              subscriptionPlanId: 2,
+            ),
+          ),
         ),
       );
       AppLogger.info(
-        'createInfluencerSubscriptionPlanRaw data: ${response.data}',
+        'createInfluencerSubscriptionPlanRaw result: $result',
       );
-      final root = response.data;
-      if (root?['errors'] != null) {
-        throw Exception('GraphQL errors: ${root?['errors']}');
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
-      final data = root?['data'] as Map<String, dynamic>?;
-      if (data == null) {
-        throw Exception(
-          'Empty GraphQL response for createInfluencerSubscriptionPlan',
-        );
-      }
-      const field = GraphQlFinanceQueries.createInfluencerSubscriptionPlanField;
-      final result = data[field] as Map<String, dynamic>?;
-      if (result == null) {
-        throw Exception('Missing "$field" in GraphQL response');
-      }
-      return result;
-    } on DioException catch (e) {
-      AppLogger.error(
-        'DioException (createInfluencerSubscriptionPlanRaw): '
-        'status=${e.response?.statusCode}, data=${e.response?.data}',
+      final data = result.data;
+      if (data == null) return null;
+      AppLogger.info(
+        'createInfluencerSubscriptionPlanRaw data: $data',
       );
-      rethrow;
+      return Mutation$CreateInfluencerSubscriptionPlan.fromJson(data);
     } catch (e) {
-      AppLogger.error('createInfluencerSubscriptionPlanRaw error: $e');
-      rethrow;
+      throw Exception('Exception caught: $e');
     }
   }
 
-  Future<Map<String, dynamic>> fetchDefaultPaymentMethod() async {
+  Future<Query$GetDefaultPaymentMethod?> fetchDefaultPaymentMethod() async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'fetchDefaultPaymentMethod:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for fetchDefaultPaymentMethod',
-        );
-      }
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlFinanceQueries.getDefaultPaymentMethodFetch,
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.query(
+        Options$Query$GetDefaultPaymentMethod(
+          fetchPolicy: FetchPolicy.networkOnly,
         ),
       );
-      AppLogger.info('RESPONSE: $response');
-      if (response.data != null && response.data!['data'] != null) {
-        return response.data!;
-      } else {
-        throw Exception('No all fetchDefaultPaymentMethod data received');
+      AppLogger.info('fetchDefaultPaymentMethod:->result  $result');
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+      final data = result.data;
+      if (data == null) return null;
+      AppLogger.info('fetchDefaultPaymentMethod:->data  $data');
+      return Query$GetDefaultPaymentMethod.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -347,47 +254,37 @@ class GraphQlFinanceService {
     }
   }
 
-  Future<Map<String, dynamic>> createSubscriptionApiCall(
+  Future<Mutation$CreateSubscription?> createSubscriptionApiCall(
     String influencerSubPlanId,
     String paymentMethodId,
   ) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'fetchDefaultPaymentMethod:: Token available: ${token != null}',
-      );
-
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for fetchDefaultPaymentMethod',
-        );
-      }
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlFinanceQueries.createSubscriptionFetch,
-          'variables': <String, dynamic>{
-            'input': <String, dynamic>{
-              'influencerSubPlanId': influencerSubPlanId,
-              'paymentMethodId': paymentMethodId,
-              'autoRenew': false,
-            },
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate$CreateSubscription(
+        Options$Mutation$CreateSubscription(
+          fetchPolicy: FetchPolicy.networkOnly,
+          variables: Variables$Mutation$CreateSubscription(
+            input: Input$CreateSubscriptionDto(
+              influencerSubPlanId: influencerSubPlanId,
+              paymentMethodId: paymentMethodId,
+              autoRenew: false,
+            ),
+          ),
         ),
       );
-      AppLogger.info('RESPONSE: $response');
-      AppLogger.info('RESPONSE: ${response.statusCode}');
-      if (response.data != null && response.data!['data'] != null) {
-        return response.data!;
-      } else {
-        throw Exception('No all fetchDefaultPaymentMethod data received');
+      AppLogger.info(
+        'createSubscriptionApiCall:: result $result',
+      );
+
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+
+      final data = result.data;
+      if (data == null) return null;
+      AppLogger.info(
+        'createSubscriptionApiCall:: data $data',
+      );
+      return Mutation$CreateSubscription.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -400,46 +297,31 @@ class GraphQlFinanceService {
     }
   }
 
-  Future<Map<String, dynamic>> creditPurchaseApiCall(
+  Future<Mutation$CreditPurchase?> creditPurchaseApiCall(
     String creditPlanId,
     String paymentMethodId,
   ) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'creditPurchaseApiCall:: Token available: ${token != null}',
-      );
-
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for creditPurchaseApiCall',
-        );
-      }
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlFinanceQueries.creditPurchaseFetch,
-          'variables': <String, dynamic>{
-            'input': <String, dynamic>{
-              'creditPlanId': creditPlanId,
-              'paymentMethodId': paymentMethodId,
-            },
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate(
+        Options$Mutation$CreditPurchase(
+          variables: Variables$Mutation$CreditPurchase(
+            input: Input$CreditPurchaseInput(
+              creditPlanId: creditPlanId,
+              paymentMethodId: paymentMethodId,
+            ),
+          ),
         ),
       );
-      AppLogger.info('RESPONSE: $response');
-      AppLogger.info('RESPONSE: ${response.statusCode}');
-      if (response.data != null && response.data!['data'] != null) {
-        return response.data!;
-      } else {
-        throw Exception('No all creditPurchaseApiCall data received');
+      AppLogger.error('creditPurchaseApiCall:->result  $result');
+
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+      final data = result.data;
+      if (data == null) return null;
+
+      AppLogger.error('creditPurchaseApiCall:-> data $data');
+      return Mutation$CreditPurchase.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -459,13 +341,13 @@ class GraphQlFinanceService {
         fetchPolicy: FetchPolicy.networkOnly,
       );
       final result = await _client.query(options);
-      AppLogger.error('getCreditLogHistoryApiCall:->result  $result');
+      AppLogger.info('getCreditLogHistoryApiCall:->result  $result');
       if (result.hasException) {
         throw Exception(result.exception.toString());
       }
       final data = result.data;
       if (data == null) return null;
-      AppLogger.error('getCreditLogHistoryApiCall:->data  $data');
+      AppLogger.info('getCreditLogHistoryApiCall:->data  $data');
       return Query$GetCreditLogHistory.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
@@ -479,46 +361,26 @@ class GraphQlFinanceService {
     }
   }
 
-  Future<SetDefaultPaymentMethod> setDefaultPaymentMethodApiCall(
+  Future<Mutation$SetDefaultPaymentMethod?> setDefaultPaymentMethodApiCall(
     int paymentMethodId,
   ) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-
-      final payload = <String, dynamic>{
-        'query': GraphQlFinanceQueries.setDefaultPaymentMethodFetch,
-        'variables': <String, dynamic>{
-          'paymentMethodId': paymentMethodId,
-        },
-      };
-
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: payload,
-        options: Options(
-          headers: <String, String>{
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate(
+        Options$Mutation$SetDefaultPaymentMethod(
+          variables: Variables$Mutation$SetDefaultPaymentMethod(
+            paymentMethodId: paymentMethodId,
+          ),
+          fetchPolicy: FetchPolicy.networkOnly,
         ),
       );
-
-      AppLogger.info(
-        'setDefaultPaymentMethodApiCall status: ${response.statusCode}',
-      );
-      AppLogger.info('setDefaultPaymentMethodApiCall data: ${response.data}');
-      if (response.data != null && response.data!['data'] != null) {
-        final setDefaultPaymentMethod = SetDefaultPaymentMethod.fromJson(
-          response.data!['data']['setDefaultPaymentMethod']
-              as Map<String, dynamic>,
-        );
-        AppLogger.info(
-          'ApiCall setDefaultPaymentMethod: $setDefaultPaymentMethod',
-        );
-        return setDefaultPaymentMethod;
-      } else {
-        throw Exception('No all setDefaultPaymentMethodApiCall data received');
+      AppLogger.info('getCreditLogHistoryApiCall:->result  $result');
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+      final data = result.data;
+      if (data == null) return null;
+      AppLogger.info('setDefaultPaymentMethodApiCall:->data  $data');
+      return Mutation$SetDefaultPaymentMethod.fromJson(data);
     } on DioException catch (e) {
       AppLogger.error(
         'DioException (setDefaultPaymentMethodApiCall): '
@@ -533,137 +395,59 @@ class GraphQlFinanceService {
 
   Future<Query$GetMySubscriptions?> getMySubscriptions() async {
     try {
-
       final varibales = Variables$Query$GetMySubscriptions(
-        
-      );
-      // Build query options
-      final options = QueryOptions(
-        document: documentNodeQueryGetMySubscriptions,
-        fetchPolicy: FetchPolicy.networkOnly,
+        input: Input$GetMySubscriptionsInput(
+          includeCancelled: false,
+          limit: 30,
+          page: 1,
+        ),
       );
 
-      // Execute query
-      final result = await _client.query(options);
-      AppLogger.error('getMySubscriptions:->result  $result');
+      final result = await _client.query(
+        QueryOptions(
+          document: documentNodeQueryGetMySubscriptions,
+          variables: varibales.toJson(),
+          fetchPolicy: FetchPolicy.networkOnly,
+        ),
+      );
+      AppLogger.info('getMySubscriptions:->result  $result');
       // Handle GraphQL errors
       if (result.hasException) {
         throw Exception(result.exception.toString());
       }
-
       final data = result.data;
       if (data == null) return null;
-      // Convert raw data to typed model
 
-      AppLogger.error('getMySubscriptions:-> data $data');
+      AppLogger.info('getMySubscriptions:-> data $data');
       return Query$GetMySubscriptions.fromJson(data);
     } catch (e) {
       throw Exception('Failed to fetch subscriptions: $e');
     }
   }
 
-  // Future<GetMySubscriptions> getMySubscriptionsApiCall() async {
-  //   try {
-  //     final token = await _tokenStorage.getAccessToken();
-  //     AppLogger.info(
-  //       'getMySubscriptionsApiCall:: Token available: ${token != null}',
-  //     );
-  //     if (token == null) {
-  //       AppLogger.warning(
-  //         'No token available for getMySubscriptionsApiCall',
-  //       );
-  //     }
-  //     final response = await _financeDio.post<Map<String, dynamic>>(
-  //       '',
-  //       data: {
-  //         'query': GraphQlFinanceQueries.getMySubscriptionsFetch,
-  //         'variable': {
-  //           'input': {
-  //             'includeCancelled': true,
-  //             'limit': 30,
-  //             'page': 1,
-  //           },
-  //         },
-  //       },
-  //       options: Options(
-  //         headers: {
-  //           'Content-Type': 'application/json',
-  //           if (token != null) 'Authorization': 'Bearer $token',
-  //         },
-  //       ),
-  //     );
-  //     AppLogger.info('RESPONSE: $response');
-  //     AppLogger.info('RESPONSE: ${response.statusCode}');
-  //     final data = response.data;
-  //     if (data != null && data['data'] != null) {
-  //       AppLogger.info('RESPONSE INSIDE1: $data');
-  //       final subData = data['data'] as Map<String, dynamic>;
-  //       final responseData = GetMySubscriptions.fromJson(
-  //         subData['getMySubscriptions'] as Map<String, dynamic>,
-  //       );
-  //       AppLogger.info('RESPONSE INSIDE2: $responseData');
-  //       return responseData;
-  //     } else {
-  //       throw Exception('No all getCreditLogHistoryApiCall data received');
-  //     }
-  //   } catch (e) {
-  //     AppLogger.error('GraphQL Service Error: $e');
-  //     if (e is DioException) {
-  //       AppLogger.error(
-  //         'DioException details: Status=${e.response?.statusCode}, '
-  //         'Data=${e.response?.data}',
-  //       );
-  //     }
-  //     rethrow; // Rethrow to let Dio interceptor handle it
-  //   }
-  // }
-
-  Future<Map<String, dynamic>> cancelSubscriptionApiCall(
+  Future<Mutation$CancelSubscription?> cancelSubscriptionApiCall(
     String subscriptionId,
   ) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'cancelSubscriptionApiCall:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for cancelSubscriptionApiCall',
-        );
-      }
-
-      AppLogger.info(
-        'cancelSubscriptionApiCall:: subscriptionId: $subscriptionId',
-      );
-      final response = await _financeDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlFinanceQueries.cancelSubscriptionFetch,
-          'variables': {
-            'subscriptionId': subscriptionId,
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate$CancelSubscription(
+        Options$Mutation$CancelSubscription(
+          variables: Variables$Mutation$CancelSubscription(
+            subscriptionId: subscriptionId,
+          ),
         ),
       );
-      AppLogger.info('cancelSubscriptionApiCall RESPONSE: $response');
       AppLogger.info(
-        'cancelSubscriptionApiCall RESPONSE: ${response.statusCode}',
+        'cancelSubscriptionApiCall: result: $result',
       );
-      final data = response.data;
-      if (data != null && data['data'] != null) {
-        AppLogger.info('cancelSubscriptionApiCall RESPONSE INSIDE1: $data');
-        final subData = data['data'] as Map<String, dynamic>;
-
-        AppLogger.info('cancelSubscriptionApiCall RESPONSE INSIDE2: $subData');
-        return subData;
-      } else {
-        throw Exception('No all cancelSubscriptionApiCall data received');
+      // Handle GraphQL errors
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+      final data = result.data;
+      if (data == null) return null;
+
+      AppLogger.info('cancelSubscriptionApiCall:-> data $data');
+      return Mutation$CancelSubscription.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -678,12 +462,8 @@ class GraphQlFinanceService {
 }
 
 final graphqlFinanceServiceProvider = Provider<GraphQlFinanceService>((ref) {
-  final financeDio = ref.read(graphqlFinanceDioProvider);
-  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
   final client = ref.read(graphqlFinanceClientProvider);
   return GraphQlFinanceService(
-    financeDio,
-    tokenStorage,
     client,
   );
 });

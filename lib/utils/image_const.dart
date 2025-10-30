@@ -207,7 +207,6 @@ class ImageConst {
   static const lenceIcon = 'assets/images/icons/lence.svg';
   static const micWhiteIcon = 'assets/images/icons/mic_white.svg';
   static const whiteDotIcon = 'assets/images/icons/white_dot.svg';
-  // static const userImagePlaceHolder = 'assets/images/icons/user_place_holder.svg';
   static const userImagePlaceHolderPng = 'assets/images/icons/user_image_placeholder_1.png';
  
 

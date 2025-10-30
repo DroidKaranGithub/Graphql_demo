@@ -3,10 +3,11 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/get_chatroom_messages_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql_schema/schema.graphql.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/chat_list_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/slide_to_cancel_shimmer.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
@@ -16,7 +17,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-final selectedMessageProvider = StateProvider<ChatMessage?>((ref) => null);
+final selectedMessageProvider =
+    StateProvider<Query$GetChatroomMessages$getChatroomMessages?>(
+  (ref) => null,
+);
 
 class ChatLogsChatPage extends ConsumerWidget {
   const ChatLogsChatPage({
@@ -276,7 +280,7 @@ class ChatLogsChatPage extends ConsumerWidget {
         if (state.isSuggestionClick)
           Positioned.fill(
             child: GestureDetector(
-               behavior: HitTestBehavior.translucent,
+              behavior: HitTestBehavior.translucent,
               onTap: () {
                 vm.isSuggestionClicked(isClicked: false);
                 ref.read(selectedMessageProvider.notifier).state = null;
@@ -295,7 +299,7 @@ class ChatLogsChatPage extends ConsumerWidget {
 
   Widget _buildBlurOverlay(
     BuildContext context,
-    ChatMessage message,
+    Query$GetChatroomMessages$getChatroomMessages message,
     ChatPageViewmodel vm,
     WidgetRef ref,
   ) {
@@ -322,20 +326,20 @@ class ChatLogsChatPage extends ConsumerWidget {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   margin: const EdgeInsets.only(bottom: 8),
                   decoration: BoxDecoration(
-                    color: message.isSender
+                    color: message.kind == Enum$ChatroomMessageKind.USER
                         ? const Color(0xFF7F52FF)
                         : const Color(0xFF272737),
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(16),
                       topRight: const Radius.circular(16),
                       bottomLeft: const Radius.circular(16),
-                      bottomRight: !message.isSender
+                      bottomRight: message.kind != Enum$ChatroomMessageKind.USER
                           ? const Radius.circular(16)
                           : Radius.zero,
                     ),
                   ),
                   child: Text(
-                    message.message ?? '',
+                    message.text ?? '',
                     style: size14W400(
                       textColor: Colors.white,
                       lineHeight: 2.29,

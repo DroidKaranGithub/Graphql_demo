@@ -1,0 +1,50 @@
+type Pagination {
+  page: Int!
+  limit: Int!
+  totalItems: Int!
+  totalPages: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type SocialMediaLink {
+  id: ID!
+  influencerId: ID!
+}
+
+type ImageAsset {
+  id: ID!
+  imageUrl: String!
+}
+
+type User {
+  id: ID!
+  fullName: String
+  profileImagePath: String
+  lastName: String
+  firstName: String
+}
+
+type Influencer {
+  username: String
+  user: User
+  firstName: String
+  displayName: String
+  id: ID!
+  imageAssets: [ImageAsset!]
+  is_liked: Boolean
+  lastName: String
+  socialMediaLinks: [SocialMediaLink!]
+  bio: String
+}
+
+type PopularInfluencersResponse {
+  success: Boolean!
+  message: String
+  influencers: [Influencer!]
+  pagination: Pagination!
+}
+
+type Query {
+  popularInfluencers(page: Int, limit: Int, categories: [String]): PopularInfluencersResponse
+}

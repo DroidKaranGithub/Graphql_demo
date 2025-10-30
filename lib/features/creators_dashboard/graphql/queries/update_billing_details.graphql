@@ -1,0 +1,3 @@
+mutation Mutation($billingDetails: BillingDetailsInput!, $paymentMethodId: Int!) {
+  updateBillingDetails(billingDetails: $billingDetails, paymentMethodId: $paymentMethodId)
+}

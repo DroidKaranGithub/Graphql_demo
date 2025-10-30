@@ -1,0 +1,22 @@
+query GetChatroomMessages($before: String, $contentTypes: [ContentType!], $includeDeleted: Boolean!, $limit: Int!, $chatroomId: String!, $kinds: [ChatroomMessageKind!]) {
+  getChatroomMessages(before: $before, contentTypes: $contentTypes, includeDeleted: $includeDeleted, limit: $limit, chatroomId: $chatroomId, kinds: $kinds) {
+    audio {
+      expiresAt
+      mimeType
+      url
+    }
+    chatroomId
+    contentType
+    createdAt
+    kind
+    messageId
+    relatedMessageId
+    text
+    video {
+      expiresAt
+      subtitlesUrl
+      thumbnailUrl
+      url
+    }
+  }
+}

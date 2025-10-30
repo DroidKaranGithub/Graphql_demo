@@ -1,0 +1,7 @@
+mutation UpdateChatExperience($input: UpdateChatExperienceInput!) {
+  updateChatExperience(input: $input) {
+    success
+    message
+    chatExperience
+  }
+}

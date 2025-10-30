@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/plan_benefits_text_row.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/slide_subscribe_button.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -15,7 +15,7 @@ class SubScribeChatInfo extends ConsumerWidget {
     required this.listData,
     super.key,
   });
-  final Influencer listData;
+  final Query$GetInfluencers$getInfluencers listData;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

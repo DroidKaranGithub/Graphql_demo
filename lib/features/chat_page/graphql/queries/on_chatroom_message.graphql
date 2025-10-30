@@ -1,0 +1,10 @@
+subscription OnChatroomMessage($chatroomId: String!) {
+  onChatroomMessage(chatroomId: $chatroomId) {
+    chatroomId
+    contentType
+    createdAt
+    kind
+    messageId
+    text
+  }
+}

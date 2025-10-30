@@ -1,6 +1,7 @@
-import '../../graphql_schema/schema.graphql.dart';
 import 'dart:async';
+
 import 'package:flutter/widgets.dart' as widgets;
+import 'package:flutter_avatar_connex/features/my_credits/graphql_schema/schema.graphql.dart';
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
@@ -17,9 +18,9 @@ class Query$GetCreditLogHistory {
     return Query$GetCreditLogHistory(
       getCreditLogHistory:
           Query$GetCreditLogHistory$getCreditLogHistory.fromJson(
-            (l$getCreditLogHistory as Map<String, dynamic>),
+            l$getCreditLogHistory as Map<String, dynamic>,
           ),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -28,12 +29,12 @@ class Query$GetCreditLogHistory {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$getCreditLogHistory = getCreditLogHistory;
-    _resultData['getCreditLogHistory'] = l$getCreditLogHistory.toJson();
+    resultData['getCreditLogHistory'] = l$getCreditLogHistory.toJson();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -129,7 +130,7 @@ class _CopyWithStubImpl$Query$GetCreditLogHistory<TRes>
     implements CopyWith$Query$GetCreditLogHistory<TRes> {
   _CopyWithStubImpl$Query$GetCreditLogHistory(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     Query$GetCreditLogHistory$getCreditLogHistory? getCreditLogHistory,
@@ -146,134 +147,66 @@ const documentNodeQueryGetCreditLogHistory = DocumentNode(
     OperationDefinitionNode(
       type: OperationType.query,
       name: NameNode(value: 'GetCreditLogHistory'),
-      variableDefinitions: [],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'getCreditLogHistory'),
-            alias: null,
-            arguments: [],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'logs'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
                       FieldNode(
                         name: NameNode(value: 'amount'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'chatSessionId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'createdAt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'creditsChanged'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'currency'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'description'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'id'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'logType'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'remainingCredits'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'transactionId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'userId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                     ],
                   ),
                 ),
                 FieldNode(
                   name: NameNode(value: 'remainingCredits'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -376,17 +309,17 @@ extension ClientExtension$Query$GetCreditLogHistory on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$GetCreditLogHistory>>
   query$GetCreditLogHistory([
     Options$Query$GetCreditLogHistory? options,
-  ]) async => await this.query(options ?? Options$Query$GetCreditLogHistory());
+  ]) async => query(options ?? Options$Query$GetCreditLogHistory());
 
   graphql.ObservableQuery<Query$GetCreditLogHistory>
   watchQuery$GetCreditLogHistory([
     WatchOptions$Query$GetCreditLogHistory? options,
-  ]) => this.watchQuery(options ?? WatchOptions$Query$GetCreditLogHistory());
+  ]) => watchQuery(options ?? WatchOptions$Query$GetCreditLogHistory());
 
   void writeQuery$GetCreditLogHistory({
     required Query$GetCreditLogHistory data,
     bool broadcast = true,
-  }) => this.writeQuery(
+  }) => writeQuery(
     graphql.Request(
       operation: graphql.Operation(
         document: documentNodeQueryGetCreditLogHistory,
@@ -399,7 +332,7 @@ extension ClientExtension$Query$GetCreditLogHistory on graphql.GraphQLClient {
   Query$GetCreditLogHistory? readQuery$GetCreditLogHistory({
     bool optimistic = true,
   }) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(
           document: documentNodeQueryGetCreditLogHistory,
@@ -451,12 +384,12 @@ class Query$GetCreditLogHistory$getCreditLogHistory {
       logs: (l$logs as List<dynamic>)
           .map(
             (e) => Query$GetCreditLogHistory$getCreditLogHistory$logs.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      remainingCredits: (l$remainingCredits as int),
-      $__typename: (l$$__typename as String),
+      remainingCredits: l$remainingCredits as int,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -467,14 +400,14 @@ class Query$GetCreditLogHistory$getCreditLogHistory {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$logs = logs;
-    _resultData['logs'] = l$logs.map((e) => e.toJson()).toList();
+    resultData['logs'] = l$logs.map((e) => e.toJson()).toList();
     final l$remainingCredits = remainingCredits;
-    _resultData['remainingCredits'] = l$remainingCredits;
+    resultData['remainingCredits'] = l$remainingCredits;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -503,7 +436,7 @@ class Query$GetCreditLogHistory$getCreditLogHistory {
     if (l$logs.length != lOther$logs.length) {
       return false;
     }
-    for (int i = 0; i < l$logs.length; i++) {
+    for (var i = 0; i < l$logs.length; i++) {
       final l$logs$entry = l$logs[i];
       final lOther$logs$entry = lOther$logs[i];
       if (l$logs$entry != lOther$logs$entry) {
@@ -556,7 +489,7 @@ abstract class CopyWith$Query$GetCreditLogHistory$getCreditLogHistory<TRes> {
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -600,9 +533,9 @@ class _CopyWithImpl$Query$GetCreditLogHistory$getCreditLogHistory<TRes>
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    logs: _fn(
+    logs: fn(
       _instance.logs.map(
         (e) => CopyWith$Query$GetCreditLogHistory$getCreditLogHistory$logs(
           e,
@@ -617,7 +550,7 @@ class _CopyWithStubImpl$Query$GetCreditLogHistory$getCreditLogHistory<TRes>
     implements CopyWith$Query$GetCreditLogHistory$getCreditLogHistory<TRes> {
   _CopyWithStubImpl$Query$GetCreditLogHistory$getCreditLogHistory(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     List<Query$GetCreditLogHistory$getCreditLogHistory$logs>? logs,
@@ -625,7 +558,7 @@ class _CopyWithStubImpl$Query$GetCreditLogHistory$getCreditLogHistory<TRes>
     String? $__typename,
   }) => _res;
 
-  logs(_fn) => _res;
+  logs(fn) => _res;
 }
 
 class Query$GetCreditLogHistory$getCreditLogHistory$logs {
@@ -661,17 +594,17 @@ class Query$GetCreditLogHistory$getCreditLogHistory$logs {
     final l$$__typename = json['__typename'];
     return Query$GetCreditLogHistory$getCreditLogHistory$logs(
       amount: (l$amount as num).toDouble(),
-      chatSessionId: (l$chatSessionId as String?),
-      createdAt: (l$createdAt as String),
-      creditsChanged: (l$creditsChanged as int),
-      currency: (l$currency as String),
-      description: (l$description as String),
-      id: (l$id as String),
-      logType: fromJson$Enum$CreditLogType((l$logType as String)),
-      remainingCredits: (l$remainingCredits as int),
-      transactionId: (l$transactionId as String),
-      userId: (l$userId as String),
-      $__typename: (l$$__typename as String),
+      chatSessionId: l$chatSessionId as String?,
+      createdAt: l$createdAt as String,
+      creditsChanged: l$creditsChanged as int,
+      currency: l$currency as String,
+      description: l$description as String,
+      id: l$id as String,
+      logType: fromJson$Enum$CreditLogType(l$logType as String),
+      remainingCredits: l$remainingCredits as int,
+      transactionId: l$transactionId as String,
+      userId: l$userId as String,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -700,32 +633,32 @@ class Query$GetCreditLogHistory$getCreditLogHistory$logs {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$amount = amount;
-    _resultData['amount'] = l$amount;
+    resultData['amount'] = l$amount;
     final l$chatSessionId = chatSessionId;
-    _resultData['chatSessionId'] = l$chatSessionId;
+    resultData['chatSessionId'] = l$chatSessionId;
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$creditsChanged = creditsChanged;
-    _resultData['creditsChanged'] = l$creditsChanged;
+    resultData['creditsChanged'] = l$creditsChanged;
     final l$currency = currency;
-    _resultData['currency'] = l$currency;
+    resultData['currency'] = l$currency;
     final l$description = description;
-    _resultData['description'] = l$description;
+    resultData['description'] = l$description;
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$logType = logType;
-    _resultData['logType'] = toJson$Enum$CreditLogType(l$logType);
+    resultData['logType'] = toJson$Enum$CreditLogType(l$logType);
     final l$remainingCredits = remainingCredits;
-    _resultData['remainingCredits'] = l$remainingCredits;
+    resultData['remainingCredits'] = l$remainingCredits;
     final l$transactionId = transactionId;
-    _resultData['transactionId'] = l$transactionId;
+    resultData['transactionId'] = l$transactionId;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -945,7 +878,7 @@ class _CopyWithStubImpl$Query$GetCreditLogHistory$getCreditLogHistory$logs<TRes>
     this._res,
   );
 
-  TRes _res;
+  final TRes _res;
 
   call({
     double? amount,

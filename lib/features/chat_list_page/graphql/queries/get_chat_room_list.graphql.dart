@@ -1,6 +1,6 @@
-import '../../graphql_schema/schema.graphql.dart';
 import 'dart:async';
-import 'package:flutter/widgets.dart' as widgets;
+
+import 'package:flutter_avatar_connex/features/chat_list_page/graphql_schema/schema.graphql.dart';
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
@@ -8,7 +8,7 @@ import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
 class Variables$Query$GetMyChatrooms {
   factory Variables$Query$GetMyChatrooms({
     required List<Enum$ChatroomMemberRole> roles,
-  }) => Variables$Query$GetMyChatrooms._({r'roles': roles});
+  }) => Variables$Query$GetMyChatrooms._({'roles': roles});
 
   Variables$Query$GetMyChatrooms._(this._$data);
 
@@ -16,7 +16,7 @@ class Variables$Query$GetMyChatrooms {
     final result$data = <String, dynamic>{};
     final l$roles = data['roles'];
     result$data['roles'] = (l$roles as List<dynamic>)
-        .map((e) => fromJson$Enum$ChatroomMemberRole((e as String)))
+        .map((e) => fromJson$Enum$ChatroomMemberRole(e as String))
         .toList();
     return Variables$Query$GetMyChatrooms._(result$data);
   }
@@ -24,13 +24,13 @@ class Variables$Query$GetMyChatrooms {
   Map<String, dynamic> _$data;
 
   List<Enum$ChatroomMemberRole> get roles =>
-      (_$data['roles'] as List<Enum$ChatroomMemberRole>);
+      _$data['roles'] as List<Enum$ChatroomMemberRole>;
 
   Map<String, dynamic> toJson() {
     final result$data = <String, dynamic>{};
     final l$roles = roles;
     result$data['roles'] = l$roles
-        .map((e) => toJson$Enum$ChatroomMemberRole(e))
+        .map(toJson$Enum$ChatroomMemberRole)
         .toList();
     return result$data;
   }
@@ -52,7 +52,7 @@ class Variables$Query$GetMyChatrooms {
     if (l$roles.length != lOther$roles.length) {
       return false;
     }
-    for (int i = 0; i < l$roles.length; i++) {
+    for (var i = 0; i < l$roles.length; i++) {
       final l$roles$entry = l$roles[i];
       final lOther$roles$entry = lOther$roles[i];
       if (l$roles$entry != lOther$roles$entry) {
@@ -104,7 +104,7 @@ class _CopyWithStubImpl$Variables$Query$GetMyChatrooms<TRes>
     implements CopyWith$Variables$Query$GetMyChatrooms<TRes> {
   _CopyWithStubImpl$Variables$Query$GetMyChatrooms(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({List<Enum$ChatroomMemberRole>? roles}) => _res;
 }
@@ -122,11 +122,11 @@ class Query$GetMyChatrooms {
       getMyChatrooms: (l$getMyChatrooms as List<dynamic>)
           .map(
             (e) => Query$GetMyChatrooms$getMyChatrooms.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -135,14 +135,14 @@ class Query$GetMyChatrooms {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$getMyChatrooms = getMyChatrooms;
-    _resultData['getMyChatrooms'] = l$getMyChatrooms
+    resultData['getMyChatrooms'] = l$getMyChatrooms
         .map((e) => e.toJson())
         .toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -168,7 +168,7 @@ class Query$GetMyChatrooms {
     if (l$getMyChatrooms.length != lOther$getMyChatrooms.length) {
       return false;
     }
-    for (int i = 0; i < l$getMyChatrooms.length; i++) {
+    for (var i = 0; i < l$getMyChatrooms.length; i++) {
       final l$getMyChatrooms$entry = l$getMyChatrooms[i];
       final lOther$getMyChatrooms$entry = lOther$getMyChatrooms[i];
       if (l$getMyChatrooms$entry != lOther$getMyChatrooms$entry) {
@@ -210,7 +210,7 @@ abstract class CopyWith$Query$GetMyChatrooms<TRes> {
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -246,9 +246,9 @@ class _CopyWithImpl$Query$GetMyChatrooms<TRes>
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    getMyChatrooms: _fn(
+    getMyChatrooms: fn(
       _instance.getMyChatrooms.map(
         (e) => CopyWith$Query$GetMyChatrooms$getMyChatrooms(e, (i) => i),
       ),
@@ -260,14 +260,14 @@ class _CopyWithStubImpl$Query$GetMyChatrooms<TRes>
     implements CopyWith$Query$GetMyChatrooms<TRes> {
   _CopyWithStubImpl$Query$GetMyChatrooms(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     List<Query$GetMyChatrooms$getMyChatrooms>? getMyChatrooms,
     String? $__typename,
   }) => _res;
 
-  getMyChatrooms(_fn) => _res;
+  getMyChatrooms(fn) => _res;
 }
 
 const documentNodeQueryGetMyChatrooms = DocumentNode(
@@ -286,82 +286,46 @@ const documentNodeQueryGetMyChatrooms = DocumentNode(
             isNonNull: true,
           ),
           defaultValue: DefaultValueNode(value: null),
-          directives: [],
         ),
       ],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'getMyChatrooms'),
-            alias: null,
             arguments: [
               ArgumentNode(
                 name: NameNode(value: 'roles'),
                 value: VariableNode(name: NameNode(value: 'roles')),
               ),
             ],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'displayPictureBlobPath'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'displayPictureUrl'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'organizerId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'subtitle'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'title'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -466,17 +430,17 @@ class FetchMoreOptions$Query$GetMyChatrooms extends graphql.FetchMoreOptions {
 extension ClientExtension$Query$GetMyChatrooms on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$GetMyChatrooms>> query$GetMyChatrooms(
     Options$Query$GetMyChatrooms options,
-  ) async => await this.query(options);
+  ) async => query(options);
 
   graphql.ObservableQuery<Query$GetMyChatrooms> watchQuery$GetMyChatrooms(
     WatchOptions$Query$GetMyChatrooms options,
-  ) => this.watchQuery(options);
+  ) => watchQuery(options);
 
   void writeQuery$GetMyChatrooms({
     required Query$GetMyChatrooms data,
     required Variables$Query$GetMyChatrooms variables,
     bool broadcast = true,
-  }) => this.writeQuery(
+  }) => writeQuery(
     graphql.Request(
       operation: graphql.Operation(document: documentNodeQueryGetMyChatrooms),
       variables: variables.toJson(),
@@ -489,7 +453,7 @@ extension ClientExtension$Query$GetMyChatrooms on graphql.GraphQLClient {
     required Variables$Query$GetMyChatrooms variables,
     bool optimistic = true,
   }) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(document: documentNodeQueryGetMyChatrooms),
         variables: variables.toJson(),
@@ -509,11 +473,11 @@ graphql.ObservableQuery<Query$GetMyChatrooms> useWatchQuery$GetMyChatrooms(
 
 class Query$GetMyChatrooms$Widget
     extends graphql_flutter.Query<Query$GetMyChatrooms> {
-  Query$GetMyChatrooms$Widget({
-    widgets.Key? key,
-    required Options$Query$GetMyChatrooms options,
-    required graphql_flutter.QueryBuilder<Query$GetMyChatrooms> builder,
-  }) : super(key: key, options: options, builder: builder);
+  const Query$GetMyChatrooms$Widget({
+    super.key,
+    required Options$Query$GetMyChatrooms super.options,
+    required super.builder,
+  });
 }
 
 class Query$GetMyChatrooms$getMyChatrooms {
@@ -538,13 +502,13 @@ class Query$GetMyChatrooms$getMyChatrooms {
     final l$title = json['title'];
     final l$$__typename = json['__typename'];
     return Query$GetMyChatrooms$getMyChatrooms(
-      displayPictureBlobPath: (l$displayPictureBlobPath as String?),
-      displayPictureUrl: (l$displayPictureUrl as String?),
-      id: (l$id as String),
-      organizerId: (l$organizerId as String?),
-      subtitle: (l$subtitle as String?),
-      title: (l$title as String?),
-      $__typename: (l$$__typename as String),
+      displayPictureBlobPath: l$displayPictureBlobPath as String?,
+      displayPictureUrl: l$displayPictureUrl as String?,
+      id: l$id as String,
+      organizerId: l$organizerId as String?,
+      subtitle: l$subtitle as String?,
+      title: l$title as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -563,22 +527,22 @@ class Query$GetMyChatrooms$getMyChatrooms {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$displayPictureBlobPath = displayPictureBlobPath;
-    _resultData['displayPictureBlobPath'] = l$displayPictureBlobPath;
+    resultData['displayPictureBlobPath'] = l$displayPictureBlobPath;
     final l$displayPictureUrl = displayPictureUrl;
-    _resultData['displayPictureUrl'] = l$displayPictureUrl;
+    resultData['displayPictureUrl'] = l$displayPictureUrl;
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$organizerId = organizerId;
-    _resultData['organizerId'] = l$organizerId;
+    resultData['organizerId'] = l$organizerId;
     final l$subtitle = subtitle;
-    _resultData['subtitle'] = l$subtitle;
+    resultData['subtitle'] = l$subtitle;
     final l$title = title;
-    _resultData['title'] = l$title;
+    resultData['title'] = l$title;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -722,7 +686,7 @@ class _CopyWithStubImpl$Query$GetMyChatrooms$getMyChatrooms<TRes>
     implements CopyWith$Query$GetMyChatrooms$getMyChatrooms<TRes> {
   _CopyWithStubImpl$Query$GetMyChatrooms$getMyChatrooms(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? displayPictureBlobPath,

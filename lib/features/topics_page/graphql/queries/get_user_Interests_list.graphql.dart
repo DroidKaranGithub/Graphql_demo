@@ -17,11 +17,11 @@ class Query$GetUserInterests {
       getUserInterests: (l$getUserInterests as List<dynamic>)
           .map(
             (e) => Query$GetUserInterests$getUserInterests.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -30,14 +30,14 @@ class Query$GetUserInterests {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$getUserInterests = getUserInterests;
-    _resultData['getUserInterests'] = l$getUserInterests
+    resultData['getUserInterests'] = l$getUserInterests
         .map((e) => e.toJson())
         .toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -63,7 +63,7 @@ class Query$GetUserInterests {
     if (l$getUserInterests.length != lOther$getUserInterests.length) {
       return false;
     }
-    for (int i = 0; i < l$getUserInterests.length; i++) {
+    for (var i = 0; i < l$getUserInterests.length; i++) {
       final l$getUserInterests$entry = l$getUserInterests[i];
       final lOther$getUserInterests$entry = lOther$getUserInterests[i];
       if (l$getUserInterests$entry != lOther$getUserInterests$entry) {
@@ -105,7 +105,7 @@ abstract class CopyWith$Query$GetUserInterests<TRes> {
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -119,6 +119,7 @@ class _CopyWithImpl$Query$GetUserInterests<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
+  @override
   TRes call({
     Object? getUserInterests = _undefined,
     Object? $__typename = _undefined,
@@ -134,6 +135,7 @@ class _CopyWithImpl$Query$GetUserInterests<TRes>
     ),
   );
 
+  @override
   TRes getUserInterests(
     Iterable<Query$GetUserInterests$getUserInterests> Function(
       Iterable<
@@ -142,9 +144,9 @@ class _CopyWithImpl$Query$GetUserInterests<TRes>
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    getUserInterests: _fn(
+    getUserInterests: fn(
       _instance.getUserInterests.map(
         (e) => CopyWith$Query$GetUserInterests$getUserInterests(e, (i) => i),
       ),
@@ -156,14 +158,16 @@ class _CopyWithStubImpl$Query$GetUserInterests<TRes>
     implements CopyWith$Query$GetUserInterests<TRes> {
   _CopyWithStubImpl$Query$GetUserInterests(this._res);
 
-  TRes _res;
+  final TRes _res;
 
+  @override
   call({
     List<Query$GetUserInterests$getUserInterests>? getUserInterests,
     String? $__typename,
   }) => _res;
 
-  getUserInterests(_fn) => _res;
+  @override
+  getUserInterests(fn) => _res;
 }
 
 const documentNodeQueryGetUserInterests = DocumentNode(
@@ -171,89 +175,44 @@ const documentNodeQueryGetUserInterests = DocumentNode(
     OperationDefinitionNode(
       type: OperationType.query,
       name: NameNode(value: 'GetUserInterests'),
-      variableDefinitions: [],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'getUserInterests'),
-            alias: null,
-            arguments: [],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'name'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'displayName'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'description'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'cms_category_id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'base64Icon'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'icon'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'active'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -352,16 +311,16 @@ class FetchMoreOptions$Query$GetUserInterests extends graphql.FetchMoreOptions {
 extension ClientExtension$Query$GetUserInterests on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$GetUserInterests>> query$GetUserInterests([
     Options$Query$GetUserInterests? options,
-  ]) async => await this.query(options ?? Options$Query$GetUserInterests());
+  ]) async => query(options ?? Options$Query$GetUserInterests());
 
   graphql.ObservableQuery<Query$GetUserInterests> watchQuery$GetUserInterests([
     WatchOptions$Query$GetUserInterests? options,
-  ]) => this.watchQuery(options ?? WatchOptions$Query$GetUserInterests());
+  ]) => watchQuery(options ?? WatchOptions$Query$GetUserInterests());
 
   void writeQuery$GetUserInterests({
     required Query$GetUserInterests data,
     bool broadcast = true,
-  }) => this.writeQuery(
+  }) => writeQuery(
     graphql.Request(
       operation: graphql.Operation(document: documentNodeQueryGetUserInterests),
     ),
@@ -370,7 +329,7 @@ extension ClientExtension$Query$GetUserInterests on graphql.GraphQLClient {
   );
 
   Query$GetUserInterests? readQuery$GetUserInterests({bool optimistic = true}) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(
           document: documentNodeQueryGetUserInterests,
@@ -430,19 +389,19 @@ class Query$GetUserInterests$getUserInterests {
     final l$active = json['active'];
     final l$$__typename = json['__typename'];
     return Query$GetUserInterests$getUserInterests(
-      id: (l$id as String),
-      name: (l$name as String),
-      displayName: (l$displayName as String),
-      description: (l$description as String?),
-      cms_category_id: (l$cms_category_id as String?),
-      base64Icon: (l$base64Icon as String?),
+      id: l$id as String,
+      name: l$name as String,
+      displayName: l$displayName as String,
+      description: l$description as String?,
+      cms_category_id: l$cms_category_id as String?,
+      base64Icon: l$base64Icon as String?,
       icon: l$icon == null
           ? null
           : Query$GetUserInterests$getUserInterests$icon.fromJson(
-              (l$icon as Map<String, dynamic>),
+              l$icon as Map<String, dynamic>,
             ),
-      active: (l$active as bool?),
-      $__typename: (l$$__typename as String),
+      active: l$active as bool?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -465,26 +424,26 @@ class Query$GetUserInterests$getUserInterests {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$name = name;
-    _resultData['name'] = l$name;
+    resultData['name'] = l$name;
     final l$displayName = displayName;
-    _resultData['displayName'] = l$displayName;
+    resultData['displayName'] = l$displayName;
     final l$description = description;
-    _resultData['description'] = l$description;
+    resultData['description'] = l$description;
     final l$cms_category_id = cms_category_id;
-    _resultData['cms_category_id'] = l$cms_category_id;
+    resultData['cms_category_id'] = l$cms_category_id;
     final l$base64Icon = base64Icon;
-    _resultData['base64Icon'] = l$base64Icon;
+    resultData['base64Icon'] = l$base64Icon;
     final l$icon = icon;
-    _resultData['icon'] = l$icon?.toJson();
+    resultData['icon'] = l$icon?.toJson();
     final l$active = active;
-    _resultData['active'] = l$active;
+    resultData['active'] = l$active;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -614,6 +573,7 @@ class _CopyWithImpl$Query$GetUserInterests$getUserInterests<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
+  @override
   TRes call({
     Object? id = _undefined,
     Object? name = _undefined,
@@ -652,6 +612,7 @@ class _CopyWithImpl$Query$GetUserInterests$getUserInterests<TRes>
     ),
   );
 
+  @override
   CopyWith$Query$GetUserInterests$getUserInterests$icon<TRes> get icon {
     final local$icon = _instance.icon;
     return local$icon == null
@@ -669,8 +630,9 @@ class _CopyWithStubImpl$Query$GetUserInterests$getUserInterests<TRes>
     implements CopyWith$Query$GetUserInterests$getUserInterests<TRes> {
   _CopyWithStubImpl$Query$GetUserInterests$getUserInterests(this._res);
 
-  TRes _res;
+  final TRes _res;
 
+  @override
   call({
     String? id,
     String? name,
@@ -683,6 +645,7 @@ class _CopyWithStubImpl$Query$GetUserInterests$getUserInterests<TRes>
     String? $__typename,
   }) => _res;
 
+  @override
   CopyWith$Query$GetUserInterests$getUserInterests$icon<TRes> get icon =>
       CopyWith$Query$GetUserInterests$getUserInterests$icon.stub(_res);
 }
@@ -697,8 +660,8 @@ class Query$GetUserInterests$getUserInterests$icon {
   }
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    return _resultData;
+    final resultData = <String, dynamic>{};
+    return resultData;
   }
 
   @override
@@ -753,6 +716,7 @@ class _CopyWithImpl$Query$GetUserInterests$getUserInterests$icon<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
+  @override
   TRes call() => _then(Query$GetUserInterests$getUserInterests$icon());
 }
 
@@ -760,7 +724,8 @@ class _CopyWithStubImpl$Query$GetUserInterests$getUserInterests$icon<TRes>
     implements CopyWith$Query$GetUserInterests$getUserInterests$icon<TRes> {
   _CopyWithStubImpl$Query$GetUserInterests$getUserInterests$icon(this._res);
 
-  TRes _res;
+  final TRes _res;
 
+  @override
   call() => _res;
 }

@@ -1,0 +1,21 @@
+mutation UpdateInfluencerProfile($input: UpdateInfluencerProfileInput!) {
+  updateInfluencerProfile(input: $input) {
+    success
+    message
+    influencer {
+      id
+      userId
+      firstName
+      lastName
+      username
+      phoneNumber
+      displayName
+      bio
+      isVerified
+      status
+      createdAt
+      updatedAt
+      is_liked
+    }
+  }
+}

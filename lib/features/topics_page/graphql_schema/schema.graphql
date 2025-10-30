@@ -44,3 +44,29 @@ type UserInterest {
 type Query {
   getUserInterests: [UserInterest!]!
 }
+
+input UpdateUserInterestsInput {
+  interests: [InterestInput!]!
+}
+
+input InterestInput {
+  cms_category_id: ID!
+}
+
+type User {
+  id: ID!
+  fullName: String!
+  firstName: String!
+  lastName: String!
+}
+
+type UpdateUserInterestsPayload {
+  success: Boolean!
+  message: String
+  user: User
+}
+
+type Mutation {
+  updateUserInterests(input: UpdateUserInterestsInput!): UpdateUserInterestsPayload!
+}
+

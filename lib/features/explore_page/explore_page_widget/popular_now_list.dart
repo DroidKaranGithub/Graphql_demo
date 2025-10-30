@@ -29,10 +29,10 @@ class PopularNowList extends ConsumerWidget {
         childAspectRatio: 0.65,
       ),
       itemCount:
-          viewModel.influencersListResponse?.data?.getInfluencers?.length ?? 0,
+          viewModel.influencersListResponse?.getInfluencers?.length ?? 0,
       itemBuilder: (context, index) {
         final listData =
-            viewModel.influencersListResponse?.data?.getInfluencers?[index];
+            viewModel.influencersListResponse?.getInfluencers?[index];
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
           onTap: () {

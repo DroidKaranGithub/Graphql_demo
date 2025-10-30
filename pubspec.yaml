@@ -39,6 +39,7 @@ dependencies:
   google_fonts: ^6.2.1
   gql: ^1.0.1
   gql_exec: ^1.1.1-alpha+1699813812660
+  graphql: ^5.2.3
   graphql_codegen: ^2.0.0
   graphql_flutter: ^5.2.1
   http: ^1.5.0

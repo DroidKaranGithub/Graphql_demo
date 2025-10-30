@@ -1,0 +1,15 @@
+mutation RegisterUserDevice($deviceId: String!, $deviceType: DeviceType!) {
+  registerUserDevice(deviceId: $deviceId, deviceType: $deviceType) {
+    success
+    message
+    device {
+      id
+      ciamUserId
+      deviceId
+      deviceType
+      status
+      createdAt
+      updatedAt
+    }
+  }
+}

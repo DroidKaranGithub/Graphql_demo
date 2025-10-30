@@ -259,7 +259,8 @@ class SetUpMyFirstAvatarWidget extends ConsumerWidget {
                               onTap: enabled
                                   ? () async {
                                       try {
-                                        await vm.submitStepTwoAndGoNext();
+                                        await vm.submitStepTwoAndGoNext(
+                                            state.photoId!,);
                                       } catch (e) {
                                         if (context.mounted) {
                                           ScaffoldMessenger.of(context)

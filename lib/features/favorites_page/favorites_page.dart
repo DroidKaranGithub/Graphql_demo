@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_avatar_connex/features/favorites_page/fan_favrite_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/favorites_page/fan_favourite_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/widgets/favorites_list.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';

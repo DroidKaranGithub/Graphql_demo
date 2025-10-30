@@ -13,8 +13,8 @@ class Query$Me {
     return Query$Me(
       me: l$me == null
           ? null
-          : Query$Me$me.fromJson((l$me as Map<String, dynamic>)),
-      $__typename: (l$$__typename as String),
+          : Query$Me$me.fromJson(l$me as Map<String, dynamic>),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -23,12 +23,12 @@ class Query$Me {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$me = me;
-    _resultData['me'] = l$me?.toJson();
+    resultData['me'] = l$me?.toJson();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -104,7 +104,7 @@ class _CopyWithImpl$Query$Me<TRes> implements CopyWith$Query$Me<TRes> {
 class _CopyWithStubImpl$Query$Me<TRes> implements CopyWith$Query$Me<TRes> {
   _CopyWithStubImpl$Query$Me(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({Query$Me$me? me, String? $__typename}) => _res;
 
@@ -116,785 +116,364 @@ const documentNodeQueryMe = DocumentNode(
     OperationDefinitionNode(
       type: OperationType.query,
       name: NameNode(value: 'Me'),
-      variableDefinitions: [],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'me'),
-            alias: null,
-            arguments: [],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'firstName'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'lastName'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'fullName'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'email'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'phoneNumber'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'userType'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'status'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'isEmailVerified'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'isPhoneNumberVerified'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'isTwoFactorEnabled'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'profileImagePath'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'profileImageTimestamp'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'ciamUserId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'influencerId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'fanId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'chatExperience'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'interests'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
                       FieldNode(
                         name: NameNode(value: 'id'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'name'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'displayName'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'description'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'cms_category_id'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'base64Icon'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'icon'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'active'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                     ],
                   ),
                 ),
                 FieldNode(
                   name: NameNode(value: 'chatExperience'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'createdAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'updatedAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'fan'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
                       FieldNode(
                         name: NameNode(value: 'id'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'userId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'name'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'username'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'status'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'profileImage'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'imageAssets'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
                         selectionSet: SelectionSetNode(
                           selections: [
                             FieldNode(
                               name: NameNode(value: 'id'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'userId'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'imageUrl'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'imageType'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'alt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'originalFilename'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'contentType'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'uploadedAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'updatedAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: '__typename'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                           ],
                         ),
                       ),
                       FieldNode(
                         name: NameNode(value: 'createdAt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'updatedAt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                     ],
                   ),
                 ),
                 FieldNode(
                   name: NameNode(value: 'influencer'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
                       FieldNode(
                         name: NameNode(value: 'id'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'userId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'firstName'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'lastName'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'username'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'phoneNumber'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'displayName'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'bio'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'isVerified'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'status'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'createdAt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'updatedAt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'is_liked'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'socialMediaLinks'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
                         selectionSet: SelectionSetNode(
                           selections: [
                             FieldNode(
                               name: NameNode(value: 'id'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'influencerId'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'platform'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'linkOrHandler'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'createdAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'updatedAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: '__typename'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                           ],
                         ),
                       ),
                       FieldNode(
                         name: NameNode(value: 'imageAssets'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
                         selectionSet: SelectionSetNode(
                           selections: [
                             FieldNode(
                               name: NameNode(value: 'id'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'userId'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'imageUrl'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'imageType'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'alt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'originalFilename'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'contentType'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'uploadedAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'updatedAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: '__typename'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                           ],
                         ),
                       ),
                       FieldNode(
                         name: NameNode(value: 'videoAssets'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
                         selectionSet: SelectionSetNode(
                           selections: [
                             FieldNode(
                               name: NameNode(value: 'id'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'userId'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'videoUrl'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'videoType'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'createdAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'updatedAt'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: '__typename'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                           ],
                         ),
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                     ],
                   ),
                 ),
                 FieldNode(
                   name: NameNode(value: 'imageAssets'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
                       FieldNode(
                         name: NameNode(value: 'id'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'userId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'imageUrl'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'imageType'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'alt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'originalFilename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'contentType'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'uploadedAt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'updatedAt'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                     ],
                   ),
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -986,14 +565,14 @@ class FetchMoreOptions$Query$Me extends graphql.FetchMoreOptions {
 extension ClientExtension$Query$Me on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$Me>> query$Me([
     Options$Query$Me? options,
-  ]) async => await this.query(options ?? Options$Query$Me());
+  ]) async => query(options ?? Options$Query$Me());
 
   graphql.ObservableQuery<Query$Me> watchQuery$Me([
     WatchOptions$Query$Me? options,
-  ]) => this.watchQuery(options ?? WatchOptions$Query$Me());
+  ]) => watchQuery(options ?? WatchOptions$Query$Me());
 
   void writeQuery$Me({required Query$Me data, bool broadcast = true}) =>
-      this.writeQuery(
+      writeQuery(
         graphql.Request(
           operation: graphql.Operation(document: documentNodeQueryMe),
         ),
@@ -1002,7 +581,7 @@ extension ClientExtension$Query$Me on graphql.GraphQLClient {
       );
 
   Query$Me? readQuery$Me({bool optimistic = true}) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(document: documentNodeQueryMe),
       ),
@@ -1085,45 +664,45 @@ class Query$Me$me {
     final l$imageAssets = json['imageAssets'];
     final l$$__typename = json['__typename'];
     return Query$Me$me(
-      id: (l$id as String),
-      firstName: (l$firstName as String?),
-      lastName: (l$lastName as String?),
-      fullName: (l$fullName as String?),
-      email: (l$email as String?),
-      phoneNumber: (l$phoneNumber as String?),
-      userType: (l$userType as String?),
-      status: (l$status as String?),
-      isEmailVerified: (l$isEmailVerified as bool?),
-      isPhoneNumberVerified: (l$isPhoneNumberVerified as bool?),
-      isTwoFactorEnabled: (l$isTwoFactorEnabled as bool?),
-      profileImagePath: (l$profileImagePath as String?),
-      profileImageTimestamp: (l$profileImageTimestamp as String?),
-      ciamUserId: (l$ciamUserId as String?),
-      influencerId: (l$influencerId as String?),
-      fanId: (l$fanId as String?),
-      chatExperience: (l$chatExperience as String?),
+      id: l$id as String,
+      firstName: l$firstName as String?,
+      lastName: l$lastName as String?,
+      fullName: l$fullName as String?,
+      email: l$email as String?,
+      phoneNumber: l$phoneNumber as String?,
+      userType: l$userType as String?,
+      status: l$status as String?,
+      isEmailVerified: l$isEmailVerified as bool?,
+      isPhoneNumberVerified: l$isPhoneNumberVerified as bool?,
+      isTwoFactorEnabled: l$isTwoFactorEnabled as bool?,
+      profileImagePath: l$profileImagePath as String?,
+      profileImageTimestamp: l$profileImageTimestamp as String?,
+      ciamUserId: l$ciamUserId as String?,
+      influencerId: l$influencerId as String?,
+      fanId: l$fanId as String?,
+      chatExperience: l$chatExperience as String?,
       interests: (l$interests as List<dynamic>?)
           ?.map(
-            (e) => Query$Me$me$interests.fromJson((e as Map<String, dynamic>)),
+            (e) => Query$Me$me$interests.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
-      createdAt: (l$createdAt as String?),
-      updatedAt: (l$updatedAt as String?),
+      createdAt: l$createdAt as String?,
+      updatedAt: l$updatedAt as String?,
       fan: l$fan == null
           ? null
-          : Query$Me$me$fan.fromJson((l$fan as Map<String, dynamic>)),
+          : Query$Me$me$fan.fromJson(l$fan as Map<String, dynamic>),
       influencer: l$influencer == null
           ? null
           : Query$Me$me$influencer.fromJson(
-              (l$influencer as Map<String, dynamic>),
+              l$influencer as Map<String, dynamic>,
             ),
       imageAssets: (l$imageAssets as List<dynamic>?)
           ?.map(
             (e) =>
-                Query$Me$me$imageAssets.fromJson((e as Map<String, dynamic>)),
+                Query$Me$me$imageAssets.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -1176,56 +755,56 @@ class Query$Me$me {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$firstName = firstName;
-    _resultData['firstName'] = l$firstName;
+    resultData['firstName'] = l$firstName;
     final l$lastName = lastName;
-    _resultData['lastName'] = l$lastName;
+    resultData['lastName'] = l$lastName;
     final l$fullName = fullName;
-    _resultData['fullName'] = l$fullName;
+    resultData['fullName'] = l$fullName;
     final l$email = email;
-    _resultData['email'] = l$email;
+    resultData['email'] = l$email;
     final l$phoneNumber = phoneNumber;
-    _resultData['phoneNumber'] = l$phoneNumber;
+    resultData['phoneNumber'] = l$phoneNumber;
     final l$userType = userType;
-    _resultData['userType'] = l$userType;
+    resultData['userType'] = l$userType;
     final l$status = status;
-    _resultData['status'] = l$status;
+    resultData['status'] = l$status;
     final l$isEmailVerified = isEmailVerified;
-    _resultData['isEmailVerified'] = l$isEmailVerified;
+    resultData['isEmailVerified'] = l$isEmailVerified;
     final l$isPhoneNumberVerified = isPhoneNumberVerified;
-    _resultData['isPhoneNumberVerified'] = l$isPhoneNumberVerified;
+    resultData['isPhoneNumberVerified'] = l$isPhoneNumberVerified;
     final l$isTwoFactorEnabled = isTwoFactorEnabled;
-    _resultData['isTwoFactorEnabled'] = l$isTwoFactorEnabled;
+    resultData['isTwoFactorEnabled'] = l$isTwoFactorEnabled;
     final l$profileImagePath = profileImagePath;
-    _resultData['profileImagePath'] = l$profileImagePath;
+    resultData['profileImagePath'] = l$profileImagePath;
     final l$profileImageTimestamp = profileImageTimestamp;
-    _resultData['profileImageTimestamp'] = l$profileImageTimestamp;
+    resultData['profileImageTimestamp'] = l$profileImageTimestamp;
     final l$ciamUserId = ciamUserId;
-    _resultData['ciamUserId'] = l$ciamUserId;
+    resultData['ciamUserId'] = l$ciamUserId;
     final l$influencerId = influencerId;
-    _resultData['influencerId'] = l$influencerId;
+    resultData['influencerId'] = l$influencerId;
     final l$fanId = fanId;
-    _resultData['fanId'] = l$fanId;
+    resultData['fanId'] = l$fanId;
     final l$chatExperience = chatExperience;
-    _resultData['chatExperience'] = l$chatExperience;
+    resultData['chatExperience'] = l$chatExperience;
     final l$interests = interests;
-    _resultData['interests'] = l$interests?.map((e) => e.toJson()).toList();
+    resultData['interests'] = l$interests?.map((e) => e.toJson()).toList();
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$fan = fan;
-    _resultData['fan'] = l$fan?.toJson();
+    resultData['fan'] = l$fan?.toJson();
     final l$influencer = influencer;
-    _resultData['influencer'] = l$influencer?.toJson();
+    resultData['influencer'] = l$influencer?.toJson();
     final l$imageAssets = imageAssets;
-    _resultData['imageAssets'] = l$imageAssets?.map((e) => e.toJson()).toList();
+    resultData['imageAssets'] = l$imageAssets?.map((e) => e.toJson()).toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -1272,14 +851,12 @@ class Query$Me$me {
       l$influencerId,
       l$fanId,
       l$chatExperience,
-      l$interests == null ? null : Object.hashAll(l$interests.map((v) => v)),
+      if (l$interests == null) null else Object.hashAll(l$interests.map((v) => v)),
       l$createdAt,
       l$updatedAt,
       l$fan,
       l$influencer,
-      l$imageAssets == null
-          ? null
-          : Object.hashAll(l$imageAssets.map((v) => v)),
+      if (l$imageAssets == null) null else Object.hashAll(l$imageAssets.map((v) => v)),
       l$$__typename,
     ]);
   }
@@ -1383,7 +960,7 @@ class Query$Me$me {
       if (l$interests.length != lOther$interests.length) {
         return false;
       }
-      for (int i = 0; i < l$interests.length; i++) {
+      for (var i = 0; i < l$interests.length; i++) {
         final l$interests$entry = l$interests[i];
         final lOther$interests$entry = lOther$interests[i];
         if (l$interests$entry != lOther$interests$entry) {
@@ -1419,7 +996,7 @@ class Query$Me$me {
       if (l$imageAssets.length != lOther$imageAssets.length) {
         return false;
       }
-      for (int i = 0; i < l$imageAssets.length; i++) {
+      for (var i = 0; i < l$imageAssets.length; i++) {
         final l$imageAssets$entry = l$imageAssets[i];
         final lOther$imageAssets$entry = lOther$imageAssets[i];
         if (l$imageAssets$entry != lOther$imageAssets$entry) {
@@ -1481,7 +1058,7 @@ abstract class CopyWith$Query$Me$me<TRes> {
     Iterable<Query$Me$me$interests>? Function(
       Iterable<CopyWith$Query$Me$me$interests<Query$Me$me$interests>>?,
     )
-    _fn,
+    fn,
   );
   CopyWith$Query$Me$me$fan<TRes> get fan;
   CopyWith$Query$Me$me$influencer<TRes> get influencer;
@@ -1489,7 +1066,7 @@ abstract class CopyWith$Query$Me$me<TRes> {
     Iterable<Query$Me$me$imageAssets>? Function(
       Iterable<CopyWith$Query$Me$me$imageAssets<Query$Me$me$imageAssets>>?,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -1598,9 +1175,9 @@ class _CopyWithImpl$Query$Me$me<TRes> implements CopyWith$Query$Me$me<TRes> {
     Iterable<Query$Me$me$interests>? Function(
       Iterable<CopyWith$Query$Me$me$interests<Query$Me$me$interests>>?,
     )
-    _fn,
+    fn,
   ) => call(
-    interests: _fn(
+    interests: fn(
       _instance.interests?.map(
         (e) => CopyWith$Query$Me$me$interests(e, (i) => i),
       ),
@@ -1628,9 +1205,9 @@ class _CopyWithImpl$Query$Me$me<TRes> implements CopyWith$Query$Me$me<TRes> {
     Iterable<Query$Me$me$imageAssets>? Function(
       Iterable<CopyWith$Query$Me$me$imageAssets<Query$Me$me$imageAssets>>?,
     )
-    _fn,
+    fn,
   ) => call(
-    imageAssets: _fn(
+    imageAssets: fn(
       _instance.imageAssets?.map(
         (e) => CopyWith$Query$Me$me$imageAssets(e, (i) => i),
       ),
@@ -1642,7 +1219,7 @@ class _CopyWithStubImpl$Query$Me$me<TRes>
     implements CopyWith$Query$Me$me<TRes> {
   _CopyWithStubImpl$Query$Me$me(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -1671,14 +1248,14 @@ class _CopyWithStubImpl$Query$Me$me<TRes>
     String? $__typename,
   }) => _res;
 
-  interests(_fn) => _res;
+  interests(fn) => _res;
 
   CopyWith$Query$Me$me$fan<TRes> get fan => CopyWith$Query$Me$me$fan.stub(_res);
 
   CopyWith$Query$Me$me$influencer<TRes> get influencer =>
       CopyWith$Query$Me$me$influencer.stub(_res);
 
-  imageAssets(_fn) => _res;
+  imageAssets(fn) => _res;
 }
 
 class Query$Me$me$interests {
@@ -1705,15 +1282,15 @@ class Query$Me$me$interests {
     final l$active = json['active'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$interests(
-      id: (l$id as String?),
-      name: (l$name as String?),
-      displayName: (l$displayName as String?),
-      description: (l$description as String?),
-      cms_category_id: (l$cms_category_id as String?),
-      base64Icon: (l$base64Icon as String?),
-      icon: (l$icon as String?),
-      active: (l$active as bool?),
-      $__typename: (l$$__typename as String),
+      id: l$id as String?,
+      name: l$name as String?,
+      displayName: l$displayName as String?,
+      description: l$description as String?,
+      cms_category_id: l$cms_category_id as String?,
+      base64Icon: l$base64Icon as String?,
+      icon: l$icon as String?,
+      active: l$active as bool?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -1736,26 +1313,26 @@ class Query$Me$me$interests {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$name = name;
-    _resultData['name'] = l$name;
+    resultData['name'] = l$name;
     final l$displayName = displayName;
-    _resultData['displayName'] = l$displayName;
+    resultData['displayName'] = l$displayName;
     final l$description = description;
-    _resultData['description'] = l$description;
+    resultData['description'] = l$description;
     final l$cms_category_id = cms_category_id;
-    _resultData['cms_category_id'] = l$cms_category_id;
+    resultData['cms_category_id'] = l$cms_category_id;
     final l$base64Icon = base64Icon;
-    _resultData['base64Icon'] = l$base64Icon;
+    resultData['base64Icon'] = l$base64Icon;
     final l$icon = icon;
-    _resultData['icon'] = l$icon;
+    resultData['icon'] = l$icon;
     final l$active = active;
-    _resultData['active'] = l$active;
+    resultData['active'] = l$active;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -1915,7 +1492,7 @@ class _CopyWithStubImpl$Query$Me$me$interests<TRes>
     implements CopyWith$Query$Me$me$interests<TRes> {
   _CopyWithStubImpl$Query$Me$me$interests(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -1956,22 +1533,22 @@ class Query$Me$me$fan {
     final l$updatedAt = json['updatedAt'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$fan(
-      id: (l$id as String?),
-      userId: (l$userId as String?),
-      name: (l$name as String?),
-      username: (l$username as String?),
-      status: (l$status as String?),
-      profileImage: (l$profileImage as String?),
+      id: l$id as String?,
+      userId: l$userId as String?,
+      name: l$name as String?,
+      username: l$username as String?,
+      status: l$status as String?,
+      profileImage: l$profileImage as String?,
       imageAssets: (l$imageAssets as List<dynamic>?)
           ?.map(
             (e) => Query$Me$me$fan$imageAssets.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      createdAt: (l$createdAt as String?),
-      updatedAt: (l$updatedAt as String?),
-      $__typename: (l$$__typename as String),
+      createdAt: l$createdAt as String?,
+      updatedAt: l$updatedAt as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -1996,28 +1573,28 @@ class Query$Me$me$fan {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$name = name;
-    _resultData['name'] = l$name;
+    resultData['name'] = l$name;
     final l$username = username;
-    _resultData['username'] = l$username;
+    resultData['username'] = l$username;
     final l$status = status;
-    _resultData['status'] = l$status;
+    resultData['status'] = l$status;
     final l$profileImage = profileImage;
-    _resultData['profileImage'] = l$profileImage;
+    resultData['profileImage'] = l$profileImage;
     final l$imageAssets = imageAssets;
-    _resultData['imageAssets'] = l$imageAssets?.map((e) => e.toJson()).toList();
+    resultData['imageAssets'] = l$imageAssets?.map((e) => e.toJson()).toList();
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -2039,9 +1616,7 @@ class Query$Me$me$fan {
       l$username,
       l$status,
       l$profileImage,
-      l$imageAssets == null
-          ? null
-          : Object.hashAll(l$imageAssets.map((v) => v)),
+      if (l$imageAssets == null) null else Object.hashAll(l$imageAssets.map((v) => v)),
       l$createdAt,
       l$updatedAt,
       l$$__typename,
@@ -2092,7 +1667,7 @@ class Query$Me$me$fan {
       if (l$imageAssets.length != lOther$imageAssets.length) {
         return false;
       }
-      for (int i = 0; i < l$imageAssets.length; i++) {
+      for (var i = 0; i < l$imageAssets.length; i++) {
         final l$imageAssets$entry = l$imageAssets[i];
         final lOther$imageAssets$entry = lOther$imageAssets[i];
         if (l$imageAssets$entry != lOther$imageAssets$entry) {
@@ -2153,7 +1728,7 @@ abstract class CopyWith$Query$Me$me$fan<TRes> {
         CopyWith$Query$Me$me$fan$imageAssets<Query$Me$me$fan$imageAssets>
       >?,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -2211,9 +1786,9 @@ class _CopyWithImpl$Query$Me$me$fan<TRes>
         CopyWith$Query$Me$me$fan$imageAssets<Query$Me$me$fan$imageAssets>
       >?,
     )
-    _fn,
+    fn,
   ) => call(
-    imageAssets: _fn(
+    imageAssets: fn(
       _instance.imageAssets?.map(
         (e) => CopyWith$Query$Me$me$fan$imageAssets(e, (i) => i),
       ),
@@ -2225,7 +1800,7 @@ class _CopyWithStubImpl$Query$Me$me$fan<TRes>
     implements CopyWith$Query$Me$me$fan<TRes> {
   _CopyWithStubImpl$Query$Me$me$fan(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -2240,7 +1815,7 @@ class _CopyWithStubImpl$Query$Me$me$fan<TRes>
     String? $__typename,
   }) => _res;
 
-  imageAssets(_fn) => _res;
+  imageAssets(fn) => _res;
 }
 
 class Query$Me$me$fan$imageAssets {
@@ -2269,16 +1844,16 @@ class Query$Me$me$fan$imageAssets {
     final l$updatedAt = json['updatedAt'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$fan$imageAssets(
-      id: (l$id as String?),
-      userId: (l$userId as String?),
-      imageUrl: (l$imageUrl as String?),
-      imageType: (l$imageType as String?),
-      alt: (l$alt as String?),
-      originalFilename: (l$originalFilename as String?),
-      contentType: (l$contentType as String?),
-      uploadedAt: (l$uploadedAt as String?),
-      updatedAt: (l$updatedAt as String?),
-      $__typename: (l$$__typename as String),
+      id: l$id as String?,
+      userId: l$userId as String?,
+      imageUrl: l$imageUrl as String?,
+      imageType: l$imageType as String?,
+      alt: l$alt as String?,
+      originalFilename: l$originalFilename as String?,
+      contentType: l$contentType as String?,
+      uploadedAt: l$uploadedAt as String?,
+      updatedAt: l$updatedAt as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -2303,28 +1878,28 @@ class Query$Me$me$fan$imageAssets {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$imageUrl = imageUrl;
-    _resultData['imageUrl'] = l$imageUrl;
+    resultData['imageUrl'] = l$imageUrl;
     final l$imageType = imageType;
-    _resultData['imageType'] = l$imageType;
+    resultData['imageType'] = l$imageType;
     final l$alt = alt;
-    _resultData['alt'] = l$alt;
+    resultData['alt'] = l$alt;
     final l$originalFilename = originalFilename;
-    _resultData['originalFilename'] = l$originalFilename;
+    resultData['originalFilename'] = l$originalFilename;
     final l$contentType = contentType;
-    _resultData['contentType'] = l$contentType;
+    resultData['contentType'] = l$contentType;
     final l$uploadedAt = uploadedAt;
-    _resultData['uploadedAt'] = l$uploadedAt;
+    resultData['uploadedAt'] = l$uploadedAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -2500,7 +2075,7 @@ class _CopyWithStubImpl$Query$Me$me$fan$imageAssets<TRes>
     implements CopyWith$Query$Me$me$fan$imageAssets<TRes> {
   _CopyWithStubImpl$Query$Me$me$fan$imageAssets(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -2556,41 +2131,41 @@ class Query$Me$me$influencer {
     final l$videoAssets = json['videoAssets'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$influencer(
-      id: (l$id as String?),
-      userId: (l$userId as String?),
-      firstName: (l$firstName as String?),
-      lastName: (l$lastName as String?),
-      username: (l$username as String?),
-      phoneNumber: (l$phoneNumber as String?),
-      displayName: (l$displayName as String?),
-      bio: (l$bio as String?),
-      isVerified: (l$isVerified as bool?),
-      status: (l$status as String?),
-      createdAt: (l$createdAt as String?),
-      updatedAt: (l$updatedAt as String?),
-      is_liked: (l$is_liked as bool?),
+      id: l$id as String?,
+      userId: l$userId as String?,
+      firstName: l$firstName as String?,
+      lastName: l$lastName as String?,
+      username: l$username as String?,
+      phoneNumber: l$phoneNumber as String?,
+      displayName: l$displayName as String?,
+      bio: l$bio as String?,
+      isVerified: l$isVerified as bool?,
+      status: l$status as String?,
+      createdAt: l$createdAt as String?,
+      updatedAt: l$updatedAt as String?,
+      is_liked: l$is_liked as bool?,
       socialMediaLinks: (l$socialMediaLinks as List<dynamic>?)
           ?.map(
             (e) => Query$Me$me$influencer$socialMediaLinks.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
       imageAssets: (l$imageAssets as List<dynamic>?)
           ?.map(
             (e) => Query$Me$me$influencer$imageAssets.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
       videoAssets: (l$videoAssets as List<dynamic>?)
           ?.map(
             (e) => Query$Me$me$influencer$videoAssets.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -2629,44 +2204,44 @@ class Query$Me$me$influencer {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$firstName = firstName;
-    _resultData['firstName'] = l$firstName;
+    resultData['firstName'] = l$firstName;
     final l$lastName = lastName;
-    _resultData['lastName'] = l$lastName;
+    resultData['lastName'] = l$lastName;
     final l$username = username;
-    _resultData['username'] = l$username;
+    resultData['username'] = l$username;
     final l$phoneNumber = phoneNumber;
-    _resultData['phoneNumber'] = l$phoneNumber;
+    resultData['phoneNumber'] = l$phoneNumber;
     final l$displayName = displayName;
-    _resultData['displayName'] = l$displayName;
+    resultData['displayName'] = l$displayName;
     final l$bio = bio;
-    _resultData['bio'] = l$bio;
+    resultData['bio'] = l$bio;
     final l$isVerified = isVerified;
-    _resultData['isVerified'] = l$isVerified;
+    resultData['isVerified'] = l$isVerified;
     final l$status = status;
-    _resultData['status'] = l$status;
+    resultData['status'] = l$status;
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$is_liked = is_liked;
-    _resultData['is_liked'] = l$is_liked;
+    resultData['is_liked'] = l$is_liked;
     final l$socialMediaLinks = socialMediaLinks;
-    _resultData['socialMediaLinks'] = l$socialMediaLinks
+    resultData['socialMediaLinks'] = l$socialMediaLinks
         ?.map((e) => e.toJson())
         .toList();
     final l$imageAssets = imageAssets;
-    _resultData['imageAssets'] = l$imageAssets?.map((e) => e.toJson()).toList();
+    resultData['imageAssets'] = l$imageAssets?.map((e) => e.toJson()).toList();
     final l$videoAssets = videoAssets;
-    _resultData['videoAssets'] = l$videoAssets?.map((e) => e.toJson()).toList();
+    resultData['videoAssets'] = l$videoAssets?.map((e) => e.toJson()).toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -2702,15 +2277,9 @@ class Query$Me$me$influencer {
       l$createdAt,
       l$updatedAt,
       l$is_liked,
-      l$socialMediaLinks == null
-          ? null
-          : Object.hashAll(l$socialMediaLinks.map((v) => v)),
-      l$imageAssets == null
-          ? null
-          : Object.hashAll(l$imageAssets.map((v) => v)),
-      l$videoAssets == null
-          ? null
-          : Object.hashAll(l$videoAssets.map((v) => v)),
+      if (l$socialMediaLinks == null) null else Object.hashAll(l$socialMediaLinks.map((v) => v)),
+      if (l$imageAssets == null) null else Object.hashAll(l$imageAssets.map((v) => v)),
+      if (l$videoAssets == null) null else Object.hashAll(l$videoAssets.map((v) => v)),
       l$$__typename,
     ]);
   }
@@ -2794,7 +2363,7 @@ class Query$Me$me$influencer {
       if (l$socialMediaLinks.length != lOther$socialMediaLinks.length) {
         return false;
       }
-      for (int i = 0; i < l$socialMediaLinks.length; i++) {
+      for (var i = 0; i < l$socialMediaLinks.length; i++) {
         final l$socialMediaLinks$entry = l$socialMediaLinks[i];
         final lOther$socialMediaLinks$entry = lOther$socialMediaLinks[i];
         if (l$socialMediaLinks$entry != lOther$socialMediaLinks$entry) {
@@ -2810,7 +2379,7 @@ class Query$Me$me$influencer {
       if (l$imageAssets.length != lOther$imageAssets.length) {
         return false;
       }
-      for (int i = 0; i < l$imageAssets.length; i++) {
+      for (var i = 0; i < l$imageAssets.length; i++) {
         final l$imageAssets$entry = l$imageAssets[i];
         final lOther$imageAssets$entry = lOther$imageAssets[i];
         if (l$imageAssets$entry != lOther$imageAssets$entry) {
@@ -2826,7 +2395,7 @@ class Query$Me$me$influencer {
       if (l$videoAssets.length != lOther$videoAssets.length) {
         return false;
       }
-      for (int i = 0; i < l$videoAssets.length; i++) {
+      for (var i = 0; i < l$videoAssets.length; i++) {
         final l$videoAssets$entry = l$videoAssets[i];
         final lOther$videoAssets$entry = lOther$videoAssets[i];
         if (l$videoAssets$entry != lOther$videoAssets$entry) {
@@ -2886,7 +2455,7 @@ abstract class CopyWith$Query$Me$me$influencer<TRes> {
         >
       >?,
     )
-    _fn,
+    fn,
   );
   TRes imageAssets(
     Iterable<Query$Me$me$influencer$imageAssets>? Function(
@@ -2896,7 +2465,7 @@ abstract class CopyWith$Query$Me$me$influencer<TRes> {
         >
       >?,
     )
-    _fn,
+    fn,
   );
   TRes videoAssets(
     Iterable<Query$Me$me$influencer$videoAssets>? Function(
@@ -2906,7 +2475,7 @@ abstract class CopyWith$Query$Me$me$influencer<TRes> {
         >
       >?,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -2995,9 +2564,9 @@ class _CopyWithImpl$Query$Me$me$influencer<TRes>
         >
       >?,
     )
-    _fn,
+    fn,
   ) => call(
-    socialMediaLinks: _fn(
+    socialMediaLinks: fn(
       _instance.socialMediaLinks?.map(
         (e) => CopyWith$Query$Me$me$influencer$socialMediaLinks(e, (i) => i),
       ),
@@ -3012,9 +2581,9 @@ class _CopyWithImpl$Query$Me$me$influencer<TRes>
         >
       >?,
     )
-    _fn,
+    fn,
   ) => call(
-    imageAssets: _fn(
+    imageAssets: fn(
       _instance.imageAssets?.map(
         (e) => CopyWith$Query$Me$me$influencer$imageAssets(e, (i) => i),
       ),
@@ -3029,9 +2598,9 @@ class _CopyWithImpl$Query$Me$me$influencer<TRes>
         >
       >?,
     )
-    _fn,
+    fn,
   ) => call(
-    videoAssets: _fn(
+    videoAssets: fn(
       _instance.videoAssets?.map(
         (e) => CopyWith$Query$Me$me$influencer$videoAssets(e, (i) => i),
       ),
@@ -3043,7 +2612,7 @@ class _CopyWithStubImpl$Query$Me$me$influencer<TRes>
     implements CopyWith$Query$Me$me$influencer<TRes> {
   _CopyWithStubImpl$Query$Me$me$influencer(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -3065,11 +2634,11 @@ class _CopyWithStubImpl$Query$Me$me$influencer<TRes>
     String? $__typename,
   }) => _res;
 
-  socialMediaLinks(_fn) => _res;
+  socialMediaLinks(fn) => _res;
 
-  imageAssets(_fn) => _res;
+  imageAssets(fn) => _res;
 
-  videoAssets(_fn) => _res;
+  videoAssets(fn) => _res;
 }
 
 class Query$Me$me$influencer$socialMediaLinks {
@@ -3094,13 +2663,13 @@ class Query$Me$me$influencer$socialMediaLinks {
     final l$updatedAt = json['updatedAt'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$influencer$socialMediaLinks(
-      id: (l$id as String?),
-      influencerId: (l$influencerId as String?),
-      platform: (l$platform as String?),
-      linkOrHandler: (l$linkOrHandler as String?),
-      createdAt: (l$createdAt as String?),
-      updatedAt: (l$updatedAt as String?),
-      $__typename: (l$$__typename as String),
+      id: l$id as String?,
+      influencerId: l$influencerId as String?,
+      platform: l$platform as String?,
+      linkOrHandler: l$linkOrHandler as String?,
+      createdAt: l$createdAt as String?,
+      updatedAt: l$updatedAt as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -3119,22 +2688,22 @@ class Query$Me$me$influencer$socialMediaLinks {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$influencerId = influencerId;
-    _resultData['influencerId'] = l$influencerId;
+    resultData['influencerId'] = l$influencerId;
     final l$platform = platform;
-    _resultData['platform'] = l$platform;
+    resultData['platform'] = l$platform;
     final l$linkOrHandler = linkOrHandler;
-    _resultData['linkOrHandler'] = l$linkOrHandler;
+    resultData['linkOrHandler'] = l$linkOrHandler;
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -3284,7 +2853,7 @@ class _CopyWithStubImpl$Query$Me$me$influencer$socialMediaLinks<TRes>
     implements CopyWith$Query$Me$me$influencer$socialMediaLinks<TRes> {
   _CopyWithStubImpl$Query$Me$me$influencer$socialMediaLinks(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -3325,16 +2894,16 @@ class Query$Me$me$influencer$imageAssets {
     final l$updatedAt = json['updatedAt'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$influencer$imageAssets(
-      id: (l$id as String?),
-      userId: (l$userId as String?),
-      imageUrl: (l$imageUrl as String?),
-      imageType: (l$imageType as String?),
-      alt: (l$alt as String?),
-      originalFilename: (l$originalFilename as String?),
-      contentType: (l$contentType as String?),
-      uploadedAt: (l$uploadedAt as String?),
-      updatedAt: (l$updatedAt as String?),
-      $__typename: (l$$__typename as String),
+      id: l$id as String?,
+      userId: l$userId as String?,
+      imageUrl: l$imageUrl as String?,
+      imageType: l$imageType as String?,
+      alt: l$alt as String?,
+      originalFilename: l$originalFilename as String?,
+      contentType: l$contentType as String?,
+      uploadedAt: l$uploadedAt as String?,
+      updatedAt: l$updatedAt as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -3359,28 +2928,28 @@ class Query$Me$me$influencer$imageAssets {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$imageUrl = imageUrl;
-    _resultData['imageUrl'] = l$imageUrl;
+    resultData['imageUrl'] = l$imageUrl;
     final l$imageType = imageType;
-    _resultData['imageType'] = l$imageType;
+    resultData['imageType'] = l$imageType;
     final l$alt = alt;
-    _resultData['alt'] = l$alt;
+    resultData['alt'] = l$alt;
     final l$originalFilename = originalFilename;
-    _resultData['originalFilename'] = l$originalFilename;
+    resultData['originalFilename'] = l$originalFilename;
     final l$contentType = contentType;
-    _resultData['contentType'] = l$contentType;
+    resultData['contentType'] = l$contentType;
     final l$uploadedAt = uploadedAt;
-    _resultData['uploadedAt'] = l$uploadedAt;
+    resultData['uploadedAt'] = l$uploadedAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -3558,7 +3127,7 @@ class _CopyWithStubImpl$Query$Me$me$influencer$imageAssets<TRes>
     implements CopyWith$Query$Me$me$influencer$imageAssets<TRes> {
   _CopyWithStubImpl$Query$Me$me$influencer$imageAssets(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -3596,13 +3165,13 @@ class Query$Me$me$influencer$videoAssets {
     final l$updatedAt = json['updatedAt'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$influencer$videoAssets(
-      id: (l$id as String?),
-      userId: (l$userId as String?),
-      videoUrl: (l$videoUrl as String?),
-      videoType: (l$videoType as String?),
-      createdAt: (l$createdAt as String?),
-      updatedAt: (l$updatedAt as String?),
-      $__typename: (l$$__typename as String),
+      id: l$id as String?,
+      userId: l$userId as String?,
+      videoUrl: l$videoUrl as String?,
+      videoType: l$videoType as String?,
+      createdAt: l$createdAt as String?,
+      updatedAt: l$updatedAt as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -3621,22 +3190,22 @@ class Query$Me$me$influencer$videoAssets {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$videoUrl = videoUrl;
-    _resultData['videoUrl'] = l$videoUrl;
+    resultData['videoUrl'] = l$videoUrl;
     final l$videoType = videoType;
-    _resultData['videoType'] = l$videoType;
+    resultData['videoType'] = l$videoType;
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -3780,7 +3349,7 @@ class _CopyWithStubImpl$Query$Me$me$influencer$videoAssets<TRes>
     implements CopyWith$Query$Me$me$influencer$videoAssets<TRes> {
   _CopyWithStubImpl$Query$Me$me$influencer$videoAssets(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,
@@ -3819,16 +3388,16 @@ class Query$Me$me$imageAssets {
     final l$updatedAt = json['updatedAt'];
     final l$$__typename = json['__typename'];
     return Query$Me$me$imageAssets(
-      id: (l$id as String?),
-      userId: (l$userId as String?),
-      imageUrl: (l$imageUrl as String?),
-      imageType: (l$imageType as String?),
-      alt: (l$alt as String?),
-      originalFilename: (l$originalFilename as String?),
-      contentType: (l$contentType as String?),
-      uploadedAt: (l$uploadedAt as String?),
-      updatedAt: (l$updatedAt as String?),
-      $__typename: (l$$__typename as String),
+      id: l$id as String?,
+      userId: l$userId as String?,
+      imageUrl: l$imageUrl as String?,
+      imageType: l$imageType as String?,
+      alt: l$alt as String?,
+      originalFilename: l$originalFilename as String?,
+      contentType: l$contentType as String?,
+      uploadedAt: l$uploadedAt as String?,
+      updatedAt: l$updatedAt as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -3853,28 +3422,28 @@ class Query$Me$me$imageAssets {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$imageUrl = imageUrl;
-    _resultData['imageUrl'] = l$imageUrl;
+    resultData['imageUrl'] = l$imageUrl;
     final l$imageType = imageType;
-    _resultData['imageType'] = l$imageType;
+    resultData['imageType'] = l$imageType;
     final l$alt = alt;
-    _resultData['alt'] = l$alt;
+    resultData['alt'] = l$alt;
     final l$originalFilename = originalFilename;
-    _resultData['originalFilename'] = l$originalFilename;
+    resultData['originalFilename'] = l$originalFilename;
     final l$contentType = contentType;
-    _resultData['contentType'] = l$contentType;
+    resultData['contentType'] = l$contentType;
     final l$uploadedAt = uploadedAt;
-    _resultData['uploadedAt'] = l$uploadedAt;
+    resultData['uploadedAt'] = l$uploadedAt;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -4048,7 +3617,7 @@ class _CopyWithStubImpl$Query$Me$me$imageAssets<TRes>
     implements CopyWith$Query$Me$me$imageAssets<TRes> {
   _CopyWithStubImpl$Query$Me$me$imageAssets(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,

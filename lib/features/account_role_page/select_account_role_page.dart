@@ -145,7 +145,7 @@ You are a fan of influencers, artists, and talents.''',
                           .read(selectAccountTypeViewModelProvider.notifier)
                           .updateUserType(vm.title!.toUpperCase());
                       debugPrint('User type updated response--->$response');
-                      if (response['success'] == true) {
+                      if (response?.updateUserType?.success ?? false) {
                         await viewmodel.updateUserType(vm.title!.toUpperCase());
                         if (vm.title!.toUpperCase() == 'INFLUENCER') {
                           if (context.mounted) {

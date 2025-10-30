@@ -17,11 +17,11 @@ class Query$ListPaymentMethods {
       listPaymentMethods: (l$listPaymentMethods as List<dynamic>)
           .map(
             (e) => Query$ListPaymentMethods$listPaymentMethods.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -30,14 +30,14 @@ class Query$ListPaymentMethods {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$listPaymentMethods = listPaymentMethods;
-    _resultData['listPaymentMethods'] = l$listPaymentMethods
+    resultData['listPaymentMethods'] = l$listPaymentMethods
         .map((e) => e.toJson())
         .toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -64,7 +64,7 @@ class Query$ListPaymentMethods {
     if (l$listPaymentMethods.length != lOther$listPaymentMethods.length) {
       return false;
     }
-    for (int i = 0; i < l$listPaymentMethods.length; i++) {
+    for (var i = 0; i < l$listPaymentMethods.length; i++) {
       final l$listPaymentMethods$entry = l$listPaymentMethods[i];
       final lOther$listPaymentMethods$entry = lOther$listPaymentMethods[i];
       if (l$listPaymentMethods$entry != lOther$listPaymentMethods$entry) {
@@ -107,7 +107,7 @@ abstract class CopyWith$Query$ListPaymentMethods<TRes> {
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -145,9 +145,9 @@ class _CopyWithImpl$Query$ListPaymentMethods<TRes>
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    listPaymentMethods: _fn(
+    listPaymentMethods: fn(
       _instance.listPaymentMethods.map(
         (e) =>
             CopyWith$Query$ListPaymentMethods$listPaymentMethods(e, (i) => i),
@@ -160,14 +160,14 @@ class _CopyWithStubImpl$Query$ListPaymentMethods<TRes>
     implements CopyWith$Query$ListPaymentMethods<TRes> {
   _CopyWithStubImpl$Query$ListPaymentMethods(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     List<Query$ListPaymentMethods$listPaymentMethods>? listPaymentMethods,
     String? $__typename,
   }) => _res;
 
-  listPaymentMethods(_fn) => _res;
+  listPaymentMethods(fn) => _res;
 }
 
 const documentNodeQueryListPaymentMethods = DocumentNode(
@@ -175,180 +175,83 @@ const documentNodeQueryListPaymentMethods = DocumentNode(
     OperationDefinitionNode(
       type: OperationType.query,
       name: NameNode(value: 'ListPaymentMethods'),
-      variableDefinitions: [],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'listPaymentMethods'),
-            alias: null,
-            arguments: [],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'billingAddressCity'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingAddressCountry'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingAddressLine1'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingAddressLine2'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingAddressPostalCode'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingAddressState'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingEmail'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingName'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'billingPhone'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'cardBrand'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'cardCountry'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'cardLast4'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'createdAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'customerId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'displayName'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'isActive'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'isDefault'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'stripePaymentMethodId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'updatedAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'userId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -448,17 +351,17 @@ class FetchMoreOptions$Query$ListPaymentMethods
 extension ClientExtension$Query$ListPaymentMethods on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$ListPaymentMethods>>
   query$ListPaymentMethods([Options$Query$ListPaymentMethods? options]) async =>
-      await this.query(options ?? Options$Query$ListPaymentMethods());
+      query(options ?? Options$Query$ListPaymentMethods());
 
   graphql.ObservableQuery<Query$ListPaymentMethods>
   watchQuery$ListPaymentMethods([
     WatchOptions$Query$ListPaymentMethods? options,
-  ]) => this.watchQuery(options ?? WatchOptions$Query$ListPaymentMethods());
+  ]) => watchQuery(options ?? WatchOptions$Query$ListPaymentMethods());
 
   void writeQuery$ListPaymentMethods({
     required Query$ListPaymentMethods data,
     bool broadcast = true,
-  }) => this.writeQuery(
+  }) => writeQuery(
     graphql.Request(
       operation: graphql.Operation(
         document: documentNodeQueryListPaymentMethods,
@@ -471,7 +374,7 @@ extension ClientExtension$Query$ListPaymentMethods on graphql.GraphQLClient {
   Query$ListPaymentMethods? readQuery$ListPaymentMethods({
     bool optimistic = true,
   }) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(
           document: documentNodeQueryListPaymentMethods,
@@ -558,28 +461,28 @@ class Query$ListPaymentMethods$listPaymentMethods {
     final l$userId = json['userId'];
     final l$$__typename = json['__typename'];
     return Query$ListPaymentMethods$listPaymentMethods(
-      billingAddressCity: (l$billingAddressCity as String?),
-      billingAddressCountry: (l$billingAddressCountry as String?),
-      billingAddressLine1: (l$billingAddressLine1 as String?),
-      billingAddressLine2: (l$billingAddressLine2 as String?),
-      billingAddressPostalCode: (l$billingAddressPostalCode as String?),
-      billingAddressState: (l$billingAddressState as String?),
-      billingEmail: (l$billingEmail as String?),
-      billingName: (l$billingName as String?),
-      billingPhone: (l$billingPhone as String?),
-      cardBrand: (l$cardBrand as String?),
-      cardCountry: (l$cardCountry as String?),
-      cardLast4: (l$cardLast4 as String?),
-      createdAt: (l$createdAt as String),
-      customerId: (l$customerId as int),
-      displayName: (l$displayName as String),
-      id: (l$id as String),
-      isActive: (l$isActive as bool),
-      isDefault: (l$isDefault as bool),
-      stripePaymentMethodId: (l$stripePaymentMethodId as String),
-      updatedAt: (l$updatedAt as String),
-      userId: (l$userId as String),
-      $__typename: (l$$__typename as String),
+      billingAddressCity: l$billingAddressCity as String?,
+      billingAddressCountry: l$billingAddressCountry as String?,
+      billingAddressLine1: l$billingAddressLine1 as String?,
+      billingAddressLine2: l$billingAddressLine2 as String?,
+      billingAddressPostalCode: l$billingAddressPostalCode as String?,
+      billingAddressState: l$billingAddressState as String?,
+      billingEmail: l$billingEmail as String?,
+      billingName: l$billingName as String?,
+      billingPhone: l$billingPhone as String?,
+      cardBrand: l$cardBrand as String?,
+      cardCountry: l$cardCountry as String?,
+      cardLast4: l$cardLast4 as String?,
+      createdAt: l$createdAt as String,
+      customerId: l$customerId as int,
+      displayName: l$displayName as String,
+      id: l$id as String,
+      isActive: l$isActive as bool,
+      isDefault: l$isDefault as bool,
+      stripePaymentMethodId: l$stripePaymentMethodId as String,
+      updatedAt: l$updatedAt as String,
+      userId: l$userId as String,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -628,52 +531,52 @@ class Query$ListPaymentMethods$listPaymentMethods {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$billingAddressCity = billingAddressCity;
-    _resultData['billingAddressCity'] = l$billingAddressCity;
+    resultData['billingAddressCity'] = l$billingAddressCity;
     final l$billingAddressCountry = billingAddressCountry;
-    _resultData['billingAddressCountry'] = l$billingAddressCountry;
+    resultData['billingAddressCountry'] = l$billingAddressCountry;
     final l$billingAddressLine1 = billingAddressLine1;
-    _resultData['billingAddressLine1'] = l$billingAddressLine1;
+    resultData['billingAddressLine1'] = l$billingAddressLine1;
     final l$billingAddressLine2 = billingAddressLine2;
-    _resultData['billingAddressLine2'] = l$billingAddressLine2;
+    resultData['billingAddressLine2'] = l$billingAddressLine2;
     final l$billingAddressPostalCode = billingAddressPostalCode;
-    _resultData['billingAddressPostalCode'] = l$billingAddressPostalCode;
+    resultData['billingAddressPostalCode'] = l$billingAddressPostalCode;
     final l$billingAddressState = billingAddressState;
-    _resultData['billingAddressState'] = l$billingAddressState;
+    resultData['billingAddressState'] = l$billingAddressState;
     final l$billingEmail = billingEmail;
-    _resultData['billingEmail'] = l$billingEmail;
+    resultData['billingEmail'] = l$billingEmail;
     final l$billingName = billingName;
-    _resultData['billingName'] = l$billingName;
+    resultData['billingName'] = l$billingName;
     final l$billingPhone = billingPhone;
-    _resultData['billingPhone'] = l$billingPhone;
+    resultData['billingPhone'] = l$billingPhone;
     final l$cardBrand = cardBrand;
-    _resultData['cardBrand'] = l$cardBrand;
+    resultData['cardBrand'] = l$cardBrand;
     final l$cardCountry = cardCountry;
-    _resultData['cardCountry'] = l$cardCountry;
+    resultData['cardCountry'] = l$cardCountry;
     final l$cardLast4 = cardLast4;
-    _resultData['cardLast4'] = l$cardLast4;
+    resultData['cardLast4'] = l$cardLast4;
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$customerId = customerId;
-    _resultData['customerId'] = l$customerId;
+    resultData['customerId'] = l$customerId;
     final l$displayName = displayName;
-    _resultData['displayName'] = l$displayName;
+    resultData['displayName'] = l$displayName;
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$isActive = isActive;
-    _resultData['isActive'] = l$isActive;
+    resultData['isActive'] = l$isActive;
     final l$isDefault = isDefault;
-    _resultData['isDefault'] = l$isDefault;
+    resultData['isDefault'] = l$isDefault;
     final l$stripePaymentMethodId = stripePaymentMethodId;
-    _resultData['stripePaymentMethodId'] = l$stripePaymentMethodId;
+    resultData['stripePaymentMethodId'] = l$stripePaymentMethodId;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$userId = userId;
-    _resultData['userId'] = l$userId;
+    resultData['userId'] = l$userId;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -1004,7 +907,7 @@ class _CopyWithStubImpl$Query$ListPaymentMethods$listPaymentMethods<TRes>
     implements CopyWith$Query$ListPaymentMethods$listPaymentMethods<TRes> {
   _CopyWithStubImpl$Query$ListPaymentMethods$listPaymentMethods(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? billingAddressCity,

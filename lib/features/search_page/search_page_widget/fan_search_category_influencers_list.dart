@@ -45,7 +45,7 @@ class FanSearchCategoryWiseInfluencersList extends ConsumerWidget {
             height: 10,
           ),
           if (viewModel.influencersListResponse == null ||
-              viewModel.influencersListResponse!.data!.getInfluencers!.isEmpty)
+              viewModel.influencersListResponse!.getInfluencers!.isEmpty)
             Center(
               child: Text(
                 LocalizationService.translate(
@@ -67,12 +67,12 @@ class FanSearchCategoryWiseInfluencersList extends ConsumerWidget {
                 childAspectRatio: 0.65,
               ),
               itemCount: viewModel
-                      .influencersListResponse?.data?.getInfluencers?.length ??
+                      .influencersListResponse?.getInfluencers?.length ??
                   0,
               itemBuilder: (context, index) {
                 if (viewModel.selectedCategoryDisplayName! == 'ALL') {}
                 final listData = viewModel
-                    .influencersListResponse?.data?.getInfluencers?[index];
+                    .influencersListResponse?.getInfluencers?[index];
                 return GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
@@ -178,7 +178,7 @@ class FanSearchCategoryWiseInfluencersList extends ConsumerWidget {
                                       ),
                               ),
                             ),
-                            if (listData.isLiked ?? false)
+                            if (listData.is_liked ?? false)
                               const Positioned(
                                 right: 8,
                                 top: 8,

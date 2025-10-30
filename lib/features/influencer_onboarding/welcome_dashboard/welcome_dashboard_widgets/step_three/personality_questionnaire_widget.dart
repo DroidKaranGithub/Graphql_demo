@@ -17,20 +17,20 @@ class PersonalityQuestionnairedWidget extends ConsumerStatefulWidget {
 class _PersonalityQuestionnairedWidgetState
     extends ConsumerState<PersonalityQuestionnairedWidget> {
   // Build progress indicator
-  Widget _buildProgressIndicator(bool isCompleted) {
-    return Expanded(
-      child: Container(
-        height: 5,
-        decoration: BoxDecoration(
-          color:
-              isCompleted ? Colors.white : Colors.white.withValues(alpha: 0.5),
-          borderRadius: const BorderRadius.all(
-            Radius.circular(12),
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _buildProgressIndicator(bool isCompleted) {
+  //   return Expanded(
+  //     child: Container(
+  //       height: 5,
+  //       decoration: BoxDecoration(
+  //         color:
+  //             isCompleted ? Colors.white : Colors.white.withValues(alpha: 0.5),
+  //         borderRadius: const BorderRadius.all(
+  //           Radius.circular(12),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -323,19 +323,25 @@ Do you have any pet peeves? Could you give me at least one example?''',
                                 //   ..previousSubStep(0);
 
                                 try {
-                                  final res = await vm
+                                  await vm
                                       .submitPersonalityQuestionnaireStep3();
+                                  // if (!context.mounted) return;
+                                  // ScaffoldMessenger.of(context).showSnackBar(
+                                  //   SnackBar(
+                                  //     behavior: SnackBarBehavior.floating,
+                                  //     content: Text(
+                                  //       res!.stepThreeUploadPersonalityQuestionnaire
+                                  //           .message,
+                                  //     ),
+                                  //   ),
+                                  // );
+                                } catch (e) {
                                   if (!context.mounted) return;
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       behavior: SnackBarBehavior.floating,
-                                      content: Text(res.message),),
-                                  );
-                                } catch (e) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      behavior: SnackBarBehavior.floating,
-                                      content: Text('$e'),),
+                                      content: Text('$e'),
+                                    ),
                                   );
                                 }
                                 vm

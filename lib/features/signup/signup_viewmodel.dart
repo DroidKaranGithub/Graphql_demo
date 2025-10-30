@@ -259,10 +259,11 @@ class SignupViewModel extends StateNotifier<SignupState> {
       );
     }
   }
+
   @override
   void dispose() {
-   firstNameController.dispose();
-   lastNameController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
     super.dispose();
   }
 }

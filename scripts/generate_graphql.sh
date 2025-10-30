@@ -2,19 +2,41 @@
 
 # Define all modules to generate
 modules=(
-  "notification_page"
-  "manage_subscription_page"
-  "add_credits"
-  "my_credits"
-  "topics_page"
-  "explore_page"
-  "dashboard"
-  "chat_list_page"
-  "settings_page"
-  "payment_page"
-  "analytics_page"
+  # "notification_page"
+  # "manage_subscription_page"
+  # "add_credits"
+  # "my_credits"
+  # "topics_page"
+  # "explore_page"
+  # "dashboard"
+  # "chat_list_page"
+  # "subscribe_chat"
+  # "account_edit_page"
+  # "chat_experience_page"
+  # "favorites_page"
+  # "signup"
+  # "chat_page"
+  # "settings_page"
+  # "search_page"
+  "creators_dashboard"
+  # "account_role_page"
+  # "payment_page"
+  # "analytics_page"
 )
 
+#  "notification_page"
+#   "manage_subscription_page"
+#   "add_credits"
+#   "my_credits"
+#   "topics_page"
+#   "explore_page"
+#   "dashboard"
+#   "chat_list_page"
+#   "subscribe_chat"
+#   "account_edit_page"
+#   "settings_page"
+#   "payment_page"
+#   "analytics_page"
 echo "🚀 Starting GraphQL code generation for all modules..."
 echo ""
 
@@ -67,6 +89,10 @@ targets:
           naming_scheme: pathedWithTypes
           null_safe: true
           format_output: true
+          type_overrides:
+            Upload:
+              name: MultipartFile
+              import: "package:http/http.dart"
 EOF
 
   # Replace MODULE_NAME with actual module name

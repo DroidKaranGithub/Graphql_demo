@@ -1,0 +1,65 @@
+mutation RegisterUser($input: RegisterUserInput!, $profileImage: Upload) {
+  registerUser(input: $input, profileImage: $profileImage) {
+    success
+    message
+    user {
+      id
+      firstName
+      lastName
+      fullName
+      email
+      phoneNumber
+      userType
+      status
+      isEmailVerified
+      isPhoneNumberVerified
+      isTwoFactorEnabled
+      profileImagePath
+      ciamUserId
+      interests {
+        id
+        name
+        displayName
+        description
+        cms_category_id
+        base64Icon
+        icon
+        active
+      }
+      chatExperience
+      updatedAt
+      fan {
+        id
+        userId
+        name
+        username
+        status
+        profileImage
+        imageAssets {
+          id
+          userId
+          imageUrl
+          imageType
+          alt
+          originalFilename
+          contentType
+        }
+      }
+      imageAssets {
+        id
+        userId
+        imageUrl
+        imageType
+        alt
+        originalFilename
+      }
+      fanId
+      influencerId
+    }
+    credits {
+      credits
+      currency
+      message
+    }
+  }
+}

@@ -26,9 +26,10 @@ class ManageSubscriptionViewModel
     state = state.copyWith(isLoading: true);
     try {
       final result = await _graphQlFinanceService.getMySubscriptions();
-
+      AppLogger.info(
+          'Viewmodel getMySubscriptions: ${result?.getMySubscriptions?.subscriptions.length}',);
       state = state.copyWith(
-        newSubscriptionList: result?.getMySubscriptions.subscriptions ?? [],
+        newSubscriptionList: result?.getMySubscriptions?.subscriptions ?? [],
       );
     } catch (e) {
       AppLogger.error('Error fetching subscriptions: $e');
@@ -77,20 +78,18 @@ class ManageSubscriptionViewModel
     BuildContext context,
     String subscriptionId,
   ) async {
+    state = state.copyWith(isLoading: true);
     try {
       AppLogger.info(
-        'VIEWMODEL RESPONSE DATA $subscriptionId',
+        'VIEWMODEL subscriptionId $subscriptionId',
       );
-
-      state = state.copyWith(isLoading: true);
-
       final response = await _graphQlFinanceService.cancelSubscriptionApiCall(
         subscriptionId,
       );
       AppLogger.info(
-        'VIEWMODEL RESPONSE DATA ${response['cancelSubscription']['success']}',
+        'VIEWMODEL cancelSubscription ${response?.cancelSubscription.success}',
       );
-      if (response['cancelSubscription']['success'] == true) {
+      if (response?.cancelSubscription.success ?? false) {
         await getMySubscriptions();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -99,7 +98,8 @@ class ManageSubscriptionViewModel
               backgroundColor: Colors.green,
               duration: const Duration(seconds: 2),
               content: Text(
-                response['cancelSubscription']['message'].toString(),
+                response?.cancelSubscription.message ??
+                    'Subscription cancelled successfully',
               ),
             ),
           );
@@ -113,13 +113,12 @@ class ManageSubscriptionViewModel
               behavior: SnackBarBehavior.floating,
               duration: Duration(seconds: 3),
               content: Text(
-                'Update Influencer Profile failed',
+                'Cancel subscription request failed',
               ),
             ),
           );
         }
       }
-      state = state.copyWith(isLoading: false);
     } catch (e) {
       state = state.copyWith(isLoading: false);
       AppLogger.error('Update Profile Image error', 'USER', e);

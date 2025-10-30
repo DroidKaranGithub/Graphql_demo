@@ -76,7 +76,7 @@ class PurchasesCreditsList extends ConsumerWidget {
                           children: [
                             Text(
                               formattedDate(
-                                creditsLogData!.createdAt.toString(),
+                                creditsLogData!.createdAt,
                                 'MMM dd, yyyy',
                               ),
                               style: size14W400(
@@ -87,7 +87,7 @@ class PurchasesCreditsList extends ConsumerWidget {
                             ),
                             Text(
                               formateTime(
-                                creditsLogData.createdAt.toString(),
+                                creditsLogData.createdAt,
                                 'h:mm a',
                               ),
                               style: size10W400(

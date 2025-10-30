@@ -17,4 +17,78 @@ type Category {
 # Root query type
 type Query {
   getCategories: [Category!]!
+
+  fanFavouriteInfluencers: FanFavouriteInfluencersResponse!
+
+  getInfluencers(pagination: PaginationInput, categories: [String]): [Influencer!]
+
+  getDashboard: GetDashboardResponse  
+}
+
+type PageInfo {
+  page: Int!
+  limit: Int!
+  totalItems: Int!
+  totalPages: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
+type FanFavouriteInfluencer {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  username: String!
+  displayName: String!
+  bio: String
+  displayImage: String
+  profilePicture: String
+}
+
+type FanFavouriteInfluencersResponse {
+  success: Boolean!
+  message: String
+  pagination: PageInfo!
+  influencers: [FanFavouriteInfluencer!]!
+}
+
+input PaginationInput {
+  limit: Int
+  page: Int
+}
+
+type ImageAsset {
+  id: ID!
+  imageUrl: String!
+}
+
+type User {
+  id: ID!
+  fullName: String
+  profileImagePath: String
+}
+
+type Influencer {
+  id: ID!
+  firstName: String
+  displayName: String
+  username: String
+  lastName: String
+  bio: String
+  imageAssets: [ImageAsset!]
+  isVerified: Boolean
+  is_liked: Boolean
+  phoneNumber: String
+  status: String
+  user: User
+}
+
+type GetDashboardResponse {
+  success: Boolean
+  message: String
+  influencerCategoryWise: InfluencerCategoryWise
+}
+
+type InfluencerCategoryWise {
+  popular: [Influencer!]!
 }

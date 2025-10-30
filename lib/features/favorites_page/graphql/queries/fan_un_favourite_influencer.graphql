@@ -1,0 +1,3 @@
+mutation FanUnFavouriteInfluencer($influencerId: ID!) {
+  fanUnFavouriteInfluencer(influencerId: $influencerId)
+}

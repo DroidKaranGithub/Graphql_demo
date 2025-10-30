@@ -1,16 +1,17 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/constants.dart';
+import 'package:flutter_avatar_connex/features/chat_list_page/graphql/queries/get_chat_room_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/get_chatroom_messages_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql_schema/schema.graphql.dart';
 import 'package:flutter_avatar_connex/features/chat_page/widgets/message_type_selection_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/chat_logs_chat_page.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/chat_list_widget.dart';
 import 'package:flutter_avatar_connex/features/creators_dashboard/chat_logs/widgets/slide_to_cancel_shimmer.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/gradient_border_text_field.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/get_my_chatrooms/get_my_chatrooms.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -24,7 +25,7 @@ class ChatPage extends ConsumerStatefulWidget {
     required this.chatDataList,
     super.key,
   });
-  final GetMyChatrooms chatDataList;
+  final Query$GetMyChatrooms$getMyChatrooms chatDataList;
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _ChatPageState();
 }
@@ -34,9 +35,13 @@ class _ChatPageState extends ConsumerState<ChatPage> {
   void initState() {
     super.initState();
     // run once after first frame
+    debugPrint('getMyChatRoomMessages : -> ${widget.chatDataList.id}');
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(chatPageViewModelProvider.notifier).getChatroomMessagesCall(
-            chatRoomid: widget.chatDataList.id!,
+            chatRoomid: widget.chatDataList.id,
+          );
+      ref.read(chatPageViewModelProvider.notifier).subscribeToChatMessages(
+            chatRoomId: widget.chatDataList.id,
           );
     });
   }
@@ -137,10 +142,12 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                         const SizedBox(
                           width: 3,
                         ),
-                        CreditBalanceText(style: size14W700(
+                        CreditBalanceText(
+                          style: size14W700(
                             textColor: ColorConst.labelColor,
                             letterSpacing: 0.28,
-                          ),),
+                          ),
+                        ),
                         // Text(
                         //   myCreditViewModel
                         //           .getCreditLogHistory?.remainingCredits
@@ -163,54 +170,6 @@ class _ChatPageState extends ConsumerState<ChatPage> {
           ),
           body: Column(
             children: [
-              // Expanded(
-              //   child: ListView.builder(
-              //     controller: vm.scrollController,
-              //     reverse: true,
-              //     padding: const EdgeInsets.symmetric(horizontal: 10,
-              //vertical: 10),
-              //     shrinkWrap: true,
-              //     itemCount: messages.length,
-              //     itemBuilder: (context, index) {
-              //       final msg = messages[index];
-              //       return Align(
-              //         alignment: msg.isSender
-              //             ? Alignment.centerRight
-              //             : Alignment.centerLeft,
-              //         child: Container(
-              //           margin: const EdgeInsets.symmetric(vertical: 5),
-              //           padding: const EdgeInsets.symmetric(
-              //             horizontal: 12,
-              //             vertical: 8,
-              //           ),
-              //           constraints: const BoxConstraints(maxWidth: 320),
-              //           decoration: BoxDecoration(
-              //             color: msg.isSender
-              //                 ? ColorConst.fontAppColor
-              //                 : ColorConst.receiverBubbleColor,
-              //             borderRadius: BorderRadius.only(
-              //               topLeft: const Radius.circular(16),
-              //               topRight: const Radius.circular(16),
-              //               bottomRight: !msg.isSender
-              //                   ? const Radius.circular(16)
-              //                   : Radius.zero,
-              //               bottomLeft: msg.isSender
-              //                   ? const Radius.circular(16)
-              //                   : Radius.zero,
-              //             ),
-              //           ),
-              //           child: Text(
-              //             msg.message ?? '',
-              //             style: size14W400(
-              //               textColor: Colors.white,
-              //               lineHeight: 2.29,
-              //             ),
-              //           ),
-              //         ),
-              //       );
-              //     },
-              //   ),
-              // ),
               const ChatListWidget(),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -250,7 +209,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                                 if (value.isNotEmpty) {
                                   vm.addMessagetoSend(
                                     vm.chatController.text.trim(),
-                                    widget.chatDataList.id!,
+                                    widget.chatDataList.id,
                                   );
                                   FocusScope.of(context).unfocus();
                                   // vm.addMessage(
@@ -311,7 +270,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                                                   .isNotEmpty) {
                                                 vm.addMessagetoSend(
                                                   vm.chatController.text.trim(),
-                                                  widget.chatDataList.id!,
+                                                  widget.chatDataList.id,
                                                 );
                                                 FocusScope.of(context)
                                                     .unfocus();
@@ -552,7 +511,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 
   Widget _buildBlurOverlay(
     BuildContext context,
-    ChatMessage message,
+    Query$GetChatroomMessages$getChatroomMessages message,
     ChatPageViewmodel vm,
     WidgetRef ref,
   ) {
@@ -579,20 +538,20 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   margin: const EdgeInsets.only(bottom: 8),
                   decoration: BoxDecoration(
-                    color: message.isSender
+                    color: message.kind == Enum$ChatroomMessageKind.USER
                         ? const Color(0xFF7F52FF)
                         : const Color(0xFF272737),
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(16),
                       topRight: const Radius.circular(16),
                       bottomLeft: const Radius.circular(16),
-                      bottomRight: !message.isSender
+                      bottomRight: message.kind != Enum$ChatroomMessageKind.USER
                           ? const Radius.circular(16)
                           : Radius.zero,
                     ),
                   ),
                   child: Text(
-                    message.message ?? '',
+                    message.text ?? '',
                     style: size14W400(
                       textColor: Colors.white,
                       lineHeight: 2.29,

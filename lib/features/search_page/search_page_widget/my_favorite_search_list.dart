@@ -99,7 +99,7 @@ class MyFavoriteSearchList extends ConsumerWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        listData.firstName ?? '',
+                                        listData.firstName,
                                         style: size14W700(
                                           textColor: Colors.white,
                                           lineHeight: 1.28,
@@ -109,7 +109,7 @@ class MyFavoriteSearchList extends ConsumerWidget {
                                         height: 4,
                                       ),
                                       Text(
-                                        "@${listData.username ?? ''}",
+                                        '@${listData.username}',
                                         style: size14W500(
                                           lineHeight: 1.28,
                                         ),

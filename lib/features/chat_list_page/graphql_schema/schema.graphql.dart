@@ -12,9 +12,9 @@ enum Enum$ChatroomMemberRole {
 String toJson$Enum$ChatroomMemberRole(Enum$ChatroomMemberRole e) {
   switch (e) {
     case Enum$ChatroomMemberRole.FAN:
-      return r'FAN';
+      return 'FAN';
     case Enum$ChatroomMemberRole.INFLUENCER:
-      return r'INFLUENCER';
+      return 'INFLUENCER';
     case Enum$ChatroomMemberRole.$unknown:
       return r'$unknown';
   }
@@ -22,9 +22,9 @@ String toJson$Enum$ChatroomMemberRole(Enum$ChatroomMemberRole e) {
 
 Enum$ChatroomMemberRole fromJson$Enum$ChatroomMemberRole(String value) {
   switch (value) {
-    case r'FAN':
+    case 'FAN':
       return Enum$ChatroomMemberRole.FAN;
-    case r'INFLUENCER':
+    case 'INFLUENCER':
       return Enum$ChatroomMemberRole.INFLUENCER;
     default:
       return Enum$ChatroomMemberRole.$unknown;
@@ -51,21 +51,21 @@ enum Enum$__TypeKind {
 String toJson$Enum$__TypeKind(Enum$__TypeKind e) {
   switch (e) {
     case Enum$__TypeKind.SCALAR:
-      return r'SCALAR';
+      return 'SCALAR';
     case Enum$__TypeKind.OBJECT:
-      return r'OBJECT';
+      return 'OBJECT';
     case Enum$__TypeKind.INTERFACE:
-      return r'INTERFACE';
+      return 'INTERFACE';
     case Enum$__TypeKind.UNION:
-      return r'UNION';
+      return 'UNION';
     case Enum$__TypeKind.ENUM:
-      return r'ENUM';
+      return 'ENUM';
     case Enum$__TypeKind.INPUT_OBJECT:
-      return r'INPUT_OBJECT';
+      return 'INPUT_OBJECT';
     case Enum$__TypeKind.LIST:
-      return r'LIST';
+      return 'LIST';
     case Enum$__TypeKind.NON_NULL:
-      return r'NON_NULL';
+      return 'NON_NULL';
     case Enum$__TypeKind.$unknown:
       return r'$unknown';
   }
@@ -73,21 +73,21 @@ String toJson$Enum$__TypeKind(Enum$__TypeKind e) {
 
 Enum$__TypeKind fromJson$Enum$__TypeKind(String value) {
   switch (value) {
-    case r'SCALAR':
+    case 'SCALAR':
       return Enum$__TypeKind.SCALAR;
-    case r'OBJECT':
+    case 'OBJECT':
       return Enum$__TypeKind.OBJECT;
-    case r'INTERFACE':
+    case 'INTERFACE':
       return Enum$__TypeKind.INTERFACE;
-    case r'UNION':
+    case 'UNION':
       return Enum$__TypeKind.UNION;
-    case r'ENUM':
+    case 'ENUM':
       return Enum$__TypeKind.ENUM;
-    case r'INPUT_OBJECT':
+    case 'INPUT_OBJECT':
       return Enum$__TypeKind.INPUT_OBJECT;
-    case r'LIST':
+    case 'LIST':
       return Enum$__TypeKind.LIST;
-    case r'NON_NULL':
+    case 'NON_NULL':
       return Enum$__TypeKind.NON_NULL;
     default:
       return Enum$__TypeKind.$unknown;
@@ -125,43 +125,43 @@ enum Enum$__DirectiveLocation {
 String toJson$Enum$__DirectiveLocation(Enum$__DirectiveLocation e) {
   switch (e) {
     case Enum$__DirectiveLocation.QUERY:
-      return r'QUERY';
+      return 'QUERY';
     case Enum$__DirectiveLocation.MUTATION:
-      return r'MUTATION';
+      return 'MUTATION';
     case Enum$__DirectiveLocation.SUBSCRIPTION:
-      return r'SUBSCRIPTION';
+      return 'SUBSCRIPTION';
     case Enum$__DirectiveLocation.FIELD:
-      return r'FIELD';
+      return 'FIELD';
     case Enum$__DirectiveLocation.FRAGMENT_DEFINITION:
-      return r'FRAGMENT_DEFINITION';
+      return 'FRAGMENT_DEFINITION';
     case Enum$__DirectiveLocation.FRAGMENT_SPREAD:
-      return r'FRAGMENT_SPREAD';
+      return 'FRAGMENT_SPREAD';
     case Enum$__DirectiveLocation.INLINE_FRAGMENT:
-      return r'INLINE_FRAGMENT';
+      return 'INLINE_FRAGMENT';
     case Enum$__DirectiveLocation.VARIABLE_DEFINITION:
-      return r'VARIABLE_DEFINITION';
+      return 'VARIABLE_DEFINITION';
     case Enum$__DirectiveLocation.SCHEMA:
-      return r'SCHEMA';
+      return 'SCHEMA';
     case Enum$__DirectiveLocation.SCALAR:
-      return r'SCALAR';
+      return 'SCALAR';
     case Enum$__DirectiveLocation.OBJECT:
-      return r'OBJECT';
+      return 'OBJECT';
     case Enum$__DirectiveLocation.FIELD_DEFINITION:
-      return r'FIELD_DEFINITION';
+      return 'FIELD_DEFINITION';
     case Enum$__DirectiveLocation.ARGUMENT_DEFINITION:
-      return r'ARGUMENT_DEFINITION';
+      return 'ARGUMENT_DEFINITION';
     case Enum$__DirectiveLocation.INTERFACE:
-      return r'INTERFACE';
+      return 'INTERFACE';
     case Enum$__DirectiveLocation.UNION:
-      return r'UNION';
+      return 'UNION';
     case Enum$__DirectiveLocation.ENUM:
-      return r'ENUM';
+      return 'ENUM';
     case Enum$__DirectiveLocation.ENUM_VALUE:
-      return r'ENUM_VALUE';
+      return 'ENUM_VALUE';
     case Enum$__DirectiveLocation.INPUT_OBJECT:
-      return r'INPUT_OBJECT';
+      return 'INPUT_OBJECT';
     case Enum$__DirectiveLocation.INPUT_FIELD_DEFINITION:
-      return r'INPUT_FIELD_DEFINITION';
+      return 'INPUT_FIELD_DEFINITION';
     case Enum$__DirectiveLocation.$unknown:
       return r'$unknown';
   }
@@ -169,43 +169,43 @@ String toJson$Enum$__DirectiveLocation(Enum$__DirectiveLocation e) {
 
 Enum$__DirectiveLocation fromJson$Enum$__DirectiveLocation(String value) {
   switch (value) {
-    case r'QUERY':
+    case 'QUERY':
       return Enum$__DirectiveLocation.QUERY;
-    case r'MUTATION':
+    case 'MUTATION':
       return Enum$__DirectiveLocation.MUTATION;
-    case r'SUBSCRIPTION':
+    case 'SUBSCRIPTION':
       return Enum$__DirectiveLocation.SUBSCRIPTION;
-    case r'FIELD':
+    case 'FIELD':
       return Enum$__DirectiveLocation.FIELD;
-    case r'FRAGMENT_DEFINITION':
+    case 'FRAGMENT_DEFINITION':
       return Enum$__DirectiveLocation.FRAGMENT_DEFINITION;
-    case r'FRAGMENT_SPREAD':
+    case 'FRAGMENT_SPREAD':
       return Enum$__DirectiveLocation.FRAGMENT_SPREAD;
-    case r'INLINE_FRAGMENT':
+    case 'INLINE_FRAGMENT':
       return Enum$__DirectiveLocation.INLINE_FRAGMENT;
-    case r'VARIABLE_DEFINITION':
+    case 'VARIABLE_DEFINITION':
       return Enum$__DirectiveLocation.VARIABLE_DEFINITION;
-    case r'SCHEMA':
+    case 'SCHEMA':
       return Enum$__DirectiveLocation.SCHEMA;
-    case r'SCALAR':
+    case 'SCALAR':
       return Enum$__DirectiveLocation.SCALAR;
-    case r'OBJECT':
+    case 'OBJECT':
       return Enum$__DirectiveLocation.OBJECT;
-    case r'FIELD_DEFINITION':
+    case 'FIELD_DEFINITION':
       return Enum$__DirectiveLocation.FIELD_DEFINITION;
-    case r'ARGUMENT_DEFINITION':
+    case 'ARGUMENT_DEFINITION':
       return Enum$__DirectiveLocation.ARGUMENT_DEFINITION;
-    case r'INTERFACE':
+    case 'INTERFACE':
       return Enum$__DirectiveLocation.INTERFACE;
-    case r'UNION':
+    case 'UNION':
       return Enum$__DirectiveLocation.UNION;
-    case r'ENUM':
+    case 'ENUM':
       return Enum$__DirectiveLocation.ENUM;
-    case r'ENUM_VALUE':
+    case 'ENUM_VALUE':
       return Enum$__DirectiveLocation.ENUM_VALUE;
-    case r'INPUT_OBJECT':
+    case 'INPUT_OBJECT':
       return Enum$__DirectiveLocation.INPUT_OBJECT;
-    case r'INPUT_FIELD_DEFINITION':
+    case 'INPUT_FIELD_DEFINITION':
       return Enum$__DirectiveLocation.INPUT_FIELD_DEFINITION;
     default:
       return Enum$__DirectiveLocation.$unknown;

@@ -1,0 +1,7 @@
+mutation StepFourUploadIntroductoryInterview($input: StepFourInput!) {
+  stepFourUploadIntroductoryInterview(input: $input) {
+    success
+    message
+    statusCode
+  }
+}

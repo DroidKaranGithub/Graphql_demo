@@ -1,0 +1,29 @@
+query GetDashboard {
+  getDashboard {
+    success
+    message
+    influencerCategoryWise {
+      popular {
+        id
+    firstName
+    displayName
+    username
+    lastName
+    bio
+    imageAssets {
+      id
+      imageUrl
+    }
+    isVerified
+    is_liked
+    phoneNumber
+    status
+    user {
+      fullName
+      profileImagePath
+      id
+    }
+      }
+    }
+  }
+}

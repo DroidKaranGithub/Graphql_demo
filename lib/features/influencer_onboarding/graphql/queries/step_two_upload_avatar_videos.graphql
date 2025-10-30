@@ -1,0 +1,7 @@
+mutation StepTwoUploadAvatarVideos($files: [Upload]) {
+  stepTwoUploadAvatarVideos(files: $files) {
+    success
+    message
+    fileUrl
+  }
+}

@@ -5,6 +5,7 @@ import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_u
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_categories_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/search_page/search_page_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/topics_page/graphql_schema/schema.graphql.dart';
 import 'package:flutter_avatar_connex/features/topics_page/topics_state.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
@@ -41,12 +42,14 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
   ) {
     state = state.copyWith(
       cmsCateMap: state.followingInterest?.map((item) {
-            return {'cms_category_id': item.cms_category_id};
+            return Input$InterestInput(cms_category_id: item.cms_category_id!);
           }).toList() ??
           []
-        ..add({
-          'cms_category_id': addCatList.cms_category_id,
-        }),
+        ..add(
+          Input$InterestInput(
+            cms_category_id: addCatList.cms_category_id!,
+          ),
+        ),
     );
     getUpdateUserInerest(
       state.cmsCateMap,
@@ -64,16 +67,16 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
     state = state.copyWith(
       cmsCateMap: state.cmsCateMap!
           .where(
-            (item) => item['cms_category_id'] != addCatList.cms_category_id,
+            (item) => item.cms_category_id != addCatList.cms_category_id,
           )
           .toList(),
     );
-    getUpdateUserInerest(
-      state.cmsCateMap,
-      context,
-      isAdded: false,
-      addInterestItem: addCatList,
-    );
+    // getUpdateUserInerest(
+    //   state.cmsCateMap,
+    //   context,
+    //   isAdded: false,
+    //   addInterestItem: addCatList,
+    // );
   }
 
   Future<void> getCategories() async {
@@ -115,14 +118,14 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
           .toList(),
       isLoading: false,
       cmsCateMap: state.followingInterest?.map((item) {
-            return {'cms_category_id': item.cms_category_id};
+            return Input$InterestInput(cms_category_id: item.cms_category_id!);
           }).toList() ??
           [],
     );
   }
 
   Future<void> getUpdateUserInerest(
-    List<Map<String, dynamic>>? cmsCateMap,
+    List<Input$InterestInput>? cmsCateMap,
     BuildContext context, {
     required bool isAdded,
     Query$GetCategories$getCategories? addCatItem,
@@ -132,12 +135,10 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
       isAddRemoveTopic: true,
     );
     try {
-      final response = await _graphQLService.getUpdateUserInterests(cmsCateMap);
+      final response =
+          await _graphQLService.getUpdateUserInterests(cmsCateMap!);
       AppLogger.info('getUpdateUserInerest UPDATE USER INTEREST -> $response');
-      AppLogger.info(
-        'getUpdateUserInerest -> ${response.updateUserInterests.success}',
-      );
-      if (response.updateUserInterests.success == true) {
+      if (response?.updateUserInterests.success ?? false) {
         if (isAdded) {
           final userInterest = Query$Me$me$interests(
             active: addCatItem!.active,
@@ -172,7 +173,7 @@ class TopicsViewModel extends StateNotifier<TopicsState> {
           SnackBar(
             behavior: SnackBarBehavior.floating,
             content: Text(
-              response.updateUserInterests.message,
+              response!.updateUserInterests.message!,
             ),
             backgroundColor: Colors.green,
           ),

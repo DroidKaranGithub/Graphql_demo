@@ -1,0 +1,129 @@
+type Query {
+  getSubscriberCountAcrossAllPlans(influencerId: String!): SubscriberCountAcrossAllPlans
+  getInfluencerByUserId(userId: ID!): Influencer
+  getDefaultPaymentMethod: PaymentMethod
+}
+
+type SubscriberCountAcrossAllPlans {
+  totalSubscribers: Int
+}
+
+type Mutation {
+  updateInfluencerProfile(input: UpdateInfluencerProfileInput!): UpdateInfluencerProfilePayload
+
+  updateBillingDetails(billingDetails: BillingDetailsInput!, paymentMethodId: Int!): String
+}
+
+type PaymentMethod {
+  billingAddressCity: String
+  billingAddressCountry: String
+  billingAddressLine1: String
+  billingAddressLine2: String
+  billingAddressPostalCode: String
+  billingAddressState: String
+  billingEmail: String
+  billingName: String
+  billingPhone: String
+  cardBrand: String
+  cardCountry: String
+  cardLast4: String
+  createdAt: String
+  customerId: String
+  displayName: String
+  id: ID
+  isActive: Boolean
+  isDefault: Boolean
+  stripePaymentMethodId: String
+  updatedAt: String
+  userId: String
+}
+
+input BillingDetailsInput {
+  billingAddressLine1: String
+  billingAddressLine2: String
+  billingAddressCity: String
+  billingAddressPostalCode: String
+  billingAddressCountry: String
+  billingAddressState: String
+  billingEmail: String
+  billingName: String
+}
+
+
+input UpdateInfluencerProfileInput {
+  displayName: String
+  firstName: String
+  lastName: String
+  bio: String
+}
+
+type UpdateInfluencerProfilePayload {
+  success: Boolean
+  message: String
+  influencer: Influencer
+}
+
+type Influencer {
+  id: ID!
+  userId: String!
+  user: User
+  firstName: String
+  lastName: String
+  username: String
+  phoneNumber: String
+  displayName: String
+  bio: String
+  isVerified: Boolean
+  status: String
+  createdAt: String
+  updatedAt: String
+  is_liked: Boolean
+  socialMediaLinks: [SocialMediaLink!]!
+  imageAssets: [ImageAsset!]!
+  videoAssets: [VideoAsset!]!
+}
+
+type User {
+  id: ID!
+  firstName: String
+  lastName: String
+  fullName: String
+  email: String
+  phoneNumber: String
+  userType: String
+  status: String
+  isEmailVerified: Boolean
+  isPhoneNumberVerified: Boolean
+  isTwoFactorEnabled: Boolean
+  profileImagePath: String
+  ciamUserId: String
+  chatExperience: String
+  influencer: Influencer
+  imageAssets: [ImageAsset!]!
+  fanId: String
+  influencerId: String
+}
+
+type SocialMediaLink {
+  id: ID!
+  influencerId: String!
+  platform: String
+  linkOrHandler: String
+}
+
+type ImageAsset {
+  id: ID!
+  userId: String
+  imageUrl: String
+  imageType: String
+  alt: String
+  originalFilename: String
+  contentType: String
+}
+
+type VideoAsset {
+  id: ID!
+  userId: String
+  videoUrl: String
+  videoType: String
+}

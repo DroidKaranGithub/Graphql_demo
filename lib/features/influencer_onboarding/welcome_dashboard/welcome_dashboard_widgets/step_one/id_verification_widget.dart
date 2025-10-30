@@ -389,10 +389,11 @@ ${state.photoIdStep1!.lengthSync()}kb''',
                         behavior: HitTestBehavior.translucent,
                         onTap: () async {
                           if (state.selfieWithId == null ||
-                              state.photoIdStep1 == null) return;
+                              state.photoIdStep1 == null) {
+                            return;
+                          }
 
-                          final userId =
-                              dashBoardState.newLoginUserData?.id;
+                          final userId = dashBoardState.newLoginUserData?.id;
                           if (userId == null) return;
 
                           final resp = await vm.uploadPhotoIds(
@@ -413,8 +414,8 @@ ${state.photoIdStep1!.lengthSync()}kb''',
                             return;
                           }
 
-                          vm.goToMainStep(0);
-                          vm.previousSubStep(0);
+                          vm..goToMainStep(0)
+                          ..previousSubStep(0);
 
                           context.go(RoutePath.influencerOnBoardingWelcomePage);
                         },

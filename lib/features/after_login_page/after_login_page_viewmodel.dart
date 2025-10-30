@@ -25,6 +25,18 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
   final SecureTokenStorageService _secureStorage;
   Future<void> init() async {
     await fetchLoginUserData();
+    final fcmToken = await _secureStorage.getFcmToken();
+    if (fcmToken != null) {
+      final registerUserDevice =
+          await _graphQLService.registerUserDeviceApiCall(
+        deviceId: fcmToken,
+      );
+      if (registerUserDevice?.registerUserDevice.success ?? false) {
+        AppLogger.auth('Device registered successfully');
+      } else {
+        AppLogger.error('Device Registration failed', 'DESCOPE');
+      }
+    }
   }
 
   Future<Query$Me$me?> fetchLoginUserData() async {
@@ -66,10 +78,11 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
     try {
       final resp = await _graphQLService.getOnboardingProgress(userId: userId);
       AppLogger.info('fetchOnboardingProgress response -> $resp', 'ONBOARD');
-      if (resp.success != true) {
+      if (resp?.getOnboardingProgress.success != true) {
         if (context.mounted) {
-          if (resp.message != null &&
-              resp.message!.contains('Influencer not found')) {
+          if (resp?.getOnboardingProgress.message != null &&
+              resp!.getOnboardingProgress.message
+                  .contains('Influencer not found')) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 behavior: SnackBarBehavior.floating,
@@ -82,13 +95,14 @@ class AfterLoginPageViewModel extends StateNotifier<AfterLoginPageState> {
             context.go(RoutePath.dashBoard);
           }
         }
-        throw Exception(resp.message ?? 'Failed to get onboarding progress.');
+        throw Exception(resp?.getOnboardingProgress.message ??
+            'Failed to get onboarding progress.',);
       }
-      final prog =
-          resp.progress ?? (throw Exception('Missing progress payload.'));
+      final prog = resp?.getOnboardingProgress.progress ??
+          (throw Exception('Missing progress payload.'));
 
-      final completed = prog.completedSteps ?? const <int>[];
-      final pct = (prog.completionPercentage ?? 0).clamp(0, 100) / 100.0;
+      final completed = prog.completedSteps;
+      final pct = prog.completionPercentage.clamp(0, 100) / 100.0;
       _ref
           .read(creatorsOnboardingViewmodelProvider.notifier)
           .updateCompletedSteps(completed);

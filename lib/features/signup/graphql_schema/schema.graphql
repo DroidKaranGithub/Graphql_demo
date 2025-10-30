@@ -1,0 +1,122 @@
+scalar Upload
+
+enum DeviceType {
+  MOBILE
+  WEB
+}
+
+type Device {
+  id: ID!
+  ciamUserId: String!
+  deviceId: String!
+  deviceType: DeviceType!
+  status: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type RegisterUserDevicePayload {
+  success: Boolean!
+  message: String!
+  device: Device!
+}
+
+type Mutation {
+  registerUserDevice(deviceId: String!, deviceType: DeviceType!): RegisterUserDevicePayload!
+
+  registerUser(input: RegisterUserInput!, profileImage: Upload): RegisterUserPayload
+}
+
+
+# Mutation Response
+type RegisterUserPayload {
+  success: Boolean
+  message: String
+  user: User
+  credits: UserCredits
+}
+
+type User {
+  id: ID!
+  firstName: String
+  lastName: String
+  fullName: String
+  email: String
+  phoneNumber: String
+  userType: UserType
+  status: String
+  isEmailVerified: Boolean
+  isPhoneNumberVerified: Boolean
+  isTwoFactorEnabled: Boolean
+  profileImagePath: String
+  ciamUserId: String
+  interests: [Interest!]!
+  chatExperience: String
+  updatedAt: String
+  fan: Fan
+  imageAssets: [ImageAsset!]!
+  fanId: String
+  influencerId: String
+}
+
+enum UserType {
+  FAN
+  INFLUENCER
+  AGENCY
+  ADMIN
+  DEVELOPER
+  fan
+  influencer
+  agency
+  developer
+}
+
+type Interest {
+  id: ID!
+  name: String
+  displayName: String
+  description: String
+  cms_category_id: String
+  base64Icon: String
+  icon: String
+  active: Boolean
+}
+
+type Fan {
+  id: ID!
+  userId: String
+  name: String
+  username: String
+  status: String
+  profileImage: String
+  imageAssets: [ImageAsset!]!
+}
+
+type ImageAsset {
+  id: ID!
+  userId: String
+  imageUrl: String
+  imageType: String
+  alt: String
+  originalFilename: String
+  contentType: String
+}
+
+type UserCredits {
+  credits: Int
+  currency: String
+  message: String
+}
+
+# Input Types
+input RegisterUserInput {
+  firstName: String!
+  lastName: String!
+  userType: UserType!
+  fanProfile: FanProfileInput
+  categoryIds: [ID!]
+}
+
+input FanProfileInput {
+  name: String!
+}

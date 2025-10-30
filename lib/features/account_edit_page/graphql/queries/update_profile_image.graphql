@@ -1,0 +1,14 @@
+mutation UpdateProfileImage($profileImage: Upload!) {
+  updateProfileImage(profileImage: $profileImage) {
+    success
+    message
+    imageUrl
+    user {
+      email
+      id
+      fullName
+      firstName
+      profileImagePath
+    }
+  }
+}

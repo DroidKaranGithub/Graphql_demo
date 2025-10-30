@@ -1,0 +1,38 @@
+query PopularInfluencers($page: Int, $limit: Int, $categories: [String]) {
+  popularInfluencers(page: $page, limit: $limit, categories: $categories) {
+    success
+    message
+    influencers {
+      username
+      user {
+        id
+        fullName
+        profileImagePath
+        lastName
+        firstName
+      }
+      firstName
+      displayName
+      id
+      imageAssets {
+        id
+        imageUrl
+      }
+      is_liked
+      lastName
+      socialMediaLinks {
+        id
+        influencerId
+      }
+      bio
+    }
+    pagination {
+      page
+      limit
+      totalItems
+      totalPages
+      hasNextPage
+      hasPreviousPage
+    }
+  }
+}

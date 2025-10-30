@@ -1,0 +1,20 @@
+mutation CreateSubscription($input: CreateSubscriptionDto!) {
+  createSubscription(input: $input) {
+    message
+    subscription {
+      autoRenew
+      createdAt
+      endDate
+      id
+      influencerSubPlanId
+      isActive
+      remainingDays
+      startDate
+      stripeSubscriptionId
+      subscriberUserId
+      subscriptionStatus
+      updatedAt
+    }
+    success
+  }
+}

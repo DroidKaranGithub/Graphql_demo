@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_state.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/explore_page/map_dashboard_to_get_influencer.dart';
 import 'package:flutter_avatar_connex/features/explore_page/model/mock_data_list.dart';
 import 'package:flutter_avatar_connex/features/provider/token_version_provider.dart';
-import 'package:flutter_avatar_connex/models/dashboard_influencer_list/dashboard_influencer_list.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart'
-    hide Interest;
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
 import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
@@ -116,26 +115,6 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       AppLogger.info(
         'Viewmodel getCategoryList:-> data: ${response?.getCategories.length}',
       );
-      //    const allCategory = Interest(
-      //   id: '0',
-      //   name: 'ALL',
-      //   description: 'All categories',
-      //   active: true,
-      //   displayName: 'ALL',
-      // );
-
-      // const favoritesCategory = Interest(
-      //   id: '1', // pick an id that won't collide with backend ids
-      //   name: 'My Favorites',
-      //   description: 'My Favorites',
-      //   active: true,
-      //   displayName: 'My Favorites',
-      // );
-      // final updatedList = [
-      //     allCategory,
-      //     favoritesCategory,
-      //     ...?response.getCategories,
-      //   ];
       await getUpdateCatList();
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');
@@ -174,7 +153,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
         allCategory,
         favoritesCategory,
         ...?loginUserData!.interests,
-      ] ;
+      ];
       state = state.copyWith(
         filterCategoryList: updatedList,
       );
@@ -201,22 +180,16 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       isInfluencersListLoading: true,
     );
     try {
-      final response = await _graphQLService.getAllInfluencersList(
+      final response = await _graphQLService.getInfluencersList(
         1,
         state.selectedCategoryName,
       );
       AppLogger.info(
         'Viewmodel fetching inluencers list: $response',
       );
-      final getInfluencersAllListResponse = InfluencersAllListResponse.fromJson(
-        response,
-      );
-      AppLogger.info(
-        'Viewmodel fetching inluencers list: $getInfluencersAllListResponse',
-      );
       state = state.copyWith(
-        influencersListResponse: getInfluencersAllListResponse,
-        getInfluencers: getInfluencersAllListResponse.data?.getInfluencers,
+        influencersListResponse: response,
+        getInfluencers: response?.getInfluencers,
       );
       state = state.copyWith(
         isInfluencersListLoading: false,
@@ -239,22 +212,13 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       AppLogger.info(
         'Viewmodel fetching Dashboard inluencers list: $response',
       );
-      final getDashboardListResponse = GetDashboard.fromJson(
-        response['data']['getDashboard'] as Map<String, dynamic>,
-      );
-      AppLogger.info(
-        'Viewmodel Dashboard inluencers list: $getDashboardListResponse',
-      );
+
       state = state.copyWith(
-        popularListData:
-            getDashboardListResponse.influencerCategoryWise?.popular ?? [],
-        technology:
-            getDashboardListResponse.influencerCategoryWise?.technology ?? [],
-        travel: getDashboardListResponse.influencerCategoryWise?.travel ?? [],
-        lifestyle:
-            getDashboardListResponse.influencerCategoryWise?.lifestyle ?? [],
-        food: getDashboardListResponse.influencerCategoryWise?.food ?? [],
-        fitness: getDashboardListResponse.influencerCategoryWise?.fitness ?? [],
+        popularListData: response?.getDashboard?.influencerCategoryWise?.popular
+            .map(
+              mapDashboardToGetInfluencer,
+            )
+            .toList(),
       );
       state = state.copyWith(
         isInfluencersListLoading: false,
@@ -279,7 +243,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       );
       state = state.copyWith(
         favoriteInfluencers:
-            response.data?.fanFavouriteInfluencers?.influencers ?? [],
+            response?.fanFavouriteInfluencers.influencers ?? [],
       );
       AppLogger.info(
         'Viewmodel FanFavouriteInfluencers  list: $response',
@@ -323,7 +287,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
   }
 
   void updateInfluencersList(
-    List<Influencer> newList, {
+    List<Query$GetInfluencers$getInfluencers> newList, {
     required bool isDashboard,
   }) {
     if (isDashboard) {
@@ -335,9 +299,7 @@ class ExplorePageViewModel extends StateNotifier<ExplorePageState> {
       if (resp == null) return;
       state = state.copyWith(
         influencersListResponse: resp.copyWith(
-          data: resp.data?.copyWith(
-            getInfluencers: newList,
-          ),
+          getInfluencers: newList,
         ),
       );
     }

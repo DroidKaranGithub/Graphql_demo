@@ -1,6 +1,7 @@
-import '../../graphql_schema/schema.graphql.dart';
 import 'dart:async';
+
 import 'package:flutter/widgets.dart' as widgets;
+import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql_schema/schema.graphql.dart';
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
@@ -9,7 +10,7 @@ class Variables$Query$GetMySubscriptions {
   factory Variables$Query$GetMySubscriptions({
     Input$GetMySubscriptionsInput? input,
   }) => Variables$Query$GetMySubscriptions._({
-    if (input != null) r'input': input,
+    if (input != null) 'input': input,
   });
 
   Variables$Query$GetMySubscriptions._(this._$data);
@@ -23,7 +24,7 @@ class Variables$Query$GetMySubscriptions {
       result$data['input'] = l$input == null
           ? null
           : Input$GetMySubscriptionsInput.fromJson(
-              (l$input as Map<String, dynamic>),
+              l$input as Map<String, dynamic>,
             );
     }
     return Variables$Query$GetMySubscriptions._(result$data);
@@ -32,7 +33,7 @@ class Variables$Query$GetMySubscriptions {
   Map<String, dynamic> _$data;
 
   Input$GetMySubscriptionsInput? get input =>
-      (_$data['input'] as Input$GetMySubscriptionsInput?);
+      _$data['input'] as Input$GetMySubscriptionsInput?;
 
   Map<String, dynamic> toJson() {
     final result$data = <String, dynamic>{};
@@ -71,7 +72,7 @@ class Variables$Query$GetMySubscriptions {
   @override
   int get hashCode {
     final l$input = input;
-    return Object.hashAll([_$data.containsKey('input') ? l$input : const {}]);
+    return Object.hashAll([if (_$data.containsKey('input')) l$input else const {}]);
   }
 }
 
@@ -110,7 +111,7 @@ class _CopyWithStubImpl$Variables$Query$GetMySubscriptions<TRes>
     implements CopyWith$Variables$Query$GetMySubscriptions<TRes> {
   _CopyWithStubImpl$Variables$Query$GetMySubscriptions(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({Input$GetMySubscriptionsInput? input}) => _res;
 }
@@ -128,9 +129,9 @@ class Query$GetMySubscriptions {
       getMySubscriptions: l$getMySubscriptions == null
           ? null
           : Query$GetMySubscriptions$getMySubscriptions.fromJson(
-              (l$getMySubscriptions as Map<String, dynamic>),
+              l$getMySubscriptions as Map<String, dynamic>,
             ),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -139,12 +140,12 @@ class Query$GetMySubscriptions {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$getMySubscriptions = getMySubscriptions;
-    _resultData['getMySubscriptions'] = l$getMySubscriptions?.toJson();
+    resultData['getMySubscriptions'] = l$getMySubscriptions?.toJson();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -243,7 +244,7 @@ class _CopyWithStubImpl$Query$GetMySubscriptions<TRes>
     implements CopyWith$Query$GetMySubscriptions<TRes> {
   _CopyWithStubImpl$Query$GetMySubscriptions(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     Query$GetMySubscriptions$getMySubscriptions? getMySubscriptions,
@@ -265,147 +266,80 @@ const documentNodeQueryGetMySubscriptions = DocumentNode(
           variable: VariableNode(name: NameNode(value: 'input')),
           type: NamedTypeNode(
             name: NameNode(value: 'GetMySubscriptionsInput'),
-            isNonNull: false,
           ),
           defaultValue: DefaultValueNode(value: null),
-          directives: [],
         ),
       ],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'getMySubscriptions'),
-            alias: null,
             arguments: [
               ArgumentNode(
                 name: NameNode(value: 'input'),
                 value: VariableNode(name: NameNode(value: 'input')),
               ),
             ],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'subscriptions'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
                   selectionSet: SelectionSetNode(
                     selections: [
                       FieldNode(
                         name: NameNode(value: 'displayName'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'influencerId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'planAmount'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'profileImage'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'stripeSubscriptionId'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: 'transactions'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
                         selectionSet: SelectionSetNode(
                           selections: [
                             FieldNode(
                               name: NameNode(value: 'amount'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'brandName'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'maskedCardNumber'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: 'transactionDate'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                             FieldNode(
                               name: NameNode(value: '__typename'),
-                              alias: null,
-                              arguments: [],
-                              directives: [],
-                              selectionSet: null,
                             ),
                           ],
                         ),
                       ),
                       FieldNode(
                         name: NameNode(value: 'username'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                       FieldNode(
                         name: NameNode(value: '__typename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
                       ),
                     ],
                   ),
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -511,18 +445,18 @@ class FetchMoreOptions$Query$GetMySubscriptions
 extension ClientExtension$Query$GetMySubscriptions on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$GetMySubscriptions>>
   query$GetMySubscriptions([Options$Query$GetMySubscriptions? options]) async =>
-      await this.query(options ?? Options$Query$GetMySubscriptions());
+      query(options ?? Options$Query$GetMySubscriptions());
 
   graphql.ObservableQuery<Query$GetMySubscriptions>
   watchQuery$GetMySubscriptions([
     WatchOptions$Query$GetMySubscriptions? options,
-  ]) => this.watchQuery(options ?? WatchOptions$Query$GetMySubscriptions());
+  ]) => watchQuery(options ?? WatchOptions$Query$GetMySubscriptions());
 
   void writeQuery$GetMySubscriptions({
     required Query$GetMySubscriptions data,
     Variables$Query$GetMySubscriptions? variables,
     bool broadcast = true,
-  }) => this.writeQuery(
+  }) => writeQuery(
     graphql.Request(
       operation: graphql.Operation(
         document: documentNodeQueryGetMySubscriptions,
@@ -537,7 +471,7 @@ extension ClientExtension$Query$GetMySubscriptions on graphql.GraphQLClient {
     Variables$Query$GetMySubscriptions? variables,
     bool optimistic = true,
   }) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(
           document: documentNodeQueryGetMySubscriptions,
@@ -589,11 +523,11 @@ class Query$GetMySubscriptions$getMySubscriptions {
           .map(
             (e) =>
                 Query$GetMySubscriptions$getMySubscriptions$subscriptions.fromJson(
-                  (e as Map<String, dynamic>),
+                  e as Map<String, dynamic>,
                 ),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -603,14 +537,14 @@ class Query$GetMySubscriptions$getMySubscriptions {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$subscriptions = subscriptions;
-    _resultData['subscriptions'] = l$subscriptions
+    resultData['subscriptions'] = l$subscriptions
         .map((e) => e.toJson())
         .toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -637,7 +571,7 @@ class Query$GetMySubscriptions$getMySubscriptions {
     if (l$subscriptions.length != lOther$subscriptions.length) {
       return false;
     }
-    for (int i = 0; i < l$subscriptions.length; i++) {
+    for (var i = 0; i < l$subscriptions.length; i++) {
       final l$subscriptions$entry = l$subscriptions[i];
       final lOther$subscriptions$entry = lOther$subscriptions[i];
       if (l$subscriptions$entry != lOther$subscriptions$entry) {
@@ -685,7 +619,7 @@ abstract class CopyWith$Query$GetMySubscriptions$getMySubscriptions<TRes> {
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -728,9 +662,9 @@ class _CopyWithImpl$Query$GetMySubscriptions$getMySubscriptions<TRes>
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    subscriptions: _fn(
+    subscriptions: fn(
       _instance.subscriptions.map(
         (e) =>
             CopyWith$Query$GetMySubscriptions$getMySubscriptions$subscriptions(
@@ -746,7 +680,7 @@ class _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions<TRes>
     implements CopyWith$Query$GetMySubscriptions$getMySubscriptions<TRes> {
   _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     List<Query$GetMySubscriptions$getMySubscriptions$subscriptions>?
@@ -754,7 +688,7 @@ class _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions<TRes>
     String? $__typename,
   }) => _res;
 
-  subscriptions(_fn) => _res;
+  subscriptions(fn) => _res;
 }
 
 class Query$GetMySubscriptions$getMySubscriptions$subscriptions {
@@ -781,21 +715,21 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions {
     final l$username = json['username'];
     final l$$__typename = json['__typename'];
     return Query$GetMySubscriptions$getMySubscriptions$subscriptions(
-      displayName: (l$displayName as String?),
-      influencerId: (l$influencerId as String?),
+      displayName: l$displayName as String?,
+      influencerId: l$influencerId as String?,
       planAmount: (l$planAmount as num?)?.toDouble(),
-      profileImage: (l$profileImage as String?),
-      stripeSubscriptionId: (l$stripeSubscriptionId as String?),
+      profileImage: l$profileImage as String?,
+      stripeSubscriptionId: l$stripeSubscriptionId as String?,
       transactions: (l$transactions as List<dynamic>)
           .map(
             (e) =>
                 Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions.fromJson(
-                  (e as Map<String, dynamic>),
+                  e as Map<String, dynamic>,
                 ),
           )
           .toList(),
-      username: (l$username as String?),
-      $__typename: (l$$__typename as String),
+      username: l$username as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -819,26 +753,26 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$displayName = displayName;
-    _resultData['displayName'] = l$displayName;
+    resultData['displayName'] = l$displayName;
     final l$influencerId = influencerId;
-    _resultData['influencerId'] = l$influencerId;
+    resultData['influencerId'] = l$influencerId;
     final l$planAmount = planAmount;
-    _resultData['planAmount'] = l$planAmount;
+    resultData['planAmount'] = l$planAmount;
     final l$profileImage = profileImage;
-    _resultData['profileImage'] = l$profileImage;
+    resultData['profileImage'] = l$profileImage;
     final l$stripeSubscriptionId = stripeSubscriptionId;
-    _resultData['stripeSubscriptionId'] = l$stripeSubscriptionId;
+    resultData['stripeSubscriptionId'] = l$stripeSubscriptionId;
     final l$transactions = transactions;
-    _resultData['transactions'] = l$transactions
+    resultData['transactions'] = l$transactions
         .map((e) => e.toJson())
         .toList();
     final l$username = username;
-    _resultData['username'] = l$username;
+    resultData['username'] = l$username;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -902,7 +836,7 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions {
     if (l$transactions.length != lOther$transactions.length) {
       return false;
     }
-    for (int i = 0; i < l$transactions.length; i++) {
+    for (var i = 0; i < l$transactions.length; i++) {
       final l$transactions$entry = l$transactions[i];
       final lOther$transactions$entry = lOther$transactions[i];
       if (l$transactions$entry != lOther$transactions$entry) {
@@ -972,7 +906,7 @@ abstract class CopyWith$Query$GetMySubscriptions$getMySubscriptions$subscription
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -1047,9 +981,9 @@ class _CopyWithImpl$Query$GetMySubscriptions$getMySubscriptions$subscriptions<
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    transactions: _fn(
+    transactions: fn(
       _instance.transactions.map(
         (e) =>
             CopyWith$Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions(
@@ -1072,7 +1006,7 @@ class _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions$subscription
     this._res,
   );
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? displayName,
@@ -1088,7 +1022,7 @@ class _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions$subscription
     String? $__typename,
   }) => _res;
 
-  transactions(_fn) => _res;
+  transactions(fn) => _res;
 }
 
 class Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions {
@@ -1110,10 +1044,10 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions {
     final l$$__typename = json['__typename'];
     return Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions(
       amount: (l$amount as num?)?.toDouble(),
-      brandName: (l$brandName as String?),
-      maskedCardNumber: (l$maskedCardNumber as String?),
-      transactionDate: (l$transactionDate as String?),
-      $__typename: (l$$__typename as String),
+      brandName: l$brandName as String?,
+      maskedCardNumber: l$maskedCardNumber as String?,
+      transactionDate: l$transactionDate as String?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -1128,18 +1062,18 @@ class Query$GetMySubscriptions$getMySubscriptions$subscriptions$transactions {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$amount = amount;
-    _resultData['amount'] = l$amount;
+    resultData['amount'] = l$amount;
     final l$brandName = brandName;
-    _resultData['brandName'] = l$brandName;
+    resultData['brandName'] = l$brandName;
     final l$maskedCardNumber = maskedCardNumber;
-    _resultData['maskedCardNumber'] = l$maskedCardNumber;
+    resultData['maskedCardNumber'] = l$maskedCardNumber;
     final l$transactionDate = transactionDate;
-    _resultData['transactionDate'] = l$transactionDate;
+    resultData['transactionDate'] = l$transactionDate;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -1292,7 +1226,7 @@ class _CopyWithStubImpl$Query$GetMySubscriptions$getMySubscriptions$subscription
     this._res,
   );
 
-  TRes _res;
+  final TRes _res;
 
   call({
     double? amount,

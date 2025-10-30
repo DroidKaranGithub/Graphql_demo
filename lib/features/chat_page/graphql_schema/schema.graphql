@@ -1,0 +1,82 @@
+enum ResponseType {
+  AUDIO
+  TEXT
+  VIDEO
+}
+
+type Error {
+  code: Int!
+  httpStatus: Int!
+  message: String!
+}
+
+type SendMessageResponse {
+  error: Error
+  status: String!
+}
+
+input SendChatMessageRequestDto {
+  chatroomId: String!
+  message: String!
+  responseType: ResponseType!
+}
+
+type Mutation {
+  sendMessage(request: SendChatMessageRequestDto!): SendMessageResponse!
+}
+
+enum ContentType {
+  AUDIO
+  TEXT
+  VIDEO
+}
+
+enum ChatroomMessageKind {
+  AGENT
+  PROGRESS
+  SYSTEM
+  USER
+}
+
+
+type Audio {
+  expiresAt: String
+  mimeType: String
+  url: String
+}
+
+type Video {
+  expiresAt: String
+  subtitlesUrl: String
+  thumbnailUrl: String
+  url: String
+}
+
+# Main Message Object
+type ChatroomMessage {
+  audio: Audio
+  chatroomId: String!
+  contentType: ContentType
+  createdAt: String
+  kind: ChatroomMessageKind
+  messageId: String!
+  relatedMessageId: String
+  text: String
+  video: Video
+}
+
+type Query {
+  getChatroomMessages(
+    before: String
+    contentTypes: [ContentType!]
+    includeDeleted: Boolean!
+    limit: Int!
+    chatroomId: String!
+    kinds: [ChatroomMessageKind!]
+  ): [ChatroomMessage!]!
+}
+
+
+type Subscription {
+  onChatroomMessage(chatroomId: String!): ChatroomMessage
+}

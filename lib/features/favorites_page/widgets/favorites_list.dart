@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
-import 'package:flutter_avatar_connex/features/favorites_page/fan_favrite_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/fan_favourite_influencers.graphql.dart';
+import 'package:flutter_avatar_connex/features/favorites_page/fan_favourite_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/provider/token_version_provider.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/fan_favourite_influencer/fan_favourite_Influencers.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -14,7 +14,8 @@ class FavoritesList extends ConsumerWidget {
     required this.favoriteInfluencers,
     super.key,
   });
-  final List<MyFavoritesInfluencer> favoriteInfluencers;
+  final List<Query$FanFavouriteInfluencers$fanFavouriteInfluencers$influencers>
+      favoriteInfluencers;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -83,7 +84,7 @@ class FavoritesList extends ConsumerWidget {
                                 height: 5,
                               ),
                               Text(
-                                '@${favoriteInfluencers[index].username ?? ''}',
+                                '@${favoriteInfluencers[index].username}',
                                 style: size14W500(
                                   textColor: ColorConst.fontAppColor,
                                   lineHeight: 1.28,
@@ -103,8 +104,7 @@ class FavoritesList extends ConsumerWidget {
                           // ),
                           LikeHeartButton(
                             id: favoriteInfluencers[index]
-                                .id
-                                .toString(), // or userId / ciamUserId
+                                .id, // or userId / ciamUserId
                             initialIsLiked: true,
                             iconColor: ColorConst.gradientColor1,
                             tooltip: LocalizationService.translate(
@@ -115,7 +115,7 @@ class FavoritesList extends ConsumerWidget {
                                   .read(fanFavriteViewModelProvider.notifier)
                                   .fanFavUnFavApiCall(
                                     context,
-                                    listData.id.toString(),
+                                    listData.id,
                                     isLiked: true,
                                   );
                             },

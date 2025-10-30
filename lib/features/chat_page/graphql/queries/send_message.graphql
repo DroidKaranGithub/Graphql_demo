@@ -1,0 +1,10 @@
+mutation SendMessage($request: SendChatMessageRequestDto!) {
+  sendMessage(request: $request) {
+    error {
+      code
+      httpStatus
+      message
+    }
+    status
+  }
+}

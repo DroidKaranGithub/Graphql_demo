@@ -1,49 +1,35 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
-import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
-import 'package:flutter_avatar_connex/gql/gql_avatar_queries.dart';
-import 'package:flutter_avatar_connex/models/create_consent/create_consent.dart';
-import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
+import 'package:flutter_avatar_connex/core/network/graphql_client.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/create_consent.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql_schema/schema.graphql.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
 
 class GraphQlAvatarService {
   GraphQlAvatarService(
-    this._avatarDio,
-    this._tokenStorage,
+    this._client,
   );
+  final GraphQLClient _client;
 
-  final Dio _avatarDio;
-  final SecureTokenStorageService _tokenStorage;
-
-  Future<CreateConsent> createConsent() async {
+  Future<Mutation$CreateConsent?> createConsent() async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      final res = await _avatarDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlAvatarQueries.createConsentFetch,
-          'variables': {
-            'input': {'language': 'english'},
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate$CreateConsent(
+        Options$Mutation$CreateConsent(
+          variables: Variables$Mutation$CreateConsent(
+            input: Input$CreateConsentInput(
+              language: 'english',
+            ),
+          ),
         ),
       );
-
-      final root = res.data ?? (throw Exception('Empty GraphQL response'));
-      if (root['errors'] != null) {
-        throw Exception('GraphQL errors: ${root['errors']}');
+      AppLogger.info('createConsent: result $result');
+      if (result.hasException) {
+        throw Exception(result.hasException.toString());
       }
-      final data = (root['data'] as Map<String, dynamic>?)?['createConsent']
-          as Map<String, dynamic>?;
-
-      if (data == null) throw Exception('Missing "createConsent" in response');
-
-      return CreateConsent.fromJson({'createConsent': data});
+      final data = result.data;
+      AppLogger.info('createConsent: data $data');
+      return Mutation$CreateConsent.fromJson(data!);
     } on DioException catch (e) {
       AppLogger.error('createConsent DioException: ${e.response?.data}');
       rethrow;
@@ -52,10 +38,6 @@ class GraphQlAvatarService {
 }
 
 final graphqlAvatarServiceProvider = Provider<GraphQlAvatarService>((ref) {
-  final avatarDio = ref.read(graphqlAvatarDioProvider);
-  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
-  return GraphQlAvatarService(
-    avatarDio,
-    tokenStorage,
-  );
+  final client = ref.read(graphqlAvatarClientProvider);
+  return GraphQlAvatarService(client);
 });

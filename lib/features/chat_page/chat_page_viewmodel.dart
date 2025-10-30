@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/permissions/permission_manager.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page_state.dart';
-import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/get_chatroom_messages_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/on_chatroom_message.graphql.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql_schema/schema.graphql.dart';
 import 'package:flutter_avatar_connex/services/graphql_chat_service.dart';
 import 'package:flutter_avatar_connex/utils/secure_file_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +21,8 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
     // initRecorder();
     chatFocusnode.addListener(_handleFocusChange);
   }
-
+  StreamSubscription<Subscription$OnChatroomMessage$onChatroomMessage?>?
+      _chatSubscription;
   final chatController = TextEditingController();
   final scrollController = ScrollController();
   final chatFocusnode = FocusNode();
@@ -38,33 +41,34 @@ class ChatPageViewmodel extends StateNotifier<ChatPageState> {
     required bool isFlagged,
   }) {
     chatController.clear();
-    final updatedList = [
-      ...state.chatMessages,
-      ChatMessage(
-        message: message,
-        isSender: isSender,
-        messageType: messageType,
-        isFlagged: isFlagged,
-      ),
-    ];
-    state = state.copyWith(chatMessages: updatedList);
+    // final updatedList = [
+    //   ...state.chatMessages,
+    //   ChatMessage(
+    //     message: message,
+    //     isSender: isSender,
+    //     messageType: messageType,
+    //     isFlagged: isFlagged,
+    //   ),
+    // ];
+    // state = state.copyWith(chatMessages: updatedList);
+    // sendMessage(context);
   }
 
-  void updateMessageFlag({
-    required int index,
-    required bool isFlagged,
-  }) {
-    AppLogger.debug(
-      'Updating message flag at index $index to $isFlagged',
-      'CHAT',
-    );
-    if (index < 0 || index >= state.chatMessages.length) return;
-    final oldMessage = state.chatMessages[index];
-    final updatedMessage = oldMessage.copyWith(isFlagged: isFlagged);
-    final updatedList = [...state.chatMessages];
-    updatedList[index] = updatedMessage;
-    state = state.copyWith(chatMessages: updatedList);
-  }
+  // void updateMessageFlag({
+  //   required int index,
+  //   required bool isFlagged,
+  // }) {
+  //   AppLogger.debug(
+  //     'Updating message flag at index $index to $isFlagged',
+  //     'CHAT',
+  //   );
+  //   if (index < 0 || index >= state.chatMessages.length) return;
+  //   final oldMessage = state.chatMessages[index];
+  //   final updatedMessage = oldMessage.copyWith(isFlagged: isFlagged);
+  //   final updatedList = [...state.chatMessages];
+  //   updatedList[index] = updatedMessage;
+  //   state = state.copyWith(chatMessages: updatedList);
+  // }
 
   void _handleFocusChange() {
     state = state.copyWith(chatFieldFocus: chatFocusnode.hasFocus);
@@ -264,17 +268,17 @@ Microphone permission was revoked. Please grant permission to record.''',
   //add audio message
 
   void addAudioMessage(String path, {required bool isSender}) {
-    final updatedList = [
-      ...state.chatMessages,
-      ChatMessage(
-        message: '',
-        audioFile: path,
-        messageType: 'audio',
-        isSender: isSender,
-        isFlagged: false,
-      ),
-    ];
-    state = state.copyWith(chatMessages: updatedList);
+    // final updatedList = [
+    //   ...state.chatMessages,
+    //   ChatMessage(
+    //     message: '',
+    //     audioFile: path,
+    //     messageType: 'audio',
+    //     isSender: isSender,
+    //     isFlagged: false,
+    //   ),
+    // ];
+    // state = state.copyWith(chatMessages: updatedList);
   }
 
   void toggleAudioMessagePlaying() {
@@ -333,6 +337,7 @@ Please enable microphone permission in Settings to use voice messages.''',
 
   @override
   void dispose() {
+    _chatSubscription?.cancel();
     // Remove listeners first
     chatFocusnode.removeListener(_handleFocusChange);
     // Dispose all controllers and focus nodes
@@ -367,7 +372,10 @@ Please enable microphone permission in Settings to use voice messages.''',
     );
   }
 
-  void setResponseTypeAndSendMessage(String responseType) {
+  void setResponseTypeAndSendMessage(
+    BuildContext context,
+    Enum$ResponseType responseType,
+  ) {
     state = state.copyWith(
       isSubmitted: false,
       chatroomId: state.chatroomId,
@@ -375,18 +383,61 @@ Please enable microphone permission in Settings to use voice messages.''',
       responseType: responseType,
     );
     chatController.clear();
-    sendMessage();
+    sendMessage(context);
   }
 
-  Future<void> sendMessage() async {
+  Future<void> sendMessage(BuildContext context) async {
     try {
       final response = await _graphQLChatService.sendMessageApiCall(
         chatroomId: state.chatroomId!,
         message: state.message!,
         responseType: state.responseType!,
       );
+      AppLogger.info('ViewModel sendMessageApiCall: $response');
+      if (response?.sendMessage.error != null) {
+        AppLogger.error(
+          'Error sending message: ${response?.sendMessage.error}',
+        );
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(seconds: 3),
+              content: Text(
+                response?.sendMessage.error?.message ??
+                    'Something went wrong while sending the message',
+              ),
+            ),
+          );
+        }
+      } else {
+        final now = DateTime.now().toUtc();
+        final isoDate = now.toIso8601String();
+        final newMessages = Query$GetChatroomMessages$getChatroomMessages(
+          text: state.message,
+          createdAt: isoDate,
+          chatroomId: state.chatroomId!,
+          contentType: Enum$ContentType.TEXT,
+          kind: Enum$ChatroomMessageKind.USER,
+          messageId: '0',
+        );
+        AppLogger.info(
+          'New chat message received: ${newMessages.text}',
+        );
+        state = state.copyWith(
+          messagesList: List.from(state.messagesList ?? [])..add(newMessages),
+        );
 
-      AppLogger.info('ViewModel sendMessageApiCall: ${response.data}');
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (scrollController.hasClients) {
+            scrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          }
+        });
+      }
     } catch (e) {
       AppLogger.error('Error fetching MyChatRoomList: $e');
     } finally {}
@@ -394,14 +445,22 @@ Please enable microphone permission in Settings to use voice messages.''',
 
   Future<void> getChatroomMessagesCall({required String chatRoomid}) async {
     AppLogger.info('ViewModel getChatroomMessagesCall: $chatRoomid');
+    state = state.copyWith(isLoading: true);
     try {
       final response = await _graphQLChatService.getMyChatRoomMessages(
-        chatroomId: state.chatroomId!,
+        chatroomId: chatRoomid,
+      );
+      state = state.copyWith(
+        getChatroomMessagesResponse: response,
+        messagesList: response?.getChatroomMessages,
+        isLoading: false,
       );
       AppLogger.info('ViewModel getChatroomMessagesCall: $response');
     } catch (e) {
       AppLogger.error('Error fetching getChatroomMessagesCall: $e');
-    } finally {}
+    } finally {
+      state = state.copyWith(isLoading: false);
+    }
   }
 
   //  void listenToMessages(String chatroomId) {
@@ -412,10 +471,69 @@ Please enable microphone permission in Settings to use voice messages.''',
   //     }
   //   });
   // }
+
+  void subscribeToChatMessages({required String chatRoomId}) {
+    AppLogger.info('ViewModel subscribeToChatMessages: $chatRoomId');
+
+    // Cancel any old subscription before starting a new one
+    _chatSubscription?.cancel();
+
+    _chatSubscription = _graphQLChatService
+        .subscribeToChatMessages(chatroomId: chatRoomId)
+        .listen(
+      (response) {
+        AppLogger.info('subscribeToChatMessages: response $response');
+        if (response == null) return;
+
+        AppLogger.info(
+          'New chat message received: ${response.text}',
+        );
+        AppLogger.info(
+          'New message received: ${state.messagesList?.length} total messages',
+        );
+
+        // Update your state when new message(s) arrive
+        final newMessages = Query$GetChatroomMessages$getChatroomMessages(
+          text: response.text,
+          createdAt: response.createdAt,
+          chatroomId: response.chatroomId,
+          contentType: Enum$ContentType.TEXT,
+          kind: response.kind,
+          messageId: response.messageId,
+        );
+        AppLogger.info(
+          'New chat message received: ${newMessages.text}',
+        );
+        state = state.copyWith(
+          messagesList: List.from(state.messagesList ?? [])..add(newMessages),
+        );
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (scrollController.hasClients) {
+            scrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          }
+        });
+        AppLogger.info(
+          'New message received: ${state.messagesList?.length} total messages',
+        );
+      },
+      onError: (dynamic error) {
+        AppLogger.error('Error in chat subscription: $error');
+      },
+      onDone: () {
+        AppLogger.info('Chat subscription closed');
+      },
+    );
+  }
 }
 
 final chatPageViewModelProvider =
-    StateNotifierProvider<ChatPageViewmodel, ChatPageState>((ref) {
+    StateNotifierProvider.autoDispose<ChatPageViewmodel, ChatPageState>((ref) {
   final chatService = ref.read(graphqlChatServiceProvider);
-  return ChatPageViewmodel(chatService,);
+  return ChatPageViewmodel(
+    chatService,
+  );
 });

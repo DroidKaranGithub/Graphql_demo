@@ -1,4 +1,4 @@
-import 'package:flutter_avatar_connex/models/influencer_profile_data/influencer_profile_data.dart';
+import 'package:flutter_avatar_connex/features/creators_dashboard/graphql/queries/get_influencer_by_userId.graphql.dart';
 
 class MyAccoountPageState {
   const MyAccoountPageState({
@@ -34,7 +34,8 @@ class MyAccoountPageState {
   final String firstNameError;
   final String lastNameError;
   final String bioError;
-  final InfluencerProfileData? influencerProfileData;
+  final Query$GetInfluencerByUserId$getInfluencerByUserId?
+      influencerProfileData;
 
   bool get hasDisplayNameValidationError => displayNameError.isNotEmpty;
   bool get hasEmailValidationError => emailError.isNotEmpty;
@@ -59,7 +60,7 @@ class MyAccoountPageState {
     String? firstNameError,
     String? lastNameError,
     String? bioError,
-    InfluencerProfileData? influencerProfileData,
+    Query$GetInfluencerByUserId$getInfluencerByUserId? influencerProfileData,
   }) {
     return MyAccoountPageState(
       isImageLoading: isImageLoading ?? this.isImageLoading,

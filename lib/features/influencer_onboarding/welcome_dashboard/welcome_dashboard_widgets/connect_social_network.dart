@@ -172,6 +172,42 @@ class ConnectSocialNetworkPage extends ConsumerWidget {
                                         behavior: HitTestBehavior.translucent,
                                         onTap: () async {
                                           await viewModel.connectInstagram();
+                                          // FlutterInstagramApi.login(
+                                          //   context,
+                                          //   instaConfig: InstaConfig(
+                                          //     instaUrl:
+                                          //         'ttps://www.instagram.com/oauth/authorize?force_reauth=true&client_id=1146984964030521&redirect_uri=https://localhost:3000/api/oauth/instagram/callback&response_type=code&scope=instagram_business_basic%2Cinstagram_business_manage_messages%2Cinstagram_business_manage_comments%2Cinstagram_business_content_publish%2Cinstagram_business_manage_insights',
+                                          //     clientId: '1146984964030521',
+                                          //     clientSecret:
+                                          //         '488fbc60a7bafb60f67e54537b44ccdb',
+                                          //   ),
+                                          //   userData: (data) {
+                                          //     debugPrint('User Data:');
+                                          //     debugPrint(
+                                          //       'User ID: ${data.userId}',
+                                          //     );
+                                          //     debugPrint('ID: ${data.id}');
+                                          //     debugPrint('Name: ${data.name}');
+                                          //     debugPrint(
+                                          //       'Username: ${data.username}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Account Type: ${data.accountType}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Followers Count: ${data.followersCount}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Follows Count: ${data.followsCount}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Media Count: ${data.mediaCount}',
+                                          //     );
+                                          //     debugPrint(
+                                          //       'Profile Picture URL: ${data.profilePictureUrl}',
+                                          //     );
+                                          //   },
+                                          // );
                                         },
                                         child: Container(
                                           width: 90,

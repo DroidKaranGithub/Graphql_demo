@@ -1,73 +1,51 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/core/network/graphql_client.dart';
-import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/graphql/queries/get_chat_room_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/graphql_schema/schema.graphql.dart';
-import 'package:flutter_avatar_connex/gql/gql_chat_queries.dart';
-import 'package:flutter_avatar_connex/models/create_chatroom/create_chatroom.dart';
-import 'package:flutter_avatar_connex/models/get_chatroom_messages_response/get_chatroom_messages_response.dart';
-import 'package:flutter_avatar_connex/models/send_message_response/send_message_response.dart';
-import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/get_chatroom_messages_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/on_chatroom_message.graphql.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql/queries/send_message.graphql.dart';
+import 'package:flutter_avatar_connex/features/chat_page/graphql_schema/schema.graphql.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql/queries/create_chatroom.graphql.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql/queries/get_chatroomId_with_members.graphql.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql_schema/schema.graphql.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class GraphQlChatService {
   GraphQlChatService(
-    this._chatDio,
-    this._tokenStorage,
     this._client,
+    this._subscriptionClient,
   );
   final GraphQLClient _client;
-  final Dio _chatDio;
-  final SecureTokenStorageService _tokenStorage;
+  final GraphQLClient _subscriptionClient;
 
-  Future<Map<String, dynamic>> getChatroomIdWithMembersApiCall({
+  Future<Query$Query?> getChatroomIdWithMembersApiCall({
     required String influencerid,
   }) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'getChatroomIdWithMembersApiCall:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for getChatroomIdWithMembersApiCall',
-        );
-      }
-      final response = await _chatDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlChatQueries.getChatroomIdWithMembersFetch,
-          'variables': {
-            'members': [
-              {
-                'id': influencerid,
-                'role': 'INFLUENCER',
-              },
+      final result = await _client.query$Query(
+        Options$Query$Query(
+          variables: Variables$Query$Query(
+            members: [
+              Input$ChatroomMemberInput(
+                id: influencerid,
+                role: 'INFLUENCER',
+              ),
             ],
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+          ),
         ),
       );
-      AppLogger.info(
-        'RESPONSE getChatroomId:$response \nStatusCode ${response.statusCode}',
-      );
-      if (response.data != null) {
-        final listData = response.data!['data'];
-        if (listData == null) {
-          throw Exception('getChatroomIdWithMembers key not found');
-        }
-
-        return listData as Map<String, dynamic>;
-      } else {
-        throw Exception('No getChatroomIdWithMembers data received');
+      AppLogger.info('getChatroomIdWithMembersApiCall: result $result');
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+      final data = result.data;
+      if (data == null) return null;
+      AppLogger.info('getChatroomIdWithMembersApiCall: data $data');
+      return Query$Query.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -80,58 +58,32 @@ class GraphQlChatService {
     }
   }
 
-  Future<CreateChatroom> createChatRoom({
+  Future<Mutation$CreateChatroom?> createChatRoom({
     required String influencerid,
   }) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'createChatRoom:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning(
-          'No token available for createChatRoom',
-        );
-      }
-      final response = await _chatDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlChatQueries.createChatroomFetch,
-          'variables': {
-            'createChatroomRequest': {
-              'members': [
-                {
-                  'id': influencerid,
-                  'role': 'INFLUENCER',
-                },
+      final result = await _client.mutate$CreateChatroom(
+        Options$Mutation$CreateChatroom(
+          variables: Variables$Mutation$CreateChatroom(
+            createChatroomRequest: Input$CreateChatroomRequest(
+              members: [
+                Input$ChatroomMemberInput(
+                  id: influencerid,
+                  role: 'INFLUENCER',
+                ),
               ],
-            },
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+            ),
+          ),
         ),
       );
-      AppLogger.info(
-        'RESPONSE createChatRoom:$response \nStatusCode ${response.statusCode}',
-      );
-
-      final responseData = response.data;
-      if (responseData == null) {
-        throw Exception('No createChatRoom data received');
+      AppLogger.info('createChatRoom: result $result');
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
-
-      final parsedData = CreateChatroomResponse.fromJson(responseData);
-      // Extract the actual CreateChatroom object
-      final chatroom = parsedData.data?.createChatroom;
-
-      if (chatroom == null) {
-        throw Exception('createChatRoom data is null or invalid');
-      }
-      return chatroom;
+      final data = result.data;
+      if (data == null) return null;
+      AppLogger.info('createChatRoom: data $data');
+      return Mutation$CreateChatroom.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -184,117 +136,44 @@ class GraphQlChatService {
     }
   }
 
-  // Future<List<GetMyChatrooms>> getMyChatRoom({
-  //   required String role,
-  // }) async {
-  //   try {
-  //     final token = await _tokenStorage.getAccessToken();
-  //     AppLogger.info('getMyChatRoom:: Token available: ${token != null}');
-  //     if (token == null) {
-  //       AppLogger.warning('No token available for getMyChatRoom');
-  //     }
-  //     final response = await _chatDio.post<Map<String, dynamic>>(
-  //       '',
-  //       data: {
-  //         'query': GraphQlChatQueries.getMyChatroomsFetch,
-  //         'variables': {
-  //           'roles': role,
-  //         },
-  //       },
-  //       options: Options(
-  //         headers: {
-  //           'Content-Type': 'application/json',
-  //           if (token != null) 'Authorization': 'Bearer $token',
-  //         },
-  //       ),
-  //     );
-  //     AppLogger.info('RESPONSE MyChatRoomList: $response');
-  //     AppLogger.info('RESPONSE MyChatRoomList: ${response.statusCode}');
-  //     AppLogger.info(
-  //       'RESPONSE getMyChatRoom MyChatRoomList: ${response.data}',
-  //     );
-
-  //     if (response.data != null) {
-  //       final listData =
-  //           response.data?['data']?['getMyChatrooms'] as List<dynamic>?;
-
-  //       if (listData == null) {
-  //         throw Exception('getMyChatrooms key not found');
-  //       }
-
-  //       return listData
-  //           .map((e) => GetMyChatrooms.fromJson(e as Map<String, dynamic>))
-  //           .toList();
-  //     } else {
-  //       throw Exception('No getMyChatRoom data received');
-  //     }
-  //   } catch (e) {
-  //     AppLogger.error('GraphQL Service Error: $e');
-  //     if (e is DioException) {
-  //       AppLogger.error(
-  //         'DioException details: Status=${e.response?.statusCode}, '
-  //         'Data=${e.response?.data}',
-  //       );
-  //     }
-  //     rethrow; // Rethrow to let Dio interceptor handle it
-  //   }
-  // }
-
-  Future<GetChatroomMessagesResponse> getMyChatRoomMessages({
+  Future<Query$GetChatroomMessages?> getMyChatRoomMessages({
     required String chatroomId,
   }) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      AppLogger.info(
-        'getMyChatRoomMessages:: Token available: ${token != null}',
-      );
-      if (token == null) {
-        AppLogger.warning('No token available for getMyChatRoomMessages');
-      }
       final now = DateTime.now().toUtc();
-
       final isoDate = now.toIso8601String();
 
-      AppLogger.info(
-        'getMyChatRoomMessages:: isoDate: $isoDate --  $chatroomId',
-      );
-      final response = await _chatDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlChatQueries.getChatroomMessagesFetch,
-          'variables': {
-            'chatroomId': chatroomId,
-            'limit': 100,
-            'contentTypes': ['TEXT'],
-            'includeDeleted': false,
-            'before': isoDate,
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.query$GetChatroomMessages(
+        Options$Query$GetChatroomMessages(
+          fetchPolicy: FetchPolicy.networkOnly,
+          variables: Variables$Query$GetChatroomMessages(
+            includeDeleted: false,
+            limit: 200,
+            chatroomId: chatroomId,
+            before: isoDate,
+            contentTypes: [
+              Enum$ContentType.TEXT,
+              Enum$ContentType.AUDIO,
+              Enum$ContentType.VIDEO,
+            ],
+            kinds: [
+              Enum$ChatroomMessageKind.USER,
+              Enum$ChatroomMessageKind.AGENT,
+              Enum$ChatroomMessageKind.PROGRESS,
+              Enum$ChatroomMessageKind.SYSTEM,
+            ],
+          ),
         ),
       );
-      AppLogger.info('RESPONSE getMyChatRoomMessages: $response');
-      AppLogger.info('RESPONSE getMyChatRoomMessages: ${response.statusCode}');
-      AppLogger.info(
-        'RESPONSE getMyChatRoomMessages: ${response.data}',
-      );
-
-      // handle errors from GraphQL
-      if (response.data?['errors'] != null) {
-        final msg = response.data?['errors'][0]['message'] ?? 'Unknown error';
-        throw Exception('GraphQL Error: $msg');
+      AppLogger.info('getMyChatRoom result: $result');
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
       }
+      final data = result.data;
+      if (data == null) return null;
 
-      final data = response.data?['data']?['getChatroomMessages'];
-      if (data == null) throw Exception('No getChatroomMessages data found');
-
-      return GetChatroomMessagesResponse.fromJson(
-        {'getChatroomMessages': data},
-      );
+      AppLogger.info('getMyChatRoom data: $data');
+      return Query$GetChatroomMessages.fromJson(data);
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -307,52 +186,78 @@ class GraphQlChatService {
     }
   }
 
-  Future<SendMessageResponse> sendMessageApiCall({
+  Future<Mutation$SendMessage?> sendMessageApiCall({
     required String chatroomId,
     required String message,
-    required String responseType,
+    required Enum$ResponseType responseType,
   }) async {
     try {
-      final token = await _tokenStorage.getAccessToken();
-      final response = await _chatDio.post<Map<String, dynamic>>(
-        '',
-        data: {
-          'query': GraphQlChatQueries.sendMessageFetch,
-          'variables': {
-            'request': {
-              'chatroomId': chatroomId,
-              'message': message,
-              'responseType': responseType,
-            },
-          },
-        },
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-            if (token != null) 'Authorization': 'Bearer $token',
-          },
+      final result = await _client.mutate$SendMessage(
+        Options$Mutation$SendMessage(
+          variables: Variables$Mutation$SendMessage(
+            request: Input$SendChatMessageRequestDto(
+              chatroomId: chatroomId,
+              message: message,
+              responseType: responseType,
+            ),
+          ),
         ),
       );
-      AppLogger.info('RESPONSE sendMessageApiCall: $response');
-      AppLogger.info('RESPONSE sendMessageApiCall: ${response.statusCode}');
-      AppLogger.info(
-        'RESPONSE  sendMessageApiCall: ${response.data}',
+      AppLogger.info('sendMessageApiCall: result $result');
+      if (result.hasException) {
+        throw Exception(result.exception.toString());
+      }
+      final data = result.data;
+      if (data == null) return null;
+      AppLogger.info('sendMessageApiCall: data $data');
+      return Mutation$SendMessage.fromJson(data);
+    } catch (e) {
+      AppLogger.error('GraphQL Service Error: $e');
+      if (e is DioException) {
+        AppLogger.error(
+          'DioException details: Status=${e.response?.statusCode}, '
+          'Data=${e.response?.data}',
+        );
+      }
+      rethrow; // Rethrow to let Dio interceptor handle it
+    }
+  }
+
+  Stream<Subscription$OnChatroomMessage$onChatroomMessage?>
+      subscribeToChatMessages({
+    required String chatroomId,
+  }) {
+    try {
+      final subscription = _subscriptionClient.subscribe$OnChatroomMessage(
+        Options$Subscription$OnChatroomMessage(
+          variables: Variables$Subscription$OnChatroomMessage(
+            chatroomId: chatroomId,
+          ),
+          fetchPolicy: FetchPolicy.networkOnly,
+        ),
       );
 
-      if (response.data != null) {
-        final data = response.data!['data'] as Map<String, dynamic>?;
-        if (data == null || data['sendMessage'] == null) {
-          throw Exception('sendMessage key not found');
-        }
+      AppLogger.info('subscribeToChatMessages: stream initialized');
 
-        final sendMessageData = data['sendMessage'] as Map<String, dynamic>;
-        AppLogger.info(
-          'RESPONSE  sendMessageData: $sendMessageData',
-        );
-        return SendMessageResponse.fromJson(sendMessageData);
-      } else {
-        throw Exception('No data received');
-      }
+      // Map the stream data into your model
+      return subscription.map((result) {
+        if (result.hasException) {
+          AppLogger.error(
+            'subscribeToChatMessages Subscription Error: ${result.exception}',
+          );
+          throw Exception(result.exception.toString());
+        }
+        AppLogger.info('subscribeToChatMessages: result $result');
+        final data = result.data;
+        AppLogger.info('subscribeToChatMessages: data $data');
+
+        // If you want to return the parsed message object
+        return data != null
+            ? Subscription$OnChatroomMessage$onChatroomMessage?.fromJson(
+                data['onChatroomMessage'] as Map<String, dynamic>,
+              )
+            : null;
+      });
     } catch (e) {
       AppLogger.error('GraphQL Service Error: $e');
       if (e is DioException) {
@@ -367,8 +272,7 @@ class GraphQlChatService {
 }
 
 final graphqlChatServiceProvider = Provider<GraphQlChatService>((ref) {
-  final chatDio = ref.read(graphqlChatDioProvider);
-  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
   final client = ref.read(graphqlChatClientProvider);
-  return GraphQlChatService(chatDio, tokenStorage, client);
+  final subscriptionClient = ref.read(graphqlSubscriptionClientProvider);
+  return GraphQlChatService(client, subscriptionClient);
 });

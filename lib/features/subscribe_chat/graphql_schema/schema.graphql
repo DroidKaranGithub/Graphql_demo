@@ -1,0 +1,99 @@
+scalar ID
+scalar String
+scalar Int
+scalar Boolean
+scalar Float
+scalar DateTime
+
+# Query root
+type Query {
+  getInfluencerSubscriptionPlans(influencerId: String!): [InfluencerSubscriptionPlan!]!
+
+  getChatroomIdWithMembers(members: [ChatroomMemberInput!]!): String
+}
+
+input ChatroomMemberInput {
+  id: ID!
+  role: String!  # Can be "FAN" or "INFLUENCER"
+}
+
+# Influencer subscription plan type
+type InfluencerSubscriptionPlan {
+  active: Boolean
+  createdAt: DateTime
+  id: ID
+  influencerId: String
+  planAmount: Float
+  planCurrency: String
+  planFrequency: String
+  planName: String
+  stripePriceId: String
+  subscriptionPlanId: Int
+  updatedAt: DateTime
+  planTemplate: PlanTemplate
+}
+
+# Plan template type
+type PlanTemplate {
+  name: String
+  planAmount: Float
+  planCurrency: String
+  planFrequency: String
+  id: ID
+  strapiDocumentId: String
+  active: Boolean
+}
+
+# Mutation for creating a subscription
+input CreateSubscriptionDto {
+  autoRenew: Boolean!
+  influencerSubPlanId: String!
+  paymentMethodId: String!
+}
+
+type Subscription {
+  autoRenew: Boolean!
+  createdAt: String!
+  endDate: String!
+  id: ID!
+  influencerSubPlanId: String!
+  isActive: Boolean!
+  remainingDays: Int!
+  startDate: String!
+  stripeSubscriptionId: String!
+  subscriberUserId: String!
+  subscriptionStatus: String!
+  updatedAt: String!
+}
+
+type CreateSubscriptionPayload {
+  message: String
+  subscription: Subscription
+  success: Boolean!
+}
+
+# Mutation root
+type Mutation {
+  createSubscription(input: CreateSubscriptionDto!): CreateSubscriptionPayload!
+
+  createChatroom(createChatroomRequest: CreateChatroomRequest!): CreateChatroomPayload!
+}
+
+# Input type for create chatroom request
+input CreateChatroomRequest {
+  members: [ChatroomMemberInput!]!
+}
+
+# Error type for mutation response
+type Error {
+  code: String!
+  httpStatus: Int!
+  message: String!
+}
+
+# Response type for createChatroom mutation
+type CreateChatroomPayload {
+  error: Error
+  id: String
+  status: String!
+}

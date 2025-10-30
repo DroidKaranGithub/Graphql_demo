@@ -15,6 +15,7 @@ type MySubscriptionsResponse {
 }
 
 type Subscription {
+  id: ID!
   displayName: String
   influencerId: ID
   planAmount: Float
@@ -22,6 +23,16 @@ type Subscription {
   stripeSubscriptionId: String
   transactions: [SubscriptionTransaction!]!
   username: String
+  autoRenew: Boolean
+  createdAt: DateTime
+  endDate: DateTime
+  isActive: Boolean
+  remainingDays: Int
+  startDate: DateTime
+  subscriberUserId: ID
+  subscriptionStatus: String
+  updatedAt: DateTime
+  influencerSubPlanId: ID
 }
 
 type SubscriptionTransaction {
@@ -29,4 +40,14 @@ type SubscriptionTransaction {
   brandName: String
   maskedCardNumber: String
   transactionDate: DateTime
+}
+
+type CancelSubscriptionPayload {
+  message: String
+  subscription: Subscription
+  success: Boolean!
+}
+
+type Mutation {
+  cancelSubscription(subscriptionId: String!): CancelSubscriptionPayload!
 }

@@ -1,0 +1,16 @@
+type Mutation {
+  updateUserType(userType: UserType!): UpdateUserTypePayload
+}
+
+enum UserType {
+  FAN
+  INFLUENCER
+  AGENCY
+  ADMIN
+  DEVELOPER
+}
+
+type UpdateUserTypePayload {
+  success: Boolean
+  message: String
+}

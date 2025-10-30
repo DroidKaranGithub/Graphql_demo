@@ -37,3 +37,8 @@ type Query {
     offset: Int
   ): NotificationListResponse!
 }
+
+type Mutation {
+  markAllNotificationsAsRead: Boolean!
+}
+

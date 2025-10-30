@@ -1,9 +1,8 @@
 import 'dart:ui';
 
+import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/initiate_add_payment_method.graphql.dart';
 import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/list_credits_plans_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/add_credits/graphql/queries/list_payment_methods_list.graphql.dart';
-
-import 'package:flutter_avatar_connex/models/initiate_add_payment_method_response/initiate_add_payment_method_response.dart';
 
 class AddCreditsState {
   const AddCreditsState({
@@ -32,7 +31,7 @@ class AddCreditsState {
   final bool isLoading;
   final bool isCreditsLoading;
   final bool isAddNewCardLoading;
-  final InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse;
+  final Mutation$InitiateAddPaymentMethod? initiateAddPaymentMethodResponse;
   final List<Query$ListPaymentMethods$listPaymentMethods>?
       newListPaymentMethodsResponse;
 
@@ -50,7 +49,7 @@ class AddCreditsState {
     bool? isLoading,
     bool? isCreditsLoading,
     bool? isAddNewCardLoading,
-    InitiateAddPaymentMethodResponse? initiateAddPaymentMethodResponse,
+    Mutation$InitiateAddPaymentMethod? initiateAddPaymentMethodResponse,
     List<Query$ListPaymentMethods$listPaymentMethods>?
         newListPaymentMethodsResponse,
     Query$ListCreditPlans$listCreditPlans? newCreditPlan,

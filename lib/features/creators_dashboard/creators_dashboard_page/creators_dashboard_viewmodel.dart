@@ -84,11 +84,10 @@ class CreatorsDashboardViewmodel extends StateNotifier<CreatorsDashboardState> {
         'Total Subscribers Count: $response',
         'FINANCE',
       );
-      final subCount = response['data']['getSubscriberCountAcrossAllPlans']
-          ['totalSubscribers'] as int;
 
       state = state.copyWith(
-        totalSubscribers: subCount,
+        totalSubscribers:
+            response?.getSubscriberCountAcrossAllPlans?.totalSubscribers,
       );
     } catch (e) {
       AppLogger.error('Error fetching categories: $e');

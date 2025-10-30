@@ -4,13 +4,9 @@ import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/chat_list_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/explore_page/explore_page_viewmodel.dart';
-import 'package:flutter_avatar_connex/features/favorites_page/fan_favrite_viewmodel.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/favorites_page/fan_favourite_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscriibe_chat_state.dart';
-import 'package:flutter_avatar_connex/models/create_chatroom/create_chatroom.dart';
-import 'package:flutter_avatar_connex/models/create_subscription/create_subscription.dart';
-import 'package:flutter_avatar_connex/models/get_default_payment_method/get_default_payment_method.dart';
-import 'package:flutter_avatar_connex/models/get_influencer_subscription_plans/get_influencer_subscription_plans.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/graphql_chat_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_finance_service.dart';
 import 'package:flutter_avatar_connex/services/graphql_service.dart';
@@ -62,28 +58,20 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
 
   Future<void> fetchInfluencerSubscriptionPlans(
     BuildContext context,
-    Influencer listData,
+    Query$GetInfluencers$getInfluencers listData,
   ) async {
     state = state.copyWith(
       isLoading: true,
     );
     try {
       final response = await _graphQLFinanceService
-          .getInfluencerSubscriptionPlans(listData.id ?? '');
+          .getInfluencerSubscriptionPlans(listData.id);
       debugPrint('getInfluencerSubscriptionPlans Response: $response');
-      final getInfluencerSubscriptionPlans =
-          GetInfluencerSubscriptionPlans.fromJson(
-        response,
-      );
-      state = state.copyWith(
-        getInfluencerSubscriptionPlans: getInfluencerSubscriptionPlans,
-        influencerSubscriptionPlan: getInfluencerSubscriptionPlans
-            .data?.getInfluencerSubscriptionPlans?[0],
-        influencerSubPlanId: getInfluencerSubscriptionPlans
-            .data?.getInfluencerSubscriptionPlans?[0].id,
-      );
 
       state = state.copyWith(
+        getInfluencerSubscriptionPlans: response,
+        influencerSubscriptionPlan: response?.getInfluencerSubscriptionPlans[0],
+        influencerSubPlanId: response?.getInfluencerSubscriptionPlans[0].id,
         isLoading: false,
       );
       if (!context.mounted) return;
@@ -112,22 +100,19 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
 
   Future<void> getDefaultPaymentMethodApi(
     BuildContext context,
-    Influencer listData,
+    Query$GetInfluencers$getInfluencers listData,
   ) async {
     state = state.copyWith(
       isLoading: true,
     );
     try {
       final response = await _graphQLFinanceService.fetchDefaultPaymentMethod();
-
-      final getDefaultPaymentMethod = GetDefaultPaymentMethod.fromJson(
-        response['data']['getDefaultPaymentMethod'] as Map<String, dynamic>,
-      );
       AppLogger.info(
         'Viewmodel fetching getDefaultPaymentMethod: $response',
       );
       state = state.copyWith(
-        stripePaymentMethodId: getDefaultPaymentMethod.stripePaymentMethodId,
+        stripePaymentMethodId:
+            response?.getDefaultPaymentMethod?.stripePaymentMethodId,
       );
       state = state.copyWith(
         isLoading: false,
@@ -168,19 +153,17 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
     state = state.copyWith(
       isLoading: true,
     );
+
     try {
       final response = await _graphQLFinanceService.createSubscriptionApiCall(
         state.influencerSubPlanId ?? '0',
         state.stripePaymentMethodId ?? '0',
       );
-      final creatSubscription = CreateSubscription.fromJson(
-        response['data']['createSubscription'] as Map<String, dynamic>,
-      );
 
       state = state.copyWith(
         isLoading: false,
       );
-      if (creatSubscription.success == false) {
+      if (response?.createSubscription.success == false) {
         state = state.copyWith(
           dragPosition: 0,
           isConfirmed: false,
@@ -190,7 +173,7 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
           SnackBar(
             behavior: SnackBarBehavior.floating,
             content: Text(
-              creatSubscription.message ??
+              response?.createSubscription.message ??
                   'Something went wrong, please try again',
               style: size16W600(
                 textColor: Colors.white,
@@ -207,10 +190,6 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
         if (!context.mounted) return;
         context.go(RoutePath.subscribeChatSuccess);
       }
-      // await context.push(
-      //   RoutePath.subscribeChat,
-      //   extra: listData,
-      // );
     } catch (e) {
       AppLogger.error('Error fetching createSubscriptionApiCall: $e');
     } finally {
@@ -239,15 +218,14 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
               : _ref
                   .read(explorePageViewModelProvider)
                   .influencersListResponse
-                  ?.data
                   ?.getInfluencers;
 
       final updated = current
           ?.map(
             (inf) =>
-                inf.id == influencerId ? inf.copyWith(isLiked: !isLiked) : inf,
+                inf.id == influencerId ? inf.copyWith(is_liked: !isLiked) : inf,
           )
-          .whereType<Influencer>() // drop nulls
+          .whereType<Query$GetInfluencers$getInfluencers>() // drop nulls
           .toList();
       if (updated != null) {
         _ref.read(explorePageViewModelProvider.notifier).updateInfluencersList(
@@ -277,14 +255,14 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
     required String influencerId,
   }) async {
     state = state.copyWith(isLoading: true);
-    AppLogger.info('ViewModel getChatroomIdWithMembers: $influencerId');
+    AppLogger.info('ViewModel getChatroomIdWithMembersApiCall: $influencerId');
     try {
       final response =
           await _graphQLChatService.getChatroomIdWithMembersApiCall(
         influencerid: influencerId,
       );
-      AppLogger.info('ViewModel getChatroomIdWithMembers: $response');
-      if (response['getChatroomIdWithMembers'] == null) {
+      AppLogger.info('ViewModel getChatroomIdWithMembersApiCall: $response');
+      if (response?.getChatroomIdWithMembers == null) {
         if (context.mounted) {
           await createChatRoom(context, influencerId: influencerId);
         }
@@ -313,19 +291,19 @@ class SubscribeChatViewModel extends StateNotifier<SubscribeChatState> {
       final response = await _graphQLChatService.createChatRoom(
         influencerid: influencerId,
       );
-      if (response.status == CreateChatroomStatus.success) {
+      if (response?.createChatroom.status == 'SUCCESS') {
         _ref.read(dashboardViewModelProvider.notifier).changeIndex(1);
         await _ref.read(chateViewModelProvider.notifier).getMyChatRoomList();
         if (context.mounted) {
           context.pop();
         }
-      } else if (response.status == CreateChatroomStatus.failed) {
+      } else if (response?.createChatroom.status == 'FAILURE') {
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             behavior: SnackBarBehavior.floating,
             content: Text(
-              response.error?.message ??
+              response?.createChatroom.error?.message ??
                   'Something went wrong, please try again',
               style: size16W600(
                 textColor: Colors.white,

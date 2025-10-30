@@ -9,6 +9,7 @@ import 'package:flutter_avatar_connex/features/add_credits/selected_credit_plan_
 import 'package:flutter_avatar_connex/features/add_credits/success_animation_page.dart';
 import 'package:flutter_avatar_connex/features/after_login_page/after_login_page.dart';
 import 'package:flutter_avatar_connex/features/chat_experience_page/chat_experience_page.dart';
+import 'package:flutter_avatar_connex/features/chat_list_page/graphql/queries/get_chat_room_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/chat_list_page/model/chat_data_list.dart';
 import 'package:flutter_avatar_connex/features/chat_page/chat_page.dart';
 import 'package:flutter_avatar_connex/features/create_my_avatar_pages/create_my_avatar_pages.dart';
@@ -25,6 +26,7 @@ import 'package:flutter_avatar_connex/features/creators_dashboard/transactions_p
 import 'package:flutter_avatar_connex/features/credits_offer/credits_offer_page.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_page.dart';
 import 'package:flutter_avatar_connex/features/deleted_chat_page/deleted_chats_page.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/favorites_page/favorites_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/creators_onboarding_welcome_page.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/connect_social_network.dart';
@@ -32,6 +34,7 @@ import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_das
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_four/interview_completed_widget.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/welcome_dashboard_widgets/step_one/consent_video_completed.dart';
 import 'package:flutter_avatar_connex/features/login/login_page.dart';
+import 'package:flutter_avatar_connex/features/manage_subscription_page/graphql/queries/get_my_subscriptions.graphql.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/manage_subscription_page.dart';
 import 'package:flutter_avatar_connex/features/manage_subscription_page/subscription_page_widget/manage_subscription_user_details_page.dart';
 import 'package:flutter_avatar_connex/features/mfa_select/mfaselect_page.dart';
@@ -62,9 +65,6 @@ import 'package:flutter_avatar_connex/features/video_audio_call_page/video_call_
 import 'package:flutter_avatar_connex/features/welcome/welcome_page.dart';
 import 'package:flutter_avatar_connex/features/welcome_descope/welcome_page.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/get_my_chatrooms/get_my_chatrooms.dart';
-import 'package:flutter_avatar_connex/models/get_my_subscriptions/get_my_subscriptions.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/services/descope_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -82,8 +82,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       final descopeService = ref.read(descopeServiceProvider);
       final isLoggedIn = descopeService.isLoggedIn;
       final currentPath = state.uri.toString();
-debugPrint('GoRouter isLoggedIn ----> $isLoggedIn');
-debugPrint('GoRouter currentPath ----> $currentPath');
+      debugPrint('GoRouter isLoggedIn ----> $isLoggedIn');
+      debugPrint('GoRouter currentPath ----> $currentPath');
       if (isLoggedIn && currentPath == RoutePath.onboarding) {
         return RoutePath.afterLoginPage; // valid
         // return RoutePath.influencerOnBoardingWelcomePage;
@@ -170,7 +170,7 @@ debugPrint('GoRouter currentPath ----> $currentPath');
       GoRoute(
         path: RoutePath.subscribeChat,
         builder: (context, state) => SubscribeChatPage(
-          listData: state.extra! as Influencer,
+          listData: state.extra! as Query$GetInfluencers$getInfluencers,
           // Ensure the extra is of type Influencer
         ),
       ),
@@ -225,7 +225,8 @@ debugPrint('GoRouter currentPath ----> $currentPath');
       GoRoute(
         path: RoutePath.subscriptionUserDetailsPage,
         builder: (context, state) => ManageSubscriptionUserDetailsPage(
-          userData: state.extra! as Subscription,
+          userData: state.extra!
+              as Query$GetMySubscriptions$getMySubscriptions$subscriptions,
         ),
       ),
       GoRoute(
@@ -259,7 +260,7 @@ debugPrint('GoRouter currentPath ----> $currentPath');
       GoRoute(
         path: RoutePath.chatPage,
         builder: (context, state) => ChatPage(
-          chatDataList: state.extra! as GetMyChatrooms,
+          chatDataList: state.extra! as Query$GetMyChatrooms$getMyChatrooms,
         ),
       ),
       GoRoute(
@@ -316,7 +317,7 @@ debugPrint('GoRouter currentPath ----> $currentPath');
         path: RoutePath.creatorsInfoPage,
         builder: (context, state) => CreatorsInfoPage(
           listData: state.extra!
-              as Influencer, // Ensure the extra is of type Influencer
+              as Query$GetInfluencers$getInfluencers, // Ensure the extra is of type Influencer
         ),
       ),
       GoRoute(
@@ -352,7 +353,6 @@ debugPrint('GoRouter currentPath ----> $currentPath');
         path: RoutePath.changeAccountTypeInfluencerPage,
         builder: (context, state) => const ChangeAccountTypeSettings(),
       ),
-      
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(

@@ -1,12 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/components/custom_button_with_gradient.dart';
+import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
 import 'package:flutter_avatar_connex/features/dashboard/dashboard_widget/avatar_border_widget.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/like_heart_button.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/subscribe_chat_app_bar.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
@@ -18,7 +19,7 @@ class CreatorsInfoPage extends ConsumerWidget {
     required this.listData,
     super.key,
   });
-  final Influencer listData;
+  final Query$GetInfluencers$getInfluencers listData;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,8 +40,7 @@ class CreatorsInfoPage extends ConsumerWidget {
                       )
                   ? CachedNetworkImage(
                       fit: BoxFit.cover,
-                      imageUrl: listData.imageAssets![0].imageUrl ??
-                          ImageConst.demoImage1Logo,
+                      imageUrl: listData.imageAssets![0].imageUrl,
                       progressIndicatorBuilder:
                           (context, url, downloadProgress) => Center(
                         child: SizedBox(
@@ -111,8 +111,8 @@ class CreatorsInfoPage extends ConsumerWidget {
                       ),
                     ),
                     LikeHeartButton(
-                      id: listData.id.toString(), // or userId / ciamUserId
-                      initialIsLiked: listData.isLiked ?? false,
+                      id: listData.id, // or userId / ciamUserId
+                      initialIsLiked: listData.is_liked ?? false,
                       iconColor: ColorConst.gradientColor1,
                       tooltip:
                           LocalizationService.translate('favorite_heart_icon'),
@@ -121,8 +121,8 @@ class CreatorsInfoPage extends ConsumerWidget {
                             .read(subscribeChatViewModelProvider.notifier)
                             .fanFavUnFavApiCall(
                               context,
-                              listData.id.toString(),
-                              isLiked: listData.isLiked ?? false,
+                              listData.id,
+                              isLiked: listData.is_liked ?? false,
                             );
                       },
                     ),
@@ -162,11 +162,12 @@ class CreatorsInfoPage extends ConsumerWidget {
                 ),
                 CustomButtonWithGradient(
                   onPressed: () {
+                    AppLogger.info('influencerId -> ${listData.id}');
                     ref
                         .read(subscribeChatViewModelProvider.notifier)
                         .getChatroomIdWithMembers(
                           context,
-                          influencerId: listData.id!,
+                          influencerId: listData.id,
                         );
                     // ref
                     //     .read(subscribeChatViewModelProvider.notifier)

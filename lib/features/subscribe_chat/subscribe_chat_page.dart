@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
+import 'package:flutter_avatar_connex/features/subscribe_chat/graphql/queries/get_influencer_subscription_plans.graphql.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_widget/subscribe_chat_info.dart';
-import 'package:flutter_avatar_connex/models/get_influencer_subscription_plans/get_influencer_subscription_plans.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/utils/color_const.dart';
 import 'package:flutter_avatar_connex/utils/image_const.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,7 +13,7 @@ class SubscribeChatPage extends ConsumerWidget {
     required this.listData,
     super.key,
   });
-  final Influencer listData;
+  final Query$GetInfluencers$getInfluencers listData;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +46,6 @@ class SubscribeChatPage extends ConsumerWidget {
 }
 
 class SubscribeArgs {
-  const SubscribeArgs({required this.listData, required this.plans});
-  final Influencer listData;
-  final List<InfluencerSubscriptionPlan> plans;
+  const SubscribeArgs({required this.plans});
+  final List<Query$GetInfluencerSubscriptionPlans?> plans;
 }

@@ -1,19 +1,19 @@
-import 'dart:convert';
-
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_avatar_connex/core/logging/app_logger.dart';
-import 'package:flutter_avatar_connex/core/network/graphql_dio_provider.dart';
+import 'package:flutter_avatar_connex/core/network/graphql_client.dart';
+import 'package:flutter_avatar_connex/features/signup/graphql/queries/register_user.graphql.dart';
+import 'package:flutter_avatar_connex/features/signup/graphql_schema/schema.graphql.dart';
 import 'package:flutter_avatar_connex/router/app_router.dart';
-import 'package:flutter_avatar_connex/services/secure_token_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:http/http.dart' as http;
 
 class UserRegistrationService {
-  UserRegistrationService(this._dio, this._tokenStorage);
+  UserRegistrationService(
+    this._client,
+  );
 
-  final Dio _dio;
-
-  final SecureTokenStorageService _tokenStorage;
+  final GraphQLClient _client;
 
   Future<Map<String, dynamic>> registerFanUser({
     required String firstName,
@@ -24,167 +24,50 @@ class UserRegistrationService {
     String? sessionJwt,
     String? profileImagePath,
   }) async {
-    final token = await _tokenStorage.getAccessToken();
-    const mutation = r'''
-      mutation RegisterUser($input: RegisterUserInput!, $profileImage: Upload) {
-  registerUser(input: $input, profileImage: $profileImage) {
-    success
-    message
-    user {
-      id
-      firstName
-      lastName
-      fullName
-      email
-      phoneNumber
-      userType
-      status
-      isEmailVerified
-      isPhoneNumberVerified
-      isTwoFactorEnabled
-      profileImagePath
-      profileImageTimestamp
-      ciamUserId
-      interests {
-        id
-        name
-        displayName
-        description
-        cms_category_id
-        base64Icon
-        icon
-        active
-      }
-      chatExperience
-      createdAt
-      updatedAt
-      fan {
-        id
-        userId
-        name
-        username
-        status
-        profileImage
-        imageAssets {
-          id
-          userId
-          imageUrl
-          imageType
-          alt
-          originalFilename
-          contentType
-          uploadedAt
-          updatedAt
-        }
-        createdAt
-        updatedAt
-      }
-      imageAssets {
-        id
-        userId
-        imageUrl
-        imageType
-        alt
-        originalFilename
-        uploadedAt
-        createdAt
-        updatedAt
-      }
-      fanId
-      influencerId
-    }
-    credits {
-      credits
-      currency
-      message
-    }
-  }
-}
-    ''';
-
-    final variables = {
-      'input': {
-        'firstName': firstName,
-        'lastName': lastName,
-        'userType': 'FAN',
-        'fanProfile': {'name': '$firstName $lastName'},
-        'categoryIds': categories,
-      },
-      'profileImage': null, // placeholder for Upload
-    };
-
     try {
-      Response<Map<String, dynamic>> response;
-
-      if (profileImagePath != null && profileImagePath.isNotEmpty) {
-        final operations = {
-          'query': mutation,
-          'variables': variables,
-        };
-
-        final map = {
-          '0': ['variables.profileImage'],
-        };
-
-        final file = await MultipartFile.fromFile(
-          profileImagePath,
-          filename: profileImagePath.split('/').last,
-        );
-
-        final formData = FormData.fromMap({
-          'operations': jsonEncode(operations),
-          'map': jsonEncode(map),
-          '0': file,
-        });
-
-        response = await _dio.post<Map<String, dynamic>>(
-          '',
-          data: formData,
-          options: Options(
-            headers: {
-              'Authorization': 'Bearer $token',
-              'Content-Type': 'multipart/form-data',
-            },
+      final file = await http.MultipartFile.fromPath(
+        'profileImage',
+        profileImagePath!,
+        filename: profileImagePath.split('/').last,
+      );
+      final result = await _client.mutate$RegisterUser(
+        Options$Mutation$RegisterUser(
+          fetchPolicy: FetchPolicy.networkOnly,
+          variables: Variables$Mutation$RegisterUser(
+            input: Input$RegisterUserInput(
+              firstName: firstName,
+              lastName: lastName,
+              userType: Enum$UserType.FAN,
+              fanProfile: Input$FanProfileInput(
+                name: '$firstName $lastName',
+              ),
+              categoryIds: categories,
+            ),
+            profileImage: file,
           ),
-        );
-      } else {
-        response = await _dio.post<Map<String, dynamic>>(
-          '',
-          options: Options(
-            headers: {
-              'Authorization': 'Bearer $token',
-            },
-          ),
-          data: {
-            'query': mutation,
-            'variables': variables,
-          },
-        );
+        ),
+      );
+
+      AppLogger.info('Register Fan User Result: $result');
+      if (result.hasException) {
+        throw Exception(result.hasException.toString());
       }
 
-      final data = response.data;
-      if (data != null && data['data'] != null) {
-        return data['data']!['registerUser'] as Map<String, dynamic>;
+      final data = result.data;
+      if (data == null) {
+        return {
+          'success': false,
+          'message': 'Unknown error occurred during registration',
+        };
       }
-
-      if (data != null && data['errors'] != null) {
-        final errors = data['errors'] as List<dynamic>;
-        if (errors.isNotEmpty) {
-          return {
-            'success': false,
-            'message':
-                (errors.first as Map)['message'] ?? 'Registration failed',
-          };
-        }
-      }
-
+      AppLogger.info('Register Fan User data: $data');
       return {
-        'success': false,
-        'message': 'Unknown error occurred during registration',
+        'success': true,
+        'message': 'Register user successful',
       };
     } catch (e) {
       AppLogger.error('Registration service error', 'REGISTRATION', e);
-       ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
+      ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
         const SnackBar(
           behavior: SnackBarBehavior.floating,
           duration: Duration(seconds: 3),
@@ -193,15 +76,16 @@ class UserRegistrationService {
           ),
         ),
       );
-      return {'success': false, 'message': 'Network error during registration'};
+      return {
+        'success': false,
+        'message': 'Unknown error occurred during registration',
+      };
     }
   }
 }
 
 final userRegistrationServiceProvider =
     Provider<UserRegistrationService>((ref) {
-  final dio = ref.read(graphqlUserDioProvider);
-
-  final tokenStorage = ref.read(secureTokenStorageServiceProvider);
-  return UserRegistrationService(dio, tokenStorage);
+  final client = ref.read(graphqlUserClientProvider);
+  return UserRegistrationService(client);
 });

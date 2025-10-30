@@ -230,60 +230,6 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                       const SizedBox(
                         height: 40,
                       ),
-                      // GestureDetector(
-                      //   behavior: HitTestBehavior.translucent,
-                      //   // onTap: () {
-                      //   //   // context.pop();
-                      //   // },
-                      //   onTap: canUpload
-                      //       ? () async {
-                      //           try {
-                      //             final resp = await
-                      // vm.uploadStepTwoVideos();
-                      //             final ok = resp['success'] == true;
-                      //             final msg = (resp['message'] as String?) ??
-                      //                 (ok ? 'Uploaded' : 'Upload failed');
-                      //             if (context.mounted) {
-                      //               ScaffoldMessenger.of(context)
-                      //                   .showSnackBar(SnackBar(content:
-                      // Text(msg)));
-                      //             }
-                      //             // if (ok && context.mounted) {
-                      //             //   context.pop(); // or vm.nextSubStep(2);
-                      //             // }
-                      //           } catch (e) {
-                      //             if (context.mounted) {
-                      //               ScaffoldMessenger.of(context)
-                      // .showSnackBar(
-                      //                 SnackBar(content: Text(e.toString())),
-                      //               );
-                      //             }
-                      //           }
-                      //         }
-                      //       : null,
-                      //   child: Container(
-                      //     width: double.infinity,
-                      //     height: 50,
-                      //     decoration: BoxDecoration(
-                      //       color: ColorConst.btnBgColor,
-                      //       borderRadius: BorderRadius.circular(8),
-                      //     ),
-                      //     child: Center(
-                      //       child: Text(
-                      //         semanticsLabel: LocalizationService.translate(
-                      //           'save_continue',
-                      //         ),
-                      //         LocalizationService.translate(
-                      //           'save_continue',
-                      //         ),
-                      //         style: size18W700(
-                      //           textColor: Colors.white,
-                      //         ),
-                      //       ),
-                      //     ),
-                      //   ),
-                      // ),
-
                       Semantics(
                         button: true,
                         enabled: canUpload,
@@ -293,15 +239,14 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                               ? () async {
                                   try {
                                     final resp = await vm.uploadStepTwoVideos();
-                                    final ok = resp['success'] == true;
-                                    final msg = (resp['message'] as String?) ??
-                                        (ok ? 'Uploaded' : 'Upload failed');
+                                    final msg =
+                                        resp?.stepTwoUploadAvatarVideos.message;
                                     if (context.mounted) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
                                         SnackBar(
                                           behavior: SnackBarBehavior.floating,
-                                          content: Text(msg),
+                                          content: Text(msg!),
                                         ),
                                       );
                                     }
@@ -357,7 +302,6 @@ class VideoUploadWidgetOnBoarding extends ConsumerWidget {
                           ),
                         ),
                       ),
-
                       const SizedBox(
                         height: 20,
                       ),

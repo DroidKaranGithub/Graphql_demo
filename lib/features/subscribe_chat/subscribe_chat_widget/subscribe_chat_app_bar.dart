@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_avatar_connex/features/explore_page/graphql/queries/get_influencers_list.graphql.dart';
 import 'package:flutter_avatar_connex/features/subscribe_chat/subscribe_chat_viewmodel.dart';
 import 'package:flutter_avatar_connex/localization_service.dart';
-import 'package:flutter_avatar_connex/models/influencers_list_response/influencers_all_list_response.dart';
 import 'package:flutter_avatar_connex/utils/text_style.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,7 +11,7 @@ class SubscribeChatAppBar extends ConsumerWidget
     required this.listData,
     super.key,
   });
-  final Influencer listData;
+  final Query$GetInfluencers$getInfluencers listData;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);

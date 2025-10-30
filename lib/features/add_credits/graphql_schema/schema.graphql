@@ -56,4 +56,50 @@ type Query {
 
   # Returns a list of available credit plans
   listCreditPlans: [CreditPlan!]!
+
+  getDefaultPaymentMethod: PaymentMethod
+
 }
+
+# setDefaultPaymentMethod mutation
+type Mutation {
+  setDefaultPaymentMethod(paymentMethodId: Int!): SetDefaultPaymentMethodPayload
+  
+  creditPurchase(input: CreditPurchaseInput!): CreditPurchasePayload
+
+  initiateAddPaymentMethod: InitiateAddPaymentMethodPayload
+}
+
+type SetDefaultPaymentMethodPayload {
+  message: String
+  paymentMethod: PaymentMethod
+  success: Boolean
+}
+
+input CreditPurchaseInput {
+  creditPlanId: ID!
+  paymentMethodId: String!
+}
+
+type CreditPurchasePayload {
+  status: String
+  transactionId: String
+}
+
+type InitiateAddPaymentMethodPayload {
+  clientSecret: String
+  customer: Customer
+  message: String
+  success: Boolean
+}
+
+type Customer {
+  createdAt: DateTime
+  id: ID
+  paymentMethods: [PaymentMethod!]
+  stripeCustomerId: String
+  updatedAt: DateTime
+  userId: ID
+}
+
+

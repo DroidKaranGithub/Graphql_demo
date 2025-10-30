@@ -17,11 +17,11 @@ class Query$ListCreditPlans {
       listCreditPlans: (l$listCreditPlans as List<dynamic>)
           .map(
             (e) => Query$ListCreditPlans$listCreditPlans.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -30,14 +30,14 @@ class Query$ListCreditPlans {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$listCreditPlans = listCreditPlans;
-    _resultData['listCreditPlans'] = l$listCreditPlans
+    resultData['listCreditPlans'] = l$listCreditPlans
         .map((e) => e.toJson())
         .toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -63,7 +63,7 @@ class Query$ListCreditPlans {
     if (l$listCreditPlans.length != lOther$listCreditPlans.length) {
       return false;
     }
-    for (int i = 0; i < l$listCreditPlans.length; i++) {
+    for (var i = 0; i < l$listCreditPlans.length; i++) {
       final l$listCreditPlans$entry = l$listCreditPlans[i];
       final lOther$listCreditPlans$entry = lOther$listCreditPlans[i];
       if (l$listCreditPlans$entry != lOther$listCreditPlans$entry) {
@@ -105,7 +105,7 @@ abstract class CopyWith$Query$ListCreditPlans<TRes> {
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -141,9 +141,9 @@ class _CopyWithImpl$Query$ListCreditPlans<TRes>
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    listCreditPlans: _fn(
+    listCreditPlans: fn(
       _instance.listCreditPlans.map(
         (e) => CopyWith$Query$ListCreditPlans$listCreditPlans(e, (i) => i),
       ),
@@ -155,14 +155,14 @@ class _CopyWithStubImpl$Query$ListCreditPlans<TRes>
     implements CopyWith$Query$ListCreditPlans<TRes> {
   _CopyWithStubImpl$Query$ListCreditPlans(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     List<Query$ListCreditPlans$listCreditPlans>? listCreditPlans,
     String? $__typename,
   }) => _res;
 
-  listCreditPlans(_fn) => _res;
+  listCreditPlans(fn) => _res;
 }
 
 const documentNodeQueryListCreditPlans = DocumentNode(
@@ -170,131 +170,62 @@ const documentNodeQueryListCreditPlans = DocumentNode(
     OperationDefinitionNode(
       type: OperationType.query,
       name: NameNode(value: 'ListCreditPlans'),
-      variableDefinitions: [],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'listCreditPlans'),
-            alias: null,
-            arguments: [],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'active'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'cmsdocumentId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'createdAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'credits'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'description'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'isPublished'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'name'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'price'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'publishedAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'starCount'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'stripeProductId'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'trial'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'updatedAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -393,16 +324,16 @@ class FetchMoreOptions$Query$ListCreditPlans extends graphql.FetchMoreOptions {
 extension ClientExtension$Query$ListCreditPlans on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$ListCreditPlans>> query$ListCreditPlans([
     Options$Query$ListCreditPlans? options,
-  ]) async => await this.query(options ?? Options$Query$ListCreditPlans());
+  ]) async => query(options ?? Options$Query$ListCreditPlans());
 
   graphql.ObservableQuery<Query$ListCreditPlans> watchQuery$ListCreditPlans([
     WatchOptions$Query$ListCreditPlans? options,
-  ]) => this.watchQuery(options ?? WatchOptions$Query$ListCreditPlans());
+  ]) => watchQuery(options ?? WatchOptions$Query$ListCreditPlans());
 
   void writeQuery$ListCreditPlans({
     required Query$ListCreditPlans data,
     bool broadcast = true,
-  }) => this.writeQuery(
+  }) => writeQuery(
     graphql.Request(
       operation: graphql.Operation(document: documentNodeQueryListCreditPlans),
     ),
@@ -411,7 +342,7 @@ extension ClientExtension$Query$ListCreditPlans on graphql.GraphQLClient {
   );
 
   Query$ListCreditPlans? readQuery$ListCreditPlans({bool optimistic = true}) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(
           document: documentNodeQueryListCreditPlans,
@@ -435,9 +366,8 @@ graphql.ObservableQuery<Query$ListCreditPlans> useWatchQuery$ListCreditPlans([
 class Query$ListCreditPlans$Widget
     extends graphql_flutter.Query<Query$ListCreditPlans> {
   Query$ListCreditPlans$Widget({
-    widgets.Key? key,
+    required graphql_flutter.QueryBuilder<Query$ListCreditPlans> builder, widgets.Key? key,
     Options$Query$ListCreditPlans? options,
-    required graphql_flutter.QueryBuilder<Query$ListCreditPlans> builder,
   }) : super(
          key: key,
          options: options ?? Options$Query$ListCreditPlans(),
@@ -448,19 +378,8 @@ class Query$ListCreditPlans$Widget
 class Query$ListCreditPlans$listCreditPlans {
   Query$ListCreditPlans$listCreditPlans({
     required this.active,
-    this.cmsdocumentId,
-    required this.createdAt,
-    required this.credits,
-    required this.description,
-    required this.id,
-    required this.isPublished,
-    required this.name,
-    required this.price,
+    required this.createdAt, required this.credits, required this.description, required this.id, required this.isPublished, required this.name, required this.price, required this.starCount, required this.stripeProductId, required this.trial, required this.updatedAt, this.cmsdocumentId,
     this.publishedAt,
-    required this.starCount,
-    required this.stripeProductId,
-    required this.trial,
-    required this.updatedAt,
     this.$__typename = 'CreditPlan',
   });
 
@@ -483,21 +402,21 @@ class Query$ListCreditPlans$listCreditPlans {
     final l$updatedAt = json['updatedAt'];
     final l$$__typename = json['__typename'];
     return Query$ListCreditPlans$listCreditPlans(
-      active: (l$active as bool),
-      cmsdocumentId: (l$cmsdocumentId as String?),
-      createdAt: (l$createdAt as String),
-      credits: (l$credits as int),
-      description: (l$description as String),
-      id: (l$id as String),
-      isPublished: (l$isPublished as bool),
-      name: (l$name as String),
+      active: l$active as bool,
+      cmsdocumentId: l$cmsdocumentId as String?,
+      createdAt: l$createdAt as String,
+      credits: l$credits as int,
+      description: l$description as String,
+      id: l$id as String,
+      isPublished: l$isPublished as bool,
+      name: l$name as String,
       price: (l$price as num).toDouble(),
-      publishedAt: (l$publishedAt as String?),
-      starCount: (l$starCount as int),
-      stripeProductId: (l$stripeProductId as String),
-      trial: (l$trial as bool),
-      updatedAt: (l$updatedAt as String),
-      $__typename: (l$$__typename as String),
+      publishedAt: l$publishedAt as String?,
+      starCount: l$starCount as int,
+      stripeProductId: l$stripeProductId as String,
+      trial: l$trial as bool,
+      updatedAt: l$updatedAt as String,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -532,38 +451,38 @@ class Query$ListCreditPlans$listCreditPlans {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$active = active;
-    _resultData['active'] = l$active;
+    resultData['active'] = l$active;
     final l$cmsdocumentId = cmsdocumentId;
-    _resultData['cmsdocumentId'] = l$cmsdocumentId;
+    resultData['cmsdocumentId'] = l$cmsdocumentId;
     final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
+    resultData['createdAt'] = l$createdAt;
     final l$credits = credits;
-    _resultData['credits'] = l$credits;
+    resultData['credits'] = l$credits;
     final l$description = description;
-    _resultData['description'] = l$description;
+    resultData['description'] = l$description;
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$isPublished = isPublished;
-    _resultData['isPublished'] = l$isPublished;
+    resultData['isPublished'] = l$isPublished;
     final l$name = name;
-    _resultData['name'] = l$name;
+    resultData['name'] = l$name;
     final l$price = price;
-    _resultData['price'] = l$price;
+    resultData['price'] = l$price;
     final l$publishedAt = publishedAt;
-    _resultData['publishedAt'] = l$publishedAt;
+    resultData['publishedAt'] = l$publishedAt;
     final l$starCount = starCount;
-    _resultData['starCount'] = l$starCount;
+    resultData['starCount'] = l$starCount;
     final l$stripeProductId = stripeProductId;
-    _resultData['stripeProductId'] = l$stripeProductId;
+    resultData['stripeProductId'] = l$stripeProductId;
     final l$trial = trial;
-    _resultData['trial'] = l$trial;
+    resultData['trial'] = l$trial;
     final l$updatedAt = updatedAt;
-    _resultData['updatedAt'] = l$updatedAt;
+    resultData['updatedAt'] = l$updatedAt;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -809,7 +728,7 @@ class _CopyWithStubImpl$Query$ListCreditPlans$listCreditPlans<TRes>
     implements CopyWith$Query$ListCreditPlans$listCreditPlans<TRes> {
   _CopyWithStubImpl$Query$ListCreditPlans$listCreditPlans(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     bool? active,

@@ -17,11 +17,11 @@ class Query$GetCategories {
       getCategories: (l$getCategories as List<dynamic>)
           .map(
             (e) => Query$GetCategories$getCategories.fromJson(
-              (e as Map<String, dynamic>),
+              e as Map<String, dynamic>,
             ),
           )
           .toList(),
-      $__typename: (l$$__typename as String),
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -30,14 +30,14 @@ class Query$GetCategories {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$getCategories = getCategories;
-    _resultData['getCategories'] = l$getCategories
+    resultData['getCategories'] = l$getCategories
         .map((e) => e.toJson())
         .toList();
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -63,7 +63,7 @@ class Query$GetCategories {
     if (l$getCategories.length != lOther$getCategories.length) {
       return false;
     }
-    for (int i = 0; i < l$getCategories.length; i++) {
+    for (var i = 0; i < l$getCategories.length; i++) {
       final l$getCategories$entry = l$getCategories[i];
       final lOther$getCategories$entry = lOther$getCategories[i];
       if (l$getCategories$entry != lOther$getCategories$entry) {
@@ -105,7 +105,7 @@ abstract class CopyWith$Query$GetCategories<TRes> {
         >
       >,
     )
-    _fn,
+    fn,
   );
 }
 
@@ -141,9 +141,9 @@ class _CopyWithImpl$Query$GetCategories<TRes>
         >
       >,
     )
-    _fn,
+    fn,
   ) => call(
-    getCategories: _fn(
+    getCategories: fn(
       _instance.getCategories.map(
         (e) => CopyWith$Query$GetCategories$getCategories(e, (i) => i),
       ),
@@ -155,14 +155,14 @@ class _CopyWithStubImpl$Query$GetCategories<TRes>
     implements CopyWith$Query$GetCategories<TRes> {
   _CopyWithStubImpl$Query$GetCategories(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     List<Query$GetCategories$getCategories>? getCategories,
     String? $__typename,
   }) => _res;
 
-  getCategories(_fn) => _res;
+  getCategories(fn) => _res;
 }
 
 const documentNodeQueryGetCategories = DocumentNode(
@@ -170,82 +170,41 @@ const documentNodeQueryGetCategories = DocumentNode(
     OperationDefinitionNode(
       type: OperationType.query,
       name: NameNode(value: 'GetCategories'),
-      variableDefinitions: [],
-      directives: [],
       selectionSet: SelectionSetNode(
         selections: [
           FieldNode(
             name: NameNode(value: 'getCategories'),
-            alias: null,
-            arguments: [],
-            directives: [],
             selectionSet: SelectionSetNode(
               selections: [
                 FieldNode(
                   name: NameNode(value: 'id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'name'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'displayName'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'description'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'cms_category_id'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'base64Icon'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: 'active'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
                 ),
               ],
             ),
           ),
           FieldNode(
             name: NameNode(value: '__typename'),
-            alias: null,
-            arguments: [],
-            directives: [],
-            selectionSet: null,
           ),
         ],
       ),
@@ -343,16 +302,16 @@ class FetchMoreOptions$Query$GetCategories extends graphql.FetchMoreOptions {
 extension ClientExtension$Query$GetCategories on graphql.GraphQLClient {
   Future<graphql.QueryResult<Query$GetCategories>> query$GetCategories([
     Options$Query$GetCategories? options,
-  ]) async => await this.query(options ?? Options$Query$GetCategories());
+  ]) async => query(options ?? Options$Query$GetCategories());
 
   graphql.ObservableQuery<Query$GetCategories> watchQuery$GetCategories([
     WatchOptions$Query$GetCategories? options,
-  ]) => this.watchQuery(options ?? WatchOptions$Query$GetCategories());
+  ]) => watchQuery(options ?? WatchOptions$Query$GetCategories());
 
   void writeQuery$GetCategories({
     required Query$GetCategories data,
     bool broadcast = true,
-  }) => this.writeQuery(
+  }) => writeQuery(
     graphql.Request(
       operation: graphql.Operation(document: documentNodeQueryGetCategories),
     ),
@@ -361,7 +320,7 @@ extension ClientExtension$Query$GetCategories on graphql.GraphQLClient {
   );
 
   Query$GetCategories? readQuery$GetCategories({bool optimistic = true}) {
-    final result = this.readQuery(
+    final result = readQuery(
       graphql.Request(
         operation: graphql.Operation(document: documentNodeQueryGetCategories),
       ),
@@ -417,14 +376,14 @@ class Query$GetCategories$getCategories {
     final l$active = json['active'];
     final l$$__typename = json['__typename'];
     return Query$GetCategories$getCategories(
-      id: (l$id as String),
-      name: (l$name as String),
-      displayName: (l$displayName as String),
-      description: (l$description as String?),
-      cms_category_id: (l$cms_category_id as String?),
-      base64Icon: (l$base64Icon as String?),
-      active: (l$active as bool?),
-      $__typename: (l$$__typename as String),
+      id: l$id as String,
+      name: l$name as String,
+      displayName: l$displayName as String,
+      description: l$description as String?,
+      cms_category_id: l$cms_category_id as String?,
+      base64Icon: l$base64Icon as String?,
+      active: l$active as bool?,
+      $__typename: l$$__typename as String,
     );
   }
 
@@ -445,24 +404,24 @@ class Query$GetCategories$getCategories {
   final String $__typename;
 
   Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
+    final resultData = <String, dynamic>{};
     final l$id = id;
-    _resultData['id'] = l$id;
+    resultData['id'] = l$id;
     final l$name = name;
-    _resultData['name'] = l$name;
+    resultData['name'] = l$name;
     final l$displayName = displayName;
-    _resultData['displayName'] = l$displayName;
+    resultData['displayName'] = l$displayName;
     final l$description = description;
-    _resultData['description'] = l$description;
+    resultData['description'] = l$description;
     final l$cms_category_id = cms_category_id;
-    _resultData['cms_category_id'] = l$cms_category_id;
+    resultData['cms_category_id'] = l$cms_category_id;
     final l$base64Icon = base64Icon;
-    _resultData['base64Icon'] = l$base64Icon;
+    resultData['base64Icon'] = l$base64Icon;
     final l$active = active;
-    _resultData['active'] = l$active;
+    resultData['active'] = l$active;
     final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
+    resultData['__typename'] = l$$__typename;
+    return resultData;
   }
 
   @override
@@ -616,7 +575,7 @@ class _CopyWithStubImpl$Query$GetCategories$getCategories<TRes>
     implements CopyWith$Query$GetCategories$getCategories<TRes> {
   _CopyWithStubImpl$Query$GetCategories$getCategories(this._res);
 
-  TRes _res;
+  final TRes _res;
 
   call({
     String? id,

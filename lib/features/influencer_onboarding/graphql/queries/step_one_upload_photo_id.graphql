@@ -1,0 +1,6 @@
+mutation StepOneUploadPhotoIds($govtId: Upload, $selfieWithGovtId: Upload) {
+  stepOneUploadPhotoIds(govtId: $govtId, selfieWithGovtId: $selfieWithGovtId) {
+    message
+    success
+  }
+}

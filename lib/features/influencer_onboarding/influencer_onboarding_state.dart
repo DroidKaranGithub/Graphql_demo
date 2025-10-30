@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter_avatar_connex/features/dashboard/graphql/queries/login_user_data.graphql.dart';
+import 'package:flutter_avatar_connex/features/influencer_onboarding/graphql/queries/get_onboarding_step_data.graphql.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/influencer_onboarding_viewmodel.dart';
 import 'package:flutter_avatar_connex/features/influencer_onboarding/welcome_dashboard/model/chat_message.dart';
 import 'package:video_player/video_player.dart';
@@ -30,6 +31,9 @@ class CreatorsOnboardingState {
     this.isProgressApiLoading = false,
     this.photoIdStep1,
     this.loginUserData,
+    this.onboardingStepData,
+    this.step2ProfileImageFile,
+    this.step2ProfileImagePath,
   });
 
   final File? photoId;
@@ -56,6 +60,9 @@ class CreatorsOnboardingState {
   final bool isProgressApiLoading;
   final File? photoIdStep1;
   final Query$Me$me? loginUserData;
+  final Query$GetOnboardingStepData? onboardingStepData;
+  final File? step2ProfileImageFile;
+  final String? step2ProfileImagePath;
 
   CreatorsOnboardingState copyWith({
     File? photoId,
@@ -85,6 +92,9 @@ class CreatorsOnboardingState {
     bool? isProgressApiLoading,
     File? photoIdStep1,
     Query$Me$me? loginUserData,
+    Query$GetOnboardingStepData? onboardingStepData,
+    File? step2ProfileImageFile,
+    String? step2ProfileImagePath,
   }) {
     return CreatorsOnboardingState(
       photoId: clearPhotoId ? null : (photoId ?? this.photoId),
@@ -115,6 +125,11 @@ class CreatorsOnboardingState {
       photoIdStep1:
           clearPhotoIdStep1 ? null : (photoIdStep1 ?? this.photoIdStep1),
       loginUserData: loginUserData ?? this.loginUserData,
+      onboardingStepData: onboardingStepData ?? this.onboardingStepData,
+      step2ProfileImageFile:
+          step2ProfileImageFile ?? this.step2ProfileImageFile,
+      step2ProfileImagePath:
+          step2ProfileImagePath ?? this.step2ProfileImagePath,
     );
   }
 }
