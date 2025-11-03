@@ -299,7 +299,7 @@ class CreatorsDashboardPage extends ConsumerWidget {
                                     GestureDetector(
                                       behavior: HitTestBehavior.translucent,
                                       onTap: () {
-                                        context.push(RoutePath.myAccountPage);
+                                        context.push(RoutePath.connectSocialNetworkPage);
                                       },
                                       child: Padding(
                                         padding:

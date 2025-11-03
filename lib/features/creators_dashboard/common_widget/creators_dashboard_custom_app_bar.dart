@@ -40,7 +40,7 @@ class CreatorsDashboardCutsomAppBarWidget extends ConsumerWidget {
               GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onTap: () {
-                  ref.read(descopeServiceProvider).logout(context);
+                  // ref.read(descopeServiceProvider).logout(context);
                 },
                 child: GradientBorderAvatar(
                   height: 30,
