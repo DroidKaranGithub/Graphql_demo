@@ -9,8 +9,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginViewModel extends StateNotifier<LoginState> {
-  LoginViewModel(this._authRepository, this._userRepository)
-      : super(
+  LoginViewModel(
+    this._authRepository,
+    this._userRepository,
+  ) : super(
           const LoginState(),
         );
 
