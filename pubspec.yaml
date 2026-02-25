@@ -51,7 +51,7 @@ dependencies:
   path: ^1.9.0
   path_provider: ^2.1.5
   permission_handler: ^12.0.0+1
-  screen_protector: ^1.4.2+1
+  screen_protector: ^1.5.1
   shimmer: ^3.0.0
   tiktok_sdk_login_share: ^0.0.3
   video_compress: ^3.1.4
